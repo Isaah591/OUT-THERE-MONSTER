@@ -1,0 +1,2282 @@
+{
+ "model": "model/green_stalker_game.blend",
+ "saved": false,
+ "interlocking_joints": [
+  "Chest/Pelvis",
+  "Neck/Chest",
+  "Neck/Jaw",
+  "LeftUpperArm/LeftShoulder",
+  "LeftLowerArm/LeftUpperArm",
+  "LeftHand/LeftLowerArm",
+  "LeftThumb1/LeftHand",
+  "LeftThumb2/LeftThumb1",
+  "LeftIndex1/LeftHand",
+  "LeftIndex2/LeftIndex1",
+  "LeftMiddle1/LeftHand",
+  "LeftMiddle2/LeftMiddle1",
+  "LeftRing1/LeftHand",
+  "LeftRing2/LeftRing1",
+  "LeftUpperLeg/Pelvis",
+  "LeftLowerLeg/LeftUpperLeg",
+  "LeftFoot/LeftLowerLeg",
+  "LeftToes/LeftFoot",
+  "RightUpperArm/RightShoulder",
+  "RightLowerArm/RightUpperArm",
+  "RightHand/RightLowerArm",
+  "RightThumb1/RightHand",
+  "RightThumb2/RightThumb1",
+  "RightIndex1/RightHand",
+  "RightIndex2/RightIndex1",
+  "RightMiddle1/RightHand",
+  "RightMiddle2/RightMiddle1",
+  "RightRing1/RightHand",
+  "RightRing2/RightRing1",
+  "RightUpperLeg/Pelvis",
+  "RightLowerLeg/RightUpperLeg",
+  "RightFoot/RightLowerLeg",
+  "RightToes/RightFoot"
+ ],
+ "independence": {
+  "Pelvis": {
+   "moves": [
+    "Chest",
+    "GumLower",
+    "GumUpper",
+    "Jaw",
+    "LeftFoot",
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftLowerArm",
+    "LeftLowerLeg",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftPupil",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftShoulder",
+    "LeftThumb1",
+    "LeftThumb2",
+    "LeftToes",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "Neck",
+    "Pelvis",
+    "RibLeft1",
+    "RibLeft2",
+    "RibLeft3",
+    "RibRight1",
+    "RibRight2",
+    "RibRight3",
+    "RightFoot",
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightLowerArm",
+    "RightLowerLeg",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightPupil",
+    "RightRing1",
+    "RightRing2",
+    "RightShoulder",
+    "RightThumb1",
+    "RightThumb2",
+    "RightToes",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "Skull",
+    "ToothLower00",
+    "ToothLower01",
+    "ToothLower02",
+    "ToothLower03",
+    "ToothLower04",
+    "ToothLower05",
+    "ToothLower06",
+    "ToothLower07",
+    "ToothLower08",
+    "ToothLower09",
+    "ToothLower10",
+    "ToothLower11",
+    "ToothLower12",
+    "ToothLower13",
+    "ToothLowerInner00",
+    "ToothLowerInner01",
+    "ToothLowerInner02",
+    "ToothLowerInner03",
+    "ToothLowerInner04",
+    "ToothUpper00",
+    "ToothUpper01",
+    "ToothUpper02",
+    "ToothUpper03",
+    "ToothUpper04",
+    "ToothUpper05",
+    "ToothUpper06",
+    "ToothUpper07",
+    "ToothUpper08",
+    "ToothUpper09",
+    "ToothUpper10",
+    "ToothUpper11",
+    "ToothUpperInner00",
+    "ToothUpperInner01",
+    "ToothUpperInner02",
+    "ToothUpperInner03"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Chest": {
+   "moves": [
+    "Chest",
+    "GumLower",
+    "GumUpper",
+    "Jaw",
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftLowerArm",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftPupil",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftShoulder",
+    "LeftThumb1",
+    "LeftThumb2",
+    "LeftUpperArm",
+    "Neck",
+    "RibLeft1",
+    "RibLeft2",
+    "RibLeft3",
+    "RibRight1",
+    "RibRight2",
+    "RibRight3",
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightLowerArm",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightPupil",
+    "RightRing1",
+    "RightRing2",
+    "RightShoulder",
+    "RightThumb1",
+    "RightThumb2",
+    "RightUpperArm",
+    "Skull",
+    "ToothLower00",
+    "ToothLower01",
+    "ToothLower02",
+    "ToothLower03",
+    "ToothLower04",
+    "ToothLower05",
+    "ToothLower06",
+    "ToothLower07",
+    "ToothLower08",
+    "ToothLower09",
+    "ToothLower10",
+    "ToothLower11",
+    "ToothLower12",
+    "ToothLower13",
+    "ToothLowerInner00",
+    "ToothLowerInner01",
+    "ToothLowerInner02",
+    "ToothLowerInner03",
+    "ToothLowerInner04",
+    "ToothUpper00",
+    "ToothUpper01",
+    "ToothUpper02",
+    "ToothUpper03",
+    "ToothUpper04",
+    "ToothUpper05",
+    "ToothUpper06",
+    "ToothUpper07",
+    "ToothUpper08",
+    "ToothUpper09",
+    "ToothUpper10",
+    "ToothUpper11",
+    "ToothUpperInner00",
+    "ToothUpperInner01",
+    "ToothUpperInner02",
+    "ToothUpperInner03"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Neck": {
+   "moves": [
+    "GumLower",
+    "GumUpper",
+    "Jaw",
+    "LeftPupil",
+    "Neck",
+    "RightPupil",
+    "Skull",
+    "ToothLower00",
+    "ToothLower01",
+    "ToothLower02",
+    "ToothLower03",
+    "ToothLower04",
+    "ToothLower05",
+    "ToothLower06",
+    "ToothLower07",
+    "ToothLower08",
+    "ToothLower09",
+    "ToothLower10",
+    "ToothLower11",
+    "ToothLower12",
+    "ToothLower13",
+    "ToothLowerInner00",
+    "ToothLowerInner01",
+    "ToothLowerInner02",
+    "ToothLowerInner03",
+    "ToothLowerInner04",
+    "ToothUpper00",
+    "ToothUpper01",
+    "ToothUpper02",
+    "ToothUpper03",
+    "ToothUpper04",
+    "ToothUpper05",
+    "ToothUpper06",
+    "ToothUpper07",
+    "ToothUpper08",
+    "ToothUpper09",
+    "ToothUpper10",
+    "ToothUpper11",
+    "ToothUpperInner00",
+    "ToothUpperInner01",
+    "ToothUpperInner02",
+    "ToothUpperInner03"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Head": {
+   "moves": [
+    "GumLower",
+    "GumUpper",
+    "Jaw",
+    "LeftPupil",
+    "RightPupil",
+    "Skull",
+    "ToothLower00",
+    "ToothLower01",
+    "ToothLower02",
+    "ToothLower03",
+    "ToothLower04",
+    "ToothLower05",
+    "ToothLower06",
+    "ToothLower07",
+    "ToothLower08",
+    "ToothLower09",
+    "ToothLower10",
+    "ToothLower11",
+    "ToothLower12",
+    "ToothLower13",
+    "ToothLowerInner00",
+    "ToothLowerInner01",
+    "ToothLowerInner02",
+    "ToothLowerInner03",
+    "ToothLowerInner04",
+    "ToothUpper00",
+    "ToothUpper01",
+    "ToothUpper02",
+    "ToothUpper03",
+    "ToothUpper04",
+    "ToothUpper05",
+    "ToothUpper06",
+    "ToothUpper07",
+    "ToothUpper08",
+    "ToothUpper09",
+    "ToothUpper10",
+    "ToothUpper11",
+    "ToothUpperInner00",
+    "ToothUpperInner01",
+    "ToothUpperInner02",
+    "ToothUpperInner03"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Jaw": {
+   "moves": [
+    "GumLower",
+    "Jaw",
+    "ToothLower00",
+    "ToothLower01",
+    "ToothLower02",
+    "ToothLower03",
+    "ToothLower04",
+    "ToothLower05",
+    "ToothLower06",
+    "ToothLower07",
+    "ToothLower08",
+    "ToothLower09",
+    "ToothLower10",
+    "ToothLower11",
+    "ToothLower12",
+    "ToothLower13",
+    "ToothLowerInner00",
+    "ToothLowerInner01",
+    "ToothLowerInner02",
+    "ToothLowerInner03",
+    "ToothLowerInner04"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightEye": {
+   "moves": [
+    "RightPupil"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftEye": {
+   "moves": [
+    "LeftPupil"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftShoulder": {
+   "moves": [
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftLowerArm",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftShoulder",
+    "LeftThumb1",
+    "LeftThumb2",
+    "LeftUpperArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftUpperArm": {
+   "moves": [
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftLowerArm",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftThumb1",
+    "LeftThumb2",
+    "LeftUpperArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftLowerArm": {
+   "moves": [
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftLowerArm",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftThumb1",
+    "LeftThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftHand": {
+   "moves": [
+    "LeftHand",
+    "LeftIndex1",
+    "LeftIndex2",
+    "LeftMiddle1",
+    "LeftMiddle2",
+    "LeftRing1",
+    "LeftRing2",
+    "LeftThumb1",
+    "LeftThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftIndex1": {
+   "moves": [
+    "LeftIndex1",
+    "LeftIndex2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftIndex2": {
+   "moves": [
+    "LeftIndex2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftMiddle1": {
+   "moves": [
+    "LeftMiddle1",
+    "LeftMiddle2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftMiddle2": {
+   "moves": [
+    "LeftMiddle2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftRing1": {
+   "moves": [
+    "LeftRing1",
+    "LeftRing2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftRing2": {
+   "moves": [
+    "LeftRing2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftThumb1": {
+   "moves": [
+    "LeftThumb1",
+    "LeftThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftThumb2": {
+   "moves": [
+    "LeftThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightShoulder": {
+   "moves": [
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightLowerArm",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightRing1",
+    "RightRing2",
+    "RightShoulder",
+    "RightThumb1",
+    "RightThumb2",
+    "RightUpperArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightUpperArm": {
+   "moves": [
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightLowerArm",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightRing1",
+    "RightRing2",
+    "RightThumb1",
+    "RightThumb2",
+    "RightUpperArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightLowerArm": {
+   "moves": [
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightLowerArm",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightRing1",
+    "RightRing2",
+    "RightThumb1",
+    "RightThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightHand": {
+   "moves": [
+    "RightHand",
+    "RightIndex1",
+    "RightIndex2",
+    "RightMiddle1",
+    "RightMiddle2",
+    "RightRing1",
+    "RightRing2",
+    "RightThumb1",
+    "RightThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightIndex1": {
+   "moves": [
+    "RightIndex1",
+    "RightIndex2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightIndex2": {
+   "moves": [
+    "RightIndex2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightMiddle1": {
+   "moves": [
+    "RightMiddle1",
+    "RightMiddle2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightMiddle2": {
+   "moves": [
+    "RightMiddle2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightRing1": {
+   "moves": [
+    "RightRing1",
+    "RightRing2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightRing2": {
+   "moves": [
+    "RightRing2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightThumb1": {
+   "moves": [
+    "RightThumb1",
+    "RightThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightThumb2": {
+   "moves": [
+    "RightThumb2"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftUpperLeg": {
+   "moves": [
+    "LeftFoot",
+    "LeftLowerLeg",
+    "LeftToes",
+    "LeftUpperLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftLowerLeg": {
+   "moves": [
+    "LeftFoot",
+    "LeftLowerLeg",
+    "LeftToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftFoot": {
+   "moves": [
+    "LeftFoot",
+    "LeftToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftToes": {
+   "moves": [
+    "LeftToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightUpperLeg": {
+   "moves": [
+    "RightFoot",
+    "RightLowerLeg",
+    "RightToes",
+    "RightUpperLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightLowerLeg": {
+   "moves": [
+    "RightFoot",
+    "RightLowerLeg",
+    "RightToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightFoot": {
+   "moves": [
+    "RightFoot",
+    "RightToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightToes": {
+   "moves": [
+    "RightToes"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  }
+ },
+ "ranges": [
+  {
+   "test": "R shoulder - swing fore/aft",
+   "bone": "RightUpperArm",
+   "axis": "X",
+   "angles": [
+    -150,
+    -120,
+    -90,
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -150,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R shoulder - swing out/in",
+   "bone": "RightUpperArm",
+   "axis": "Z",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    30
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R elbow",
+   "bone": "RightLowerArm",
+   "axis": "X",
+   "angles": [
+    -150,
+    -120,
+    -90,
+    -60,
+    -30,
+    10
+   ],
+   "results": [
+    {
+     "angle": -150,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R wrist - flex",
+   "bone": "RightHand",
+   "axis": "Z",
+   "angles": [
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R wrist - fore/aft",
+   "bone": "RightHand",
+   "axis": "X",
+   "angles": [
+    -45,
+    -20,
+    20,
+    45
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R index finger",
+   "bone": "RightIndex1",
+   "axis": "Z",
+   "angles": [
+    -30,
+    -60,
+    -90,
+    15
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R fingertip",
+   "bone": "RightMiddle2",
+   "axis": "Z",
+   "angles": [
+    -30,
+    -60,
+    -90
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R thumb",
+   "bone": "RightThumb1",
+   "axis": "X",
+   "angles": [
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R hip - swing fore/aft",
+   "bone": "RightUpperLeg",
+   "axis": "X",
+   "angles": [
+    -110,
+    -90,
+    -60,
+    -30,
+    30,
+    45
+   ],
+   "results": [
+    {
+     "angle": -110,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R hip - swing out/in",
+   "bone": "RightUpperLeg",
+   "axis": "Z",
+   "angles": [
+    45,
+    20,
+    -20,
+    -45
+   ],
+   "results": [
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R knee",
+   "bone": "RightLowerLeg",
+   "axis": "X",
+   "angles": [
+    30,
+    60,
+    90,
+    120,
+    140
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 140,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R ankle",
+   "bone": "RightFoot",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "R toes",
+   "bone": "RightToes",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L shoulder - swing fore/aft",
+   "bone": "LeftUpperArm",
+   "axis": "X",
+   "angles": [
+    -150,
+    -120,
+    -90,
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -150,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L shoulder - swing out/in",
+   "bone": "LeftUpperArm",
+   "axis": "Z",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    30
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L elbow",
+   "bone": "LeftLowerArm",
+   "axis": "X",
+   "angles": [
+    -150,
+    -120,
+    -90,
+    -60,
+    -30,
+    10
+   ],
+   "results": [
+    {
+     "angle": -150,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L wrist - flex",
+   "bone": "LeftHand",
+   "axis": "Z",
+   "angles": [
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L wrist - fore/aft",
+   "bone": "LeftHand",
+   "axis": "X",
+   "angles": [
+    -45,
+    -20,
+    20,
+    45
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L index finger",
+   "bone": "LeftIndex1",
+   "axis": "Z",
+   "angles": [
+    30,
+    60,
+    90,
+    -15
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L fingertip",
+   "bone": "LeftMiddle2",
+   "axis": "Z",
+   "angles": [
+    30,
+    60,
+    90
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L thumb",
+   "bone": "LeftThumb1",
+   "axis": "X",
+   "angles": [
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L hip - swing fore/aft",
+   "bone": "LeftUpperLeg",
+   "axis": "X",
+   "angles": [
+    -110,
+    -90,
+    -60,
+    -30,
+    30,
+    45
+   ],
+   "results": [
+    {
+     "angle": -110,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L hip - swing out/in",
+   "bone": "LeftUpperLeg",
+   "axis": "Z",
+   "angles": [
+    -45,
+    -20,
+    20,
+    45
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L knee",
+   "bone": "LeftLowerLeg",
+   "axis": "X",
+   "angles": [
+    30,
+    60,
+    90,
+    120,
+    140
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 120,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 140,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L ankle",
+   "bone": "LeftFoot",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "L toes",
+   "bone": "LeftToes",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Waist bend",
+   "bone": "Chest",
+   "axis": "X",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30,
+    45
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Waist twist",
+   "bone": "Chest",
+   "axis": "Y",
+   "angles": [
+    -45,
+    -20,
+    20,
+    45
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Waist side",
+   "bone": "Chest",
+   "axis": "Z",
+   "angles": [
+    -25,
+    -12,
+    12,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -12,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Neck nod",
+   "bone": "Neck",
+   "axis": "X",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Neck turn",
+   "bone": "Neck",
+   "axis": "Y",
+   "angles": [
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Head nod",
+   "bone": "Head",
+   "axis": "X",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Head turn",
+   "bone": "Head",
+   "axis": "Y",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    30,
+    60,
+    90
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 90,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Head tilt",
+   "bone": "Head",
+   "axis": "Z",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Jaw open",
+   "bone": "Jaw",
+   "axis": "X",
+   "angles": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "results": [
+    {
+     "angle": 10,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  },
+  {
+   "test": "Eyes",
+   "bone": "LeftEye",
+   "axis": "Z",
+   "angles": [
+    -15,
+    15
+   ],
+   "results": [
+    {
+     "angle": -15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "stretch": 1.0,
+     "folded": 0,
+     "joints_apart": [],
+     "clean": true
+    }
+   ],
+   "all_clean": true
+  }
+ ]
+}

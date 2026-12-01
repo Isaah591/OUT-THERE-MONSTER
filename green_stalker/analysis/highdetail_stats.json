@@ -1,0 +1,497 @@
+{
+ "total_triangles": 2177764,
+ "pieces": {
+  "Skull": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 142008,
+   "vertices": 71054
+  },
+  "Jaw": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 120992,
+   "vertices": 60546
+  },
+  "GumUpper": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 35476,
+   "vertices": 17742
+  },
+  "GumLower": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 46204,
+   "vertices": 23108
+  },
+  "ToothUpper00": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 3780,
+   "vertices": 1892
+  },
+  "ToothUpper01": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5260,
+   "vertices": 2632
+  },
+  "ToothUpper02": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 6244,
+   "vertices": 3124
+  },
+  "ToothUpper03": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 4640,
+   "vertices": 2322
+  },
+  "ToothUpper04": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5408,
+   "vertices": 2706
+  },
+  "ToothUpper05": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5512,
+   "vertices": 2758
+  },
+  "ToothUpper06": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 4120,
+   "vertices": 2062
+  },
+  "ToothUpper07": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5168,
+   "vertices": 2586
+  },
+  "ToothUpper08": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5856,
+   "vertices": 2930
+  },
+  "ToothUpper09": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 7872,
+   "vertices": 3938
+  },
+  "ToothUpper10": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 5148,
+   "vertices": 2576
+  },
+  "ToothUpper11": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 4084,
+   "vertices": 2044
+  },
+  "ToothUpperInner00": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 2680,
+   "vertices": 1342
+  },
+  "ToothUpperInner01": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 2632,
+   "vertices": 1318
+  },
+  "ToothUpperInner02": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 2464,
+   "vertices": 1234
+  },
+  "ToothUpperInner03": {
+   "bone": "Head",
+   "group": "Head",
+   "triangles": 3000,
+   "vertices": 1502
+  },
+  "ToothLower00": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4212,
+   "vertices": 2108
+  },
+  "ToothLower01": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4884,
+   "vertices": 2444
+  },
+  "ToothLower02": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4492,
+   "vertices": 2248
+  },
+  "ToothLower03": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4456,
+   "vertices": 2230
+  },
+  "ToothLower04": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 5532,
+   "vertices": 2768
+  },
+  "ToothLower05": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4480,
+   "vertices": 2242
+  },
+  "ToothLower06": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 5728,
+   "vertices": 2866
+  },
+  "ToothLower07": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 3792,
+   "vertices": 1898
+  },
+  "ToothLower08": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 5296,
+   "vertices": 2650
+  },
+  "ToothLower09": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 3432,
+   "vertices": 1718
+  },
+  "ToothLower10": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 6948,
+   "vertices": 3476
+  },
+  "ToothLower11": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 3376,
+   "vertices": 1690
+  },
+  "ToothLower12": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4356,
+   "vertices": 2180
+  },
+  "ToothLower13": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 4056,
+   "vertices": 2030
+  },
+  "ToothLowerInner00": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 2716,
+   "vertices": 1360
+  },
+  "ToothLowerInner01": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 3020,
+   "vertices": 1512
+  },
+  "ToothLowerInner02": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 2208,
+   "vertices": 1106
+  },
+  "ToothLowerInner03": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 2248,
+   "vertices": 1126
+  },
+  "ToothLowerInner04": {
+   "bone": "Jaw",
+   "group": "Head",
+   "triangles": 2728,
+   "vertices": 1366
+  },
+  "RightPupil": {
+   "bone": "RightEye",
+   "group": "Eyes",
+   "triangles": 2880,
+   "vertices": 1442
+  },
+  "LeftPupil": {
+   "bone": "LeftEye",
+   "group": "Eyes",
+   "triangles": 2880,
+   "vertices": 1442
+  },
+  "Chest": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 272068,
+   "vertices": 136240
+  },
+  "RibRight1": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "RibLeft1": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "RibRight2": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "RibLeft2": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "RibRight3": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "RibLeft3": {
+   "bone": "Chest",
+   "group": "Body",
+   "triangles": 21688,
+   "vertices": 10846
+  },
+  "Pelvis": {
+   "bone": "Pelvis",
+   "group": "Body",
+   "triangles": 93652,
+   "vertices": 46860
+  },
+  "Neck": {
+   "bone": "Neck",
+   "group": "Body",
+   "triangles": 45824,
+   "vertices": 22914
+  },
+  "LeftShoulder": {
+   "bone": "LeftShoulder",
+   "group": "Body",
+   "triangles": 41440,
+   "vertices": 20752
+  },
+  "LeftUpperArm": {
+   "bone": "LeftUpperArm",
+   "group": "Body",
+   "triangles": 70284,
+   "vertices": 35152
+  },
+  "LeftLowerArm": {
+   "bone": "LeftLowerArm",
+   "group": "Body",
+   "triangles": 65024,
+   "vertices": 32522
+  },
+  "LeftHand": {
+   "bone": "LeftHand",
+   "group": "Body",
+   "triangles": 29484,
+   "vertices": 14744
+  },
+  "LeftIndex1": {
+   "bone": "LeftIndex1",
+   "group": "Body",
+   "triangles": 11728,
+   "vertices": 5866
+  },
+  "LeftIndex2": {
+   "bone": "LeftIndex2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "LeftMiddle1": {
+   "bone": "LeftMiddle1",
+   "group": "Body",
+   "triangles": 11800,
+   "vertices": 5902
+  },
+  "LeftMiddle2": {
+   "bone": "LeftMiddle2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "LeftRing1": {
+   "bone": "LeftRing1",
+   "group": "Body",
+   "triangles": 11728,
+   "vertices": 5866
+  },
+  "LeftRing2": {
+   "bone": "LeftRing2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "LeftThumb1": {
+   "bone": "LeftThumb1",
+   "group": "Body",
+   "triangles": 10772,
+   "vertices": 5388
+  },
+  "LeftThumb2": {
+   "bone": "LeftThumb2",
+   "group": "Body",
+   "triangles": 7864,
+   "vertices": 3934
+  },
+  "LeftUpperLeg": {
+   "bone": "LeftUpperLeg",
+   "group": "Body",
+   "triangles": 96732,
+   "vertices": 48376
+  },
+  "LeftLowerLeg": {
+   "bone": "LeftLowerLeg",
+   "group": "Body",
+   "triangles": 85032,
+   "vertices": 42526
+  },
+  "LeftFoot": {
+   "bone": "LeftFoot",
+   "group": "Body",
+   "triangles": 62540,
+   "vertices": 31280
+  },
+  "LeftToes": {
+   "bone": "LeftToes",
+   "group": "Body",
+   "triangles": 37284,
+   "vertices": 18644
+  },
+  "RightShoulder": {
+   "bone": "RightShoulder",
+   "group": "Body",
+   "triangles": 41440,
+   "vertices": 20752
+  },
+  "RightUpperArm": {
+   "bone": "RightUpperArm",
+   "group": "Body",
+   "triangles": 70284,
+   "vertices": 35152
+  },
+  "RightLowerArm": {
+   "bone": "RightLowerArm",
+   "group": "Body",
+   "triangles": 65024,
+   "vertices": 32522
+  },
+  "RightHand": {
+   "bone": "RightHand",
+   "group": "Body",
+   "triangles": 29484,
+   "vertices": 14744
+  },
+  "RightIndex1": {
+   "bone": "RightIndex1",
+   "group": "Body",
+   "triangles": 11728,
+   "vertices": 5866
+  },
+  "RightIndex2": {
+   "bone": "RightIndex2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "RightMiddle1": {
+   "bone": "RightMiddle1",
+   "group": "Body",
+   "triangles": 11800,
+   "vertices": 5902
+  },
+  "RightMiddle2": {
+   "bone": "RightMiddle2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "RightRing1": {
+   "bone": "RightRing1",
+   "group": "Body",
+   "triangles": 11728,
+   "vertices": 5866
+  },
+  "RightRing2": {
+   "bone": "RightRing2",
+   "group": "Body",
+   "triangles": 8400,
+   "vertices": 4202
+  },
+  "RightThumb1": {
+   "bone": "RightThumb1",
+   "group": "Body",
+   "triangles": 10772,
+   "vertices": 5388
+  },
+  "RightThumb2": {
+   "bone": "RightThumb2",
+   "group": "Body",
+   "triangles": 7864,
+   "vertices": 3934
+  },
+  "RightUpperLeg": {
+   "bone": "RightUpperLeg",
+   "group": "Body",
+   "triangles": 96732,
+   "vertices": 48376
+  },
+  "RightLowerLeg": {
+   "bone": "RightLowerLeg",
+   "group": "Body",
+   "triangles": 85032,
+   "vertices": 42526
+  },
+  "RightFoot": {
+   "bone": "RightFoot",
+   "group": "Body",
+   "triangles": 62540,
+   "vertices": 31280
+  },
+  "RightToes": {
+   "bone": "RightToes",
+   "group": "Body",
+   "triangles": 37284,
+   "vertices": 18644
+  }
+ }
+}

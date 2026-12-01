@@ -1,0 +1,219 @@
+{
+ "source": "reference/green_stalker_old_game_screenshot.webp",
+ "size": [
+  2000,
+  1250
+ ],
+ "boxes": {
+  "head": [
+   827,
+   272,
+   1257,
+   720
+  ],
+  "socket_left_img": [
+   915,
+   390,
+   975,
+   480
+  ],
+  "socket_right_img": [
+   1150,
+   382,
+   1205,
+   470
+  ],
+  "pupil_left_img": [
+   938,
+   430,
+   962,
+   454
+  ],
+  "pupil_right_img": [
+   1163,
+   425,
+   1187,
+   449
+  ],
+  "mouth": [
+   860,
+   500,
+   1222,
+   650
+  ],
+  "chin_band": [
+   900,
+   650,
+   1200,
+   720
+  ],
+  "torso_front": [
+   745,
+   690,
+   1300,
+   1250
+  ],
+  "arm_left_img": [
+   530,
+   690,
+   745,
+   1250
+  ],
+  "arm_right_img": [
+   1300,
+   650,
+   1480,
+   1250
+  ],
+  "chest_cavity": [
+   875,
+   770,
+   1165,
+   1250
+  ],
+  "ribs_pair_1": [
+   810,
+   760,
+   1240,
+   885
+  ],
+  "ribs_pair_2": [
+   815,
+   920,
+   1235,
+   1055
+  ],
+  "ribs_pair_3": [
+   820,
+   1065,
+   1230,
+   1200
+  ]
+ },
+ "colours": {
+  "torso_tones": [
+   {
+    "hex": "#222114",
+    "share": 0.44
+   },
+   {
+    "hex": "#392D1A",
+    "share": 0.22
+   },
+   {
+    "hex": "#110D08",
+    "share": 0.17
+   },
+   {
+    "hex": "#6E5A28",
+    "share": 0.1
+   },
+   {
+    "hex": "#997F44",
+    "share": 0.07
+   }
+  ],
+  "head_tones": [
+   {
+    "hex": "#1F1C11",
+    "share": 0.42
+   },
+   {
+    "hex": "#302416",
+    "share": 0.33
+   },
+   {
+    "hex": "#482C1B",
+    "share": 0.14
+   },
+   {
+    "hex": "#130B07",
+    "share": 0.08
+   },
+   {
+    "hex": "#CC0E09",
+    "share": 0.02
+   }
+  ],
+  "ribs_tones": [
+   {
+    "hex": "#100C08",
+    "share": 0.38
+   },
+   {
+    "hex": "#292316",
+    "share": 0.2
+   },
+   {
+    "hex": "#846630",
+    "share": 0.17
+   },
+   {
+    "hex": "#654B20",
+    "share": 0.14
+   },
+   {
+    "hex": "#A48546",
+    "share": 0.12
+   }
+  ],
+  "teeth": {
+   "hex": "#8B6E39",
+   "p25": "#836633",
+   "p75": "#997A41",
+   "pixels": 1161
+  },
+  "gums": {
+   "hex": "#300E0D",
+   "pixels": 960
+  },
+  "mouth_interior": {
+   "hex": "#030303",
+   "pixels": 12647
+  },
+  "eye_glow": {
+   "hex": "#FF120D"
+  }
+ },
+ "ratios": {
+  "head_diameter_over_torso_width": 0.77,
+  "head_height_over_head_diameter": 1.04,
+  "arm_width_over_torso_width": 0.39,
+  "chest_cavity_width_over_torso_width": 0.52,
+  "chest_cavity_top_below_torso_top_over_width": 0.14,
+  "rib_bar_length_over_torso_width": 0.39,
+  "rib_bar_thickness_over_torso_width": 0.11,
+  "rib_pair_pitch_over_torso_width": 0.29,
+  "rib_drop_toward_centre_deg": 21,
+  "pupils_angle_round_head_deg": [
+   -31.6,
+   31.6
+  ],
+  "pupils_height_from_head_top": 0.37,
+  "sockets_height_from_head_top": [
+   0.26,
+   0.46
+  ],
+  "socket_width_over_head_diameter": 0.14,
+  "mouth_corners_angle_round_head_deg": [
+   -70.4,
+   47.9
+  ],
+  "mouth_corners_height_from_head_top": 0.51,
+  "mouth_upper_edge_centre_from_head_top": 0.62,
+  "mouth_bottom_centre_from_head_top": 0.84,
+  "teeth_upper_count": 12,
+  "teeth_lower_count": 14
+ },
+ "notes": [
+  "Blocky R6-like humanoid: a drum (vertical cylinder) head on a wide, shallow box torso; box arms hanging beside it.",
+  "The head is about as tall as it is wide and overhangs the front of the torso (its base edge passes in front of the torso's top edge).",
+  "The drum is faceted: vertical staves; the stave between the eyes stands slightly proud and runs down into a stepped upper lip.",
+  "Eye sockets: dark vertical rectangles, about a third of the way down; a glowing red point deep in each, placed separately (not mirrored); a dark slanting bar at each socket's top reads as an angry brow; a dark streak runs from each socket down to the mouth.",
+  "Mouth: a wide jack-o-lantern grin wrapping about 115 degrees round the drum; both edges stepped like a staircase, the lower edge a deep U; a dark-red gum ledge along both edges; pitch-black inside.",
+  "Teeth: chunky, irregular cuboids (no fangs), each its own size and tilt, about 12 hanging from the top edge and 14 standing on the bottom one; sand-yellow with dark specks.",
+  "Torso front: a deep dark cavity (an elongated octagon) with three pairs of sand-coloured planks slanting down to the centre over it - a ribcage of chevrons that stop short of the middle.",
+  "Surface: corroded metal - dark olive-brown with orange rust blooms (Roblox's CorrodedMetal look); ribs and teeth look like weathered wood/bone.",
+  "Not visible: legs, feet, hands (the old model's arms are plain blocks); these are designed to match the block style."
+ ]
+}
