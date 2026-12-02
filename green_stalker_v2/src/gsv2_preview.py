@@ -45,6 +45,10 @@ def open_game(samples=24):
     sc = bpy.context.scene
     ao = bpy.data.objects[GA.ARMATURE]
     ao.scale = (STUD,) * 3                        # studs -> metres, so the metric cameras fit
+    eyes = bpy.data.objects.get("GreenStalker_Eyes")
+    if eyes is not None:                          # like Neon in Roblox: the pupils glow but light nothing
+        eyes.visible_diffuse = False
+        eyes.visible_glossy = False
     SC.studio(sc)
     SC.setup_cycles(sc, samples=samples)
     sc.render.use_persistent_data = True

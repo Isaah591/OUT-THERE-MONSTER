@@ -44,7 +44,9 @@ SRC = os.path.join(TEX, "source")
 RAW = os.path.join(ROOT, "model", "work", "bake")
 RES = int(os.environ.get("BAKE_RES", "2048"))
 GAME_RES = 1024
-AO_MIX = 0.30
+AO_MIX = 0.15
+# small pieces baked again with a tight cage (the body's 2.2 cm cage would land rays on their neighbours)
+SMALL_CAGE = {"TeethUpper": (0.003, 0.012), "TeethLower": (0.003, 0.012)}
 STUD = RIG.STUD
 ARMATURE = RIG.ARMATURE
 EXPLODE = 3.0
@@ -309,10 +311,84 @@ def bake_group(key, low, hd_by_name, coll):
         img.save()
         out[ps] = path
         log(f"   {key} {ps}: {time.time() - t:.1f} s")
+    small = [i for i, p in enumerate(order) if p["name"] in SMALL_CAGE]
+    if small:
+        bake_small(key, tgt, highs, small, order, tex, out)
     for h in highs:
         bpy.data.objects.remove(h)
     bpy.data.objects.remove(tgt)
     return out
+
+
+def uv_mask(me, faces_keep, size, grow=3):
+    """Raster mask (size x size) of the UV islands of the given faces, grown by `grow` pixels."""
+    from PIL import ImageDraw, ImageFilter
+    uv = np.zeros(len(me.loops) * 2)
+    me.uv_layers[0].data.foreach_get("uv", uv)
+    T = uv.reshape(-1, 3, 2) * size
+    T[..., 1] = size - T[..., 1]
+    m = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(m)
+    for f in faces_keep:
+        d.polygon([tuple(p) for p in T[f]], fill=255)
+    return m.filter(ImageFilter.MaxFilter(2 * grow + 1))
+
+
+def bake_small(key, tgt, highs, small, order, tex, out):
+    """Re-bake the small pieces (teeth) alone with a tight cage, and paste them into the group's maps."""
+    sc = bpy.context.scene
+    sub = tgt.copy()
+    sub.data = tgt.data.copy()
+    sub.name = f"bake_{key}_small"
+    tgt.users_collection[0].objects.link(sub)
+    me = sub.data
+    pc = np.zeros(len(me.vertices), np.int32)
+    me.attributes["piece"].data.foreach_get("value", pc)
+    lt = np.zeros(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", lt)
+    fp = pc[lt.reshape(-1, 3)[:, 0]]
+    keep = np.nonzero(np.isin(fp, small))[0]
+    mask = uv_mask(me, keep, RES)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = bm.verts.layers.int.get("piece")
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.verts[0][lay] not in small], context="FACES")
+    bm.to_mesh(me)
+    bm.free()
+    cage, ray = min(SMALL_CAGE[order[i]["name"]] for i in small)
+    for ps in ("albedo", "roughness", "normal", "ao"):
+        t = time.time()
+        img = bpy.data.images.new(f"{key}_{ps}_small", RES, RES, alpha=False, is_data=(ps != "albedo"))
+        tex.image = img
+        for o in bpy.context.view_layer.objects:
+            o.select_set(False)
+        for i in small:
+            highs[i].select_set(True)
+        sub.select_set(True)
+        bpy.context.view_layer.objects.active = sub
+        kw = dict(use_selected_to_active=True, cage_extrusion=cage, max_ray_distance=ray, margin=8,
+                  margin_type="EXTEND", use_clear=True, target="IMAGE_TEXTURES")
+        if ps == "albedo":
+            sc.cycles.samples = 8
+            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, **kw)
+        elif ps == "roughness":
+            sc.cycles.samples = 2
+            bpy.ops.object.bake(type="ROUGHNESS", **kw)
+        elif ps == "normal":
+            sc.cycles.samples = 8
+            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", normal_r="POS_X", normal_g="POS_Y", normal_b="POS_Z", **kw)
+        else:
+            sc.cycles.samples = 16
+            bpy.ops.object.bake(type="AO", **kw)
+        tmp = os.path.join(RAW, f"GreenStalkerV2_{key}_{ps}_small_{RES}.png")
+        img.filepath_raw = tmp
+        img.file_format = "PNG"
+        img.save()
+        base = Image.open(out[ps])
+        small_im = Image.open(tmp).convert(base.mode)
+        Image.composite(small_im, base, mask).save(out[ps])
+        log(f"   {key} {ps} (small pieces, tight cage): {time.time() - t:.1f} s")
+    bpy.data.objects.remove(sub)
 
 
 def compose(key):
