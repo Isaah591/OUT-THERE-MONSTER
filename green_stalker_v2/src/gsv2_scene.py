@@ -212,7 +212,7 @@ def mat_floor(name="Studio_Floor"):
 RIG_PIVOT = (0.0, -0.55, 0.0)
 
 
-def studio(sc, k=1.0):
+def studio(sc, k=1.0, mood=False):
     """Dark charcoal studio: seamless floor / backdrop, soft key from the upper front-left of the
     camera, cool fill from the right, warm rim.  Everything hangs from one empty (StudioRig);
     aim_studio() turns it with the camera, so each view is lit the same way."""
@@ -256,6 +256,15 @@ def studio(sc, k=1.0):
         return o
 
     # positions are relative to the pivot; the camera sits on -Y of the rig
+    if mood:      # darker and more directional: a soft key from above-left, little fill, rims
+        area("Key", (-4.2, -5.0, 7.0), (0, 0.0, 1.6), (3.5, 3.5), 640, (1.0, 0.97, 0.92))
+        area("Fill", (5.2, -6.0, 2.0), (0, 0.0, 1.4), (6, 5), 110, (0.84, 0.92, 1.0))
+        area("Front", (0.0, -8.0, 1.0), (0, 0.0, 1.4), (5, 4), 70, (1.0, 0.97, 0.94))
+        area("Rim", (3.6, 5.4, 5.0), (0, 0.0, 1.6), (3, 3), 380, (0.92, 0.98, 0.86))
+        area("Rim2", (-3.8, 5.0, 4.2), (0, 0.0, 1.5), (3, 3), 260, (0.90, 0.95, 1.0))
+        area("Top", (0.0, -0.5, 8.5), (0, 0.0, 1.2), (7, 7), 90, (0.95, 0.97, 1.0))
+        area("Back", (0.0, 3.0, 2.6), (0, 12.0, 3.2), (9, 4), 60, (0.80, 0.88, 1.0))
+        return rig
     area("Key", (-4.6, -5.6, 6.2), (0, 0.0, 1.5), (4.0, 4.0), 600, (1.0, 0.965, 0.92))
     area("Fill", (5.2, -6.0, 2.0), (0, 0.0, 1.4), (6, 5), 240, (0.86, 0.92, 1.0))
     area("Front", (0.0, -8.0, 1.2), (0, 0.0, 1.4), (5, 4), 190, (1.0, 0.97, 0.94))

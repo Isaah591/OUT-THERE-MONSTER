@@ -44,6 +44,7 @@ def main():
     A = json.load(open(os.path.join(AN, "game_animations.json")))
     J = json.load(open(os.path.join(AN, "joint_audit.json")))
     V = json.load(open(os.path.join(AN, "fbx_verification.json")))
+    HDS = json.load(open(os.path.join(AN, "highdetail_stats.json")))
     bones = G["bones"]
     kids = {}
     for b in bones:
@@ -65,21 +66,25 @@ def main():
     for r in J["ranges"]:
         ok = "clean" if r["all_clean"] else "**not clean**"
         st = max(x["stretch"] for x in r["results"])
-        rng.append(f"| {r['test']} | `{r['bone']}` | {r['axis']} | {min(r['angles']):+d} to {max(r['angles']):+d} | {st:.2f} | {ok} |")
+        sk = max(x["skinned_stretch"] for x in r["results"])
+        sq = min(x["skinned_squash"] for x in r["results"])
+        skt = "-" if (sk <= 1.0005 and sq >= 0.9995) else f"{sq:.2f} - {sk:.2f}"
+        rng.append(f"| {r['test']} | `{r['bone']}` | {r['axis']} | {min(r['angles']):+d} to {max(r['angles']):+d} | {st:.3f} | {skt} | {ok} |")
     clips = []
     for c in A["clips"]:
         b = "all" if c["bones"] == "all" else ", ".join(c["bones"])
         sp = f"{c['ground_speed_studs_s']:.2f}" if c.get("ground_speed_studs_s") else "-"
         clips.append(f"| {c['name']} | {c['frames']} ({c['seconds']:.1f} s) | {'yes' if c['loop'] else 'no'} | {b} | {sp} |")
     unrelated = {b: r["unrelated"] for b, r in J["independence"].items() if r["unrelated"]}
-    tri = {k: v["triangles"] for k, v in G.items() if isinstance(v, dict) and "triangles" in v}
-    md = f"""# Green Stalker - skeleton
+    mp = G["meshparts"]
+    mesh_rows = "\n".join(f"| `{k}` | {v['triangles']:,} | {', '.join(v['pieces'])} | {', '.join(v['bones'])} |" for k, v in mp.items())
+    md = f"""# Green Stalker v2 - skeleton
 
-{len(bones)} bones in one hierarchy; every mesh (`GreenStalker_Body`, `GreenStalker_Head`,
-`GreenStalker_Eyes`) is skinned to it.  "Left" and "Right" are the creature's own sides.
-Source: `src/gs_parts.py` (`skeleton()`), `src/gs_game.py`; numbers: `analysis/game_model.json`.
+{len(bones)} bones in one hierarchy; all eight meshes are skinned to it.  "Left" and "Right" are the
+creature's own sides.  Source: `src/gsv2_rig.py` (`bones()`), `src/gsv2_game.py` (skin);
+numbers: `analysis/game_model.json`.
 
-![Rig](GreenStalker_rig_reference.png)
+![Rig](GreenStalkerV2_rig_reference.png)
 
 ## Hierarchy
 
@@ -97,66 +102,82 @@ point is at (-X, Z, Y) (Z up, the creature faces -Y).  Also as CSV: `bones.csv`.
 |---|---|---|---|---|---|
 {chr(10).join(rows)}
 
+## Meshes and their bones
+
+| MeshPart | Triangles | Pieces | Bones |
+|---|---|---|---|
+{mesh_rows}
+
 ## How the skin works
 
-- The creature is built as an iron puppet: every piece (a block with its knuckle) follows **one bone,
-  with weight 1** - so at most one bone influences any vertex (Roblox allows four), nothing is on Root,
-  and nothing can stretch or fold.
-- Where a piece meets its parent it ends in a **knuckle** centred on the joint and buried in the parent
-  at rest: a ball at the shoulders, hips, wrists, ankles and waist, a hinge cylinder at the elbows,
-  knees, fingers and toes.  A bent joint shows the knuckle turning inside the next piece instead of
-  opening a gap.
-- The **jaw** is the whole lower part of the drum, split along the grin's lower edge and a level line
-  round the sides and back, hinged near the back of the head: opening it drops the chin and lower
-  teeth while the skull stays still.
-- Each **pupil** has its own bone (`LeftEye`, `RightEye`) a few centimetres behind it, so turning the
-  bone moves the glow inside its socket - for a stare that follows its target.
+- **Plated limbs, rigid pieces.**  Every limb piece (shoulder block, upper arm, forearm, hand, thigh,
+  shin, foot), the neck, the skull and the mandible follows **one bone with weight 1** - the plating
+  never stretches or folds, and at most one bone moves any of those vertices.
+- **Joints that cannot open.**  The top of each limb piece is a dome centred on its joint - a sphere
+  at the shoulders, wrists, hips, ankles and neck base, a cylinder on the hinge axis at the elbows and
+  knees - and it sits inside a **cuff** at the end of the piece above (the shoulder blocks, the hip
+  blocks, the torso's collar, the flared ends of the upper arms, forearms, thighs and shins).  The
+  dome keeps its outline whichever way the joint turns, so no gap ever opens; the cuff's lip marks the
+  joint (the "structured" elbows, wrists, knees and ankles).
+- **Torso: blended.**  The torso's plating is one piece skinned across `Pelvis`, `Spine` and `Chest`
+  in wide, overlapping bands (pelvis below about 1.2 m, chest above about 1.6 m, spine between), so
+  the spine bends as one surface with no seams; its bends are small (the stretch is measured below).
+- **Jaw.**  The mandible is separate geometry on `Jaw`, hinged under the cheekbones.  The **cheek
+  tendons** that close the sides of the mouth run from the skull to the jaw and are skinned from
+  `Head` (top) to `Jaw` (bottom), so they stretch as the mouth opens.
+- **Eyes.**  Each pupil is on its own bone (`LeftEye`, `RightEye`): turn it to let the glow drift, or
+  parent a red PointLight to it for the glow in the socket.
+- Nothing is skinned to `Root`; at most {max(v.get('max_influences', 3) for v in V['structure']['base']['meshes'].values())} bones influence any vertex (Roblox allows four).
 
 ## Conventions
 
-- **Units**: studs (1 stud = 0.28 m).  Height {G['height_studs']} studs ({G['height_m']} m) to the top of the head's rim;
+- **Units**: studs (1 stud = 0.28 m).  Height {G['height_studs']} studs ({G['height_m']} m) to the top of the skull;
   the soles rest on Y = 0 and Root sits at the origin.
-- **Rest pose**: standing straight, arms hanging at the sides, palms toward the body, the jaw closed
-  (the grin as on the old model), eyes ahead.  Clips are stored as rotations from it.
+- **Rest pose** (the bind pose): standing, hunched - the head low and forward, its face turned down
+  about 14 degrees toward a standing player's eyes - arms hanging a little away from the body, the
+  mouth open 25 degrees.  Clips are stored as rotations from it.
 - **Bone axes** (FBX primary axis Y, secondary X): every bone's local Y runs from its head to its tail;
-  on every bone that is not itself sideways its local X points to the creature's left.  So:
-  for a limb hanging down, +X swings it **back** (-X forward); for the chest, neck and head +X bends them
-  **forward**, +Y turns them toward the creature's **left**, +Z tilts them toward its **right**; for the
-  jaw +X **opens** it; for the fingers +Z curls the left hand's fingers and -Z the right hand's.  The
-  two Shoulder bones run sideways and keep local Z up.
+  on every bone that is not itself sideways its local X points to the creature's left.  So: for a limb
+  hanging down, +X swings it **back** (-X forward; elbows and knees: -X / +X bend them); for the spine,
+  chest, neck and head +X bends them **forward**, +Y turns them toward the creature's **left**, +Z tilts
+  them toward its **right**; for the jaw +X **opens** it.  The two Shoulder bones run sideways and keep
+  local Z up.
 - **No leaf bones**, no IK or helper bones: the skeleton Roblox reads is exactly this one.
 
 ## Measured joint ranges
 
-Each joint bent on its own (`src/gs_audit.py`, `analysis/joint_audit.json`).  *Clean* = no edge
-stretched, no triangle distorted, and every pair of pieces that interlock at rest still interlocked
+Each joint bent on its own (`src/gsv2_audit.py`, `analysis/joint_audit.json`).  *Clean* = no rigid
+edge stretched, no triangle folded, and every pair of pieces that interlock at rest still interlocked
 ({len(J['interlocking_joints'])} joints: a pair that came apart would be a gap you could see through).
-Turning any bone on its own moves only its own pieces and those below it:
+For the skinned torso and cheek tendons the table gives the range of edge-length ratios instead
+(squash - stretch).  Turning any bone on its own moves only its own pieces and those below it:
 {'yes, for all ' + str(len(J['independence'])) + ' bones' if not unrelated else unrelated}.
 
-| Joint | Bone | Axis | Tested (degrees) | Largest edge stretch | Result |
-|---|---|---|---|---|---|
+| Joint | Bone | Axis | Tested (degrees) | Largest rigid edge stretch | Skinned squash - stretch | Result |
+|---|---|---|---|---|---|---|
 {chr(10).join(rng)}
 
-The ranges are what the geometry allows without a gap; at the extremes pieces pass through each
-other as real armour plates would collide (an elbow folded to 150 degrees, a thigh swung 110 forward),
-so keep poses to what the creature could physically do.
+At the extremes, plates pass through each other on the inside of the bend, as real armour plates
+would collide (an elbow folded past 100 degrees, a thigh swung 90 forward).  Keep poses to what the
+creature could physically do.
 
 ## Prepared for animation
 
-Test clips in the game file (`src/gs_anim.py`), each exported to its own FBX:
+Test clips in the game file (`src/gsv2_anim.py`), each exported to its own FBX:
 
 | Clip | Frames at 30 fps | Loop | Bones keyed | Ground speed (studs/s) |
 |---|---|---|---|---|
 {chr(10).join(clips)}
 
-- **Idle** is near-total stillness: a slow breath, and the head holds its stare against it.
-- **SlowWalk** is heavy and deliberate, in place; the feet stay planted (two-bone solver) and the head
-  cancels the body's sway so the stare never moves.  Play it at `speed / ground speed`.
-- **HeadTrack** (Neck, Head, eyes only) and **JawOpen** (Jaw only) carry curves for their own bones,
-  so in Roblox they layer over any full-body clip.
-- **Stare** and **PsychAttack** are starting points for the observation and psychological-attack
-  animations: the slow tilt and lean, the jaw opening, the tremor, the snap back to straight.
+- **Idle**: almost complete stillness - a long, shallow breath; the head holds its stare against it.
+- **SlowWalk**: unusually slow and heavy, in place.  The plinth feet stay planted (two-bone solver), the
+  arms barely swing, and the head cancels the body's sway so the stare never moves.  Play it at
+  `speed / ground speed`.
+- **HeadTrack** (Neck, Head, eyes only), **HeadTilt** (Neck, Head only) and **JawOpen** (Jaw only)
+  carry curves for their own bones, so in Roblox they layer over any full-body clip; for live tracking,
+  set the Neck and Head bones' rotation from a script toward the player.
+- **Stare** and **PsychAttack** are starting points for holding eye contact and for the psychological
+  attack: the lean, the tilt, the jaw falling open, the tremor, the snap upright, the gape.
   No gameplay logic is included.
 """
     os.makedirs(DOCS, exist_ok=True)
@@ -167,17 +188,18 @@ Test clips in the game file (`src/gs_anim.py`), each exported to its own FBX:
     n_pass, n_all = sum(c["passed"] for c in V["checks"]), len(V["checks"])
     imp = V["imports"]
     worst = max(c.get("max_error_mm", 0) for w in imp.values() for c in w["clips"].values())
-    ex = f"""# Green Stalker - export settings and Roblox import
+    parts = ", ".join(f"`{k}` ({v['triangles']:,})" for k, v in mp.items())
+    ex = f"""# Green Stalker v2 - export settings and Roblox import
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `export/GreenStalker.fbx` | The character: `GreenStalker_Body` ({tri.get('GreenStalker_Body', 0):,} triangles), `GreenStalker_Head` ({tri.get('GreenStalker_Head', 0):,}), `GreenStalker_Eyes` ({tri.get('GreenStalker_Eyes', 0):,}), skinned to the {len(bones)}-bone skeleton; one material per mesh with its 1024 x 1024 maps embedded; rest pose; no animation |
-| `export/animations/GreenStalker_<Clip>.fbx` | One clip per file (Roblox reads one animation from an FBX), all on the same skeleton and bind pose |
-| `model/green_stalker_game.blend` | The rigged game model with the clips as actions; textures linked from `textures/` |
-| `model/green_stalker_highdetail.blend` | The high-detail model the maps were baked from (and the low-poly pieces both models are made of) |
-| `textures/GreenStalker_<Body or Head>_<Color, Normal, Roughness, Metalness>.png` | The Roblox maps, 1024 x 1024 (Color / Normal 24-bit RGB, the normal map OpenGL tangent space; Roughness / Metalness 8-bit grey); `textures/source/` the 2048 masters plus albedo and ambient occlusion |
+| `export/GreenStalkerV2.fbx` | The character: {parts} triangles - {G['triangles_total']:,} in all - skinned to the {len(bones)}-bone skeleton; one material per mesh with its 1024 x 1024 maps embedded; rest pose; no animation |
+| `export/animations/GreenStalkerV2_<Clip>.fbx` | One clip per file (Roblox reads one animation from an FBX), all on the same skeleton and bind pose |
+| `model/green_stalker_v2_game.blend` | The rigged game model with the clips as actions; textures linked from `textures/` |
+| `model/green_stalker_v2_highdetail.blend` | The high-detail source model ({HDS['triangles_total']:,} triangles) the maps were baked from |
+| `textures/GreenStalkerV2_<MeshPart>_<Color, Normal, Roughness, Metalness>.png` | The Roblox maps, 1024 x 1024 (Color / Normal 24-bit RGB, the normal map OpenGL tangent space; Roughness / Metalness 8-bit grey; Metalness is zero - the creature is not metal); `textures/source/` the 2048 masters plus albedo and ambient occlusion |
 
 ## Blender FBX export settings (Roblox's Blender guide)
 
@@ -190,13 +212,13 @@ Test clips in the game file (`src/gs_anim.py`), each exported to its own FBX:
 | Armature > Add Leaf Bones | off |
 | Armature > Primary / Secondary Bone Axis | Y / X |
 | Geometry | triangulated; tangent space on; smoothing: Face |
-| Bake Animation | off for the character; on for a clip file, with only that clip's action on the armature, every frame (step 1), start / end keys forced, all bones keyed for a full-body clip and only the clip's own bones for a layer clip (HeadTrack, JawOpen) |
+| Bake Animation | off for the character; on for a clip file, with only that clip's action on the armature, every frame (step 1), start / end keys forced, all bones keyed for a full-body clip and only the clip's own bones for a layer clip (HeadTrack, HeadTilt, JawOpen) |
 
-`src/gs_export.py` writes all the files with exactly these settings.
+`src/gsv2_export.py` writes all the files with exactly these settings.
 
 ## Importing into Roblox Studio
 
-1. **Avatar** (or Home) > **Import 3D**, choose `GreenStalker.fbx`, and set:
+1. **Avatar** (or Home) > **Import 3D**, choose `GreenStalkerV2.fbx`, and set:
 
    | Setting | Value | Why |
    |---|---|---|
@@ -204,28 +226,30 @@ Test clips in the game file (`src/gs_anim.py`), each exported to its own FBX:
    | File Geometry > **Scale Unit** | **Stud** | the file is authored in studs |
    | File Transform > **World Forward** / **World Up** | **Front** / **Top** | the file is Z Forward / Y Up |
    | **Keep Zero Influence Bones** | **on** | Root carries no weight (Roblox's rule) and must stay - the clips address it |
-   | **Merge Meshes** | **off** | keep Body, Head and Eyes separate; they share the skeleton |
+   | **Merge Meshes** | **off** | keep the eight MeshParts separate (each has its own 1024 px maps); they share the skeleton |
 
-   Expect a Model with three MeshParts and the bones inside, about **{G['height_studs']:.1f} studs** tall, facing the
+   Expect a Model with eight MeshParts and the bones inside, about **{G['height_studs']:.1f} studs** tall, facing the
    front, feet on the ground.
-2. **Textures** are embedded.  If a MeshPart arrives without its SurfaceAppearance, add one to
-   `GreenStalker_Body` and `GreenStalker_Head` and set ColorMap, NormalMap, RoughnessMap and
-   MetalnessMap to the matching files in `textures/`.
-3. **Eyes**: select `GreenStalker_Eyes`, set Material **Neon** and Color about (255, 16, 7) - the
-   glowing red points of the old model.
+2. **Textures** are embedded.  If a MeshPart arrives without its SurfaceAppearance, add one and set
+   ColorMap, NormalMap, RoughnessMap and MetalnessMap to the matching `GreenStalkerV2_<MeshPart>_*`
+   files in `textures/`.
+3. **Eyes**: select `GreenStalker_Eyes`, set Material **Neon** and Color about (255, 3, 1).  The pupils are
+   tiny by design; for the red glow inside the sockets, parent a **PointLight** (red, Brightness 1-2,
+   Range 2-3 studs, Shadows off) to each of the `LeftEye` and `RightEye` bones (a Bone is an Attachment).
 4. Add an `AnimationController` with an `Animator` inside the Model if the import did not create one
    (a non-humanoid rig plays animations through them, and the Animation Editor needs one).
 5. **Clips**: Animation Editor > select the model > ... > Import > From FBX Animation, one file at a time;
-   set Looping (Idle, SlowWalk, Stare) and Priority (Idle: Idle; SlowWalk: Movement; Stare: Action;
-   PsychAttack: Action4; HeadTrack and JawOpen: Action3 so they layer over the rest); publish.
-6. **Posing**: the Animation Editor poses the bones themselves - with the Animation Editor open (or View >
-   Show Constraint Details) click a joint or pick the `Bone` in the Explorer and rotate it.
+   set Looping (Idle, SlowWalk, Stare) and Priority (Idle: Idle; SlowWalk: Movement; Stare, PsychAttack:
+   Action; HeadTrack, HeadTilt, JawOpen: Action2 or higher so they layer over the rest); publish.
+6. **Posing**: the Animation Editor poses the bones themselves - with the Animation Editor open click a
+   joint (or pick the `Bone` in the Explorer) and rotate it.  For live head tracking, a script can set
+   the `Neck` and `Head` bones' `Transform` toward the player each frame.
 7. To resize the creature, scale the whole Model (`Model:ScaleTo`) so the bones scale with the meshes.
 
 ## Verified (read back from the files)
 
 {n_pass} of {n_all} checks passed (`docs/FBX_VERIFICATION.md`, `analysis/fbx_verification.json`):
-each mesh under 20,000 triangles; at most {max(d['max_influences'] for d in s['meshes'].values())} bone per vertex; nothing on Root;
+each mesh under 20,000 triangles; at most {max(d['max_influences'] for d in s['meshes'].values())} bones per vertex; nothing on Root;
 closed meshes; one UV set inside 0..1; the skeleton, weights and UVs read back identically by two
 independent FBX readers (Blender's Python importer and its C++ ufbx importer); every clip file carries the
 same {len(bones)} bones with the character's bind pose as their rest transforms; every clip, played from its
@@ -236,7 +260,31 @@ Roblox Studio does not run in the container this was built in, so the files have
 Studio itself.
 """
     open(os.path.join(DOCS, "EXPORT.md"), "w").write(ex)
-    print("[gs_docs] wrote docs/SKELETON.md, docs/bones.csv, docs/EXPORT.md", flush=True)
+    # ---- the numbers in README.md (between <!--KEY--> markers)
+    import re
+    ranges = {r["test"]: r for r in J["ranges"]}
+
+    def rr(name):
+        r = ranges[name]
+        return f"{min(r['angles']):+d} to {max(r['angles']):+d}"
+    clean = sum(r["all_clean"] for r in J["ranges"])
+    vals = {
+        "HD_TRIS": f"{HDS['triangles_total']:,}",
+        "GAME_TRIS": f"{G['triangles_total']:,}",
+        "FBX_CHECKS": f"{n_pass} of {n_all} checks passed",
+        "AUDIT_SUMMARY": (f"every bone moves only its own pieces; {len(J['interlocking_joints'])} joints stay interlocked and "
+                          f"{clean} of {len(J['ranges'])} joint tests are clean - elbows {rr('R elbow')}, knees {rr('R knee')}, "
+                          f"shoulders {rr('R shoulder - swing fore/aft')}, hips {rr('R hip - swing fore/aft')}, head turn "
+                          f"{rr('Head turn')}, jaw {rr('Jaw')} degrees (`analysis/joint_audit.json`)."),
+        "TIMINGS": (f"The high-detail build takes about {round(HDS.get('seconds', 0) / 60)} minutes on four CPU cores; the game model with "
+                    "its texture bakes most of an hour; clips, export, checks and the audit a few minutes; the renders about an hour."),
+    }
+    rd = os.path.join(ROOT, "README.md")
+    txt = open(rd).read()
+    for k, v in vals.items():
+        txt = re.sub(f"<!--{k}-->.*?<!--/{k}-->", lambda m, k=k, v=v: f"<!--{k}-->{v}<!--/{k}-->", txt, flags=re.S)
+    open(rd, "w").write(txt)
+    print("[gsv2_docs] wrote docs/SKELETON.md, docs/bones.csv, docs/EXPORT.md and the numbers in README.md", flush=True)
 
 
 if __name__ == "__main__":

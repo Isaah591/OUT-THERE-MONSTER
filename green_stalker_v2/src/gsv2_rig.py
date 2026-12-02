@@ -42,7 +42,7 @@ def bones():
     """(name, parent, head, tail) in metres, bind pose."""
     j = lambda n, s=1: B.joint(n, s)
     hw = lambda p: B.head_to_world(np.asarray([p], float))[0]
-    skull = hw((0.0, 0.122, -0.172))
+    skull = hw(H.BALL["c"])
     out = [
         ("Root", None, (0.0, 0.0, 0.0), (0.0, 0.0, 0.30)),
         ("Pelvis", "Root", j("Pelvis"), j("Spine")),

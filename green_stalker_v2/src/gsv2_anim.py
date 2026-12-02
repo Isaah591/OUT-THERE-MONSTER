@@ -74,21 +74,26 @@ class Rig:
             p.keyframe_insert("location", frame=frame, group=p.name)
 
     def leg(self, side, foot_y, foot_z, hip_drop, foot_pitch=0.0):
-        """Two-bone solve in the leg's plane: the ankle `foot_y` studs ahead (-) / behind (+) of the
-        hip line and `foot_z` studs above its rest height, with the hips lowered by `hip_drop`."""
+        """Two-bone solve in the leg's plane: the ankle `foot_y` studs ahead (-) / behind (+) of its
+        rest place and `foot_z` studs above it, with the hips lowered by `hip_drop`.  Angles are
+        measured from the rest pose, whose knee is already bent a little."""
         hip = self.rest[f"{side}UpperLeg"].translation
+        kne = self.rest[f"{side}LowerLeg"].translation
         ank = self.rest[f"{side}Foot"].translation
         L1, L2 = LEGS["L1"], LEGS["L2"]
-        dy = foot_y
+        t0 = math.atan2(-(kne.y - hip.y), -(kne.z - hip.z))          # rest thigh angle, forward of straight down
+        s0 = math.atan2(-(ank.y - kne.y), -(ank.z - kne.z))          # rest shin angle
+        k0 = t0 - s0                                                  # rest knee bend
+        dy = (ank.y - hip.y) + foot_y
         dz = (ank.z + foot_z) - (hip.z - hip_drop)
         d = min(math.hypot(dy, dz), L1 + L2 - 1e-4)
         knee = math.pi - math.acos(np.clip((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1))
         alpha = math.atan2(-dy, -dz)
         beta = math.acos(np.clip((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1))
         thigh = alpha + beta
-        self.rot(f"{side}UpperLeg", x=-math.degrees(thigh))
-        self.rot(f"{side}LowerLeg", x=math.degrees(knee))
-        self.rot(f"{side}Foot", x=math.degrees(thigh - knee) + foot_pitch)
+        self.rot(f"{side}UpperLeg", x=-math.degrees(thigh - t0))
+        self.rot(f"{side}LowerLeg", x=math.degrees(knee - k0))
+        self.rot(f"{side}Foot", x=math.degrees((thigh - knee) - (t0 - k0)) + foot_pitch)
 
 
 # ------------------------------------------------------------------------------- clips
@@ -117,12 +122,12 @@ def slow_walk(g, u):
             fy, fz, pitch = -S / 2 + S * k, 0.0, 0.0
             if k > 0.85:                                    # the heel of the plinth lifts a little at push-off
                 r = (k - 0.85) / 0.15
-                pitch, fz = -8.0 * r, 0.015 / STUD * r
+                pitch, fz = 8.0 * r, 0.032 / STUD * r
         else:
             k = (ph - st) / (1 - st)
             fy = S / 2 - S * sm(k)
             fz = WALK["lift"] * math.sin(math.pi * k)
-            pitch = 6.0 * math.sin(math.pi * k)
+            pitch = -6.0 * math.sin(math.pi * k)             # toe raised to clear the ground
         g.leg(side, fy, fz, drop, pitch)
     sway = math.sin(2 * math.pi * u)
     g.rot("Pelvis", y=2.5 * sway, z=1.4 * sway)

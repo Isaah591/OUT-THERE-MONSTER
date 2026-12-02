@@ -391,7 +391,8 @@ def torso_cords(P, F, t):
 
 def neck_axis():
     a = joint("Neck")
-    b = head_to_world(np.array([[0.0, 0.122, -0.172]]))[0]
+    import gsv2_head as H
+    b = head_to_world(np.array([H.BALL["c"]]))[0]
     return a, b
 
 

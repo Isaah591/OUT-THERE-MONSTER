@@ -260,7 +260,7 @@ def bake_group(key, low, hd_by_name, coll):
             sc.cycles.samples = 8
             bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", normal_r="POS_X", normal_g="POS_Y", normal_b="POS_Z", **kw)
         elif ps == "ao":
-            sc.cycles.samples = 32
+            sc.cycles.samples = 16
             if sc.world is None:
                 sc.world = bpy.data.worlds.new("BakeWorld")
             sc.world.light_settings.distance = 0.10
@@ -408,6 +408,8 @@ def main(out=OUT):
     bpy.ops.wm.open_mainfile(filepath=HD)
     sc = bpy.context.scene
     hd = {o.name[:-3]: o for o in bpy.data.collections["GreenStalkerV2_HighDetail"].objects if o.name.endswith("_HD")}
+    for o in hd.values():
+        o.hide_render = True                  # only the moved-apart copies take part in each bake
     work = bpy.data.collections.new("GameWork")
     sc.collection.children.link(work)
     log("game meshes")

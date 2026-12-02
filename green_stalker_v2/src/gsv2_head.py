@@ -20,7 +20,7 @@ HINGE = np.array([0.0, 0.050, -0.128])     # jaw hinge; axis along x
 JAW_OPEN = 25.0                             # bind pose, degrees (closed = 0)
 SOCK = dict(x=0.086, z=-0.050, hx=0.043, hz=0.050, r=0.022, face=-0.212, depth=0.078, taper=0.36)
 PUPIL_R = 0.0048
-BALL = dict(c=(0.0, 0.122, -0.172), r=0.088)          # the head's knuckle (skull base pivot)
+BALL = dict(c=(0.0, 0.105, -0.140), r=0.078)          # the head's knuckle (skull base pivot), mostly inside the skull
 GUM_UP_Z, GUM_LO_Z = -0.135, -0.226                    # gum lines at the front (lower: mouth closed)
 SLOPE = -0.25                                          # the gum lines drop toward the back, so they are level
                                                        # once the head is pitched down into the body's pose
@@ -476,8 +476,8 @@ def cheek_anchors(deg=JAW_OPEN):
         for i in range(CHEEK_N):
             yt = -0.112 + 0.0085 * i
             yb = -0.150 + 0.0150 * i + 0.010 * ((i % 3) - 1)
-            top = np.array([sx * (0.142 + 0.006 * (i % 2)), yt, float(UPA.zat(yt)) + 0.022 - 0.003 * (i % 3)])
-            bot = to_open(np.array([[sx * (0.110 + 0.006 * ((i + 1) % 2)), yb, float(LOA.zat(yb)) - 0.028 - 0.006 * (i % 2)]]), deg)[0]
+            top = np.array([sx * (0.134 + 0.006 * (i % 2)), yt, float(UPA.zat(yt)) + 0.022 - 0.003 * (i % 3)])
+            bot = to_open(np.array([[sx * (0.104 + 0.006 * ((i + 1) % 2)), yb, float(LOA.zat(yb)) - 0.028 - 0.006 * (i % 2)]]), deg)[0]
             out.append((sx, i, top, bot))
     return out
 
@@ -489,7 +489,7 @@ def cheek_field(P, deg=JAW_OPEN, parts=False):
         mid = (top + bot) / 2 + np.array([sx * (0.004 + 0.005 * (i % 3)), 0.012 * ((i % 3) - 1), 0.0])
         n = 14
         prev = top
-        r = 0.0032 + 0.0042 * ((i * 7 + (sx > 0) * 3) % 5) / 4
+        r = 0.0028 + 0.0034 * ((i * 7 + (sx > 0) * 3) % 5) / 4
         for k in range(1, n + 1):
             t = k / n
             q = (1 - t) ** 2 * top + 2 * (1 - t) * t * mid + t * t * bot
@@ -503,16 +503,16 @@ def cheek_field(P, deg=JAW_OPEN, parts=False):
     for sx in (-1, 1):
         a = [c for c in cheek_anchors(deg) if c[0] == sx]
         t0, t1, b0 = a[0][2], a[-1][2], a[0][3]
-        o = (t0 + a[-1][3]) / 2 - np.array([sx * 0.010, 0, 0])
         e1 = t1 - t0
         e1 /= np.linalg.norm(e1)
+        o = (t0 + a[-1][3]) / 2 - np.array([sx * 0.010, 0, 0]) + e1 * 0.022      # reaches back to the jaw hinge
         e2 = b0 - t0
         e2 -= (e2 @ e1) * e1
         e2 /= np.linalg.norm(e2)
         nrm = np.cross(e1, e2)
         q = P - o
         u, v, w = q @ e1, q @ e2, q @ nrm
-        hu = np.linalg.norm(t1 - t0) / 2 + 0.006
+        hu = np.linalg.norm(t1 - t0) / 2 + 0.030
         hv = np.linalg.norm((a[0][3] + a[-1][3]) / 2 - (t0 + t1) / 2) / 2 + 0.012
         slab = np.maximum(np.abs(w) - 0.004, S.rrect2(u, v, hu, hv, 0.01))
         mem = np.minimum(mem, slab)

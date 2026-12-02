@@ -22,11 +22,11 @@ FR = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 # name: (azimuth, elevation, target, distance, width of view at the target (m), size)
 VIEWS = {
-    "front": (0, 3, (0, -0.02, 1.17), 12.0, 2.60, (760, 920)),
-    "three_quarter": (35, 5, (0, -0.02, 1.17), 12.0, 2.60, (760, 920)),
-    "side": (90, 3, (0, -0.02, 1.17), 12.0, 2.60, (760, 920)),
-    "rear_three_quarter": (145, 6, (0, -0.02, 1.17), 12.0, 2.60, (760, 920)),
-    "rear": (180, 4, (0, -0.02, 1.17), 12.0, 2.60, (760, 920)),
+    "front": (0, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "three_quarter": (35, 4, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "side": (90, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "rear_three_quarter": (145, 5, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "rear": (180, 3, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "head": (8, 2, (0, -0.30, 2.05), 6.0, 0.78, (800, 800)),
     "mouth": (-14, -4, (0, -0.40, 1.93), 5.0, 0.50, (900, 640)),
     "torso": (12, 4, (0, -0.15, 1.52), 6.0, 0.95, (820, 820)),
@@ -38,7 +38,7 @@ VIEWS = {
 def open_model(path, samples):
     bpy.ops.wm.open_mainfile(filepath=path)
     sc = bpy.context.scene
-    SC.studio(sc)
+    SC.studio(sc, mood=True)
     SC.setup_cycles(sc, samples=samples)
     return sc
 
