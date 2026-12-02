@@ -176,3 +176,16 @@ Test clips, not finished animation, with no gameplay logic:
 - **Joint audit:** every joint is swept through its range to show that the pieces stay interlocked and each bone moves only its own pieces.
 - **Deformation renders:** posed renders of the major joints.
 - **Previews:** front, side, rear and three-quarter renders, close-ups matching the concept's panels, and a side-by-side with the concept.
+
+## 8. Changes made while modelling
+
+These changes were made after the plan above, as the model was rendered and compared with the concept.
+
+| Area | Change |
+|---|---|
+| Joints | The plan had a band of exposed tendon at each joint. It looked like coiled springs, so the joints became overlapping plating instead: each child piece has a domed top that turns inside a cuff on the parent (see `docs/SKELETON.md`). Tendons now show in the tears, the chest V and the cheeks. |
+| Mouth | The plan had a 14° bind pose. It is now open 25°, which is closer to the concept's tall gape. The gum lines are level in the bind pose and droop slightly at the corners, and the arches are narrower, so the mouth never reads as a grin. Dark tendon cords and a membrane close the sides of the mouth. |
+| Teeth | 17 upper (one lost) and 15 lower, against 14 and 14 in the plan. They are crowded at the front, staggered in two rows, and longest at the corners. |
+| Sockets | The pupils sit about 6 cm inside rather than 7, so they still glow when the creature is seen from three-quarters. |
+| Surface | Cracked plating (cells split by cracks, some plates flaked off), layered erosion, large chips on edges and broad undulation were added to the crust. Together they break up the blocky silhouette the way the concept's surface does. |
+| Skull base | The neck runs into the underside of the skull. The head's pivot knuckle sits inside the skull rather than showing behind it. |
