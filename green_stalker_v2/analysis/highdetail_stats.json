@@ -1,0 +1,157 @@
+{
+ "voxel_body_m": 0.0025,
+ "voxel_head_m": 0.0014,
+ "keep": 0.265,
+ "pieces": {
+  "Torso": {
+   "bone": "Chest",
+   "group": "Torso",
+   "marching_cubes_triangles": 1898702,
+   "triangles": 502396
+  },
+  "Neck": {
+   "bone": "Neck",
+   "group": "Torso",
+   "marching_cubes_triangles": 312638,
+   "triangles": 82722
+  },
+  "LeftShoulder": {
+   "bone": "LeftShoulder",
+   "group": "LeftArm",
+   "marching_cubes_triangles": 292338,
+   "triangles": 77350
+  },
+  "LeftUpperArm": {
+   "bone": "LeftUpperArm",
+   "group": "LeftArm",
+   "marching_cubes_triangles": 458484,
+   "triangles": 121314
+  },
+  "LeftLowerArm": {
+   "bone": "LeftLowerArm",
+   "group": "LeftArm",
+   "marching_cubes_triangles": 374756,
+   "triangles": 99158
+  },
+  "LeftHand": {
+   "bone": "LeftHand",
+   "group": "LeftArm",
+   "marching_cubes_triangles": 246822,
+   "triangles": 65308
+  },
+  "LeftUpperLeg": {
+   "bone": "LeftUpperLeg",
+   "group": "LeftLeg",
+   "marching_cubes_triangles": 499680,
+   "triangles": 132214
+  },
+  "LeftLowerLeg": {
+   "bone": "LeftLowerLeg",
+   "group": "LeftLeg",
+   "marching_cubes_triangles": 461576,
+   "triangles": 122130
+  },
+  "LeftFoot": {
+   "bone": "LeftFoot",
+   "group": "LeftLeg",
+   "marching_cubes_triangles": 439440,
+   "triangles": 116274
+  },
+  "RightShoulder": {
+   "bone": "RightShoulder",
+   "group": "RightArm",
+   "marching_cubes_triangles": 315092,
+   "triangles": 83372
+  },
+  "RightUpperArm": {
+   "bone": "RightUpperArm",
+   "group": "RightArm",
+   "marching_cubes_triangles": 466460,
+   "triangles": 123424
+  },
+  "RightLowerArm": {
+   "bone": "RightLowerArm",
+   "group": "RightArm",
+   "marching_cubes_triangles": 381818,
+   "triangles": 101028
+  },
+  "RightHand": {
+   "bone": "RightHand",
+   "group": "RightArm",
+   "marching_cubes_triangles": 223812,
+   "triangles": 59220
+  },
+  "RightUpperLeg": {
+   "bone": "RightUpperLeg",
+   "group": "RightLeg",
+   "marching_cubes_triangles": 481084,
+   "triangles": 127294
+  },
+  "RightLowerLeg": {
+   "bone": "RightLowerLeg",
+   "group": "RightLeg",
+   "marching_cubes_triangles": 470118,
+   "triangles": 124392
+  },
+  "RightFoot": {
+   "bone": "RightFoot",
+   "group": "RightLeg",
+   "marching_cubes_triangles": 457786,
+   "triangles": 121130
+  },
+  "Skull": {
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 1528566,
+   "triangles": 404456
+  },
+  "Mandible": {
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 479868,
+   "triangles": 126972
+  },
+  "CheekTendons": {
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 269588,
+   "triangles": 71331
+  },
+  "TeethUpper": {
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 20808,
+   "triangles": 20808
+  },
+  "TeethLower": {
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 18360,
+   "triangles": 18360
+  },
+  "Pupils": {
+   "bone": "Eyes",
+   "group": "Eyes",
+   "marching_cubes_triangles": 1440,
+   "triangles": 1440
+  }
+ },
+ "triangles_total": 2702093,
+ "bounds_m": {
+  "x": [
+   -0.67,
+   0.665
+  ],
+  "y": [
+   -0.512,
+   0.235
+  ],
+  "z": [
+   -0.004,
+   2.364
+  ]
+ },
+ "height_m": 2.368,
+ "seconds": 1847,
+ "note": "built at keep 0.42, then decimated to 0.63 of that (keep 0.265) so the file stays under 100 MB; HD_KEEP=0.265 reproduces it in one pass"
+}

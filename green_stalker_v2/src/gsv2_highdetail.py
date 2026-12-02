@@ -3,7 +3,7 @@
     bvenv/bin/python green_stalker_v2/src/gsv2_highdetail.py
     bvenv/bin/python green_stalker_v2/src/gsv2_highdetail.py materials   (refresh the materials only)
         env: HD_H (body voxel size, m, default 0.0025), HD_HEAD_H (head, 0.0014),
-             HD_KEEP (share of triangles kept by the clean-up decimation, default 0.42)
+             HD_KEEP (share of triangles kept by the clean-up decimation, default 0.265)
 
 Every piece is meshed from its signed-distance field (gsv2_body, gsv2_head) in the bind pose, tagged
 per vertex (material, depth below the plating, torn walls) and given the procedural materials
@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, "model", "green_stalker_v2_highdetail.blend")
 COLL = "GreenStalkerV2_HighDetail"
 HB = float(os.environ.get("HD_H", "0.0025"))
 HH = float(os.environ.get("HD_HEAD_H", "0.0014"))
-KEEP = float(os.environ.get("HD_KEEP", "0.42"))
+KEEP = float(os.environ.get("HD_KEEP", "0.265"))
 
 # piece -> (bone, game mesh group)
 HEAD_PARTS = {"skull": ("Skull", "Head", "Head"), "teeth_upper": ("TeethUpper", "Head", "Head"),
@@ -68,6 +68,8 @@ def decimate(ob, keep):
 def add(name, V, F, at, mats, bone, group, keep, coll):
     ob = SC.add_mesh(name, dict(V=V, T=F, vattr=at), smooth=True, coll=coll)
     M.assign(ob, mats)
+    if "mat" in ob.data.attributes:                 # now in the face material indices
+        ob.data.attributes.remove(ob.data.attributes["mat"])
     decimate(ob, keep)
     ob["bone"] = bone
     ob["group"] = group
