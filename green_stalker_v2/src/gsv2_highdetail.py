@@ -1,6 +1,7 @@
 """Green Stalker v2 - the high-detail source model.
 
     bvenv/bin/python green_stalker_v2/src/gsv2_highdetail.py
+    bvenv/bin/python green_stalker_v2/src/gsv2_highdetail.py materials   (refresh the materials only)
         env: HD_H (body voxel size, m, default 0.0025), HD_HEAD_H (head, 0.0014),
              HD_KEEP (share of triangles kept by the clean-up decimation, default 0.42)
 
@@ -115,5 +116,25 @@ def main():
     log(f"saved {OUT}: {stats['triangles_total']:,} triangles, height {stats['height_m']} m ({stats['seconds']} s)")
 
 
+def refresh_materials():
+    """Replace the materials in the saved model with fresh ones from gsv2_materials (same slots)."""
+    bpy.ops.wm.open_mainfile(filepath=OUT)
+    old = list(bpy.data.materials)
+    mats = M.procedural()
+    for ob in bpy.data.collections[COLL].objects:
+        for i, k in enumerate(M.KEYS):
+            if i < len(ob.data.materials):
+                ob.data.materials[i] = mats[k]
+    for m in old:
+        bpy.data.materials.remove(m)
+    for m in mats.values():
+        m.name = m.name.split(".")[0]
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    log("materials refreshed")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[-1] == "materials":
+        refresh_materials()
+    else:
+        main()

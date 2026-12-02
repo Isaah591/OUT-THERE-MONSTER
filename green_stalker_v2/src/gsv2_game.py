@@ -191,6 +191,19 @@ def triangulate(ob):
     ob.data.update()
 
 
+def open_edges(me):
+    """Directed edges without a reverse twin (holes) and directed edges used twice (bad winding)."""
+    lt = np.zeros(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", lt)
+    T = lt.reshape(-1, 3)
+    E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+    key = E[:, 0].astype(np.int64) * (len(me.vertices) + 1) + E[:, 1]
+    rkey = E[:, 1].astype(np.int64) * (len(me.vertices) + 1) + E[:, 0]
+    u, c = np.unique(key, return_counts=True)
+    open_ = int((~np.isin(rkey, key)).sum())
+    return open_, int((c > 1).sum())
+
+
 def uv_stats(me):
     uv = np.zeros(len(me.loops) * 2)
     me.uv_layers[0].data.foreach_get("uv", uv)
@@ -422,6 +435,8 @@ def main(out=OUT):
             bpy.data.objects.remove(p[0])
         unwrap(ob, margin=0.003 if key != "Eyes" else 0.02)
         triangulate(ob)
+        oe, de = open_edges(ob.data)
+        log(f"  {ob.name}: {len(ob.data.polygons):,} triangles, open edges {oe}, doubled edges {de}")
         low[key] = ob
     log("MeshParts: " + ", ".join(f"{k} {len(o.data.polygons):,}" for k, o in low.items()) + f" ({time.time() - t0:.0f} s)")
     files = {}

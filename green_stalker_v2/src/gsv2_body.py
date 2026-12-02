@@ -343,7 +343,7 @@ def torso_v(P):
     """The large V-shaped opening on the chest (a downward-pointing triangle with a tongue of crust
     hanging into it from the sternum), and the flank openings.  Returns a tear field (metres)."""
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
-    ztop, zbot, wtop = 1.700, 1.170, 0.215
+    ztop, zbot, wtop = 1.705, 1.130, 0.245
     w = wtop * np.clip((z - zbot) / (ztop - zbot), 0, 1.2)
     T = np.minimum(ztop - z, w - np.abs(x - 0.012))
     T = np.minimum(T, 0.08)
@@ -360,8 +360,8 @@ def torso_tears(P, layer):
     if m.any():
         Q = P[m]
         sd = 300 + layer * 7
-        T[m] += 0.032 * S.fbm(np.stack([Q[:, 0] * 8.0, Q[:, 2] * 5.0, Q[:, 1] * 5.0], 1), 1.0, 3, seed=sd) / 0.3
-        T[m] += 0.030 * (2.0 * S.sstep(-0.22, 0.22, S.fbm(np.stack([Q[:, 0] * 13.0, Q[:, 2] * 1.8, Q[:, 1] * 3.0], 1), 1.0, 2, seed=sd + 3)) - 1.0)
+        T[m] += 0.022 * S.fbm(np.stack([Q[:, 0] * 8.0, Q[:, 2] * 5.0, Q[:, 1] * 5.0], 1), 1.0, 3, seed=sd) / 0.3
+        T[m] += 0.018 * (2.0 * S.sstep(-0.22, 0.22, S.fbm(np.stack([Q[:, 0] * 13.0, Q[:, 2] * 1.8, Q[:, 1] * 3.0], 1), 1.0, 2, seed=sd + 3)) - 1.0)
     tears = [
         C.Tear((0.335, 0.020, 1.520), (1, 0, 0), (0, 0, 1), 0.170, 0.075, jag=0.022, points=0.030, seed=301),
         C.Tear((-0.338, -0.040, 1.420), (-1, 0, 0), (0, 0.15, 1), 0.150, 0.068, jag=0.022, points=0.030, seed=302),
@@ -379,7 +379,7 @@ def torso_cords(P, F, t):
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
     depth = -F
     # a fan of cords converging on a point below the V's tip
-    ax_, az_ = 0.012, 1.08
+    ax_, az_ = 0.012, 1.05
     rr = np.hypot(x - ax_, z - az_)
     phi = np.arctan2(x - ax_, z - az_)
     cf = C.cords(depth, phi * 0.30, rr, r=0.0140, spacing=0.034, axis_depth=t + 0.0150, seed=401)
