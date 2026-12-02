@@ -135,8 +135,45 @@ def refresh_materials():
     log("materials refreshed")
 
 
+def rebuild(names):
+    """Rebuild only the named pieces inside the saved model (same settings as main())."""
+    t0 = time.time()
+    bpy.ops.wm.open_mainfile(filepath=OUT)
+    mats = {k: next(m for m in bpy.data.materials if m.name.startswith("GS2_" + k)) for k in M.KEYS}
+    stats = json.load(open(os.path.join(ROOT, "analysis", "highdetail_stats.json")))
+    head_parts = None
+    for name in names:
+        old = bpy.data.objects.get(name + "_HD")
+        bone, group = old["bone"], old["group"]
+        hidden = (old.visible_diffuse, old.visible_glossy, old.visible_transmission)
+        bpy.data.objects.remove(old)
+        body = {n: pc for n, b, pc in B.pieces()}
+        if name in body:
+            V, F, at = B.build_piece(body[name], h=HB, verbose=False)
+            ob = add(name + "_HD", V, F, at, mats, bone, group, KEEP, COLL)
+        else:
+            key = {v[0]: k for k, v in HEAD_PARTS.items()}[name]
+            if head_parts is None:
+                head_parts = H.build(h=HH, verbose=False, only={HEAD_PARTS[k][0] and k for k in HEAD_PARTS
+                                                                if HEAD_PARTS[k][0] in names})
+            V, F, at = head_parts[key]
+            keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
+            ob = add(name + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        ob.visible_diffuse, ob.visible_glossy, ob.visible_transmission = hidden
+        stats["pieces"][name]["triangles"] = len(ob.data.polygons)
+        stats["pieces"][name]["marching_cubes_triangles"] = len(F)
+        log(f"rebuilt {name}: {len(ob.data.polygons):,} triangles")
+    obs = list(bpy.data.collections[COLL].objects)
+    stats["triangles_total"] = int(sum(len(o.data.polygons) for o in obs))
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    json.dump(stats, open(os.path.join(ROOT, "analysis", "highdetail_stats.json"), "w"), indent=1)
+    log(f"saved {OUT}: {stats['triangles_total']:,} triangles ({time.time() - t0:.0f} s)")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[-1] == "materials":
         refresh_materials()
+    elif os.environ.get("HD_ONLY"):
+        rebuild(os.environ["HD_ONLY"].split(","))
     else:
         main()

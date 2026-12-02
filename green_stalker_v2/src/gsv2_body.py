@@ -498,15 +498,15 @@ def foot_tears_fn(side):
 def pieces(which=None):
     """All body pieces (world, bind pose), with the bone each one follows."""
     out = []
-    out.append(("Torso", "Chest", Piece("Torso", 0, (-0.40, -0.30, 0.90), (0.40, 0.29, 2.00), torso_form,
+    out.append(("Torso", "Chest", Piece("Torso", 0, (-0.45, -0.33, 0.92), (0.45, 0.31, 2.04), torso_form,
                                          torso_tears, torso_cords, None, seed=800, t=0.030)))
     na, nb = neck_axis()
     out.append(("Neck", "Neck", Piece("Neck", 0, (-0.25, -0.36, 1.62), (0.25, 0.16, 2.16), neck_form, neck_tears,
                                        neck_cords, None, seed=810, t=0.026)))
     for side, nm in ((1, "Left"), (-1, "Right")):
         sd = 0 if side > 0 else 50
-        lo = np.array([0.30 * side, -0.24, 1.66])
-        hi = np.array([0.66 * side, 0.25, 2.01])
+        lo = np.array([0.24 * side, -0.28, 1.58])
+        hi = np.array([0.74 * side, 0.31, 2.07])
         out.append((nm + "Shoulder", nm + "Shoulder",
                     Piece(nm + "Shoulder", side, np.minimum(lo, hi), np.maximum(lo, hi), shoulder_form_fn(side),
                           shoulder_tears_fn(side), generic_cords(820 + sd), None, seed=820 + sd, t=0.028)))
@@ -515,8 +515,8 @@ def pieces(which=None):
         for lb in leg_pieces(side):
             out.append((nm + lb.name, nm + lb.name, lb))
         c = joint("Foot", side)
-        lo = np.array([c[0] - 0.21, -0.31, -0.01])
-        hi = np.array([c[0] + 0.21, 0.24, 0.40])
+        lo = np.array([c[0] - 0.25, -0.34, -0.015])
+        hi = np.array([c[0] + 0.25, 0.27, 0.42])
         out.append((nm + "Foot", nm + "Foot",
                     Piece(nm + "Foot", side, lo, hi + np.array([0, 0, 0.12]), foot_form_fn(side), foot_tears_fn(side),
                           generic_cords(830 + sd), None, seed=830 + sd, t=0.026)))

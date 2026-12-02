@@ -561,22 +561,28 @@ def sphere_mesh(c, r, nu=24, nv=16):
 # ----------------------------------------------------------------------------- assembly
 
 SKULL_BOX = ((-0.235, -0.240, -0.285), (0.235, 0.245, 0.195))
-MANDIBLE_BOX = ((-0.170, -0.215, -0.385), (0.170, 0.085, -0.100))
-CHEEK_BOX = ((-0.180, -0.180, -0.420), (0.180, 0.030, -0.095))
+MANDIBLE_BOX = ((-0.185, -0.235, -0.440), (0.185, 0.100, -0.085))
+CHEEK_BOX = ((-0.190, -0.200, -0.440), (0.190, 0.110, -0.080))
 
 
-def build(h=0.0015, detail=1.0, teeth_rings=34, teeth_segs=18, verbose=True):
+def build(h=0.0015, detail=1.0, teeth_rings=34, teeth_segs=18, verbose=True, only=None):
     out = {}
-    V, F = S.mesh_field(lambda P: skull_field(P, detail), *SKULL_BOX, h, verbose=verbose)
-    V, F = S.clean(V, F)
-    out["skull"] = (V, F, skull_tags(V, S.vertex_normals(V, F)))
-    V, F = S.mesh_field(lambda P: mandible_field(P, detail), *MANDIBLE_BOX, h, verbose=verbose)
-    V, F = S.clean(V, F)
-    tags = mandible_tags(V, S.vertex_normals(V, F))
-    out["mandible"] = (to_open(V), F, tags)
-    V, F = S.mesh_field(cheek_field, *CHEEK_BOX, h, verbose=verbose)
-    V, F = S.clean(V, F)
-    out["cheeks"] = (V, F, cheek_tags(V))
+    want = (lambda k: only is None or k in only)
+    if want("skull"):
+        V, F = S.mesh_field(lambda P: skull_field(P, detail), *SKULL_BOX, h, verbose=verbose)
+        V, F = S.clean(V, F)
+        out["skull"] = (V, F, skull_tags(V, S.vertex_normals(V, F)))
+    if want("mandible"):
+        V, F = S.mesh_field(lambda P: mandible_field(P, detail), *MANDIBLE_BOX, h, verbose=verbose)
+        V, F = S.clean(V, F)
+        tags = mandible_tags(V, S.vertex_normals(V, F))
+        out["mandible"] = (to_open(V), F, tags)
+    if want("cheeks"):
+        V, F = S.mesh_field(cheek_field, *CHEEK_BOX, h, verbose=verbose)
+        V, F = S.clean(V, F)
+        out["cheeks"] = (V, F, cheek_tags(V))
+    if only is not None:
+        return out
     V, F, a = teeth("upper", teeth_rings, teeth_segs)
     out["teeth_upper"] = (V, F, dict(a, mat=np.full(len(V), C.TOOTH, np.float32)))
     V, F, a = teeth("lower", teeth_rings, teeth_segs)

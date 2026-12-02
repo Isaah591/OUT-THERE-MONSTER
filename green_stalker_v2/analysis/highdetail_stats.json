@@ -18,8 +18,8 @@
   "LeftShoulder": {
    "bone": "LeftShoulder",
    "group": "LeftArm",
-   "marching_cubes_triangles": 305980,
-   "triangles": 81084
+   "marching_cubes_triangles": 392286,
+   "triangles": 103954
   },
   "LeftUpperArm": {
    "bone": "LeftUpperArm",
@@ -60,8 +60,8 @@
   "RightShoulder": {
    "bone": "RightShoulder",
    "group": "RightArm",
-   "marching_cubes_triangles": 295246,
-   "triangles": 78240
+   "marching_cubes_triangles": 380762,
+   "triangles": 100900
   },
   "RightUpperArm": {
    "bone": "RightUpperArm",
@@ -108,14 +108,14 @@
   "Mandible": {
    "bone": "Jaw",
    "group": "Jaw",
-   "marching_cubes_triangles": 479868,
-   "triangles": 127165
+   "marching_cubes_triangles": 482152,
+   "triangles": 127770
   },
   "CheekTendons": {
    "bone": "Jaw",
    "group": "Jaw",
-   "marching_cubes_triangles": 269588,
-   "triangles": 71439
+   "marching_cubes_triangles": 309174,
+   "triangles": 81930
   },
   "TeethUpper": {
    "bone": "Head",
@@ -136,7 +136,7 @@
    "triangles": 1440
   }
  },
- "triangles_total": 2696092,
+ "triangles_total": 2752718,
  "bounds_m": {
   "x": [
    -0.778,
