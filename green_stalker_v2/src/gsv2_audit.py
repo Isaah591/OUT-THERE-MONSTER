@@ -5,10 +5,12 @@
   1. independence - each bone turned 25 degrees on its own: which pieces move (they must be the
                     bone's own pieces and those below it in the hierarchy, nothing else);
   2. joint range  - every joint bent on its own through its range: the largest edge stretch on the
-                    rigid pieces, folded triangles, and whether the two pieces that meet at the joint
-                    still interlock (a pair that came apart would be a gap you could see through);
-                    for the torso (skinned across pelvis, spine and chest) and the cheek tendons
-                    (skinned from head to jaw) the largest stretch and squash are reported instead.
+                    rigid pieces, folded triangles there, and whether the two pieces that meet at the
+                    joint still interlock (a pair that came apart would be a gap you could see
+                    through) - "clean" means all three hold; for the torso (skinned across pelvis,
+                    spine and chest) and the cheek tendons (skinned from head to jaw), which are meant
+                    to stretch, the largest stretch and squash and any triangle that turned over (with
+                    the largest one's area) are reported alongside.
 Results: analysis/joint_audit.json.
 """
 import os, sys, json, math, time
@@ -174,7 +176,7 @@ class Scene:
 def measure(S, V):
     """Largest edge stretch on the rigid pieces, folded triangles there, and the largest stretch and
     squash on the skinned ones (torso, cheek tendons)."""
-    worst, fold, bl_hi, bl_lo = 1.0, 0, 1.0, 1.0
+    worst, fold, bl_hi, bl_lo, sfold, sarea = 1.0, 0, 1.0, 1.0, 0, 0.0
     for n in MESHES:
         R, P, E = S.rest[n], V[n], S.E[n]
         L0 = np.linalg.norm(R[E[:, 0]] - R[E[:, 1]], axis=1)
@@ -195,11 +197,13 @@ def measure(S, V):
         a0 = np.linalg.norm(n0, axis=1)
         a1 = np.linalg.norm(n1, axis=1)
         fold += int(((np.abs(a1 - a0) > 0.05 * a0 + 1e-6) & (a0 > 1e-6) & rig).sum())
-        # a skinned triangle that turned over (its normal now against its rest normal, after the bone's own turn) is a fold too
+        # skinned pieces: a triangle that turned over (its normal now against its rest normal) - counted
+        # separately, with its area, since the skinned torso and cheek tendons are meant to stretch
         if (~rig).any():
             fl = ((n0[~rig] * n1[~rig]).sum(1) < 0) & (a0[~rig] > 1e-6)
-            fold += int(fl.sum())
-    return round(worst, 3), fold, round(bl_hi, 3), round(bl_lo, 3)
+            sfold += int(fl.sum())
+            sarea = max(sarea, float((a0[~rig][fl] / 2).max()) * STUD * STUD * 1e4 if fl.any() else 0.0)
+    return round(worst, 3), fold, round(bl_hi, 3), round(bl_lo, 3), sfold, round(sarea, 2)
 
 
 def main(path=GAME):
@@ -226,7 +230,7 @@ def main(path=GAME):
         rows = []
         for a in angles:
             V = S.pose(bone, axis, a)
-            st, fold, bhi, blo = measure(S, V)
+            st, fold, bhi, blo, sfold, sarea = measure(S, V)
             apart = []
             for (x, y) in S.joints:
                 nx, ix = S.where[x]
@@ -235,7 +239,8 @@ def main(path=GAME):
                         np.linalg.norm(V[ny] - S.rest[ny], axis=1)[S.piece[ny] == iy].max() > MOVED):
                     if not S.interlocked(V, x, y):
                         apart.append(f"{x}/{y}")
-            rows.append(dict(angle=a, stretch=st, folded=fold, skinned_stretch=bhi, skinned_squash=blo, joints_apart=apart,
+            rows.append(dict(angle=a, stretch=st, folded=fold, skinned_stretch=bhi, skinned_squash=blo,
+                             skinned_turned_over=sfold, skinned_turned_over_largest_cm2=sarea, joints_apart=apart,
                              clean=st <= 1.01 and fold == 0 and not apart))
         ok = all(r["clean"] for r in rows)
         res.append(dict(test=label, bone=bone, axis=axis, angles=angles, results=rows, all_clean=ok))

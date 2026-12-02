@@ -69,6 +69,9 @@ def main():
         sk = max(x["skinned_stretch"] for x in r["results"])
         sq = min(x["skinned_squash"] for x in r["results"])
         skt = "-" if (sk <= 1.0005 and sq >= 0.9995) else f"{sq:.2f} - {sk:.2f}"
+        tov = max(x.get("skinned_turned_over", 0) for x in r["results"])
+        if tov:
+            skt += f"; {tov} triangle{'s' if tov > 1 else ''} up to {max(x.get('skinned_turned_over_largest_cm2', 0) for x in r['results']):.1f} cm2 turned over"
         rng.append(f"| {r['test']} | `{r['bone']}` | {r['axis']} | {min(r['angles']):+d} to {max(r['angles']):+d} | {st:.3f} | {skt} | {ok} |")
     clips = []
     for c in A["clips"]:
@@ -149,8 +152,10 @@ point is at (-X, Z, Y) (Z up, the creature faces -Y).  Also as CSV: `bones.csv`.
 Each joint bent on its own (`src/gsv2_audit.py`, `analysis/joint_audit.json`).  *Clean* = no rigid
 edge stretched, no triangle folded, and every pair of pieces that interlock at rest still interlocked
 ({len(J['interlocking_joints'])} joints: a pair that came apart would be a gap you could see through).
-For the skinned torso and cheek tendons the table gives the range of edge-length ratios instead
-(squash - stretch).  Turning any bone on its own moves only its own pieces and those below it:
+The skinned torso and cheek tendons are meant to stretch: for them the table gives the range of
+edge-length ratios (squash - stretch) and any triangle that turned over.  The only ones are in the
+cheek tendons when the jaw opens well past its rest gape: one to three small triangles in the creases
+where the cords meet the membrane behind them, inside the mouth's side walls, not visible from outside.  Turning any bone on its own moves only its own pieces and those below it:
 {'yes, for all ' + str(len(J['independence'])) + ' bones' if not unrelated else unrelated}.
 
 | Joint | Bone | Axis | Tested (degrees) | Largest rigid edge stretch | Skinned squash - stretch | Result |

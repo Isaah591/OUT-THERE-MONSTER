@@ -16,8 +16,8 @@
    }
   },
   "GreenStalker_Jaw": {
-   "triangles": 5916,
-   "vertices": 2820,
+   "triangles": 6916,
+   "vertices": 3322,
    "pieces": [
     "Mandible",
     "CheekTendons",
@@ -28,7 +28,7 @@
     "Jaw"
    ],
    "uv": {
-    "coverage": 0.38,
+    "coverage": 0.402,
     "outside_0_1": 0
    }
   },
@@ -143,7 +143,7 @@
    }
   }
  },
- "triangles_total": 51220,
+ "triangles_total": 52220,
  "height_studs": 8.327,
  "height_m": 2.332,
  "bones": [
