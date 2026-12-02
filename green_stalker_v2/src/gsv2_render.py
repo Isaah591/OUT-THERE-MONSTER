@@ -58,27 +58,29 @@ def label(d, xy, text, font):
     d.text(xy, text, font=font, fill=(214, 214, 210))
 
 
-def sheet(tiles):
+def sheet(tiles, th=640, gap=2):
+    """Every view in a row (th px high) above every close-up, the close-ups at the one height that
+    makes their row exactly as wide as the views'."""
     fb, fr = ImageFont.truetype(FB, 22), ImageFont.truetype(FR, 16)
-    top = ["front", "three_quarter", "side", "rear"]
-    bot = ["head", "torso", "arm", "leg"]
-    th, bh = 640, 400
-    row1 = [tiles[n].resize((int(tiles[n].width * th / tiles[n].height), th), Image.LANCZOS) for n in top if n in tiles]
-    row2 = [tiles[n].resize((int(tiles[n].width * bh / tiles[n].height), bh), Image.LANCZOS) for n in bot if n in tiles]
-    W = max(sum(t.width for t in row1), sum(t.width for t in row2))
-    out = Image.new("RGB", (W, 56 + th + 6 + bh), (11, 12, 13))
+    top = [n for n in ("front", "three_quarter", "side", "rear_three_quarter", "rear") if n in tiles]
+    bot = [n for n in ("head", "mouth", "torso", "arm", "leg") if n in tiles]
+    row1 = [tiles[n].resize((int(tiles[n].width * th / tiles[n].height), th), Image.LANCZOS) for n in top]
+    W = sum(t.width for t in row1) + gap * (len(row1) - 1)
+    bh = round((W - gap * (len(bot) - 1)) / sum(tiles[n].width / tiles[n].height for n in bot))
+    row2 = [tiles[n].resize((round(tiles[n].width * bh / tiles[n].height), bh), Image.LANCZOS) for n in bot]
+    out = Image.new("RGB", (max(W, sum(t.width for t in row2) + gap * (len(row2) - 1)), 56 + th + 6 + bh), (11, 12, 13))
     d = ImageDraw.Draw(out)
     label(d, (14, 14), "GREEN STALKER v2 - HIGH-DETAIL MODEL", fb)
     x = 0
-    for t, n in zip(row1, [n for n in top if n in tiles]):
+    for t, n in zip(row1, top):
         out.paste(t, (x, 56))
         label(d, (x + 12, 64), n.replace("_", " ").upper(), fr)
-        x += t.width + 2
+        x += t.width + gap
     x = 0
-    for t, n in zip(row2, [n for n in bot if n in tiles]):
+    for t, n in zip(row2, bot):
         out.paste(t, (x, 56 + th + 6))
         label(d, (x + 12, 56 + th + 14), (n + " detail").upper(), fr)
-        x += t.width + 2
+        x += t.width + gap
     return out
 
 
