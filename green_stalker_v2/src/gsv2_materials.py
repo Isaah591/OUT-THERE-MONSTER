@@ -35,8 +35,8 @@ BLACKGREEN = lin("#080C06")
 FOREST = lin("#141D0D")
 OLIVE = lin("#2A2C14")
 DEEPMOSS = lin("#1C2E0F")
-MOSS = lin("#5B6125")
-MOSS_DEEP = lin("#363F19")
+MOSS = lin("#646C29")
+MOSS_DEEP = lin("#38421A")
 EDGE = lin("#4C4A32")
 EDGE_DEEP = lin("#202116")
 TENDON = lin("#22100A")
@@ -85,8 +85,11 @@ def crust(name="GS2_crust", scale=1.0):
     col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", moss, m.sstep(0.40, 0.65, n3)), 0.9), col, MOSS)
     # the torn thickness and flaked terraces: paler olive at the lip, darker going down
     wall = m.attr("wall")
-    edge = m.math("MAXIMUM", m.sstep(0.0018, 0.005, depth), m.math("MULTIPLY", m.sstep(0.30, 0.75, wall), 0.8))
-    edgecol = m.mix(m.sstep(0.006, 0.026, depth), EDGE, EDGE_DEEP)
+    # floors of flaked-off layers and chips: a little darker, the deeper the darker
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.002, 0.020, depth), 0.55), col, BLACKGREEN)
+    # the torn walls: paler olive at the lip, darker going down
+    edge = m.math("MULTIPLY", m.sstep(0.35, 0.80, wall), 0.85)
+    edgecol = m.mix(m.sstep(0.006, 0.030, depth), EDGE, EDGE_DEEP)
     col = m.mix(edge, col, edgecol)
     # pits (small round pocks) and crevices
     vor = m.voronoi(m.coords((scale, scale, scale)), 70.0, "F1", "Distance", 1.0)

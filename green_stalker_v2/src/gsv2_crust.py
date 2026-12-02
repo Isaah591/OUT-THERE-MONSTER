@@ -146,10 +146,13 @@ def plates(P, scale=11.0, seed=0, crack_w=0.0030, crack_d=0.0060, rim=0.0009, mi
     return out
 
 
-def bites(P, scale=4.0, seed=0, share=0.35, r0=0.045, r1=0.075):
-    """Big chips out of the plating: a spherical bite round the feature point of some cells (the
-    bites land on edges and corners as often as on faces).  Returns a field to subtract (negative
-    inside a bite)."""
+def bites(P, F, scale=4.0, seed=0, share=0.35, r0=0.045, r1=0.075, cap=0.016):
+    """Chips flaked out of the plating: round the feature point of some cells, an irregular patch of
+    the crust is broken away down to at most `cap` below the surface (a flat-bottomed scar on a face,
+    a broken corner on an edge - never a round hole).  F is the form; returns a field to subtract
+    (negative inside a chip)."""
     F1, F2, cid = S.cells(P, scale, seed=seed)
     r = r0 + (r1 - r0) * S.hash01((cid * 1e6).astype(np.int64), seed + 1)
-    return np.where(cid < share, F1 - r, 1.0)
+    r = r * (1.0 + 0.35 * S.fbm(P, 28.0, 2, seed=seed + 2))
+    chip = np.maximum(F1 - r, -(F + cap * (0.6 + 0.4 * cid)))
+    return np.where(cid < share, chip, 1.0)

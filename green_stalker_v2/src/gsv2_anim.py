@@ -33,7 +33,9 @@ GAME = os.path.join(ROOT, "model", "green_stalker_v2_game.blend")
 ARMATURE = "GreenStalkerV2"
 FPS = 30
 STUD = 0.28
-LEGS = dict(L1=0.4213 / STUD, L2=0.3662 / STUD)
+import gsv2_body as _B
+LEGS = dict(L1=float(np.linalg.norm(_B.joint("LowerLeg") - _B.joint("UpperLeg"))) / STUD,
+            L2=float(np.linalg.norm(_B.joint("Foot") - _B.joint("LowerLeg"))) / STUD)
 WALK = dict(T=3.4, stride=0.46 / STUD, stance=0.66, crouch=0.05 / STUD, lift=0.07 / STUD)
 GROUND_SPEED = {"SlowWalk": WALK["stride"] / (WALK["stance"] * WALK["T"])}       # studs per second
 PARTIAL = {"HeadTrack": ["Neck", "Head", "LeftEye", "RightEye"], "HeadTilt": ["Neck", "Head"], "JawOpen": ["Jaw"]}

@@ -19,7 +19,7 @@ X, Y, Z = np.eye(3)
 # ----------------------------------------------------------------------------- skeleton (world, bind pose)
 
 HEAD_PITCH = 14.0                       # degrees, face turned down (rotation about +x)
-HEAD_T = np.array([0.0, -0.306, 2.175])  # where the head frame's origin goes
+HEAD_T = np.array([0.0, -0.310, 2.140])  # where the head frame's origin goes
 
 
 def head_to_world(V):
@@ -33,12 +33,12 @@ def _m(p, side):
 
 J = {
     "Root": (0.0, 0.0, 0.0),
-    "Pelvis": (0.0, 0.025, 1.130), "Spine": (0.0, 0.025, 1.300), "Chest": (0.0, 0.012, 1.510),
-    "Neck": (0.0, -0.080, 1.865),
-    "Shoulder": (0.115, 0.030, 1.800), "UpperArm": (0.470, 0.040, 1.800), "LowerArm": (0.505, 0.030, 1.375),
-    "Hand": (0.535, -0.020, 0.985), "HandEnd": (0.545, -0.040, 0.712),
-    "UpperLeg": (0.200, 0.030, 1.085), "LowerLeg": (0.212, 0.000, 0.665), "Foot": (0.212, 0.030, 0.300),
-    "FootEnd": (0.212, -0.230, 0.110),
+    "Pelvis": (0.0, 0.025, 1.150), "Spine": (0.0, 0.025, 1.320), "Chest": (0.0, 0.012, 1.520),
+    "Neck": (0.0, -0.085, 1.860),
+    "Shoulder": (0.130, 0.030, 1.815), "UpperArm": (0.480, 0.035, 1.805), "LowerArm": (0.590, 0.030, 1.370),
+    "Hand": (0.618, -0.040, 0.960), "HandEnd": (0.628, -0.062, 0.690),
+    "UpperLeg": (0.205, 0.030, 1.100), "LowerLeg": (0.215, 0.000, 0.672), "Foot": (0.215, 0.030, 0.300),
+    "FootEnd": (0.215, -0.240, 0.110),
 }
 
 
@@ -137,7 +137,7 @@ class Limb:
             F = self.extra(self, P, F, x, y, s)
         if detail > 0:
             F = F + detail * body_detail(P, self.seed)
-            F = S.smax(F, -C.bites(P, 7.0, self.seed + 77, share=0.45, r0=0.030, r1=0.060), 0.006)
+            F = S.smax(F, -C.bites(P, F, 7.0, self.seed + 77, share=0.45, r0=0.030, r1=0.060), 0.006)
             F = C.erosion(P, F, layers=3, step=0.0040 * detail, scale=5.5, seed=self.seed + 5)
         return F
 
@@ -223,11 +223,11 @@ def arm_pieces(side):
         ua_t = [LimbTear(0.24, 45, 0.165, 0.078, seed=51), LimbTear(0.12, -120, 0.070, 0.040, seed=52)]
         fa_t = [LimbTear(0.17, 15, 0.125, 0.080, seed=53), LimbTear(0.29, 115, 0.065, 0.040, seed=54)]
         h_t = [LimbTear(0.09, -60, 0.045, 0.030, seed=55)]
-    ua = Limb("UpperArm", side, sh, el, (0.126, 0.134), (0.120, 0.128), (0.045, 0.040), ("ball", None),
-              (0.011, 0.360, 0.462), bend=(0.012, -0.006), tears=ua_t, seed=sd + 100)
-    fa = Limb("LowerArm", side, el, wr, (0.119, 0.127), (0.108, 0.115), (0.040, 0.035), ("hinge", None),
-              (0.010, 0.355, 0.430), bend=(0.008, 0.010), tears=fa_t, seed=sd + 110)
-    hd = Limb("Hand", side, wr, he, (0.106, 0.113), (0.124, 0.130), (0.035, 0.045), ("ball", None),
+    ua = Limb("UpperArm", side, sh, el, (0.150, 0.156), (0.141, 0.148), (0.050, 0.045), ("ball", 0.180),
+              (0.011, 0.384, 0.486), bend=(0.014, -0.006), tears=ua_t, seed=sd + 100)
+    fa = Limb("LowerArm", side, el, wr, (0.142, 0.149), (0.132, 0.140), (0.045, 0.040), ("hinge", None),
+              (0.011, 0.355, 0.452), bend=(0.008, 0.012), tears=fa_t, seed=sd + 110)
+    hd = Limb("Hand", side, wr, he, (0.128, 0.134), (0.150, 0.155), (0.040, 0.050), ("ball", None),
               None, bend=(-0.010, 0.012), cap=0.05, tears=h_t, seed=sd + 120, extra=hand_extra)
     hd.s1 = hd.L
     return [ua, fa, hd]
@@ -244,10 +244,10 @@ def leg_pieces(side):
     else:
         th_t = [LimbTear(0.25, 80, 0.160, 0.080, seed=61), LimbTear(0.33, -150, 0.075, 0.040, seed=62)]
         sh_t = [LimbTear(0.19, 100, 0.105, 0.072, seed=63), LimbTear(0.10, -25, 0.050, 0.032, seed=64)]
-    th = Limb("UpperLeg", side, hp, kn, (0.142, 0.150), (0.140, 0.148), (0.050, 0.045), ("ball", None),
-              (0.010, 0.365, 0.452), bend=(0.006, -0.010), tears=th_t, seed=sd + 200)
-    sn = Limb("LowerLeg", side, kn, an, (0.138, 0.146), (0.128, 0.136), (0.045, 0.040), ("hinge", None),
-              (0.010, 0.325, 0.400), bend=(0.004, 0.008), tears=sh_t, seed=sd + 210)
+    th = Limb("UpperLeg", side, hp, kn, (0.158, 0.162), (0.152, 0.158), (0.052, 0.048), ("ball", 0.170),
+              (0.011, 0.368, 0.465), bend=(0.006, -0.010), tears=th_t, seed=sd + 200)
+    sn = Limb("LowerLeg", side, kn, an, (0.152, 0.158), (0.142, 0.150), (0.048, 0.042), ("hinge", None),
+              (0.011, 0.335, 0.410), bend=(0.004, 0.008), tears=sh_t, seed=sd + 210)
     return [th, sn]
 
 
@@ -264,7 +264,7 @@ class Piece:
         F = self._form(P)
         if detail > 0:
             F = F + detail * body_detail(P, self.seed)
-            F = S.smax(F, -C.bites(P, 6.5, self.seed + 77, share=0.45, r0=0.030, r1=0.065), 0.006)
+            F = S.smax(F, -C.bites(P, F, 6.5, self.seed + 77, share=0.45, r0=0.030, r1=0.065), 0.006)
             F = C.erosion(P, F, layers=3, step=0.0040 * detail, scale=5.0, seed=self.seed + 5)
         return F
 
@@ -308,15 +308,15 @@ def ball(P, c, R, seed, axis=Z):
 
 # torso profile: z, centre y, half-width, half-depth, corner radius
 TORSO = np.array([
-    [1.030, 0.032, 0.290, 0.184, 0.090],
-    [1.100, 0.032, 0.305, 0.195, 0.085],
-    [1.200, 0.028, 0.300, 0.195, 0.080],
-    [1.350, 0.020, 0.312, 0.208, 0.080],
-    [1.500, 0.006, 0.326, 0.222, 0.080],
-    [1.650, -0.010, 0.334, 0.232, 0.080],
-    [1.780, -0.024, 0.326, 0.226, 0.085],
-    [1.880, -0.036, 0.300, 0.205, 0.090],
-    [1.960, -0.040, 0.250, 0.180, 0.100],
+    [1.050, 0.032, 0.300, 0.186, 0.090],
+    [1.120, 0.032, 0.312, 0.196, 0.085],
+    [1.250, 0.028, 0.300, 0.196, 0.080],
+    [1.400, 0.018, 0.320, 0.210, 0.080],
+    [1.550, 0.004, 0.346, 0.225, 0.080],
+    [1.680, -0.012, 0.362, 0.235, 0.080],
+    [1.800, -0.026, 0.360, 0.228, 0.085],
+    [1.890, -0.036, 0.336, 0.206, 0.090],
+    [1.970, -0.040, 0.282, 0.180, 0.100],
 ])
 
 
@@ -328,14 +328,14 @@ def torso_form(P):
     r = np.interp(z, TORSO[:, 0], TORSO[:, 4])
     F = S.rrect2(x, y - cy, hx, hy, r)
     # the roof slopes down from the neck to the shoulders; flat bottom between the hips
-    top = 1.972 - 0.24 * np.maximum(np.abs(x) - 0.14, 0)
+    top = 1.985 - 0.20 * np.maximum(np.abs(x) - 0.14, 0)
     F = S.smax(F, z - top, 0.06)
-    F = S.smax(F, 1.018 - z, 0.04)
+    F = S.smax(F, 1.040 - z, 0.04)
     # a flat, near-vertical back slab; the chest pushes forward
     F = S.smax(F, y - (0.215 + 0.01 * S.sstep(1.0, 1.5, z)), 0.03)
     # hip blocks over the thighs' balls
     for sx in (-1, 1):
-        F = S.smin(F, S.rbox(P, (sx * 0.200, 0.030, 1.118), (0.172, 0.182, 0.100), 0.07), 0.09)
+        F = S.smin(F, S.rbox(P, (sx * 0.205, 0.030, 1.135), (0.182, 0.192, 0.100), 0.07), 0.09)
     return F
 
 
@@ -437,15 +437,15 @@ def neck_cords(P, F, t):
 
 def shoulder_form_fn(side):
     def f(P):
-        c = np.array([0.478 * side, 0.020, 1.840])
+        c = np.array([0.490 * side, 0.022, 1.830])
         q = P - c
         # tilt the block down outward a little
-        a = math.radians(8.0) * side
+        a = math.radians(10.0) * side
         ca, sa = math.cos(a), math.sin(a)
         qx = ca * q[:, 0] + sa * q[:, 2]
         qz = -sa * q[:, 0] + ca * q[:, 2]
         Q = np.stack([qx, q[:, 1], qz], 1)
-        F = S.rbox(Q, (0, 0, 0), (0.150, 0.196, 0.135), 0.060)
+        F = S.rbox(Q, (0, 0, 0), (0.182, 0.215, 0.170), 0.065)
         return F
     return f
 
@@ -472,13 +472,13 @@ def foot_form_fn(side):
     def f(P):
         c = joint("Foot", side)
         cx, cy = c[0], -0.035
-        base = S.rbox(P, (cx, cy, 0.075), (0.182, 0.242, 0.075), 0.030)
-        shelf = S.rbox(P, (cx, cy + 0.012, 0.188), (0.160, 0.205, 0.058), 0.035)
+        base = S.rbox(P, (cx, cy, 0.075), (0.194, 0.252, 0.075), 0.030)
+        shelf = S.rbox(P, (cx, cy + 0.012, 0.188), (0.172, 0.214, 0.058), 0.035)
         F = S.smin(base, shelf, 0.012)
         # the ankle: a short column rising into the shin's cuff, its top a dome about the ankle pivot
         an = joint("Foot", side)
-        col = S.rrect2(P[:, 0] - an[0], P[:, 1] - an[1], 0.124, 0.131, 0.040)
-        col = S.smax(col, np.minimum(-(an[2] - P[:, 2]), np.linalg.norm(P - an, axis=1) - 0.165), 0.012)
+        col = S.rrect2(P[:, 0] - an[0], P[:, 1] - an[1], 0.138, 0.145, 0.042)
+        col = S.smax(col, np.minimum(-(an[2] - P[:, 2]), np.linalg.norm(P - an, axis=1) - 0.185), 0.012)
         col = S.smax(col, 0.20 - P[:, 2], 0.01)
         return S.smin(F, col, 0.020)
     return f
