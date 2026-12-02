@@ -1,0 +1,96 @@
+{
+ "fps": 30,
+ "walk": {
+  "T": 3.4,
+  "stride": 1.6428571428571428,
+  "stance": 0.66,
+  "crouch": 0.17857142857142858,
+  "lift": 0.25
+ },
+ "legs_studs": {
+  "L1": 1.5327379796578782,
+  "L2": 1.3328847034357703
+ },
+ "clips": [
+  {
+   "name": "Idle",
+   "frames": 181,
+   "seconds": 6.0,
+   "fps": 30,
+   "loop": true,
+   "keys": 91,
+   "bones": "all",
+   "ground_speed_studs_s": null
+  },
+  {
+   "name": "SlowWalk",
+   "frames": 103,
+   "seconds": 3.4,
+   "fps": 30,
+   "loop": true,
+   "keys": 52,
+   "bones": "all",
+   "ground_speed_studs_s": 0.73
+  },
+  {
+   "name": "HeadTrack",
+   "frames": 211,
+   "seconds": 7.0,
+   "fps": 30,
+   "loop": false,
+   "keys": 106,
+   "bones": [
+    "Neck",
+    "Head",
+    "LeftEye",
+    "RightEye"
+   ],
+   "ground_speed_studs_s": null
+  },
+  {
+   "name": "Stare",
+   "frames": 181,
+   "seconds": 6.0,
+   "fps": 30,
+   "loop": true,
+   "keys": 91,
+   "bones": "all",
+   "ground_speed_studs_s": null
+  },
+  {
+   "name": "HeadTilt",
+   "frames": 151,
+   "seconds": 5.0,
+   "fps": 30,
+   "loop": false,
+   "keys": 76,
+   "bones": [
+    "Neck",
+    "Head"
+   ],
+   "ground_speed_studs_s": null
+  },
+  {
+   "name": "PsychAttack",
+   "frames": 301,
+   "seconds": 10.0,
+   "fps": 30,
+   "loop": false,
+   "keys": 151,
+   "bones": "all",
+   "ground_speed_studs_s": null
+  },
+  {
+   "name": "JawOpen",
+   "frames": 76,
+   "seconds": 2.5,
+   "fps": 30,
+   "loop": false,
+   "keys": 39,
+   "bones": [
+    "Jaw"
+   ],
+   "ground_speed_studs_s": null
+  }
+ ]
+}

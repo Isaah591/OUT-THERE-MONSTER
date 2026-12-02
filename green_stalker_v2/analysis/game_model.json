@@ -1,0 +1,891 @@
+{
+ "meshparts": {
+  "GreenStalker_Head": {
+   "triangles": 8860,
+   "vertices": 4440,
+   "pieces": [
+    "Skull",
+    "TeethUpper"
+   ],
+   "bones": [
+    "Head"
+   ],
+   "uv": {
+    "coverage": 0.509,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_Jaw": {
+   "triangles": 5916,
+   "vertices": 2820,
+   "pieces": [
+    "Mandible",
+    "CheekTendons",
+    "TeethLower"
+   ],
+   "bones": [
+    "Head",
+    "Jaw"
+   ],
+   "uv": {
+    "coverage": 0.38,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_Eyes": {
+   "triangles": 160,
+   "vertices": 84,
+   "pieces": [
+    "LeftPupil",
+    "RightPupil"
+   ],
+   "bones": [
+    "LeftEye",
+    "RightEye"
+   ],
+   "uv": {
+    "coverage": 0.525,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_Torso": {
+   "triangles": 9494,
+   "vertices": 4677,
+   "pieces": [
+    "Torso",
+    "Neck"
+   ],
+   "bones": [
+    "Chest",
+    "Neck",
+    "Pelvis",
+    "Spine"
+   ],
+   "uv": {
+    "coverage": 0.35,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_LeftArm": {
+   "triangles": 6994,
+   "vertices": 3477,
+   "pieces": [
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand"
+   ],
+   "bones": [
+    "LeftHand",
+    "LeftLowerArm",
+    "LeftShoulder",
+    "LeftUpperArm"
+   ],
+   "uv": {
+    "coverage": 0.623,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_RightArm": {
+   "triangles": 6998,
+   "vertices": 3487,
+   "pieces": [
+    "RightShoulder",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand"
+   ],
+   "bones": [
+    "RightHand",
+    "RightLowerArm",
+    "RightShoulder",
+    "RightUpperArm"
+   ],
+   "uv": {
+    "coverage": 0.582,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_LeftLeg": {
+   "triangles": 6398,
+   "vertices": 3189,
+   "pieces": [
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot"
+   ],
+   "bones": [
+    "LeftFoot",
+    "LeftLowerLeg",
+    "LeftUpperLeg"
+   ],
+   "uv": {
+    "coverage": 0.599,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalker_RightLeg": {
+   "triangles": 6400,
+   "vertices": 3202,
+   "pieces": [
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot"
+   ],
+   "bones": [
+    "RightFoot",
+    "RightLowerLeg",
+    "RightUpperLeg"
+   ],
+   "uv": {
+    "coverage": 0.658,
+    "outside_0_1": 0
+   }
+  }
+ },
+ "triangles_total": 51220,
+ "height_studs": 8.327,
+ "height_m": 2.332,
+ "bones": [
+  {
+   "name": "Root",
+   "parent": null,
+   "head_studs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tail_studs": [
+    0.0,
+    0.0,
+    1.0714
+   ],
+   "length_studs": 1.0714,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "z_axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Pelvis",
+   "parent": "Root",
+   "head_studs": [
+    0.0,
+    0.0893,
+    4.1071
+   ],
+   "tail_studs": [
+    0.0,
+    0.0893,
+    4.7143
+   ],
+   "length_studs": 0.6071,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "z_axis": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Spine",
+   "parent": "Pelvis",
+   "head_studs": [
+    0.0,
+    0.0893,
+    4.7143
+   ],
+   "tail_studs": [
+    0.0,
+    0.0429,
+    5.4286
+   ],
+   "length_studs": 0.7158,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.0649,
+    0.9979
+   ],
+   "z_axis": [
+    0.0,
+    -0.9979,
+    -0.0649
+   ]
+  },
+  {
+   "name": "Chest",
+   "parent": "Spine",
+   "head_studs": [
+    0.0,
+    0.0429,
+    5.4286
+   ],
+   "tail_studs": [
+    0.0,
+    -0.3036,
+    6.6429
+   ],
+   "length_studs": 1.2627,
+   "x_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "y_axis": [
+    -0.0,
+    -0.2743,
+    0.9616
+   ],
+   "z_axis": [
+    -0.0,
+    -0.9616,
+    -0.2743
+   ]
+  },
+  {
+   "name": "Neck",
+   "parent": "Chest",
+   "head_studs": [
+    0.0,
+    -0.3036,
+    6.6429
+   ],
+   "tail_studs": [
+    0.0,
+    -0.6223,
+    7.2484
+   ],
+   "length_studs": 0.6843,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    -0.0,
+    -0.4658,
+    0.8849
+   ],
+   "z_axis": [
+    0.0,
+    -0.8849,
+    -0.4658
+   ]
+  },
+  {
+   "name": "Head",
+   "parent": "Neck",
+   "head_studs": [
+    0.0,
+    -0.6223,
+    7.2484
+   ],
+   "tail_studs": [
+    0.0,
+    -1.0808,
+    8.2752
+   ],
+   "length_studs": 1.1244,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    -0.0,
+    -0.4077,
+    0.9131
+   ],
+   "z_axis": [
+    0.0,
+    -0.9131,
+    -0.4077
+   ]
+  },
+  {
+   "name": "Jaw",
+   "parent": "Head",
+   "head_studs": [
+    0.0,
+    -0.8233,
+    7.2425
+   ],
+   "tail_studs": [
+    0.0,
+    -1.0333,
+    6.1625
+   ],
+   "length_studs": 1.1002,
+   "x_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.1909,
+    -0.9816
+   ],
+   "z_axis": [
+    0.0,
+    0.9816,
+    -0.1909
+   ]
+  },
+  {
+   "name": "LeftEye",
+   "parent": "Head",
+   "head_studs": [
+    0.3071,
+    -1.5915,
+    7.327
+   ],
+   "tail_studs": [
+    0.3071,
+    -1.7648,
+    7.2838
+   ],
+   "length_studs": 0.1786,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.9703,
+    -0.2419
+   ],
+   "z_axis": [
+    0.0,
+    0.2419,
+    -0.9703
+   ]
+  },
+  {
+   "name": "RightEye",
+   "parent": "Head",
+   "head_studs": [
+    -0.3071,
+    -1.5915,
+    7.327
+   ],
+   "tail_studs": [
+    -0.3071,
+    -1.7648,
+    7.2838
+   ],
+   "length_studs": 0.1786,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.9703,
+    -0.2419
+   ],
+   "z_axis": [
+    0.0,
+    0.2419,
+    -0.9703
+   ]
+  },
+  {
+   "name": "LeftShoulder",
+   "parent": "Chest",
+   "head_studs": [
+    0.4643,
+    0.1071,
+    6.4821
+   ],
+   "tail_studs": [
+    1.7143,
+    0.125,
+    6.4464
+   ],
+   "length_studs": 1.2506,
+   "x_axis": [
+    0.0143,
+    -0.9999,
+    -0.0
+   ],
+   "y_axis": [
+    0.9995,
+    0.0143,
+    -0.0286
+   ],
+   "z_axis": [
+    0.0286,
+    0.0004,
+    0.9996
+   ]
+  },
+  {
+   "name": "LeftUpperArm",
+   "parent": "LeftShoulder",
+   "head_studs": [
+    1.7143,
+    0.125,
+    6.4464
+   ],
+   "tail_studs": [
+    2.1071,
+    0.1071,
+    4.8929
+   ],
+   "length_studs": 1.6026,
+   "x_axis": [
+    0.9695,
+    0.0028,
+    0.2451
+   ],
+   "y_axis": [
+    0.2451,
+    -0.0111,
+    -0.9694
+   ],
+   "z_axis": [
+    -0.0,
+    0.9999,
+    -0.0115
+   ]
+  },
+  {
+   "name": "LeftLowerArm",
+   "parent": "LeftUpperArm",
+   "head_studs": [
+    2.1071,
+    0.1071,
+    4.8929
+   ],
+   "tail_studs": [
+    2.2071,
+    -0.1429,
+    3.4286
+   ],
+   "length_studs": 1.4888,
+   "x_axis": [
+    0.9977,
+    0.0113,
+    0.0662
+   ],
+   "y_axis": [
+    0.0672,
+    -0.1679,
+    -0.9835
+   ],
+   "z_axis": [
+    -0.0,
+    0.9857,
+    -0.1683
+   ]
+  },
+  {
+   "name": "LeftHand",
+   "parent": "LeftLowerArm",
+   "head_studs": [
+    2.2071,
+    -0.1429,
+    3.4286
+   ],
+   "tail_studs": [
+    2.2429,
+    -0.2214,
+    2.4643
+   ],
+   "length_studs": 0.9681,
+   "x_axis": [
+    0.9993,
+    0.003,
+    0.0368
+   ],
+   "y_axis": [
+    0.0369,
+    -0.0812,
+    -0.996
+   ],
+   "z_axis": [
+    -0.0,
+    0.9967,
+    -0.0812
+   ]
+  },
+  {
+   "name": "RightShoulder",
+   "parent": "Chest",
+   "head_studs": [
+    -0.4643,
+    0.1071,
+    6.4821
+   ],
+   "tail_studs": [
+    -1.7143,
+    0.125,
+    6.4464
+   ],
+   "length_studs": 1.2506,
+   "x_axis": [
+    0.0143,
+    0.9999,
+    0.0
+   ],
+   "y_axis": [
+    -0.9995,
+    0.0143,
+    -0.0286
+   ],
+   "z_axis": [
+    -0.0286,
+    0.0004,
+    0.9996
+   ]
+  },
+  {
+   "name": "RightUpperArm",
+   "parent": "RightShoulder",
+   "head_studs": [
+    -1.7143,
+    0.125,
+    6.4464
+   ],
+   "tail_studs": [
+    -2.1071,
+    0.1071,
+    4.8929
+   ],
+   "length_studs": 1.6026,
+   "x_axis": [
+    0.9695,
+    -0.0028,
+    -0.2451
+   ],
+   "y_axis": [
+    -0.2451,
+    -0.0111,
+    -0.9694
+   ],
+   "z_axis": [
+    0.0,
+    0.9999,
+    -0.0115
+   ]
+  },
+  {
+   "name": "RightLowerArm",
+   "parent": "RightUpperArm",
+   "head_studs": [
+    -2.1071,
+    0.1071,
+    4.8929
+   ],
+   "tail_studs": [
+    -2.2071,
+    -0.1429,
+    3.4286
+   ],
+   "length_studs": 1.4888,
+   "x_axis": [
+    0.9977,
+    -0.0113,
+    -0.0662
+   ],
+   "y_axis": [
+    -0.0672,
+    -0.1679,
+    -0.9835
+   ],
+   "z_axis": [
+    0.0,
+    0.9857,
+    -0.1683
+   ]
+  },
+  {
+   "name": "RightHand",
+   "parent": "RightLowerArm",
+   "head_studs": [
+    -2.2071,
+    -0.1429,
+    3.4286
+   ],
+   "tail_studs": [
+    -2.2429,
+    -0.2214,
+    2.4643
+   ],
+   "length_studs": 0.9681,
+   "x_axis": [
+    0.9993,
+    -0.003,
+    -0.0368
+   ],
+   "y_axis": [
+    -0.0369,
+    -0.0812,
+    -0.996
+   ],
+   "z_axis": [
+    0.0,
+    0.9967,
+    -0.0812
+   ]
+  },
+  {
+   "name": "LeftUpperLeg",
+   "parent": "Pelvis",
+   "head_studs": [
+    0.7321,
+    0.1071,
+    3.9286
+   ],
+   "tail_studs": [
+    0.7679,
+    0.0,
+    2.4
+   ],
+   "length_studs": 1.5327,
+   "x_axis": [
+    0.9997,
+    0.0016,
+    0.0232
+   ],
+   "y_axis": [
+    0.0233,
+    -0.0699,
+    -0.9973
+   ],
+   "z_axis": [
+    0.0,
+    0.9976,
+    -0.0699
+   ]
+  },
+  {
+   "name": "LeftLowerLeg",
+   "parent": "LeftUpperLeg",
+   "head_studs": [
+    0.7679,
+    0.0,
+    2.4
+   ],
+   "tail_studs": [
+    0.7679,
+    0.1071,
+    1.0714
+   ],
+   "length_studs": 1.3329,
+   "x_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "y_axis": [
+    -0.0,
+    0.0804,
+    -0.9968
+   ],
+   "z_axis": [
+    0.0,
+    0.9968,
+    0.0804
+   ]
+  },
+  {
+   "name": "LeftFoot",
+   "parent": "LeftLowerLeg",
+   "head_studs": [
+    0.7679,
+    0.1071,
+    1.0714
+   ],
+   "tail_studs": [
+    0.7679,
+    -0.8571,
+    0.3929
+   ],
+   "length_studs": 1.1791,
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.8178,
+    -0.5755
+   ],
+   "z_axis": [
+    0.0,
+    0.5755,
+    -0.8178
+   ]
+  },
+  {
+   "name": "RightUpperLeg",
+   "parent": "Pelvis",
+   "head_studs": [
+    -0.7321,
+    0.1071,
+    3.9286
+   ],
+   "tail_studs": [
+    -0.7679,
+    0.0,
+    2.4
+   ],
+   "length_studs": 1.5327,
+   "x_axis": [
+    0.9997,
+    -0.0016,
+    -0.0232
+   ],
+   "y_axis": [
+    -0.0233,
+    -0.0699,
+    -0.9973
+   ],
+   "z_axis": [
+    -0.0,
+    0.9976,
+    -0.0699
+   ]
+  },
+  {
+   "name": "RightLowerLeg",
+   "parent": "RightUpperLeg",
+   "head_studs": [
+    -0.7679,
+    0.0,
+    2.4
+   ],
+   "tail_studs": [
+    -0.7679,
+    0.1071,
+    1.0714
+   ],
+   "length_studs": 1.3329,
+   "x_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.0804,
+    -0.9968
+   ],
+   "z_axis": [
+    -0.0,
+    0.9968,
+    0.0804
+   ]
+  },
+  {
+   "name": "RightFoot",
+   "parent": "RightLowerLeg",
+   "head_studs": [
+    -0.7679,
+    0.1071,
+    1.0714
+   ],
+   "tail_studs": [
+    -0.7679,
+    -0.8571,
+    0.3929
+   ],
+   "length_studs": 1.1791,
+   "x_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "y_axis": [
+    0.0,
+    -0.8178,
+    -0.5755
+   ],
+   "z_axis": [
+    -0.0,
+    0.5755,
+    -0.8178
+   ]
+  }
+ ],
+ "textures": {
+  "Head": {
+   "Color": "textures/GreenStalkerV2_Head_Color.png",
+   "Normal": "textures/GreenStalkerV2_Head_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_Head_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_Head_Metalness.png"
+  },
+  "Jaw": {
+   "Color": "textures/GreenStalkerV2_Jaw_Color.png",
+   "Normal": "textures/GreenStalkerV2_Jaw_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_Jaw_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_Jaw_Metalness.png"
+  },
+  "Torso": {
+   "Color": "textures/GreenStalkerV2_Torso_Color.png",
+   "Normal": "textures/GreenStalkerV2_Torso_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_Torso_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_Torso_Metalness.png"
+  },
+  "LeftArm": {
+   "Color": "textures/GreenStalkerV2_LeftArm_Color.png",
+   "Normal": "textures/GreenStalkerV2_LeftArm_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_LeftArm_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_LeftArm_Metalness.png"
+  },
+  "RightArm": {
+   "Color": "textures/GreenStalkerV2_RightArm_Color.png",
+   "Normal": "textures/GreenStalkerV2_RightArm_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_RightArm_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_RightArm_Metalness.png"
+  },
+  "LeftLeg": {
+   "Color": "textures/GreenStalkerV2_LeftLeg_Color.png",
+   "Normal": "textures/GreenStalkerV2_LeftLeg_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_LeftLeg_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_LeftLeg_Metalness.png"
+  },
+  "RightLeg": {
+   "Color": "textures/GreenStalkerV2_RightLeg_Color.png",
+   "Normal": "textures/GreenStalkerV2_RightLeg_Normal.png",
+   "Roughness": "textures/GreenStalkerV2_RightLeg_Roughness.png",
+   "Metalness": "textures/GreenStalkerV2_RightLeg_Metalness.png"
+  }
+ },
+ "bake": {
+  "master_px": 2048,
+  "game_px": 1024,
+  "ao_mix": 0.3,
+  "game_detail": 0.35
+ }
+}
