@@ -3,7 +3,7 @@
     bvenv/bin/python green_stalker_v2/src/gsv2_preview.py views   # game model beside the high-detail model
     bvenv/bin/python green_stalker_v2/src/gsv2_preview.py poses   # clip frames and deep joint bends
     bvenv/bin/python green_stalker_v2/src/gsv2_preview.py rig     # rig reference picture (docs/)
-    bvenv/bin/python green_stalker_v2/src/gsv2_preview.py clip    # every clip in sequence (MP4)
+    bvenv/bin/python green_stalker_v2/src/gsv2_preview.py clip    # every clip in sequence, body and head close-up (MP4)
     bvenv/bin/python green_stalker_v2/src/gsv2_preview.py uv      # UV layouts, alone and over the colour maps
     env: SAMPLES, RES
 
@@ -226,35 +226,51 @@ def rig(samples=24, res=1000):
 
 
 SEQUENCE = [("Idle", 1), ("SlowWalk", 2), ("HeadTrack", 1), ("Stare", 1), ("HeadTilt", 1), ("JawOpen", 1), ("PsychAttack", 1)]
+CLIP_VIEWS = [("ClipCam", (28, 6, (0, -0.05, 1.20), 12.0, 2.8, (480, 520))),          # the whole creature
+              ("ClipHeadCam", (10, 2, (0, -0.30, 2.01), 6.0, 1.05, (400, 480)))]      # the head, close
+CLIP_OUT = os.path.join(ROOT, "renders", "GreenStalkerV2_clips.mp4")
 
 
-def clip(samples=8, res=480, step=2):
+def clip(samples=8, res=480, step=2, out=CLIP_OUT, gap=3):
+    """Every clip in SEQUENCE, the whole creature beside a close view of the head (one fixed camera
+    each, the lights turned to each camera), every step-th frame -> out (H.264)."""
     sc, ao = open_game(samples)
-    view = (28, 6, (0, -0.05, 1.20), 12.0, 2.8, (480, 520))
-    v = SC.cam(*view[:5], view[5])
-    SC.aim_studio(view[0])
-    cam = SC.camera(sc, "ClipCam", tuple(v["pos"]), tuple(v["target"]), lens=v["lens"])
+    shots = []
+    for nm, (az, el, tgt, dist, width, size) in CLIP_VIEWS:
+        v = SC.cam(az, el, tgt, dist, width, size)
+        k = res / max(size)
+        cam = SC.camera(sc, nm, tuple(v["pos"]), tuple(v["target"]), lens=v["lens"])
+        shots.append((az, cam, (int(size[0] * k), int(size[1] * k))))
     tmp = os.path.join(OUT, "_clip")
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     k = 0
-    w, h = view[5]
     for (name, reps) in SEQUENCE:
         GA.set_clip(ao, name)
         n = int(bpy.data.actions[name].frame_range[1])
         for r in range(reps):
             for f in range(0, n + (0 if r < reps - 1 else 1), step):
                 sc.frame_set(f)
-                p = os.path.join(tmp, f"f{k:04d}.png")
-                SC.render(sc, cam, p, res=(int(w * res / max(w, h)), int(h * res / max(w, h))))
-                im = Image.open(p).convert("RGB")
+                ims = []
+                for j, (az, cam, rs) in enumerate(shots):
+                    SC.aim_studio(az)
+                    p = os.path.join(tmp, f"_view{j}.png")
+                    SC.render(sc, cam, p, res=rs)
+                    ims.append(Image.open(p).convert("RGB"))
+                im = Image.new("RGB", (sum(i.width for i in ims) + gap * (len(ims) - 1), max(i.height for i in ims)), BG)
+                x = 0
+                for i in ims:
+                    im.paste(i, (x, 0))
+                    x += i.width + gap
                 d = ImageDraw.Draw(im)
                 label(d, (12, 10), name, 18)
-                label(d, (12, im.height - 26), "Green Stalker v2 game model - rig test clips (in place, 30 fps; shown at 15 fps)", 11, DIM, False)
-                im.save(p)
+                label(d, (ims[0].width + gap + 12, 13), "head", 13, DIM, False)
+                label(d, (12, im.height - 24), "Green Stalker v2 game model - rig test clips (in place, 30 fps; shown at 15 fps)", 11, DIM, False)
+                im.save(os.path.join(tmp, f"f{k:04d}.png"))
                 k += 1
     GA.set_clip(ao, None)
-    out = os.path.join(ROOT, "renders", "GreenStalkerV2_clips.mp4")
+    for j in range(len(shots)):
+        os.remove(os.path.join(tmp, f"_view{j}.png"))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(30 // step), "-i", os.path.join(tmp, "f%04d.png"),
                     "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",            # x264 needs even sizes
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", out], check=True)

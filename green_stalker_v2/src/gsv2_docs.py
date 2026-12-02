@@ -273,6 +273,10 @@ Studio itself.
         r = ranges[name]
         return f"{min(r['angles']):+d} to {max(r['angles']):+d}"
     clean = sum(r["all_clean"] for r in J["ranges"])
+    tov = [(x.get("skinned_turned_over", 0), x.get("skinned_turned_over_largest_cm2", 0)) for r in J["ranges"] for x in r["results"]]
+    n_tov, a_tov = max(t[0] for t in tov), max(t[1] for t in tov)
+    folds = (f"; the only folds are in the stretchy cheek tendons when the jaw opens past its rest gape - at most {n_tov} "
+             f"triangle{'s' if n_tov > 1 else ''} of up to {a_tov:.1f} cm2, inside the mouth's side walls") if n_tov else ""
     vals = {
         "HD_TRIS": f"{HDS['triangles_total']:,}",
         "GAME_TRIS": f"{G['triangles_total']:,}",
@@ -280,7 +284,7 @@ Studio itself.
         "AUDIT_SUMMARY": (f"every bone moves only its own pieces; {len(J['interlocking_joints'])} joints stay interlocked and "
                           f"{clean} of {len(J['ranges'])} joint tests are clean - elbows {rr('R elbow')}, knees {rr('R knee')}, "
                           f"shoulders {rr('R shoulder - swing fore/aft')}, hips {rr('R hip - swing fore/aft')}, head turn "
-                          f"{rr('Head turn')}, jaw {rr('Jaw')} degrees (`analysis/joint_audit.json`)."),
+                          f"{rr('Head turn')}, jaw {rr('Jaw')} degrees{folds} (`analysis/joint_audit.json`)."),
         "TIMINGS": (f"The high-detail build takes about {round(HDS.get('seconds', 0) / 60)} minutes on four CPU cores; the game model with "
                     "its texture bakes most of an hour; clips, export, checks and the audit a few minutes; the renders about an hour."),
     }

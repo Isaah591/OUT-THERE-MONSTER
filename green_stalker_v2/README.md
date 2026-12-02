@@ -16,18 +16,18 @@ export and read-back code) was copied in.  No AI, gameplay, door or camera logic
 |---|---|
 | Inspect the concept, analyse proportions and construction, establish a plan | `reference/` (the sheet, an annotated copy), `src/reference.py` -> `analysis/reference.json` (measured proportions and colours), [docs/MODEL_PLAN.md](docs/MODEL_PLAN.md) (written before modelling) |
 | Complete Blender source project | `model/green_stalker_v2_highdetail.blend`, `model/green_stalker_v2_game.blend`, rebuilt from nothing by `src/` (commands below) |
-| High-detail original model | `model/green_stalker_v2_highdetail.blend` - <!--HD_TRIS-->hd_tris<!--/HD_TRIS--> triangles in 22 pieces (collection `GreenStalkerV2_HighDetail`) |
-| Game-ready model | `model/green_stalker_v2_game.blend` - <!--GAME_TRIS-->game_tris<!--/GAME_TRIS--> triangles in eight Roblox MeshParts (each far under Roblox's 20,000), rigged, with the clips |
+| High-detail original model | `model/green_stalker_v2_highdetail.blend` - <!--HD_TRIS-->2,752,718<!--/HD_TRIS--> triangles in 22 pieces (collection `GreenStalkerV2_HighDetail`) |
+| Game-ready model | `model/green_stalker_v2_game.blend` - <!--GAME_TRIS-->52,220<!--/GAME_TRIS--> triangles in eight Roblox MeshParts (each far under Roblox's 20,000), rigged, with the clips |
 | Proper UV maps | One UV map per MeshPart, packed in 0-1 (`textures/uv/`) |
 | Textures and materials | Procedural Cycles materials on the high-detail model (`src/gsv2_materials.py`); colour, normal (OpenGL), roughness and metalness maps baked from it for every MeshPart: `textures/GreenStalkerV2_<MeshPart>_<map>.png` (1024 px, Roblox), `textures/source/` (2048 px masters, albedo, ambient occlusion) |
 | Complete skeletal rig | 23 bones - [docs/SKELETON.md](docs/SKELETON.md), [docs/GreenStalkerV2_rig_reference.png](docs/GreenStalkerV2_rig_reference.png), `docs/bones.csv` |
 | Separate jaw geometry | The mandible is its own piece and its own MeshPart (`GreenStalker_Jaw`) on the `Jaw` bone |
-| Roblox-compatible FBX export | `export/GreenStalkerV2.fbx` (meshes, skeleton, skin, maps embedded) and `export/animations/GreenStalkerV2_<Clip>.fbx` (one clip per file) - <!--FBX_CHECKS-->fbx_checks<!--/FBX_CHECKS--> ([docs/FBX_VERIFICATION.md](docs/FBX_VERIFICATION.md)) |
+| Roblox-compatible FBX export | `export/GreenStalkerV2.fbx` (meshes, skeleton, skin, maps embedded) and `export/animations/GreenStalkerV2_<Clip>.fbx` (one clip per file) - <!--FBX_CHECKS-->168 of 168 checks passed<!--/FBX_CHECKS--> ([docs/FBX_VERIFICATION.md](docs/FBX_VERIFICATION.md)) |
 | Front, side, rear and 3/4 preview renders | `renders/highdetail/` (front, three-quarter, side, rear three-quarter, rear, and head, mouth, torso, arm, leg close-ups), `renders/GreenStalkerV2_highdetail_sheet.png`, `renders/GreenStalkerV2_vs_concept.png`, `renders/GreenStalkerV2_game_vs_highdetail.png`, `renders/game/` |
 | Rig and bone documentation | [docs/SKELETON.md](docs/SKELETON.md), `docs/bones.csv`, the rig picture |
 | Export settings documentation | [docs/EXPORT.md](docs/EXPORT.md) (Blender export settings, Roblox import steps) |
 | Joint deformation tests | `src/gsv2_audit.py` -> `analysis/joint_audit.json`; `renders/GreenStalkerV2_game_poses.png` (clip frames and joints bent on their own) |
-| Animation preparation | Seven test clips (Idle, SlowWalk, HeadTrack, Stare, HeadTilt, PsychAttack, JawOpen): `renders/GreenStalkerV2_clips.mp4` |
+| Animation preparation | Seven test clips (Idle, SlowWalk, HeadTrack, Stare, HeadTilt, PsychAttack, JawOpen): `renders/GreenStalkerV2_clips.mp4` (the whole creature beside a close view of the head) |
 | Handoff | `handoff/GreenStalkerV2_Roblox.zip` - everything above in one folder |
 
 ## The creature
@@ -62,7 +62,7 @@ What the brief asked to change from the sheet, and how:
 UpperArm > LowerArm > Hand (each side); Pelvis > UpperLeg > LowerLeg > Foot (each side).  The plated
 limbs are rigid pieces whose domed tops turn inside the cuff of the piece above, so nothing stretches
 and no gap opens; the torso is skinned smoothly across pelvis, spine and chest; the cheek tendons
-stretch between head and jaw.  Measured: <!--AUDIT_SUMMARY-->audit_summary<!--/AUDIT_SUMMARY-->
+stretch between head and jaw.  Measured: <!--AUDIT_SUMMARY-->every bone moves only its own pieces; 16 joints stay interlocked and 32 of 32 joint tests are clean - elbows -120 to +5, knees +30 to +120, shoulders -90 to +45, hips -90 to +35, head turn -60 to +60, jaw -10 to +28 degrees; the only folds are in the stretchy cheek tendons when the jaw opens past its rest gape - at most 3 triangles of up to 1.4 cm2, inside the mouth's side walls (`analysis/joint_audit.json`).<!--/AUDIT_SUMMARY-->
 
 Test clips (in place, 30 fps; not gameplay): **Idle** (almost motionless), **SlowWalk** (unusually slow
 and heavy, the stare held against the sway), **HeadTrack** (pupils lead, the head follows; layer clip),
@@ -108,7 +108,7 @@ bvenv/bin/python green_stalker_v2/src/gsv2_preview.py rig && bvenv/bin/python gr
 bvenv/bin/python green_stalker_v2/src/gsv2_docs.py && bvenv/bin/python green_stalker_v2/src/gsv2_package.py
 ```
 
-<!--TIMINGS-->timings<!--/TIMINGS-->
+<!--TIMINGS-->The high-detail build takes about 31 minutes on four CPU cores; the game model with its texture bakes most of an hour; clips, export, checks and the audit a few minutes; the renders about an hour.<!--/TIMINGS-->
 
 ## Not done / limits
 
