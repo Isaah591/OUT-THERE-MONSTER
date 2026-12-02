@@ -15,7 +15,7 @@
  "structure": {
   "base": {
    "file": "export/GreenStalkerV2.fbx",
-   "bytes": 26025612,
+   "bytes": 26105788,
    "fbx_version": 7400,
    "global_settings": {
     "UpAxis": 1,
@@ -1501,7 +1501,7 @@
     {
      "name": "GreenStalkerV2_Head_Color.png",
      "file": "GreenStalkerV2_Head_Color.png",
-     "embedded_bytes": 673447,
+     "embedded_bytes": 706245,
      "format": "PNG",
      "size": [
       1024,
@@ -1523,7 +1523,7 @@
     {
      "name": "GreenStalkerV2_Head_Normal.png",
      "file": "GreenStalkerV2_Head_Normal.png",
-     "embedded_bytes": 1835143,
+     "embedded_bytes": 1859804,
      "format": "PNG",
      "size": [
       1024,
@@ -1534,7 +1534,7 @@
     {
      "name": "GreenStalkerV2_Head_Roughness.png",
      "file": "GreenStalkerV2_Head_Roughness.png",
-     "embedded_bytes": 342434,
+     "embedded_bytes": 342835,
      "format": "PNG",
      "size": [
       1024,
@@ -1545,7 +1545,7 @@
     {
      "name": "GreenStalkerV2_Jaw_Color.png",
      "file": "GreenStalkerV2_Jaw_Color.png",
-     "embedded_bytes": 695796,
+     "embedded_bytes": 716405,
      "format": "PNG",
      "size": [
       1024,
@@ -1567,7 +1567,7 @@
     {
      "name": "GreenStalkerV2_Jaw_Normal.png",
      "file": "GreenStalkerV2_Jaw_Normal.png",
-     "embedded_bytes": 1728945,
+     "embedded_bytes": 1753120,
      "format": "PNG",
      "size": [
       1024,
@@ -1578,7 +1578,7 @@
     {
      "name": "GreenStalkerV2_Jaw_Roughness.png",
      "file": "GreenStalkerV2_Jaw_Roughness.png",
-     "embedded_bytes": 296814,
+     "embedded_bytes": 297068,
      "format": "PNG",
      "size": [
       1024,
@@ -1589,7 +1589,7 @@
     {
      "name": "GreenStalkerV2_LeftArm_Color.png",
      "file": "GreenStalkerV2_LeftArm_Color.png",
-     "embedded_bytes": 1052890,
+     "embedded_bytes": 1041919,
      "format": "PNG",
      "size": [
       1024,
@@ -1633,7 +1633,7 @@
     {
      "name": "GreenStalkerV2_LeftLeg_Color.png",
      "file": "GreenStalkerV2_LeftLeg_Color.png",
-     "embedded_bytes": 940699,
+     "embedded_bytes": 932268,
      "format": "PNG",
      "size": [
       1024,
@@ -1677,7 +1677,7 @@
     {
      "name": "GreenStalkerV2_RightArm_Color.png",
      "file": "GreenStalkerV2_RightArm_Color.png",
-     "embedded_bytes": 1078174,
+     "embedded_bytes": 1069428,
      "format": "PNG",
      "size": [
       1024,
@@ -1721,7 +1721,7 @@
     {
      "name": "GreenStalkerV2_RightLeg_Color.png",
      "file": "GreenStalkerV2_RightLeg_Color.png",
-     "embedded_bytes": 965309,
+     "embedded_bytes": 956327,
      "format": "PNG",
      "size": [
       1024,
@@ -1765,7 +1765,7 @@
     {
      "name": "GreenStalkerV2_Torso_Color.png",
      "file": "GreenStalkerV2_Torso_Color.png",
-     "embedded_bytes": 807477,
+     "embedded_bytes": 821888,
      "format": "PNG",
      "size": [
       1024,
@@ -10795,7 +10795,7 @@
      ]
     }
    },
-   "import_seconds": 0.75,
+   "import_seconds": 0.67,
    "clips": {
     "Idle": {
      "file": "export/animations/GreenStalkerV2_Idle.fbx",
@@ -11503,7 +11503,7 @@
      ]
     }
    },
-   "import_seconds": 0.53,
+   "import_seconds": 0.52,
    "clips": {
     "Idle": {
      "file": "export/animations/GreenStalkerV2_Idle.fbx",
@@ -12098,7 +12098,7 @@
    "check": "texture GreenStalkerV2_Head_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 673447,
+    "bytes": 706245,
     "size": [
      1024,
      1024
@@ -12124,7 +12124,7 @@
    "check": "texture GreenStalkerV2_Head_Normal.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 1835143,
+    "bytes": 1859804,
     "size": [
      1024,
      1024
@@ -12137,7 +12137,7 @@
    "check": "texture GreenStalkerV2_Head_Roughness.png: embedded, 1024 px, L",
    "passed": true,
    "detail": {
-    "bytes": 342434,
+    "bytes": 342835,
     "size": [
      1024,
      1024
@@ -12150,7 +12150,7 @@
    "check": "texture GreenStalkerV2_Jaw_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 695796,
+    "bytes": 716405,
     "size": [
      1024,
      1024
@@ -12176,7 +12176,7 @@
    "check": "texture GreenStalkerV2_Jaw_Normal.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 1728945,
+    "bytes": 1753120,
     "size": [
      1024,
      1024
@@ -12189,7 +12189,7 @@
    "check": "texture GreenStalkerV2_Jaw_Roughness.png: embedded, 1024 px, L",
    "passed": true,
    "detail": {
-    "bytes": 296814,
+    "bytes": 297068,
     "size": [
      1024,
      1024
@@ -12202,7 +12202,7 @@
    "check": "texture GreenStalkerV2_LeftArm_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 1052890,
+    "bytes": 1041919,
     "size": [
      1024,
      1024
@@ -12254,7 +12254,7 @@
    "check": "texture GreenStalkerV2_LeftLeg_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 940699,
+    "bytes": 932268,
     "size": [
      1024,
      1024
@@ -12306,7 +12306,7 @@
    "check": "texture GreenStalkerV2_RightArm_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 1078174,
+    "bytes": 1069428,
     "size": [
      1024,
      1024
@@ -12358,7 +12358,7 @@
    "check": "texture GreenStalkerV2_RightLeg_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 965309,
+    "bytes": 956327,
     "size": [
      1024,
      1024
@@ -12410,7 +12410,7 @@
    "check": "texture GreenStalkerV2_Torso_Color.png: embedded, 1024 px, RGB",
    "passed": true,
    "detail": {
-    "bytes": 807477,
+    "bytes": 821888,
     "size": [
      1024,
      1024

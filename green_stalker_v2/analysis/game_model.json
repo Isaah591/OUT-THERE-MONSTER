@@ -885,7 +885,7 @@
  "bake": {
   "master_px": 2048,
   "game_px": 1024,
-  "ao_mix": 0.3,
+  "ao_mix": 0.15,
   "game_detail": 0.35
  }
 }
