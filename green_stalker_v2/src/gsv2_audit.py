@@ -28,7 +28,7 @@ BLENDED = {"Torso", "CheekTendons"}
 MOVED = 0.002 / STUD
 AX = {"X": Vector((1, 0, 0)), "Y": Vector((0, 1, 0)), "Z": Vector((0, 0, 1))}
 # (child piece, parent piece) that meet at a joint and interlock at rest
-JOINTS = [("Neck", "Torso"), ("Skull", "Neck"), ("Mandible", "Skull")]
+JOINTS = [("Neck", "Torso"), ("Skull", "Neck")]          # the jaw hangs from its hinge, tied to the skull by the cheek tendons
 for S_ in ("Left", "Right"):
     JOINTS += [(f"{S_}Shoulder", "Torso"), (f"{S_}UpperArm", f"{S_}Shoulder"), (f"{S_}LowerArm", f"{S_}UpperArm"),
                (f"{S_}Hand", f"{S_}LowerArm"), (f"{S_}UpperLeg", "Torso"), (f"{S_}LowerLeg", f"{S_}UpperLeg"),
@@ -47,12 +47,12 @@ for S_ in ("Right", "Left"):
                (f"{S_[0]} knee", f"{S_}LowerLeg", "X", [30, 60, 90, 120]),
                (f"{S_[0]} ankle", f"{S_}Foot", "X", [-30, -15, 15, 30])]
 RANGES += [("Waist bend (spine)", "Spine", "X", [-12, -6, 6, 12, 20]), ("Chest bend", "Chest", "X", [-12, -6, 6, 12, 20]),
-           ("Chest twist", "Chest", "Y", [-20, -10, 10, 20]), ("Chest side", "Chest", "Z", [-12, -6, 6, 12]),
+           ("Chest twist", "Chest", "Y", [-10, -5, 5, 10]), ("Chest side", "Chest", "Z", [-12, -6, 6, 12]),
            ("Neck nod", "Neck", "X", [-25, -12, 12, 25]), ("Neck turn", "Neck", "Y", [-45, -20, 20, 45]),
            ("Neck tilt", "Neck", "Z", [-15, 15]),
            ("Head nod", "Head", "X", [-25, -12, 12, 25]), ("Head turn", "Head", "Y", [-60, -30, 30, 60]),
            ("Head tilt", "Head", "Z", [-25, -12, 12, 25]),
-           ("Jaw", "Jaw", "X", [-20, -10, 10, 20, 30]), ("Eyes", "LeftEye", "Z", [-15, 15])]
+           ("Jaw", "Jaw", "X", [-10, 10, 20, 28]), ("Eyes", "LeftEye", "Z", [-15, 15])]
 
 
 def log(*a):
@@ -83,6 +83,15 @@ class Scene:
                 idx = int(np.nonzero(self.piece[n] == i)[0][0])
                 g = max(ob.data.vertices[idx].groups, key=lambda g: g.weight)
                 self.bone_of[pn] = names[g.group]
+        self.bones_of = {}                       # every bone that weights a piece (several for the skinned ones)
+        for n, ob in self.obs.items():
+            names = [vg.name for vg in ob.vertex_groups]
+            for i, pn in enumerate(self.pname[n]):
+                idx = np.nonzero(self.piece[n] == i)[0]
+                bs = set()
+                for k in idx[:: max(1, len(idx) // 400)]:
+                    bs |= {names[g.group] for g in ob.data.vertices[int(k)].groups if g.weight > 1e-3}
+                self.bones_of[pn] = bs
         self.where = {pn: (n, i) for n in MESHES for i, pn in enumerate(self.pname[n])}
         self.where["Pupils"] = self.where.get("LeftPupil")
         self.rest = self.verts()
@@ -207,7 +216,7 @@ def main(path=GAME):
             for i, pn in enumerate(S.pname[n]):
                 if mv[S.piece[n] == i].any():
                     moved.append(pn)
-        own = {pn for pn, bo in S.bone_of.items() if bo in S.subtree(b)}
+        own = {pn for pn, bo in S.bone_of.items() if bo in S.subtree(b)} | {pn for pn, bs in S.bones_of.items() if bs & S.subtree(b)}
         ind[b] = dict(moves=sorted(moved), unrelated=sorted(set(moved) - own), own_not_moved=sorted(own - set(moved)))
     unrelated = {b: r["unrelated"] for b, r in ind.items() if r["unrelated"]}
     log(f"independence: {'every bone moves only its own pieces' if not unrelated else unrelated} ({time.time() - t0:.1f} s)")

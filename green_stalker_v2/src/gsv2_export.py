@@ -444,7 +444,7 @@ def fbx_structure(path):
     if allW:
         upi = 1 if gs.get("UpAxis") == 1 else 2
         P = np.concatenate(list(allW.values()))
-        B = allW.get(MESHES[0], P)
+        B = P                                    # every mesh: the soles are the lowest points of the legs
         soles = B[B[:, upi] < P[:, upi].min() + 0.35]
         hz = [i for i in range(3) if i != upi]
         root = mtx.get("Root")
@@ -453,8 +453,8 @@ def fbx_structure(path):
                                 root_bone_direction=None if root is None else (root[:3, 1] / np.linalg.norm(root[:3, 1])).round(4).tolist(),
                                 feet_centre_offset_from_origin=round(float(np.linalg.norm(soles[:, hz].mean(0))), 3),
                                 footprint_min=soles[:, hz].min(0).round(3).tolist(), footprint_max=soles[:, hz].max(0).round(3).tolist())
-    if MESHES[1] in cents and MESHES[0] in cents:
-        dv = cents[MESHES[1]] - cents[MESHES[0]]
+    if "GreenStalker_Head" in cents and "GreenStalker_Torso" in cents:
+        dv = cents["GreenStalker_Head"] - cents["GreenStalker_Torso"]
         up = np.array([0.0, 1.0, 0.0]) if gs.get("UpAxis") == 1 else np.array([0.0, 0.0, 1.0])
         hz = dv - (dv @ up) * up
         out["facing"] = dict(head_from_body=(hz / max(np.linalg.norm(hz), 1e-9)).round(3).tolist(),
@@ -673,7 +673,7 @@ def conformance(struct_base, struct_clips, imports):
         chk(f"texture {d.get('file') or nm}: embedded, {LIMITS['texture_px']} px, {want}",
             d["embedded_bytes"] > 0 and d.get("size") == [LIMITS["texture_px"]] * 2 and d.get("mode") == want,
             dict(bytes=d["embedded_bytes"], size=d.get("size"), mode=d.get("mode"), format=d.get("format")))
-    for n in MESHES[:2]:
+    for n in MESHES:
         mats = py.get("meshes", {}).get(n, {}).get("materials", [])
         chk(f"{n}: one material", len(mats) == 1, mats)
     gsd = struct_base["global_settings"]
@@ -828,9 +828,8 @@ def main(game=GAME):
     files = export_all(game)
     log(f"exported ({time.time() - t0:.1f} s)")
     R = reference(game)
-    hs = R["meshes"][MESHES[0]]["V"][:, 2]
-    hh = R["meshes"][MESHES[1]]["V"][:, 2]
-    height = float(max(hs.max(), hh.max()) - min(hs.min(), hh.min()))
+    zs = np.concatenate([R["meshes"][m]["V"][:, 2] for m in MESHES])
+    height = float(zs.max() - zs.min())
     struct_base = fbx_structure(files["base"])
     struct_clips = {n: fbx_structure(p) for n, p in files["clips"].items()}
     log(f"structure read ({time.time() - t0:.1f} s)")

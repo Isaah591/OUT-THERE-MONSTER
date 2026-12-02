@@ -55,7 +55,7 @@ TEXTURED = [g for g in GROUPS if g != "Eyes"]
 BUDGET = {"Torso": (0.0075, 7800), "Neck": (0.0060, 1700),
           "Shoulder": (0.0060, 1500), "UpperArm": (0.0060, 1900), "LowerArm": (0.0060, 1800), "Hand": (0.0050, 1800),
           "UpperLeg": (0.0065, 2100), "LowerLeg": (0.0065, 1900), "Foot": (0.0065, 2400),
-          "Skull": (0.0042, 7600), "Mandible": (0.0040, 3400), "CheekTendons": (0.0035, 1400)}
+          "Skull": (0.0042, 7600), "Mandible": (0.0040, 3400), "CheekTendons": (0.0030, 2400)}
 GAME_DETAIL = 0.35
 
 
@@ -189,6 +189,31 @@ def triangulate(ob):
     bm.to_mesh(ob.data)
     bm.free()
     ob.data.update()
+
+
+def clean_degenerate(ob):
+    """Dissolve zero-area triangles left by the decimation (FBX readers drop them); every other face
+    keeps its vertices and UVs, so baked maps stay valid."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    n0 = len(bm.faces)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    # zero-volume flaps: two triangles on the same three vertices, back to back, touching the rest of
+    # the surface only at their corners (readers merge them); both go, the surface stays closed
+    seen = {}
+    for f in bm.faces:
+        seen.setdefault(tuple(sorted(v.index for v in f.verts)), []).append(f)
+    flaps = [f for fs in seen.values() if len(fs) > 1 for f in fs]
+    if flaps:
+        bmesh.ops.delete(bm, geom=flaps, context="FACES_ONLY")
+    loose = [v for v in bm.verts if not v.link_faces]
+    if loose:
+        bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+    return n0 - len(ob.data.polygons)
 
 
 def open_edges(me):
@@ -370,8 +395,7 @@ def cheek_weights(Vworld):
     anchors = H.cheek_anchors()
     zt = np.mean([a[2][2] for a in anchors])
     zb = np.mean([a[3][2] for a in anchors])
-    t = np.clip((zt - Vh[:, 2]) / (zt - zb), 0, 1)
-    wj = S.sstep(0.15, 0.85, t)
+    wj = np.clip((zt - Vh[:, 2]) / (zt - zb), 0, 1)              # linear along the tendons: the stretch is shared evenly
     return {"Head": 1.0 - wj, "Jaw": wj}
 
 
@@ -435,7 +459,10 @@ def main(out=OUT):
             bpy.data.objects.remove(p[0])
         unwrap(ob, margin=0.003 if key != "Eyes" else 0.02)
         triangulate(ob)
+        nd = clean_degenerate(ob)
         oe, de = open_edges(ob.data)
+        if nd:
+            log(f"  {ob.name}: {nd} degenerate triangles removed")
         log(f"  {ob.name}: {len(ob.data.polygons):,} triangles, open edges {oe}, doubled edges {de}")
         low[key] = ob
     log("MeshParts: " + ", ".join(f"{k} {len(o.data.polygons):,}" for k, o in low.items()) + f" ({time.time() - t0:.0f} s)")
@@ -515,6 +542,38 @@ def main(out=OUT):
         f"({report['height_m']} m), {len(ao.data.bones)} bones ({time.time() - t0:.0f} s)")
 
 
+def fix(path=OUT):
+    """Apply the degenerate-triangle clean-up and the skin weights to a saved game file (no rebake)."""
+    bpy.ops.wm.open_mainfile(filepath=path)
+    ao = bpy.data.objects[ARMATURE]
+    for key, name in RIG.MESHES.items():
+        ob = bpy.data.objects[name]
+        nd = clean_degenerate(ob)
+        # skin() works in metres
+        ob.data.transform(Matrix.Scale(STUD, 4))
+        for m in list(ob.modifiers):
+            ob.modifiers.remove(m)
+        skin(ob, ao)
+        ob.data.transform(Matrix.Scale(1.0 / STUD, 4))
+        ob.data.update()
+        oe, de = open_edges(ob.data)
+        log(f"  {name}: {nd} degenerate triangles removed; {len(ob.data.polygons):,} triangles, open edges {oe}, doubled {de}")
+    rep = os.path.join(ROOT, "analysis", "game_model.json")
+    R = json.load(open(rep))
+    for key, name in RIG.MESHES.items():
+        me = bpy.data.objects[name].data
+        R["meshparts"][name]["triangles"] = len(me.polygons)
+        R["meshparts"][name]["vertices"] = len(me.vertices)
+        R["meshparts"][name]["uv"] = uv_stats(me)
+    R["triangles_total"] = int(sum(v["triangles"] for v in R["meshparts"].values()))
+    json.dump(R, open(rep, "w"), indent=1)
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, relative_remap=True)
+    log(f"fixed {path}: {R['triangles_total']:,} triangles")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(*args[:1])
+    if args and args[0] == "fix":
+        fix()
+    else:
+        main(*args[:1])

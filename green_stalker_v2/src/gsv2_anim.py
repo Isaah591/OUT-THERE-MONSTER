@@ -186,7 +186,7 @@ def psych_attack(g, u):
     t = u * 10.0
     tilt = seg(t, 1.8, 5.0)
     lean = seg(t, 2.2, 5.5) + 0.6 * seg(t, 9.4, 9.8)
-    jaw = 24.0 * seg(t, 4.8, 7.4) + 10.0 * seg(t, 9.4, 9.75)
+    jaw = 20.0 * seg(t, 4.8, 7.4) + 8.0 * seg(t, 9.4, 9.75)
     snap = seg(t, 7.6, 7.82)
     trem = math.sin(2 * math.pi * 9.0 * t) * (seg(t, 7.8, 8.2) - seg(t, 9.2, 9.5))
     reach = seg(t, 5.5, 7.5)
@@ -207,7 +207,7 @@ def psych_attack(g, u):
 
 
 def jaw_open(g, u):
-    g.rot("Jaw", x=24.0 * (seg(u, 0.05, 0.45) - seg(u, 0.65, 0.98)))
+    g.rot("Jaw", x=22.0 * (seg(u, 0.05, 0.45) - seg(u, 0.65, 0.98)))
 
 
 CLIPS = [("Idle", 6.0, True, idle), ("SlowWalk", WALK["T"], True, slow_walk), ("HeadTrack", 7.0, False, head_track),
