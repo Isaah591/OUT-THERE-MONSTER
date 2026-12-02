@@ -1,0 +1,186 @@
+"""Green Stalker v2 - the handoff package.
+
+    bvenv/bin/python green_stalker_v2/src/gsv2_package.py
+
+Run after gsv2_export.py, gsv2_audit.py, gsv2_preview.py and gsv2_docs.py.  Builds
+handoff/GreenStalkerV2_Roblox/ and handoff/GreenStalkerV2_Roblox.zip:
+
+    README.md                              what is inside and how to bring it into Roblox Studio
+    GreenStalkerV2.fbx                     the character: 8 meshes + skeleton + skin, textures embedded
+    animations/GreenStalkerV2_<Clip>.fbx   one clip per file
+    blender/GreenStalkerV2_game.blend      the rigged game model with the clips (textures linked from ../textures)
+    blender/GreenStalkerV2_highdetail.blend  the high-detail source model
+    textures/                              the 1024 maps (+ source_2048/ masters: folder only, not in the zip)
+    docs/                                  SKELETON.md, bones.csv, EXPORT.md, FBX_VERIFICATION.md, MODEL_PLAN.md, rig picture
+    previews/                              renders of both models, the pose sheet, the clips (MP4), the concept comparison
+    checks/                                the measured data
+    source/                                the Python scripts that build all of it (Blender 5 as a module)
+    MANIFEST.txt                           every file with its size and SHA-256
+"""
+import os, sys, json, shutil, hashlib, zipfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PKG = os.path.join(ROOT, "handoff", "GreenStalkerV2_Roblox")
+ZIP = os.path.join(ROOT, "handoff", "GreenStalkerV2_Roblox.zip")
+AN = os.path.join(ROOT, "analysis")
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def copy(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copy2(src, dst)
+
+
+def package_blend():
+    """The game file, saved into the package with its textures linked from ../textures; read back."""
+    import bpy
+    import gsv2_anim as GA
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "model", "green_stalker_v2_game.blend"))
+    ao = bpy.data.objects[GA.ARMATURE]
+    GA.set_clip(ao, None)
+    out = os.path.join(PKG, "blender", "GreenStalkerV2_game.blend")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    for im in bpy.data.images:
+        if im.filepath and im.packed_file is None:
+            im.filepath = "//../textures/" + os.path.basename(bpy.path.abspath(im.filepath))
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True, relative_remap=False)
+    bpy.ops.wm.open_mainfile(filepath=out)
+    imgs = []
+    for im in bpy.data.images:
+        im.reload()
+        imgs.append(dict(image=im.name, path=im.filepath, exists=os.path.exists(bpy.path.abspath(im.filepath)), size=list(im.size)))
+    return dict(images=imgs, images_ok=len(imgs) == 28 and all(i["exists"] and i["size"] == [1024, 1024] for i in imgs),
+                actions=sorted(a.name for a in bpy.data.actions), bones=len(bpy.data.objects[GA.ARMATURE].data.bones))
+
+
+def readme(V, G, A, J):
+    n_pass, n_all = sum(c["passed"] for c in V["checks"]), len(V["checks"])
+    tri = {k: v["triangles"] for k, v in G["meshparts"].items()}
+    hd = json.load(open(os.path.join(AN, "highdetail_stats.json")))["triangles_total"]
+    clips = ", ".join(c["name"] for c in A["clips"])
+    ranges = {r["test"]: r for r in J["ranges"]}
+
+    def rr(name):
+        r = ranges[name]
+        return f"{min(r['angles']):+d} to {max(r['angles']):+d}"
+    parts = "; ".join(f"`{k}` {v:,}" for k, v in tri.items())
+    return f"""# Green Stalker v2 - Roblox Studio handoff
+
+The Green Stalker for OUT THERE, built from the approved concept sheet: a massive, hunched, blocky
+forest creature of cracked, mossy green plating torn open over dark red-brown tendons, with a skull
+face - deep sockets with tiny red pupils, long irregular decayed teeth on both jaws.  Rigged for
+Roblox and prepared for animation.  No AI or gameplay logic is included.
+
+**Status:** exported from Blender with Roblox's settings and verified in Blender ({n_pass} of {n_all} checks
+passed - `docs/FBX_VERIFICATION.md`).  Not yet opened in Roblox Studio (it does not run where this
+was built); `docs/EXPORT.md` has the import steps.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `GreenStalkerV2.fbx` | The character: eight MeshParts on one {len(G['bones'])}-bone skeleton - {parts} triangles ({G['triangles_total']:,} in all); 1024 px maps embedded |
+| `animations/` | {len(A['clips'])} test clips, one per FBX: {clips} |
+| `blender/GreenStalkerV2_game.blend` | The rigged game model with the clips as actions (maps linked from `textures/`) |
+| `blender/GreenStalkerV2_highdetail.blend` | The high-detail source model ({hd:,} triangles) the maps were baked from |
+| `textures/` | `GreenStalkerV2_<MeshPart>_<Color, Normal, Roughness, Metalness>.png`, 1024 x 1024 |
+| `docs/` | `SKELETON.md` (every bone, what it moves, axes, measured joint ranges), `bones.csv`, `EXPORT.md` (export settings, Studio import), `FBX_VERIFICATION.md`, `MODEL_PLAN.md` (the concept analysis and the plan), the rig picture |
+| `previews/` | The high-detail model from every side and close-ups (laid out like the concept sheet), the concept beside the model, the game model beside the high-detail one, clip frames and joint bends, all clips as MP4 |
+| `checks/` | The measured data behind the documents |
+| `source/` | The Python scripts that build everything from nothing (Blender 5 as a Python module) |
+
+## Quick import
+
+1. Studio: Import 3D > `GreenStalkerV2.fbx` - Rig Type **Custom**, Scale Unit **Stud**, World Forward / Up
+   **Front** / **Top**, **Keep Zero Influence Bones on**, Merge Meshes off.  About {G['height_studs']:.1f} studs tall.
+2. `GreenStalker_Eyes`: Material **Neon**, Color (255, 3, 1).  For the red glow in the sockets, parent a small
+   PointLight (red, Range 2-3) to the `LeftEye` and `RightEye` bones.
+3. Add an AnimationController with an Animator; import each clip from `animations/` in the Animation Editor.
+
+Details, priorities and troubleshooting: `docs/EXPORT.md`.
+
+## The rig in one paragraph
+
+{len(G['bones'])} bones: Root > Pelvis > Spine > Chest > Neck > Head > Jaw, LeftEye, RightEye; per arm Shoulder >
+UpperArm > LowerArm > Hand; per leg UpperLeg > LowerLeg > Foot.  The limbs are plated: each piece is rigid on
+its bone and its domed top turns inside the cuff of the piece above, so nothing stretches and no gap
+opens - measured clean for elbow {rr('R elbow')}, knee {rr('R knee')}, shoulder {rr('R shoulder - swing fore/aft')},
+hip {rr('R hip - swing fore/aft')}, head turn {rr('Head turn')} and jaw {rr('Jaw')} degrees.  The torso is skinned
+across Pelvis, Spine and Chest in wide bands; the cheek tendons stretch between head and jaw.
+"""
+
+
+def main():
+    t0 = time.time()
+    if os.path.isdir(PKG):
+        shutil.rmtree(PKG)
+    os.makedirs(PKG)
+    V = json.load(open(os.path.join(AN, "fbx_verification.json")))
+    assert all(c["passed"] for c in V["checks"]), "run gsv2_export.py: not every FBX check passes"
+    G = json.load(open(os.path.join(AN, "game_model.json")))
+    A = json.load(open(os.path.join(AN, "game_animations.json")))
+    J = json.load(open(os.path.join(AN, "joint_audit.json")))
+    copy(os.path.join(ROOT, "export", "GreenStalkerV2.fbx"), os.path.join(PKG, "GreenStalkerV2.fbx"))
+    for c in A["clips"]:
+        f = f"GreenStalkerV2_{c['name']}.fbx"
+        copy(os.path.join(ROOT, "export", "animations", f), os.path.join(PKG, "animations", f))
+    for f in sorted(os.listdir(os.path.join(ROOT, "textures"))):
+        if f.endswith(".png"):
+            copy(os.path.join(ROOT, "textures", f), os.path.join(PKG, "textures", f))
+    for f in sorted(os.listdir(os.path.join(ROOT, "textures", "source"))):
+        copy(os.path.join(ROOT, "textures", "source", f), os.path.join(PKG, "textures", "source_2048", f))
+    blend = package_blend()
+    assert blend["images_ok"] and blend["bones"] == len(G["bones"]) and len(blend["actions"]) == len(A["clips"]), blend
+    copy(os.path.join(ROOT, "model", "green_stalker_v2_highdetail.blend"), os.path.join(PKG, "blender", "GreenStalkerV2_highdetail.blend"))
+    for f in ("SKELETON.md", "bones.csv", "EXPORT.md", "FBX_VERIFICATION.md", "MODEL_PLAN.md", "GreenStalkerV2_rig_reference.png"):
+        copy(os.path.join(ROOT, "docs", f), os.path.join(PKG, "docs", f))
+    for f in ("GreenStalkerV2_highdetail_sheet.png", "GreenStalkerV2_vs_concept.png", "GreenStalkerV2_game_vs_highdetail.png",
+              "GreenStalkerV2_game_poses.png", "GreenStalkerV2_clips.mp4"):
+        copy(os.path.join(ROOT, "renders", f), os.path.join(PKG, "previews", f))
+    for f in sorted(os.listdir(os.path.join(ROOT, "renders", "highdetail"))):
+        copy(os.path.join(ROOT, "renders", "highdetail", f), os.path.join(PKG, "previews", "highdetail", f))
+    for f in ("fbx_verification.json", "joint_audit.json", "game_model.json", "game_animations.json", "highdetail_stats.json", "reference.json"):
+        copy(os.path.join(AN, f), os.path.join(PKG, "checks", f))
+    for f in sorted(os.listdir(os.path.join(ROOT, "src"))):
+        if f.endswith(".py"):
+            copy(os.path.join(ROOT, "src", f), os.path.join(PKG, "source", f))
+    open(os.path.join(PKG, "README.md"), "w").write(readme(V, G, A, J))
+    files = []
+    for d, _, fs in os.walk(PKG):
+        for f in sorted(fs):
+            p = os.path.join(d, f)
+            files.append((os.path.relpath(p, PKG), os.path.getsize(p), sha256(p)))
+    files.sort()
+    lines = ["Green Stalker v2 - Roblox Studio handoff package: files, sizes, SHA-256", ""]
+    lines += [f"{s:>11,}  {h}  {r}" for r, s, h in files]
+    open(os.path.join(PKG, "MANIFEST.txt"), "w").write("\n".join(lines) + "\n")
+    if os.path.exists(ZIP):
+        os.remove(ZIP)
+    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+        for d, _, fs in os.walk(PKG):
+            for f in sorted(fs):
+                p = os.path.join(d, f)
+                r = os.path.relpath(p, PKG)
+                if r.startswith(os.path.join("textures", "source_2048")):
+                    continue
+                z.write(p, os.path.join("GreenStalkerV2_Roblox", r))
+    with zipfile.ZipFile(ZIP) as z:
+        assert z.testzip() is None
+        n = len(z.namelist())
+    for r, s, h in files:
+        if r.endswith(".fbx"):
+            assert sha256(os.path.join(ROOT, "export", r)) == h, f"{r} differs from the verified export"
+    print(f"[gsv2_package] {len(files)} files, {sum(s for _, s, _ in files) / 1e6:.1f} MB; zip {n} files, "
+          f"{os.path.getsize(ZIP) / 1e6:.1f} MB ({time.time() - t0:.1f} s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

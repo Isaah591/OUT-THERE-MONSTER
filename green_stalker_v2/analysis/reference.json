@@ -1,0 +1,353 @@
+{
+ "source": "reference/green_stalker_v2_concept_sheet.webp",
+ "size": [
+  1586,
+  992
+ ],
+ "panels": {
+  "front": [
+   0,
+   0,
+   535,
+   615
+  ],
+  "three_quarter": [
+   536,
+   0,
+   1089,
+   615
+  ],
+  "side": [
+   1090,
+   0,
+   1586,
+   615
+  ],
+  "head": [
+   0,
+   615,
+   390,
+   992
+  ],
+  "torso": [
+   390,
+   615,
+   800,
+   992
+  ],
+  "arm": [
+   800,
+   615,
+   1192,
+   992
+  ],
+  "leg": [
+   1192,
+   615,
+   1586,
+   992
+  ]
+ },
+ "front_rows": {
+  "head_top": 12,
+  "pupils": 73,
+  "upper_gum": 92,
+  "shoulder_top": 107,
+  "chin": 150,
+  "chest_tear_top": 180,
+  "chest_tear_bottom": 300,
+  "crotch": 330,
+  "hands_bottom": 436,
+  "plinth_top": 535,
+  "ground": 597
+ },
+ "front_columns": {
+  "centre": 281,
+  "head": [
+   231,
+   331
+  ],
+  "neck": [
+   238,
+   322
+  ],
+  "shoulders": [
+   128,
+   435
+  ],
+  "torso_chest": [
+   194,
+   359
+  ],
+  "torso_waist": [
+   202,
+   350
+  ],
+  "arm_r_top": [
+   105,
+   187
+  ],
+  "arm_l_top": [
+   369,
+   451
+  ],
+  "hand_r": [
+   69,
+   157
+  ],
+  "hand_l": [
+   402,
+   491
+  ],
+  "leg_r": [
+   184,
+   268
+  ],
+  "leg_l": [
+   298,
+   384
+  ],
+  "foot_r": [
+   166,
+   258
+  ],
+  "foot_l": [
+   300,
+   401
+  ],
+  "pupil_r": 264,
+  "pupil_l": 304
+ },
+ "side_columns": {
+  "face_front": 1274,
+  "head_back": 1406,
+  "chest_front": 1341,
+  "back": 1486,
+  "hip_front": 1322
+ },
+ "side_rows": {
+  "head_top": 22,
+  "ground": 597
+ },
+ "ratios": {
+  "height_fractions": {
+   "head_top": 1.0,
+   "pupils": 0.896,
+   "upper_gum": 0.863,
+   "shoulder_top": 0.838,
+   "chin": 0.764,
+   "chest_tear_top": 0.713,
+   "chest_tear_bottom": 0.508,
+   "crotch": 0.456,
+   "hands_bottom": 0.275,
+   "plinth_top": 0.106
+  },
+  "width_fractions": {
+   "head": 0.171,
+   "neck": 0.144,
+   "shoulders": 0.525,
+   "torso_chest": 0.282,
+   "torso_waist": 0.253,
+   "upper_arm": 0.14,
+   "hand": 0.15,
+   "leg": 0.144,
+   "foot": 0.157
+  },
+  "pupil_spacing": 0.068,
+  "leg_centres_apart": 0.197,
+  "arm_length_shoulder_top_to_hand_bottom": 0.562,
+  "head_height_top_to_chin": 0.236,
+  "cranium_height_top_to_upper_gum": 0.137
+ },
+ "side_ratios": {
+  "face_ahead_of_chest": 0.117,
+  "head_depth": 0.23,
+  "chest_front_to_back_incl_arm": 0.252,
+  "head_back_ahead_of_back": 0.139
+ },
+ "colours": {
+  "crust_front": [
+   {
+    "hex": "#252015",
+    "share": 0.26,
+    "hue": 42.0
+   },
+   {
+    "hex": "#19150D",
+    "share": 0.25,
+    "hue": 40.0
+   },
+   {
+    "hex": "#090603",
+    "share": 0.23,
+    "hue": 32.0
+   },
+   {
+    "hex": "#362F20",
+    "share": 0.2,
+    "hue": 41.0
+   },
+   {
+    "hex": "#4C4433",
+    "share": 0.06,
+    "hue": 41.0
+   }
+  ],
+  "crust_arm": [
+   {
+    "hex": "#3B311F",
+    "share": 0.27,
+    "hue": 37.0
+   },
+   {
+    "hex": "#4E4129",
+    "share": 0.25,
+    "hue": 39.0
+   },
+   {
+    "hex": "#100B06",
+    "share": 0.21,
+    "hue": 29.0
+   },
+   {
+    "hex": "#261C11",
+    "share": 0.16,
+    "hue": 32.0
+   },
+   {
+    "hex": "#67553B",
+    "share": 0.1,
+    "hue": 36.0
+   }
+  ],
+  "crust_leg": [
+   {
+    "hex": "#1F1A11",
+    "share": 0.44,
+    "hue": 40.0
+   },
+   {
+    "hex": "#14110B",
+    "share": 0.27,
+    "hue": 37.0
+   },
+   {
+    "hex": "#2C2619",
+    "share": 0.21,
+    "hue": 40.0
+   },
+   {
+    "hex": "#41392C",
+    "share": 0.06,
+    "hue": 38.0
+   },
+   {
+    "hex": "#776B5A",
+    "share": 0.02,
+    "hue": 35.0
+   }
+  ],
+  "crust_head": [
+   {
+    "hex": "#0E0A05",
+    "share": 0.26,
+    "hue": 32.0
+   },
+   {
+    "hex": "#261E11",
+    "share": 0.25,
+    "hue": 37.0
+   },
+   {
+    "hex": "#655439",
+    "share": 0.22,
+    "hue": 36.0
+   },
+   {
+    "hex": "#473922",
+    "share": 0.17,
+    "hue": 37.0
+   },
+   {
+    "hex": "#7E6D54",
+    "share": 0.1,
+    "hue": 35.0
+   }
+  ],
+  "tendon_torso": [
+   {
+    "hex": "#090502",
+    "share": 0.33,
+    "hue": 26.0
+   },
+   {
+    "hex": "#19100B",
+    "share": 0.32,
+    "hue": 24.0
+   },
+   {
+    "hex": "#291E13",
+    "share": 0.21,
+    "hue": 30.0
+   },
+   {
+    "hex": "#3E301F",
+    "share": 0.11,
+    "hue": 34.0
+   },
+   {
+    "hex": "#625135",
+    "share": 0.03,
+    "hue": 38.0
+   }
+  ],
+  "tendon_arm": [
+   {
+    "hex": "#110E0B",
+    "share": 0.49,
+    "hue": 30.0
+   },
+   {
+    "hex": "#2B1E15",
+    "share": 0.17,
+    "hue": 26.0
+   },
+   {
+    "hex": "#433224",
+    "share": 0.16,
+    "hue": 26.0
+   },
+   {
+    "hex": "#5A4A38",
+    "share": 0.12,
+    "hue": 32.0
+   },
+   {
+    "hex": "#776C5B",
+    "share": 0.06,
+    "hue": 37.0
+   }
+  ],
+  "teeth": {
+   "hex": "#635239",
+   "p20": "#5D4C33",
+   "p80": "#6C5B41",
+   "pixels": 1187
+  },
+  "mouth_interior": {
+   "hex": "#010200"
+  },
+  "pupil_glow": {
+   "hex": "#D98D7D"
+  }
+ },
+ "notes": [
+  "A massive, blocky humanoid: R6-like columns for the arms and legs, a broad block torso, plinth-like feet; about 2.3-2.4 m if the head top is at the top of the frame.",
+  "Hunched: the head hangs low and forward, its top only about 0.16 of the height above the shoulders; the jaw hangs in front of the upper chest; the upper back is a flat, near-vertical slab.",
+  "Head: a skull, about 0.17 of the height wide; two deep squarish sockets with a single tiny red point in each; no nose; a tall open mouth with long, peg-like teeth hanging from the upper jaw and standing on the lower jaw; the cranium in the sheet is lumpy and overhangs the face (the brief asks for a solid skull, no helmet-like cap, nothing melting or drooping, a neutral expression and no angry brows).",
+  "Surface: a thick crust of plating (about a tenth of a limb's width) - olive and moss green with yellow-green moss on upward faces, dark crevices and many small pits; its torn edges are jagged, layered and paler; where it is torn away, bundles of twisted, rope-like dark red-brown tendons run along the limb (diagonally, converging, on the chest).",
+  "Openings: a large V-shaped opening on the chest from below the collarbones to the belly; long openings on the outer upper arms, the forearms, the fronts of the thighs and the shins, and the sides of the torso.",
+  "Arms: thick columns from big blocky shoulder masses, hanging a little away from the body, flaring outward toward the hands; the hands are just the blunt ends of the columns (no fingers).",
+  "Legs: thick columns with a gap between them; the feet are wider plinths with a shelf on top."
+ ]
+}

@@ -1,0 +1,119 @@
+"""Green Stalker v2 - the high-detail source model.
+
+    bvenv/bin/python green_stalker_v2/src/gsv2_highdetail.py
+        env: HD_H (body voxel size, m, default 0.0025), HD_HEAD_H (head, 0.0014),
+             HD_KEEP (share of triangles kept by the clean-up decimation, default 0.42)
+
+Every piece is meshed from its signed-distance field (gsv2_body, gsv2_head) in the bind pose, tagged
+per vertex (material, depth below the plating, torn walls) and given the procedural materials
+(gsv2_materials).  Marching cubes gives a dense, even triangulation; a collapse decimation then
+keeps HD_KEEP of the triangles, concentrating them where the surface bends (the detail survives,
+the flat stretches thin out).
+
+Writes model/green_stalker_v2_highdetail.blend (collection GreenStalkerV2_HighDetail; each object
+carries "bone" and "group" properties for the game model) and analysis/highdetail_stats.json.
+"""
+import os, sys, json, time, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+import bpy
+
+import gsv2_scene as SC
+import gsv2_materials as M
+import gsv2_body as B
+import gsv2_head as H
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "model", "green_stalker_v2_highdetail.blend")
+COLL = "GreenStalkerV2_HighDetail"
+HB = float(os.environ.get("HD_H", "0.0025"))
+HH = float(os.environ.get("HD_HEAD_H", "0.0014"))
+KEEP = float(os.environ.get("HD_KEEP", "0.42"))
+
+# piece -> (bone, game mesh group)
+HEAD_PARTS = {"skull": ("Skull", "Head", "Head"), "teeth_upper": ("TeethUpper", "Head", "Head"),
+              "mandible": ("Mandible", "Jaw", "Jaw"), "teeth_lower": ("TeethLower", "Jaw", "Jaw"),
+              "cheeks": ("CheekTendons", "Jaw", "Jaw"), "pupils": ("Pupils", "Eyes", "Eyes")}
+
+
+def group_of(name):
+    if name in ("Torso", "Neck"):
+        return "Torso"
+    for side in ("Left", "Right"):
+        if name.startswith(side):
+            return side + ("Arm" if any(k in name for k in ("Shoulder", "Arm", "Hand")) else "Leg")
+    return "Torso"
+
+
+def log(*a):
+    print("[gsv2_highdetail]", *a, flush=True)
+
+
+def decimate(ob, keep):
+    if keep >= 0.999:
+        return
+    m = ob.modifiers.new("dec", "DECIMATE")
+    m.decimate_type = "COLLAPSE"
+    m.ratio = keep
+    m.use_collapse_triangulate = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    old = ob.data
+    ob.data = me
+    bpy.data.meshes.remove(old)
+
+
+def add(name, V, F, at, mats, bone, group, keep, coll):
+    ob = SC.add_mesh(name, dict(V=V, T=F, vattr=at), smooth=True, coll=coll)
+    M.assign(ob, mats)
+    decimate(ob, keep)
+    ob["bone"] = bone
+    ob["group"] = group
+    return ob
+
+
+def main():
+    t0 = time.time()
+    sc = SC.new_scene()
+    mats = M.procedural()
+    stats = dict(voxel_body_m=HB, voxel_head_m=HH, keep=KEEP, pieces={})
+    for name, bone, pc in B.pieces():
+        t = time.time()
+        V, F, at = B.build_piece(pc, h=HB, verbose=False)
+        n0 = len(F)
+        ob = add(name + "_HD", V, F, at, mats, bone, group_of(name), KEEP, COLL)
+        stats["pieces"][name] = dict(bone=bone, group=group_of(name), marching_cubes_triangles=n0, triangles=len(ob.data.polygons))
+        log(f"{name}: {n0:,} -> {len(ob.data.polygons):,} triangles ({time.time() - t:.0f} s)")
+    t = time.time()
+    parts = H.build(h=HH, verbose=False)
+    log(f"head fields meshed ({time.time() - t:.0f} s)")
+    for key, (V, F, at) in parts.items():
+        nm, bone, group = HEAD_PARTS[key]
+        keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
+        if key == "pupils":
+            bone = "Eyes"
+        ob = add(nm + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        if key == "pupils":
+            ob.visible_diffuse = False
+            ob.visible_glossy = False
+            ob.visible_transmission = False
+        stats["pieces"][nm] = dict(bone=bone, group=group, marching_cubes_triangles=len(F), triangles=len(ob.data.polygons))
+        log(f"{nm}: {len(F):,} -> {len(ob.data.polygons):,} triangles")
+    obs = list(bpy.data.collections[COLL].objects)
+    stats["triangles_total"] = int(sum(len(o.data.polygons) for o in obs))
+    zs = np.concatenate([np.array([v.co.z for v in o.data.vertices]) for o in obs])
+    xs = np.concatenate([np.array([v.co.x for v in o.data.vertices]) for o in obs])
+    ys = np.concatenate([np.array([v.co.y for v in o.data.vertices]) for o in obs])
+    stats["bounds_m"] = dict(x=[round(float(xs.min()), 3), round(float(xs.max()), 3)], y=[round(float(ys.min()), 3), round(float(ys.max()), 3)],
+                             z=[round(float(zs.min()), 3), round(float(zs.max()), 3)])
+    stats["height_m"] = round(float(zs.max() - zs.min()), 3)
+    stats["seconds"] = round(time.time() - t0)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    json.dump(stats, open(os.path.join(ROOT, "analysis", "highdetail_stats.json"), "w"), indent=1)
+    log(f"saved {OUT}: {stats['triangles_total']:,} triangles, height {stats['height_m']} m ({stats['seconds']} s)")
+
+
+if __name__ == "__main__":
+    main()
