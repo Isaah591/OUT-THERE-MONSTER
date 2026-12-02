@@ -6,116 +6,116 @@
   "Torso": {
    "bone": "Chest",
    "group": "Torso",
-   "marching_cubes_triangles": 1898702,
-   "triangles": 502396
+   "marching_cubes_triangles": 1616342,
+   "triangles": 428330
   },
   "Neck": {
    "bone": "Neck",
    "group": "Torso",
-   "marching_cubes_triangles": 312638,
-   "triangles": 82722
+   "marching_cubes_triangles": 278822,
+   "triangles": 73886
   },
   "LeftShoulder": {
    "bone": "LeftShoulder",
    "group": "LeftArm",
-   "marching_cubes_triangles": 292338,
-   "triangles": 77350
+   "marching_cubes_triangles": 305980,
+   "triangles": 81084
   },
   "LeftUpperArm": {
    "bone": "LeftUpperArm",
    "group": "LeftArm",
-   "marching_cubes_triangles": 458484,
-   "triangles": 121314
+   "marching_cubes_triangles": 517742,
+   "triangles": 137200
   },
   "LeftLowerArm": {
    "bone": "LeftLowerArm",
    "group": "LeftArm",
-   "marching_cubes_triangles": 374756,
-   "triangles": 99158
+   "marching_cubes_triangles": 439354,
+   "triangles": 116428
   },
   "LeftHand": {
    "bone": "LeftHand",
    "group": "LeftArm",
-   "marching_cubes_triangles": 246822,
-   "triangles": 65308
+   "marching_cubes_triangles": 274388,
+   "triangles": 72712
   },
   "LeftUpperLeg": {
    "bone": "LeftUpperLeg",
    "group": "LeftLeg",
-   "marching_cubes_triangles": 499680,
-   "triangles": 132214
+   "marching_cubes_triangles": 482448,
+   "triangles": 127848
   },
   "LeftLowerLeg": {
    "bone": "LeftLowerLeg",
    "group": "LeftLeg",
-   "marching_cubes_triangles": 461576,
-   "triangles": 122130
+   "marching_cubes_triangles": 425476,
+   "triangles": 112750
   },
   "LeftFoot": {
    "bone": "LeftFoot",
    "group": "LeftLeg",
-   "marching_cubes_triangles": 439440,
-   "triangles": 116274
+   "marching_cubes_triangles": 487534,
+   "triangles": 129196
   },
   "RightShoulder": {
    "bone": "RightShoulder",
    "group": "RightArm",
-   "marching_cubes_triangles": 315092,
-   "triangles": 83372
+   "marching_cubes_triangles": 295246,
+   "triangles": 78240
   },
   "RightUpperArm": {
    "bone": "RightUpperArm",
    "group": "RightArm",
-   "marching_cubes_triangles": 466460,
-   "triangles": 123424
+   "marching_cubes_triangles": 512316,
+   "triangles": 135762
   },
   "RightLowerArm": {
    "bone": "RightLowerArm",
    "group": "RightArm",
-   "marching_cubes_triangles": 381818,
-   "triangles": 101028
+   "marching_cubes_triangles": 433318,
+   "triangles": 114828
   },
   "RightHand": {
    "bone": "RightHand",
    "group": "RightArm",
-   "marching_cubes_triangles": 223812,
-   "triangles": 59220
+   "marching_cubes_triangles": 282720,
+   "triangles": 74920
   },
   "RightUpperLeg": {
    "bone": "RightUpperLeg",
    "group": "RightLeg",
-   "marching_cubes_triangles": 481084,
-   "triangles": 127294
+   "marching_cubes_triangles": 475728,
+   "triangles": 126066
   },
   "RightLowerLeg": {
    "bone": "RightLowerLeg",
    "group": "RightLeg",
-   "marching_cubes_triangles": 470118,
-   "triangles": 124392
+   "marching_cubes_triangles": 444906,
+   "triangles": 117900
   },
   "RightFoot": {
    "bone": "RightFoot",
    "group": "RightLeg",
-   "marching_cubes_triangles": 457786,
-   "triangles": 121130
+   "marching_cubes_triangles": 470430,
+   "triangles": 124662
   },
   "Skull": {
    "bone": "Head",
    "group": "Head",
    "marching_cubes_triangles": 1528566,
-   "triangles": 404456
+   "triangles": 405068
   },
   "Mandible": {
    "bone": "Jaw",
    "group": "Jaw",
    "marching_cubes_triangles": 479868,
-   "triangles": 126972
+   "triangles": 127165
   },
   "CheekTendons": {
    "bone": "Jaw",
    "group": "Jaw",
    "marching_cubes_triangles": 269588,
-   "triangles": 71331
+   "triangles": 71439
   },
   "TeethUpper": {
    "bone": "Head",
@@ -136,22 +136,21 @@
    "triangles": 1440
   }
  },
- "triangles_total": 2702093,
+ "triangles_total": 2696092,
  "bounds_m": {
   "x": [
-   -0.67,
-   0.665
+   -0.778,
+   0.773
   ],
   "y": [
-   -0.512,
-   0.235
+   -0.516,
+   0.243
   ],
   "z": [
    -0.004,
-   2.364
+   2.329
   ]
  },
- "height_m": 2.368,
- "seconds": 1847,
- "note": "built at keep 0.42, then decimated to 0.63 of that (keep 0.265) so the file stays under 100 MB; HD_KEEP=0.265 reproduces it in one pass"
+ "height_m": 2.333,
+ "seconds": 1856
 }
