@@ -39,8 +39,8 @@ HEAD_PARTS = {"skull": ("Skull", "Head", "Head"), "teeth_upper": ("TeethUpper", 
 
 
 def group_of(name):
-    """The game mesh a piece belongs to: the torso carries the neck, the mantle and the skirt; each
-    arm and leg is already one piece."""
+    """The game mesh a piece belongs to: the torso carries the neck and the torn plating over the
+    shoulders and hips; each arm and leg is already one piece."""
     return name
 
 

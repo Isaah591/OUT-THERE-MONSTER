@@ -39,14 +39,14 @@ PLATE_LIGHT = lin("#685A3A")
 PLATE_CREST = lin("#857552")
 CREVICE = lin("#0B0905")
 PORE = lin("#140F08")
-MOSS_DEEP = lin("#3A4418")
-MOSS = lin("#6C7628")
+MOSS_DEEP = lin("#354016")
+MOSS = lin("#5C6424")
 RIM = lin("#8C7C58")
 RIM_DEEP = lin("#382E1E")
-FIBRE = lin("#3A1F18")
-FIBRE_MID = lin("#4E2C22")
-FIBRE_DARK = lin("#26130D")
-FIBRE_HI = lin("#74483C")
+FIBRE = lin("#33190F")
+FIBRE_MID = lin("#45251B")
+FIBRE_DARK = lin("#1F0F09")
+FIBRE_HI = lin("#6A4034")
 FIBRE_GAP = lin("#0E0605")
 GUM = lin("#1E0E09")
 DARK = lin("#0D0806")
@@ -97,8 +97,8 @@ def crust(name="GSR_crust", scale=1.0):
     n3 = m.noise(p, 24.0, 3.0, 0.6)
     fleck = m.math("MULTIPLY", m.sstep(0.60, 0.68, n3), 0.40)
     moss = m.math("MAXIMUM", moss, m.math("MULTIPLY", fleck, m.sstep(-0.2, 0.5, up)))
-    col = m.mix(m.math("MULTIPLY", moss, 0.75), col, MOSS_DEEP)
-    col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", moss, m.sstep(0.38, 0.62, n3)), 0.85), col, MOSS)
+    col = m.mix(m.math("MULTIPLY", moss, 0.60), col, MOSS_DEEP)
+    col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", moss, m.sstep(0.38, 0.62, n3)), 0.55), col, MOSS)
     # floors of flaked layers and chips: darker with depth
     col = m.mix(m.math("MULTIPLY", m.sstep(0.002, 0.022, depth), 0.65), col, CREVICE)
     # torn thickness: pale at the lip, darker going in
@@ -113,12 +113,12 @@ def crust(name="GSR_crust", scale=1.0):
     ao = _ao(m, 0.06)
     shade = m.math("POWER", ao, 2.2)
     col = m.mix(m.math("SUBTRACT", 1.0, shade, clamp=True), col, CREVICE)
-    rough = m.mixf(moss, 0.78, 0.93)
+    rough = m.mixf(moss, 0.58, 0.88)
     rough = m.mixf(pore, rough, 0.95)
     h = m.math("ADD", m.math("MULTIPLY", pore, -1.0), m.math("MULTIPLY", m.noise(p, 120.0, 2.0, 0.5), 0.30))
     h = m.math("ADD", h, m.math("MULTIPLY", grain, 0.35))
     bump = m.bump(h, strength=0.50, dist=0.0020)
-    m.principled(**{"Base Color": col, "Roughness": rough, "Normal": bump, "Specular IOR Level": 0.35})
+    m.principled(**{"Base Color": col, "Roughness": rough, "Normal": bump, "Specular IOR Level": 0.45})
     return m.mat
 
 
@@ -131,13 +131,13 @@ def tendon(name="GSR_tendon"):
     n1 = m.noise(p, 30.0, 3.0, 0.55)
     col = m.mix(m.sstep(0.35, 0.70, n1), FIBRE, FIBRE_MID)
     col = m.mix(m.math("MULTIPLY", m.sstep(0.40, 0.72, m.noise(p, 7.0, 3.0, 0.5)), 0.75), col, FIBRE_DARK)
-    col = m.mix(m.math("MULTIPLY", m.sstep(0.51, 0.58, point), 0.8), col, FIBRE_HI)
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.52, 0.60, point), 0.55), col, FIBRE_HI)
     ao = _ao(m, 0.04)
     col = m.mix(m.math("SUBTRACT", 1.0, m.math("POWER", ao, 2.0), clamp=True), col, FIBRE_GAP)
     h = m.noise(m.coords((1.0, 1.0, 1.0)), 240.0, 2.0, 0.5)
     bump = m.bump(h, strength=0.22, dist=0.001)
-    m.principled(**{"Base Color": col, "Roughness": 0.46, "Normal": bump, "Specular IOR Level": 0.42,
-                    "Coat Weight": 0.10, "Coat Roughness": 0.35})
+    m.principled(**{"Base Color": col, "Roughness": 0.52, "Normal": bump, "Specular IOR Level": 0.36,
+                    "Coat Weight": 0.06, "Coat Roughness": 0.40})
     return m.mat
 
 

@@ -198,9 +198,10 @@ class NT:
         return n
 
 
-def mat_floor(name="Studio_Floor"):
+def mat_floor(name="Studio_Floor", dark=False):
     m = NT(name)
-    p = m.principled(**{"Base Color": (0.058, 0.062, 0.066, 1.0), "Roughness": 0.66})
+    c = (0.030, 0.031, 0.033, 1.0) if dark else (0.058, 0.062, 0.066, 1.0)
+    p = m.principled(**{"Base Color": c, "Roughness": 0.66})
     p.inputs["Specular IOR Level"].default_value = 0.25
     return m.mat
 
@@ -233,12 +234,12 @@ def studio(sc, k=1.0, mood=False):
         V.append((S, y, z))
     for i in range(len(prof) - 1):
         Q.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
-    ob = add_mesh("Studio_Backdrop", dict(V=np.array(V), Q=np.array(Q)), mat_floor(), smooth=True, coll="Studio")
+    ob = add_mesh("Studio_Backdrop", dict(V=np.array(V), Q=np.array(Q)), mat_floor(dark=mood), smooth=True, coll="Studio")
     ob.parent = rig
     sc.world = bpy.data.worlds.new("StudioWorld")
     sc.world.use_nodes = True
     bg = sc.world.node_tree.nodes["Background"]
-    bg.inputs[0].default_value = (0.026, 0.028, 0.031, 1.0)
+    bg.inputs[0].default_value = (0.016 if mood else 0.026, 0.017 if mood else 0.028, 0.019 if mood else 0.031, 1.0)
     bg.inputs[1].default_value = 1.0
 
     def area(name, loc, target, size, energy, color=(1, 1, 1)):
@@ -257,13 +258,13 @@ def studio(sc, k=1.0, mood=False):
 
     # positions are relative to the pivot; the camera sits on -Y of the rig
     if mood:      # darker and more directional: a soft key from above-left, little fill, rims
-        area("Key", (-4.2, -5.0, 7.0), (0, 0.0, 1.6), (3.5, 3.5), 640, (1.0, 0.97, 0.92))
-        area("Fill", (5.2, -6.0, 2.0), (0, 0.0, 1.4), (6, 5), 110, (0.84, 0.92, 1.0))
-        area("Front", (0.0, -8.0, 1.0), (0, 0.0, 1.4), (5, 4), 70, (1.0, 0.97, 0.94))
+        area("Key", (-4.2, -5.0, 7.0), (0, 0.0, 1.6), (3.5, 3.5), 700, (1.0, 0.96, 0.88))
+        area("Fill", (5.2, -6.0, 2.0), (0, 0.0, 1.4), (6, 5), 55, (0.84, 0.92, 1.0))
+        area("Front", (0.0, -8.0, 1.0), (0, 0.0, 1.4), (5, 4), 35, (1.0, 0.97, 0.94))
         area("Rim", (3.6, 5.4, 5.0), (0, 0.0, 1.6), (3, 3), 380, (0.92, 0.98, 0.86))
         area("Rim2", (-3.8, 5.0, 4.2), (0, 0.0, 1.5), (3, 3), 260, (0.90, 0.95, 1.0))
-        area("Top", (0.0, -0.5, 8.5), (0, 0.0, 1.2), (7, 7), 90, (0.95, 0.97, 1.0))
-        area("Back", (0.0, 3.0, 2.6), (0, 12.0, 3.2), (9, 4), 60, (0.80, 0.88, 1.0))
+        area("Top", (0.0, -0.5, 8.5), (0, 0.0, 1.2), (7, 7), 70, (0.95, 0.97, 1.0))
+        area("Back", (0.0, 3.0, 2.6), (0, 12.0, 3.2), (9, 4), 30, (0.80, 0.88, 1.0))
         return rig
     area("Key", (-4.6, -5.6, 6.2), (0, 0.0, 1.5), (4.0, 4.0), 600, (1.0, 0.965, 0.92))
     area("Fill", (5.2, -6.0, 2.0), (0, 0.0, 1.4), (6, 5), 240, (0.86, 0.92, 1.0))

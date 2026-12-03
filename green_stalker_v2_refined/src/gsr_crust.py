@@ -88,7 +88,7 @@ def tear_union(tears, P, layer):
 SMOOTH_CORDS = False     # game meshes: a smooth bed at the ropes' height instead of the ropes
 
 
-def ropes(depth, w, along, r=0.013, spacing=0.034, axis_depth=0.032, seed=0, layer2=True, strands=3, pitch=0.11):
+def ropes(depth, w, along, r=0.013, spacing=0.034, axis_depth=0.032, seed=0, layer2=True, strands=3, pitch=0.20):
     """Fibrous ropes running along a surface: each rope is `strands` strands twisted round each other,
     finely striated, wandering a little.  depth = metres below the form surface, w = metres across
     the ropes along the surface, along = metres along them."""
@@ -106,14 +106,14 @@ def ropes(depth, w, along, r=0.013, spacing=0.034, axis_depth=0.032, seed=0, lay
         cd = depth - (ax + (S.hash01(ki, sd + 1) - 0.5) * r * 0.8)
         hand = np.where(S.hash01(ki, sd + 2) < 0.5, 1.0, -1.0)
         ph0 = hand * along * (2 * np.pi / (pitch * (0.8 + 0.45 * jit))) + jit * 6.283
-        rs, rr = 0.50 * R, 0.56 * R
+        rs, rr = 0.26 * R, 0.76 * R
         best = np.full(len(depth), 1e9)
         for j in range(strands):
             ph = ph0 + j * 2 * np.pi / strands
             dx, dy = cw - rs * np.cos(ph), cd - rs * np.sin(ph)
             dist = np.hypot(dx, dy)
             ang = np.arctan2(dy, dx)
-            stri = 0.07 * np.sin(6.0 * ang + hand * along * (2 * np.pi / 0.03))
+            stri = 0.07 * np.sin(11.0 * ang + hand * along * (2 * np.pi / 0.08))
             best = np.minimum(best, dist - rr * (1.0 + stri))
         # here and there a rope is missing: a dark gap down to the core
         return np.where(S.hash01(ki, sd + 6) < 0.10, 1.0, best)
@@ -286,6 +286,19 @@ def decay_chipped(P, F, seed, amp=1.0, size=1.0, grain=None):
     return erosion(P, F, layers=3, step=0.0040 * amp * size, scale=5.5 * k, seed=seed + 5)
 
 
+def decay_bone(P, F, seed, amp=1.0, size=0.72):
+    """Decayed plating over bone (the skull and jaw): flat facets with crisp steps, dense pores, a few
+    pits and chips, little wear - so the planes of the skull read clearly."""
+    k = 1.0 / size
+    F = F + amp * 0.0030 * S.fbm(P, 2.6 * k, 2, seed=seed + 11)
+    F = F + amp * facets(P, scale=8.0 * k, depth=0.0055 * size, seed=seed + 1, tilt=0.13)
+    F = F + amp * facets(P, scale=20.0 * k, depth=0.0020 * size, seed=seed + 2, tilt=0.07)
+    F = S.smax(F, -pits(P, F, scale=26.0 * k, seed=seed + 3, share=0.30, r0=0.0035 * size, r1=0.0080 * size, cap=0.0070 * size), 0.0010)
+    F = S.smax(F, -pits(P, F, scale=64.0 * k, seed=seed + 6, share=0.55, r0=0.0016 * size, r1=0.0030 * size, cap=0.0040 * size), 0.0005)
+    F = S.smax(F, -bites(P, F, scale=5.0 * k, seed=seed + 4, share=0.22, r0=0.020 * size, r1=0.045 * size, cap=0.010 * size), 0.002)
+    return erosion(P, F, layers=2, step=0.0025 * amp * size, scale=4.5 * k, seed=seed + 5, fine=0.2)
+
+
 def ragged_edge(P, base, amp, seed, freq=22.0, down=DOWN):
     """The height of a hanging sheet's torn lower edge at P: `base` (a height, per point) minus long,
     irregular pointed shards (up to `amp`) - vertical stripes of noise, so the shards hang straight
@@ -297,6 +310,76 @@ def ragged_edge(P, base, amp, seed, freq=22.0, down=DOWN):
     n2 = S.fbm(Q * np.array([2.6, 2.6, 2.0]), 1.0, 2, seed=seed + 3)
     points = S.sstep(0.02, 0.55, n1) ** 1.3
     return base - amp * points - 0.16 * amp * (0.5 + 0.5 * n2)
+
+
+def torn_edge(P, base, amp, scale=9.0, seed=0, jag=0.20, short=0.18):
+    """The torn lower edge of a sheet of plating, hanging from a height `base` (per point): pointed,
+    straight-sided shards of random length (up to `amp`), about `scale` of them per metre across, a
+    share `short` of them broken off short; the line itself finely jagged."""
+    Q = np.array(P, float)
+    Q[:, 2] = 0.0                                   # horizontal cells: the shards hang straight down
+    F1, F2, cid = S.cells(Q, scale, seed=seed)
+    u = np.clip((F2 - F1) * scale, 0.0, 1.0)        # 0 at the notches between shards, about 1 mid-shard
+    L = amp * np.where(cid < short, 0.10 + 0.25 * cid / short,
+                       0.30 + 0.70 * np.clip((cid - short) / (1 - short), 0.0, 1.0) ** 1.4)
+    edge = base - L * u
+    return edge + jag * amp * 0.20 * S.fbm(P * np.array([1.0, 1.0, 0.4]), 45.0, 2, seed=seed + 7)
+
+
+def shards(w, amp, scale=8.0, seed=0, short=0.20, fine=0.30):
+    """How far a torn edge hangs below its line at w (metres along the edge): a row of pointed,
+    straight-sided shards of random widths (about 1/scale), random lengths (up to amp; a share
+    `short` broken off short) and off-centre tips, with a row of smaller teeth along their sides."""
+    def row(w, amp, scale, seed, short):
+        q = w * scale
+        i = np.floor(q).astype(np.int64)
+        off = lambda k: (S.hash01(k, seed) - 0.5) * 0.70
+        a, b = i + off(i), i + 1 + off(i + 1)
+        lo = q < a
+        hi = q >= b
+        ia = np.where(lo, i - 1, np.where(hi, i + 1, i))
+        a = np.where(lo, i - 1 + off(i - 1), np.where(hi, b, a))
+        b = np.where(lo, i + off(i), np.where(hi, i + 2 + off(i + 2), b))
+        t = np.clip((q - a) / np.maximum(b - a, 1e-6), 0.0, 1.0)
+        c = 0.28 + 0.44 * S.hash01(ia, seed + 1)
+        u = np.where(t < c, t / c, (1.0 - t) / (1.0 - c))
+        h = S.hash01(ia, seed + 2)
+        L = amp * np.where(h < short, 0.08 + 0.22 * h / short, 0.32 + 0.68 * np.clip((h - short) / (1 - short), 0, 1) ** 1.3)
+        return L * u ** (0.8 + 0.5 * S.hash01(ia, seed + 3))
+    out = row(w, amp, scale, seed, short)
+    if fine > 0:
+        out = out + row(w + 0.37, amp * fine, scale * 3.1, seed + 11, 0.3)
+    return out
+
+
+def lip_tear(below, w, P, depth0=0.035, depth1=0.11, seed=0, cover=0.55, scale=3.0):
+    """An opening in the plating just under a sheet's torn lip, so that its shards hang in front of
+    dark fibres: below = metres under the lip (per point), w = metres along it.  A band from the lip
+    down to a ragged lower edge (whose own teeth point up), between depth0 and depth1 tall, in
+    patches along about `cover` of the lip.  Positive inside (metres)."""
+    band = depth0 + (depth1 - depth0) * S.sstep(-0.15, 0.15, S.fbm(P, 7.0, 2, seed=seed + 1))
+    up = shards(w + 0.11, 0.50 * depth1, scale=16.0, seed=seed + 2, short=0.35, fine=0.0)
+    T = np.minimum(below + 0.004, band - up - below)
+    patch = (S.fbm(P, scale, 3, seed=seed + 3) - S.lerp(0.25, -0.25, cover)) * 0.30
+    return np.minimum(T, patch)
+
+
+def decay_plates(P, F, seed, amp=1.0, size=1.0, grain=None):
+    """Decayed plating, as the concept shows it: broad, fairly flat plates (big tilted facets meeting
+    in low crisp steps), a fine fibrous grain, dense small pores, a few larger pits, chips flaked out
+    and thin layers worn away in patches.  Little mid-scale lumpiness - it read as clay."""
+    k = 1.0 / size
+    F = F + amp * 0.0045 * S.fbm(P, 2.2 * k, 2, seed=seed + 11)
+    if grain is not None:
+        G = S.frame_from_z(grain)
+        L = P @ G
+        F = F + amp * 0.0010 * S.fbm(np.stack([L[:, 0] * 30.0, L[:, 1] * 30.0, L[:, 2] * 2.5], 1), 1.0, 3, seed=seed + 19)
+    F = F + amp * facets(P, scale=7.0 * k, depth=0.0060 * size, seed=seed + 1, tilt=0.09)
+    F = F + amp * facets(P, scale=17.0 * k, depth=0.0022 * size, seed=seed + 2, tilt=0.05)
+    F = S.smax(F, -pits(P, F, scale=24.0 * k, seed=seed + 3, share=0.30, r0=0.0040 * size, r1=0.0085 * size, cap=0.0080 * size), 0.0010)
+    F = S.smax(F, -pits(P, F, scale=62.0 * k, seed=seed + 6, share=0.55, r0=0.0018 * size, r1=0.0032 * size, cap=0.0045 * size), 0.0005)
+    F = S.smax(F, -bites(P, F, scale=4.5 * k, seed=seed + 4, share=0.30, r0=0.030 * size, r1=0.060 * size, cap=0.012 * size), 0.002)
+    return erosion(P, F, layers=3, step=0.0035 * amp * size, scale=4.0 * k, seed=seed + 5, fine=0.25)
 
 
 def sheet(Fe, t, lower, upper=None, z=None):

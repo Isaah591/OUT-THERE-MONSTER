@@ -31,7 +31,7 @@ import gsr_sdf as S
 import gsr_crust as C
 
 HINGE = np.array([0.0, 0.060, -0.072])     # jaw hinge; axis along x
-JAW_OPEN = 26.0                             # bind pose, degrees (closed = 0)
+JAW_OPEN = 28.0                             # bind pose, degrees (closed = 0)
 SOCK = dict(x=0.084, z=-0.010, hx=0.057, hz=0.054, r=0.018, face=-0.206, depth=0.100, taper=0.42, tilt=6.0)
 PUPIL_R = 0.0050
 BALL = dict(c=(0.0, 0.128, -0.094), r=0.062)          # the skull-base knuckle (neck pivot), mostly inside
@@ -99,8 +99,8 @@ class Arch:
         return d - r
 
 
-UPA = Arch(A=0.110, yf=-0.222, yb=0.000, rc=0.058, z=GUM_UP_Z, droop=-0.008)
-LOA = Arch(A=0.094, yf=-0.205, yb=0.000, rc=0.050, z=GUM_LO_Z, droop=-0.008)
+UPA = Arch(A=0.090, yf=-0.222, yb=0.000, rc=0.046, z=GUM_UP_Z, droop=-0.008)   # narrow: a tall maw, not a wide grin
+LOA = Arch(A=0.077, yf=-0.205, yb=0.000, rc=0.040, z=GUM_LO_Z, droop=-0.008)
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -144,8 +144,14 @@ def on_surface(fn, p, iters=8, eps=1e-4):
 
 
 def decay(P, F, seed, amp=1.0):
-    """Decayed plating over bone (applied to a form F): broad lumps, a hammered field of shallow
-    dishes with sharp rims, pits large and small, chips flaked out, thin layers worn away."""
+    """Decayed plating over bone (applied to a form F): broad, fairly flat plates meeting in low
+    crisp steps, dense pores, pits, chips flaked out, thin layers worn away (gsr_crust.decay_plates
+    at the head's smaller scale)."""
+    return C.decay_bone(P, F, seed, amp=amp, size=0.72)
+
+
+def decay_dishes(P, F, seed, amp=1.0):
+    """The earlier recipe (hammered dishes) - kept for comparison."""
     F = F + amp * C.lumps(P, seed=seed, amp=0.75)
     F = F + amp * C.scallops(P, scale=26.0, depth=0.0062, seed=seed + 1, sharp=0.8)
     F = F + amp * C.scallops(P, scale=62.0, depth=0.0022, seed=seed + 2, sharp=0.8)
@@ -204,7 +210,9 @@ def skull_form(P):
     # cranium: long, high, widest at the brow, narrowing to a lumpy top
     # front outline measured from the concept's head detail: as wide as the face up to about 10 cm
     # above the pupils, then rounding over to the top about 20 cm above them
-    vault = superellipsoid(P, (0, 0.040, 0.020), (0.186, 0.235, 0.160), 2.6)
+    # widest at the brow and the outer rims of the sockets, rounding and narrowing to the top
+    taper = 1.0 - 0.11 * S.sstep(0.0, 0.17, z)
+    vault = superellipsoid(np.stack([x / taper, y, z], 1), (0, 0.062, 0.020), (0.200, 0.256, 0.160), 2.3) * taper
     for sx in (-1, 1):
         vault = S.smin(vault, S.ellipsoid(P, (sx * 0.100, -0.138, 0.070), (0.066, 0.058, 0.050)), 0.040)   # frontal bosses
         vault = S.smin(vault, S.ellipsoid(P, (sx * 0.118, 0.080, 0.072), (0.070, 0.095, 0.055)), 0.045)    # parietal bosses
@@ -217,14 +225,14 @@ def skull_form(P):
     # the forehead leans back above the brow
     D = S.smax(D, S.plane(P, (0, -0.212, 0.020), (0, -1.0, 0.30)), 0.035)
     # under the sockets the face narrows to the upper jaw (the cheekbones are added after)
-    w = 0.176 - (0.176 - (UPA.A + 0.024)) * S.sstep(-0.030, -0.060, z)
+    w = 0.204 - 0.030 * S.sstep(-0.030, -0.080, z)
     D = S.smax(D, ax - w, 0.015)
     # underside: the gum line in front, the skull base lower behind the mouth
     bot = UPA.zat(np.minimum(y, 0.02)) + 0.004 - 0.025 * S.sstep(0.05, 0.17, y)
     D = S.smax(D, bot - z, 0.010)
     # temples: hollows behind the sockets, above the cheekbones
     for sx in (-1, 1):
-        D = S.smax(D, -S.ellipsoid(P, (sx * 0.205, -0.060, -0.032), (0.045, 0.085, 0.056)), 0.030)
+        D = S.smax(D, -S.ellipsoid(P, (sx * 0.232, -0.040, -0.040), (0.040, 0.075, 0.050)), 0.030)
     # a heavy, straight brow ledge over the sockets (no scowl)
     brow = np.minimum(S.capsule(P, (-0.150, -0.200, 0.044), (-0.040, -0.214, 0.050), 0.019),
                       S.capsule(P, (-0.040, -0.214, 0.050), (0.040, -0.214, 0.050), 0.019))
@@ -411,7 +419,7 @@ def tooth_specs(arch, which, seed):
     """Long, thin, pointed teeth: longest at the front corners, shorter toward the back; irregular
     spacing, lean and twist; some snapped, one lost."""
     rng = np.random.default_rng(seed)
-    n = 22 if which == "upper" else 18
+    n = 19 if which == "upper" else 15
     u = (np.arange(n) + 0.5) / n
     u = u + rng.uniform(-0.28, 0.28, n) / n
     u = 0.5 + (u - 0.5) * (0.84 + 0.30 * np.abs(u - 0.5) * 2)

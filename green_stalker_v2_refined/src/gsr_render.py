@@ -7,8 +7,13 @@ renders/highdetail/GreenStalkerV2R_<view>.png for every view below (front, three
 three-quarter, rear, and close-ups like the concept's panels), a contact sheet
 (renders/GreenStalkerV2R_highdetail_sheet.png), and the comparison: the concept's front,
 three-quarter and side views above the refined model's, with the first reconstruction's below for
-reference (renders/GreenStalkerV2R_vs_concept.png).  The cameras are the ones the first
-reconstruction's comparison used, so the three rows line up.
+reference (renders/GreenStalkerV2R_vs_concept.png).
+
+The three-quarter and side cameras are turned to the azimuths that fit the concept's own views best
+(25 and 80 degrees - see gsr_silhouette.py), so the rows line up with the sheet.  For the bottom row
+the first reconstruction's high-detail model (green_stalker_v2/model, opened read-only, never saved)
+is rendered again from the same cameras into renders/v2_same_views/.
+    bvenv/bin/python green_stalker_v2_refined/src/gsr_render.py v2     (only that re-render)
 """
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +23,8 @@ import gsr_scene as SC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "model", "green_stalker_v2_refined_highdetail.blend")
-V2_RENDERS = os.path.join(os.path.dirname(ROOT), "green_stalker_v2", "renders", "highdetail")
+V2_MODEL = os.path.join(os.path.dirname(ROOT), "green_stalker_v2", "model", "green_stalker_v2_highdetail.blend")
+V2_RENDERS = os.path.join(ROOT, "renders", "v2_same_views")
 OUT = os.path.join(ROOT, "renders", "highdetail")
 CONCEPT = os.path.join(ROOT, "reference", "green_stalker_v2_concept_sheet.webp")
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
@@ -27,8 +33,9 @@ FR = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 # name: (azimuth, elevation, target, distance, width of view at the target (m), size)
 VIEWS = {
     "front": (0, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
-    "three_quarter": (35, 4, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
-    "side": (90, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "three_quarter": (25, 4, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "side": (80, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "side_90": (90, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "rear_three_quarter": (145, 5, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "rear": (180, 3, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "head": (8, 2, (0, -0.30, 2.05), 6.0, 0.78, (800, 800)),
@@ -66,7 +73,7 @@ def sheet(tiles, th=640, gap=2):
     """Every view in a row (th px high) above every close-up, the close-ups at the one height that
     makes their row exactly as wide as the views'."""
     fb, fr = ImageFont.truetype(FB, 22), ImageFont.truetype(FR, 16)
-    top = [n for n in ("front", "three_quarter", "side", "rear_three_quarter", "rear") if n in tiles]
+    top = [n for n in ("front", "three_quarter", "side", "side_90", "rear_three_quarter", "rear") if n in tiles]
     bot = [n for n in ("head", "mouth", "torso", "arm", "leg") if n in tiles]
     row1 = [tiles[n].resize((int(tiles[n].width * th / tiles[n].height), th), Image.LANCZOS) for n in top]
     W = sum(t.width for t in row1) + gap * (len(row1) - 1)
@@ -78,7 +85,7 @@ def sheet(tiles, th=640, gap=2):
     x = 0
     for t, n in zip(row1, top):
         out.paste(t, (x, 56))
-        label(d, (x + 12, 64), n.replace("_", " ").upper(), fr)
+        label(d, (x + 12, 64), {"side_90": "SIDE (90 DEG)", "side": "SIDE (AS THE SHEET)"}.get(n, n.replace("_", " ").upper()), fr)
         x += t.width + gap
     x = 0
     for t, n in zip(row2, bot):
@@ -97,7 +104,7 @@ def versus(tiles, with_v2=True):
     rows = [("REFINED BLENDER MODEL (high detail, same three views)", [tiles[n] for n in ("front", "three_quarter", "side") if n in tiles])]
     old = [os.path.join(V2_RENDERS, f"GreenStalkerV2_{n}.png") for n in ("front", "three_quarter", "side")]
     if with_v2 and all(os.path.exists(p) for p in old):
-        rows.append(("FIRST RECONSTRUCTION (v2, unchanged - for reference)", [Image.open(p).convert("RGB") for p in old]))
+        rows.append(("FIRST RECONSTRUCTION (v2, unchanged; same cameras and lights - for reference)", [Image.open(p).convert("RGB") for p in old]))
     rows = [(t, [i.resize((int(i.width * rh / i.height), rh), Image.LANCZOS) for i in r]) for t, r in rows]
     W = max([a.width] + [sum(i.width for i in r) + 4 * len(r) for _, r in rows])
     out = Image.new("RGB", (W, 44 + rh + len(rows) * (rh + 48)), (11, 12, 13))
@@ -113,6 +120,17 @@ def versus(tiles, with_v2=True):
             x += i.width + 4
         y += rh + 48
     return out
+
+
+def render_v2(samples, res):
+    """The first reconstruction from the comparison cameras (its .blend is opened, never saved)."""
+    if not os.path.exists(V2_MODEL):
+        return
+    os.makedirs(V2_RENDERS, exist_ok=True)
+    sc = open_model(V2_MODEL, samples)
+    for name in ("front", "three_quarter", "side"):
+        shoot(sc, VIEWS[name], os.path.join(V2_RENDERS, f"GreenStalkerV2_{name}.png"), res)
+        print(f"[gsr_render] v2 {name}", flush=True)
 
 
 def main(path=MODEL):
@@ -138,4 +156,7 @@ def main(path=MODEL):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(*args[:1])
+    if args[:1] == ["v2"]:
+        render_v2(int(os.environ.get("SAMPLES", "64")), int(os.environ.get("RES", "1000")))
+    else:
+        main(*args[:1])

@@ -12,11 +12,13 @@ What changed from the first reconstruction, whose body read as a stone golem in 
 * no cuffs or stacked segments: each arm is one column from the shoulder to the end of the blunt,
   fingerless hand, each leg one column from the hip into its plinth foot.  The columns bow a little,
   taper, and their sections wander, so they read as grown rather than built;
-* the chest opening is a large, lopsided V whose upper edge hangs into it in pointed tongues, the
-  fibres inside converging downward; more openings on the flanks, the back, the neck and every limb,
-  each stepping down through the layers of plating to twisted fibrous ropes;
-* the plating is decayed organic matter (lumpy, hammered, pitted, chipped, flaking in layers), not
-  tiles of cracked stone.
+* the chest opening is a large, lopsided V; the chest plate's torn lip hangs into it in pointed
+  shards, the fibres inside converging downward; under the torn lips of the shoulder plates and of
+  the waist (whose shards hang over the thighs) the plating beneath is torn away in patches, so the
+  shards hang in front of dark fibres; more openings on the flanks, the back, the neck and every
+  limb, with steep torn walls stepping down through the layers of plating to bundles of fibres;
+* the plating is decayed organic matter - broad, fairly flat plates meeting in low crisp steps,
+  dense pores, pits, chips flaked out, thin layers worn away - not tiles of cracked stone or clay.
 
 The skeleton J - and with it the proportions, the arm lengths (equal on both sides) and the rig -
 is v2's.  Every piece is a signed-distance field over world points in the bind pose (+x = the
@@ -33,7 +35,7 @@ X, Y, Z = np.eye(3)
 # ----------------------------------------------------------------------------- skeleton (world, bind pose)
 
 HEAD_PITCH = H.POSE_PITCH               # degrees, face turned down (rotation about +x)
-HEAD_T = np.array([0.0, -0.325, 2.130])  # where the head frame's origin goes
+HEAD_T = np.array([0.0, -0.295, 2.130])  # where the head frame's origin goes
 
 
 def head_to_world(V):
@@ -60,7 +62,8 @@ def joint(name, side=1):
     return _m(J[name], side)
 
 
-C_TAU = (0.0, 0.006, 0.013)     # each deeper layer of plating opens a little less
+TEAR_GAIN = 5.0                 # tear fields are steepened: openings with near-vertical, torn walls
+C_TAU = (0.0, 0.020, 0.045)     # each deeper layer of plating opens a little less (gained units)
 C_BASE = 0.066                  # the core's depth under the plating's outer surface (limbs)
 T_BASE = 0.078                  # (torso: thicker plating, deeper openings)
 
@@ -71,8 +74,31 @@ def plate(F, P, edge, step=0.012):
     return F - step * S.sstep(-0.0022, 0.0022, P[:, 2] - edge)
 
 
+class Sheet:
+    """A torn sheet of plating lying over the surface like a shingle: thickest at its torn lower edge
+    (step metres proud), thinning to nothing `rise` metres above it, present only in patches (about
+    `cover` of the way round); its edge hangs from height base(P, th) in pointed shards (amp, scale),
+    and under the edge the plating beneath is torn open in patches, so the shards hang in front of
+    dark fibres."""
+
+    def __init__(self, base, amp=0.10, scale=7.0, seed=0, rise=0.16, cover=0.6, step=0.020, lip_cover=0.42, lip=(0.030, 0.090)):
+        self.base, self.amp, self.scale, self.seed = base, amp, scale, seed
+        self.rise, self.cover, self.step, self.lip_cover, self.lip = rise, cover, step, lip_cover, lip
+
+    def apply(self, F, P, th, w):
+        """Returns (F with the sheet, the opening field under its lip)."""
+        z = P[:, 2]
+        edge = self.base(P, th) - C.shards(w, self.amp, scale=self.scale, seed=self.seed, fine=0.12)
+        mask = S.sstep(-0.05, 0.05, S.fbm(P, 2.6, 2, seed=self.seed + 1) - S.lerp(0.25, -0.25, self.cover))
+        dz = z - edge
+        thick = self.step * mask * S.sstep(-0.0022, 0.0022, dz) * (1.0 - S.sstep(0.0, self.rise, dz))
+        T = C.lip_tear(-dz, w, P, self.lip[0], self.lip[1], seed=self.seed + 2, cover=self.lip_cover)
+        T = np.minimum(T, (mask - 0.5) * 0.10)
+        return F - thick, T
+
+
 def body_decay(P, F, seed, amp=1.0):
-    return C.decay(P, F, seed, amp=amp, size=1.0, grain=Z)
+    return C.decay_plates(P, F, seed, amp=amp, size=1.0, grain=Z)
 
 
 # ----------------------------------------------------------------------------- limb columns
@@ -81,9 +107,10 @@ class Seg:
     """One part of a limb column, joint a to joint b: a rounded-rectangle section, half-sizes h0 at a
     and h1 at b (x outward, y forward), corner radii r = (at a, at b); it bows by bow = (outward,
     forward) at mid-length, its axis and section wander slowly (wander metres), and it runs ext =
-    (above a, below b) past its joints so neighbouring parts overlap and merge."""
+    (above a, below b) past its joints so neighbouring parts overlap and merge; shift = (at a, at b)
+    moves the section outward off the bone (the flared forearms and hands, the splayed shins)."""
 
-    def __init__(self, a, b, side, h0, h1, r, bow=(0.0, 0.0), ext=(0.07, 0.07), cap=0.040, wander=0.012, seed=0):
+    def __init__(self, a, b, side, h0, h1, r, bow=(0.0, 0.0), ext=(0.07, 0.07), cap=0.040, wander=0.012, seed=0, shift=(0.0, 0.0)):
         self.a, self.b = np.asarray(a, float), np.asarray(b, float)
         ax = self.b - self.a
         self.L = float(np.linalg.norm(ax))
@@ -93,7 +120,7 @@ class Seg:
         f = -Y - (-Y @ self.ax) * self.ax - (-Y @ self.out) * self.out
         self.front = f / np.linalg.norm(f)
         self.h0, self.h1, self.r = np.asarray(h0, float), np.asarray(h1, float), r
-        self.bow, self.ext, self.cap, self.wander, self.seed = bow, ext, cap, wander, seed
+        self.bow, self.ext, self.cap, self.wander, self.seed, self.shift = bow, ext, cap, wander, seed, shift
 
     def local(self, P):
         d = P - self.a
@@ -106,7 +133,7 @@ class Seg:
         r = S.lerp(self.r[0], self.r[1], tt)
         q = np.stack([s * 3.2, np.full(len(s), self.seed * 0.731), np.zeros(len(s))], 1)
         bw = 4 * tt * (1 - tt)
-        cx = self.bow[0] * bw + self.wander * S.fbm(q, 1.0, 2, seed=self.seed)
+        cx = self.bow[0] * bw + self.wander * S.fbm(q, 1.0, 2, seed=self.seed) + S.lerp(self.shift[0], self.shift[1], tt)
         cy = self.bow[1] * bw + self.wander * S.fbm(q, 1.0, 2, seed=self.seed + 1)
         k = 1.0 + 0.09 * S.fbm(q * 1.6, 1.0, 2, seed=self.seed + 2)
         return cx, cy, hx * k, hy * k, r
@@ -144,7 +171,7 @@ class Chain:
         self.seed, self.t, self.extra, self.twist = seed, t, extra, twist
         self.s0 = np.concatenate([[0.0], np.cumsum([sg.L for sg in segs])])[:-1]
         self.Rm = float(np.mean([np.mean(np.concatenate([sg.h0, sg.h1])) for sg in segs]))
-        self.tears, self.plate_edge, self.top = [], None, None
+        self.tears, self.plate_edge, self.top, self.lips, self.sheets = [], None, None, [], []
 
     def shape(self, P):
         F = None
@@ -179,11 +206,20 @@ class Chain:
         F = body_decay(P, F0, self.seed, detail) if detail > 0 else F0
         x, y, s = self.local(P)
         th = np.arctan2(y, x)
+        w = th * self.Rm
+        lipT = np.full(len(P), -1.0)
         if self.plate_edge is not None:
-            F = plate(F, P, self.plate_edge(P, th))
-        Tk = [C.tear_union(self.tears, P, k) - C_TAU[k] for k in range(3)]
+            edge = self.plate_edge(P, th, w)
+            F = plate(F, P, edge, 0.024)
+            lipT = C.lip_tear(edge - P[:, 2], w, P, 0.030, 0.10, seed=self.seed + 41, cover=0.50)
+        for lip in self.lips:                       # openings under someone else's torn lip (the waist's)
+            lipT = np.maximum(lipT, lip(P, w))
+        for sh in self.sheets:
+            F, T = sh.apply(F, P, th, w)
+            lipT = np.maximum(lipT, T)
+        Tk = [TEAR_GAIN * np.maximum(C.tear_union(self.tears, P, k), lipT) - C_TAU[k] for k in range(3)]
         core = F + C_BASE
-        near = Tk[0] > -0.03
+        near = Tk[0] > -0.06
         if near.any():
             w = (th[near] + self.twist * s[near]) * self.Rm
             cd = C.ropes(-F0[near], w, s[near], r=0.0135, spacing=0.034, axis_depth=self.t + 0.0145, seed=self.seed + 7)
@@ -214,26 +250,34 @@ def arm(side):
     sd = 0 if side > 0 else 50
     sh, el, wr, he = joint("UpperArm", side), joint("LowerArm", side), joint("Hand", side), joint("HandEnd", side)
     segs = [Seg(sh, el, side, (0.152, 0.158), (0.143, 0.150), (0.060, 0.048), bow=(0.016, -0.008), ext=(0.26, 0.08), cap=0.040, seed=sd + 101),
-            Seg(el, wr, side, (0.143, 0.150), (0.133, 0.141), (0.046, 0.042), bow=(0.010, 0.014), ext=(0.08, 0.07), seed=sd + 111),
-            Seg(wr, he, side, (0.136, 0.142), (0.166, 0.168), (0.044, 0.052), bow=(-0.008, 0.012), ext=(0.06, 0.0), cap=0.050, seed=sd + 121)]
+            Seg(el, wr, side, (0.145, 0.150), (0.160, 0.146), (0.046, 0.042), bow=(0.008, 0.014), ext=(0.08, 0.07), seed=sd + 111, shift=(0.0, 0.032)),
+            Seg(wr, he, side, (0.162, 0.146), (0.184, 0.166), (0.044, 0.052), bow=(-0.006, 0.012), ext=(0.06, 0.035), cap=0.050, seed=sd + 121, shift=(0.032, 0.052))]
     ch = Chain(("Left" if side > 0 else "Right") + "Arm", side, segs, None, seed=sd + 100)
     # the shoulder: the column's top, cut level (sloping a little down to the outside), not a dome
-    ch.top = lambda P: 1.952 - 0.035 * np.clip((np.abs(P[:, 0]) - 0.42) / 0.22, 0, 1) + 0.006 * S.fbm(P, 6.0, 2, seed=sd + 133)
+    ch.top = lambda P: 1.905 - 0.035 * np.clip((np.abs(P[:, 0]) - 0.42) / 0.22, 0, 1) + 0.006 * S.fbm(P, 6.0, 2, seed=sd + 133)
     if side > 0:
-        ch.tears = [limb_tear(ch, 0, 0.24, 25, 0.175, 0.092, 1), limb_tear(ch, 0, 0.40, -75, 0.072, 0.046, 2),
-                    limb_tear(ch, 1, 0.20, 55, 0.165, 0.084, 3), limb_tear(ch, 1, 0.33, 160, 0.068, 0.042, 4),
-                    limb_tear(ch, 1, 0.06, -20, 0.034, 0.022, 6), limb_tear(ch, 2, 0.11, -95, 0.052, 0.034, 5)]
+        ch.tears = [limb_tear(ch, 0, 0.25, 30, 0.215, 0.110, 1), limb_tear(ch, 0, 0.40, -75, 0.090, 0.056, 2),
+                    limb_tear(ch, 1, 0.21, 60, 0.200, 0.104, 3), limb_tear(ch, 1, 0.33, 160, 0.085, 0.052, 4),
+                    limb_tear(ch, 1, 0.06, -20, 0.045, 0.030, 6), limb_tear(ch, 2, 0.12, -95, 0.065, 0.042, 5),
+                    limb_tear(ch, 0, 0.12, 120, 0.070, 0.045, 7), limb_tear(ch, 2, 0.14, 40, 0.060, 0.040, 8)]
     else:
-        ch.tears = [limb_tear(ch, 0, 0.27, 45, 0.185, 0.088, 51), limb_tear(ch, 0, 0.14, -120, 0.078, 0.046, 52),
-                    limb_tear(ch, 1, 0.17, 15, 0.150, 0.090, 53), limb_tear(ch, 1, 0.30, 115, 0.072, 0.046, 54),
-                    limb_tear(ch, 1, 0.36, -35, 0.032, 0.022, 56), limb_tear(ch, 2, 0.10, -60, 0.048, 0.032, 55)]
+        ch.tears = [limb_tear(ch, 0, 0.27, 45, 0.225, 0.106, 51), limb_tear(ch, 0, 0.14, -120, 0.095, 0.056, 52),
+                    limb_tear(ch, 1, 0.18, 20, 0.185, 0.108, 53), limb_tear(ch, 1, 0.30, 115, 0.088, 0.055, 54),
+                    limb_tear(ch, 1, 0.36, -35, 0.042, 0.028, 56), limb_tear(ch, 2, 0.10, -60, 0.060, 0.040, 55),
+                    limb_tear(ch, 0, 0.36, 150, 0.065, 0.042, 57), limb_tear(ch, 2, 0.15, 75, 0.058, 0.038, 58)]
 
-    def shoulder_edge(P, th):
+    def shoulder_edge(P, th, w):
         """The shoulder plate's torn lip: lowest down the outside of the arm, higher at the front and back,
-        highest on the inside where the torso's yoke meets the arm."""
-        base = 1.845 - 0.050 * np.cos(th) + 0.020 * S.fbm(P, 5.0, 2, seed=sd + 131)
-        return C.ragged_edge(P, base, 0.085, seed=sd + 132, freq=24.0)
+        highest on the inside where the torso's yoke meets the arm; long pointed shards hang from it."""
+        base = 1.860 - 0.045 * np.cos(th) + 0.020 * S.fbm(P, 5.0, 2, seed=sd + 131)
+        return base - C.shards(w, 0.160, scale=7.0, seed=sd + 132, fine=0.15)
     ch.plate_edge = shoulder_edge
+    ch.sheets = [Sheet(lambda P, th: 1.570 + 0.040 * np.sin(1.3 * th + sd) + 0.02 * S.fbm(P, 4.0, 2, seed=sd + 141),
+                       amp=0.15, scale=6.5, seed=sd + 142, rise=0.22, cover=0.62),
+                 Sheet(lambda P, th: 1.200 + 0.045 * np.sin(1.1 * th + 2.0 + sd) + 0.02 * S.fbm(P, 4.0, 2, seed=sd + 151),
+                       amp=0.15, scale=7.0, seed=sd + 152, rise=0.22, cover=0.58),
+                 Sheet(lambda P, th: 0.905 + 0.035 * np.sin(1.4 * th + 4.0 + sd) + 0.02 * S.fbm(P, 4.0, 2, seed=sd + 161),
+                       amp=0.12, scale=7.5, seed=sd + 162, rise=0.18, cover=0.50, lip_cover=0.35)]
     return ch
 
 
@@ -241,9 +285,9 @@ def foot_form_fn(side):
     an = joint("Foot", side)
 
     def f(P):
-        cx, cy = an[0], -0.035
-        base = S.rbox(P, (cx, cy, 0.075), (0.194, 0.252, 0.075), 0.030)
-        shelf = S.rbox(P, (cx, cy + 0.012, 0.188), (0.172, 0.214, 0.058), 0.035)
+        cx, cy = an[0] + side * 0.066, -0.040
+        base = S.rbox(P, (cx, cy, 0.075), (0.178, 0.268, 0.075), 0.030)
+        shelf = S.rbox(P, (cx - side * 0.010, cy + 0.012, 0.188), (0.160, 0.232, 0.058), 0.035)
         F = S.smin(base, shelf, 0.012)
         # chunky, uneven edges: the plinth is a lump of the same plating, not a cut block
         return F + 0.010 * S.fbm(P, 4.0, 2, seed=91 + side)
@@ -253,19 +297,24 @@ def foot_form_fn(side):
 def leg(side):
     sd = 0 if side > 0 else 50
     hp, kn, an = joint("UpperLeg", side), joint("LowerLeg", side), joint("Foot", side)
-    segs = [Seg(hp, kn, side, (0.160, 0.164), (0.153, 0.159), (0.054, 0.048), bow=(0.008, -0.012), ext=(0.18, 0.08), seed=sd + 201),
-            Seg(kn, an, side, (0.153, 0.159), (0.143, 0.151), (0.048, 0.042), bow=(0.006, 0.010), ext=(0.08, 0.10), seed=sd + 211)]
+    segs = [Seg(hp, kn, side, (0.128, 0.160), (0.142, 0.160), (0.050, 0.046), bow=(0.006, -0.012), ext=(0.18, 0.08), seed=sd + 201, shift=(-0.012, 0.004)),
+            Seg(kn, an, side, (0.143, 0.160), (0.156, 0.160), (0.046, 0.042), bow=(0.004, 0.010), ext=(0.08, 0.10), seed=sd + 211, shift=(0.004, 0.044))]
     ch = Chain(("Left" if side > 0 else "Right") + "Leg", side, segs, 0.172, seed=sd + 200, extra=foot_form_fn(side))
-    ch.extra_lo = np.array([an[0] - 0.24, -0.33, -0.02])
-    ch.extra_hi = np.array([an[0] + 0.24, 0.27, 0.30])
+    ch.extra_lo = np.array([an[0] + side * 0.066 - 0.22, -0.34, -0.02])
+    ch.extra_hi = np.array([an[0] + side * 0.066 + 0.22, 0.27, 0.30])
+    ch.lips = [lambda P, w: C.lip_tear(waist_edge(P) - P[:, 2], w, P, 0.030, 0.10, seed=sd + 241, cover=0.55)]
+    ch.sheets = [Sheet(lambda P, th: 0.840 + 0.040 * np.sin(1.2 * th + sd) + 0.02 * S.fbm(P, 4.0, 2, seed=sd + 251),
+                       amp=0.15, scale=6.5, seed=sd + 252, rise=0.22, cover=0.60),
+                 Sheet(lambda P, th: 0.500 + 0.035 * np.sin(1.3 * th + 2.5 + sd) + 0.02 * S.fbm(P, 4.0, 2, seed=sd + 261),
+                       amp=0.14, scale=7.0, seed=sd + 262, rise=0.20, cover=0.55)]
     if side > 0:
-        ch.tears = [limb_tear(ch, 0, 0.23, 95, 0.170, 0.092, 11), limb_tear(ch, 0, 0.12, 5, 0.078, 0.046, 12),
-                    limb_tear(ch, 1, 0.17, 75, 0.135, 0.076, 13), limb_tear(ch, 1, 0.24, -160, 0.060, 0.036, 14),
-                    limb_tear(ch, 0, 0.36, -60, 0.032, 0.022, 15)]
+        ch.tears = [limb_tear(ch, 0, 0.22, 95, 0.200, 0.106, 11), limb_tear(ch, 0, 0.12, 5, 0.090, 0.055, 12),
+                    limb_tear(ch, 1, 0.17, 75, 0.165, 0.090, 13), limb_tear(ch, 1, 0.24, -160, 0.075, 0.045, 14),
+                    limb_tear(ch, 0, 0.36, -60, 0.045, 0.030, 15)]
     else:
-        ch.tears = [limb_tear(ch, 0, 0.25, 80, 0.180, 0.088, 61), limb_tear(ch, 0, 0.33, -150, 0.082, 0.046, 62),
-                    limb_tear(ch, 1, 0.19, 100, 0.125, 0.080, 63), limb_tear(ch, 1, 0.10, -25, 0.058, 0.036, 64),
-                    limb_tear(ch, 1, 0.30, 20, 0.030, 0.020, 65)]
+        ch.tears = [limb_tear(ch, 0, 0.25, 80, 0.210, 0.104, 61), limb_tear(ch, 0, 0.33, -150, 0.095, 0.055, 62),
+                    limb_tear(ch, 1, 0.19, 100, 0.155, 0.095, 63), limb_tear(ch, 1, 0.10, -25, 0.070, 0.044, 64),
+                    limb_tear(ch, 1, 0.30, 20, 0.042, 0.028, 65)]
     return ch
 
 
@@ -276,10 +325,10 @@ TORSO = np.array([
     [1.050, 0.032, 0.300, 0.186, 0.090],
     [1.120, 0.032, 0.312, 0.196, 0.085],
     [1.250, 0.028, 0.300, 0.196, 0.080],
-    [1.400, 0.018, 0.320, 0.210, 0.080],
-    [1.550, 0.004, 0.346, 0.225, 0.080],
-    [1.680, -0.012, 0.362, 0.235, 0.080],
-    [1.800, -0.026, 0.360, 0.228, 0.085],
+    [1.400, 0.018, 0.302, 0.210, 0.080],
+    [1.550, 0.004, 0.312, 0.225, 0.080],
+    [1.680, -0.012, 0.338, 0.235, 0.080],
+    [1.800, -0.026, 0.356, 0.228, 0.085],
     [1.890, -0.030, 0.336, 0.186, 0.090],
     [1.970, -0.022, 0.282, 0.150, 0.100],
 ])
@@ -301,13 +350,26 @@ def trunk_form(P):
     F = S.smax(F, 1.040 - z, 0.04)
     # a flat, near-vertical back slab; the chest pushes forward; its top edge bevelled back under the jaw
     F = S.smax(F, y - (0.215 + 0.01 * S.sstep(1.0, 1.5, z)), 0.03)
-    F = S.smax(F, S.plane(P, (0, -0.165, 1.955), (0, -0.70, 0.71)), 0.05)
-    # hip blocks over the thighs' balls, their lower edges torn into shards hanging over the thighs
+    F = S.smax(F, S.plane(P, (0, -0.140, 1.955), (0, -0.70, 0.71)), 0.05)
+    # hip blocks over the thighs' balls; the plating's lower edge is torn into shards hanging over the thighs
     for sx in (-1, 1):
-        hipb = S.rbox(P, (sx * 0.205, 0.030, 1.150), (0.184, 0.194, 0.115), 0.07)
-        hipb = S.smax(hipb, C.ragged_edge(P, 1.060 + 0.015 * S.fbm(P, 6.0, 2, seed=812 + sx), 0.070, seed=813 + sx, freq=22.0) - z, 0.004)
-        F = S.smin(F, hipb, 0.07)
+        F = S.smin(F, S.rbox(P, (sx * 0.165, 0.030, 1.160), (0.150, 0.190, 0.120), 0.07), 0.07)
+    F = S.smax(F, waist_edge(P) - z, 0.004)
     return F
+
+
+def torso_w(P):
+    """Metres round the torso from the front centre (+ toward the creature's left)."""
+    cy = np.interp(P[:, 2], TORSO[:, 0], TORSO[:, 1])
+    return np.arctan2(P[:, 0], -(P[:, 1] - cy)) * 0.30
+
+
+def waist_edge(P):
+    """The torn lower edge of the torso's plating: lowest at the front and back centre (over the crotch),
+    higher over the outside of the hips; long pointed shards hang from it over the thighs."""
+    ax = np.abs(P[:, 0])
+    base = 1.070 + 0.050 * S.sstep(0.10, 0.30, ax) + 0.012 * S.fbm(P, 6.0, 2, seed=812)
+    return base - C.shards(torso_w(P), 0.150, scale=6.5, seed=813, fine=0.15)
 
 
 def neck_axis():
@@ -342,9 +404,9 @@ def torso_plate_edge(P):
     chest = S.sstep(-0.04, -0.15, y)
     back = S.sstep(0.04, 0.15, y)
     side = 1.0 - np.maximum(chest, back)
-    base = chest * (1.725 - 0.060 * np.clip(ax / 0.30, 0, 1)) + back * 1.735 + side * 1.800
+    base = chest * (1.735 - 0.050 * np.clip(ax / 0.30, 0, 1)) + back * 1.745 + side * 1.805
     base = base + 0.020 * S.fbm(P * np.array([1.0, 1.0, 0.3]), 4.5, 2, seed=851)
-    return C.ragged_edge(P, base, 0.095, seed=852, freq=20.0)
+    return base - C.shards(torso_w(P), 0.150, scale=6.0, seed=852, fine=0.15)
 
 
 def torso_shape(P):
@@ -440,6 +502,10 @@ def torso_ropes(P, F, t):
     return np.where(z > 1.86 + 0.25 * np.maximum(-y - 0.05, 0), cn, out)
 
 
+BELLY = Sheet(lambda P, th: 1.400 + 0.050 * np.sin(1.2 * th + 1.0) + 0.02 * S.fbm(P, 4.0, 2, seed=871),
+              amp=0.16, scale=6.0, seed=872, rise=0.24, cover=0.66, step=0.022, lip_cover=0.45)
+
+
 class Torso:
     name, side, seed, t = "Torso", 0, 800, 0.040
 
@@ -449,10 +515,16 @@ class Torso:
     def field(self, P, detail=1.0, parts=False):
         core0 = torso_shape_core(P)
         F = body_decay(P, core0, self.seed, detail) if detail > 0 else core0
-        F = plate(F, P, torso_plate_edge(P), 0.013)
-        Tk = [torso_tears(P, k) - C_TAU[k] for k in range(3)]
+        edge = torso_plate_edge(P)
+        F = plate(F, P, edge, 0.026)
+        lip = C.lip_tear(edge - P[:, 2], torso_w(P), P, 0.030, 0.10, seed=861, cover=0.50)
+        lip = np.where(P[:, 1] < -0.12, -1.0, lip)              # the front has the V instead
+        th = np.arctan2(P[:, 0], -(P[:, 1] - np.interp(P[:, 2], TORSO[:, 0], TORSO[:, 1])))
+        F, T2 = BELLY.apply(F, P, th, torso_w(P))
+        lip = np.maximum(lip, T2)
+        Tk = [TEAR_GAIN * np.maximum(torso_tears(P, k), lip) - C_TAU[k] for k in range(3)]
         core = F + T_BASE
-        near = Tk[0] > -0.03
+        near = Tk[0] > -0.06
         if near.any():
             core[near] = np.minimum(core[near], torso_ropes(P[near], core0[near], self.t))
         D, crust = C.combine(F, Tk, [self.t * 0.33, self.t * 0.66, T_BASE], core)
