@@ -8,9 +8,9 @@ where its thickness shows, darker with depth; under it, fibrous brown ropes with
 
 Palette (sRGB):
     plating      #241E10 dark, #4A3F26 olive-khaki, #685A3A light, #857552 crests; crevices #0B0905, pores #140F08
-    moss         #3A4418 deep, #6C7628 yellow-green (upward faces, patches)
+    moss         #354016 deep, #5C6424 yellow-green (upward faces, patches)
     torn rims    #8C7C58 pale at the lip, #382E1E deeper in
-    fibres       #3A1F18 maroon-brown, #4E2C22, #26130D / highlights #74483C / gaps #0E0605
+    fibres       #33190F maroon-brown, #45251B, #1F0F09 / highlights #6A4034 / gaps #0E0605
     gum          #1E0E09     mouth and cavities  #0D0806
     teeth        #B9AA83 bone, #7C6A49 stains, #4E3C25 toward the gum
     pupils       #FF1A0A emission

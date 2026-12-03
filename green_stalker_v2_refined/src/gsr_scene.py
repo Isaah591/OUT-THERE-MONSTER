@@ -1,7 +1,7 @@
 """Green Stalker v2 refinement - Blender helpers: meshes from numpy, shader-node builder, studio, cameras, renders.
 
 Generic code copied from the ASTRA R08 project (experimental_02/src/scene.py and views.py, which are
-not changed); the Green Stalker has its own materials (gs_materials.py)."""
+not changed); the Green Stalker has its own materials (gsr_materials.py)."""
 import math
 import numpy as np
 import bpy

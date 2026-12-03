@@ -1,7 +1,7 @@
 """Green Stalker v2 refinement - the head: skull, separate mandible, cheek fibres, teeth, pupils.
 
-Reworked toward the approved concept (its head-detail panel is the authority; analysis/ has the
-measurements).  The first reconstruction's head read as a smooth, rounded helmet with a mouth
+Reworked toward the approved concept (its head-detail panel is the authority; the comparison
+renders are in renders/).  The first reconstruction's head read as a smooth, rounded helmet with a mouth
 attached.  This one is a decayed skull of pitted organic plating:
 
 * the sockets sit straight on the upper jaw - a thin bar of bone under each, then the teeth;
@@ -219,11 +219,12 @@ def skull_form(P):
     for c, r in (((0.060, -0.020, 0.148), (0.046, 0.060, 0.030)), ((-0.072, 0.070, 0.140), (0.050, 0.060, 0.030)),
                  ((0.030, 0.140, 0.128), (0.060, 0.050, 0.030)), ((-0.040, -0.090, 0.136), (0.044, 0.044, 0.028))):
         vault = S.smin(vault, S.ellipsoid(P, c, r), 0.030)                                               # lumps on the crown
+    vault = S.smin(vault, S.ellipsoid(P, (0.0, -0.140, 0.112), (0.150, 0.075, 0.072)), 0.050)            # a high, upright forehead
     vault = vault + 0.012 * S.fbm(P, 3.0, 2, seed=5)                                                     # lumpy outline
     face = S.rbox(P, (0, -0.112, -0.024), (0.172, 0.100, 0.072), 0.040)
     D = S.smin(vault, face, 0.055)
     # the forehead leans back above the brow
-    D = S.smax(D, S.plane(P, (0, -0.212, 0.020), (0, -1.0, 0.30)), 0.035)
+    D = S.smax(D, S.plane(P, (0, -0.214, 0.020), (0, -1.0, 0.12)), 0.035)
     # under the sockets the face narrows to the upper jaw (the cheekbones are added after)
     w = 0.204 - 0.030 * S.sstep(-0.030, -0.080, z)
     D = S.smax(D, ax - w, 0.015)

@@ -7,8 +7,8 @@ warm, saturated pixels against the near-black studio).  Each model - the refinem
 reference, the first reconstruction (green_stalker_v2, opened read-only) - is rendered as an alpha
 mask by an orthographic camera at the sheet's scale (3.986 mm per pixel: the creature's 2.332 m are
 585 px on the sheet) from the azimuths that fit the sheet's views best (front 0 degrees,
-three-quarter 25, side 80: the sheet's "side view" is turned about 10 degrees toward the front, its
-"3/4 view" is a shallow one).  Each model mask is stood on the sheet's ground line, slid sideways to
+three-quarter 20, side 82: the sheet's "side view" is turned about 8 degrees toward the front, its
+"3/4 view" is a shallow one - found by sweeping the azimuth and keeping the best overlap).  Each model mask is stood on the sheet's ground line, slid sideways to
 its best fit, and compared:
 
     IoU = shared area / combined area                    (1.0 = identical silhouettes)
@@ -28,7 +28,7 @@ REFINED = os.path.join(ROOT, "model", "green_stalker_v2_refined_highdetail.blend
 V2 = os.path.join(os.path.dirname(ROOT), "green_stalker_v2", "model", "green_stalker_v2_highdetail.blend")
 WORK = os.path.join(ROOT, "renders", "silhouette")
 MPP = 0.003986                                   # metres per sheet pixel
-VIEWS = {"front": 0, "three_quarter": 25, "side": 80}
+VIEWS = {"front": 0, "three_quarter": 20, "side": 82}
 BOXES = {"front": (0, 0, 535, 615), "three_quarter": (536, 0, 1089, 615), "side": (1090, 0, 1586, 615)}
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
@@ -151,19 +151,19 @@ def main():
     json.dump(report, open(os.path.join(ROOT, "analysis", "silhouette.json"), "w"), indent=1)
     f = ImageFont.truetype(FB, 18)
     W = max(sum(t.width for _, _, t in r) + 8 * len(r) for _, r in rows)
-    H = sum(48 + max(t.height for _, _, t in r) for _, r in rows) + 40
+    H = sum(74 + max(t.height for _, _, t in r) for _, r in rows) + 40
     out = Image.new("RGB", (W, H), (11, 12, 13))
     d = ImageDraw.Draw(out)
     d.text((10, 10), "SILHOUETTES vs THE CONCEPT   grey = both   red = concept only   blue = model only", font=f, fill=(214, 214, 210))
     y = 40
     for title, r in rows:
-        d.text((10, y + 12), title, font=f, fill=(214, 214, 210))
+        d.text((10, y + 10), title, font=f, fill=(214, 214, 210))
         x = 0
         for nm, iou, t in r:
-            out.paste(t, (x, y + 40))
-            d.text((x + 10, y + 46), "%s  IoU %.3f" % (nm.replace("_", " "), iou), font=f, fill=(230, 230, 225))
+            d.text((x + 10, y + 38), "%s  IoU %.3f" % (nm.replace("_", " "), iou), font=f, fill=(230, 230, 225))
+            out.paste(t, (x, y + 66))
             x += t.width + 8
-        y += 48 + max(t.height for _, _, t in r)
+        y += 74 + max(t.height for _, _, t in r)
     out.save(os.path.join(ROOT, "renders", "GreenStalkerV2R_silhouette_vs_concept.png"))
 
 

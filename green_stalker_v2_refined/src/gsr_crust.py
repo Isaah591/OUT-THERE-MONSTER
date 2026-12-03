@@ -12,7 +12,8 @@ ragged terraces to the ropes:
 
 What makes it organic rather than cracked stone (the first reconstruction's look): no crack network;
 instead soft lumps, a stretched grain, scattered pits and pores, flaking in layers, openings whose
-upper edges break into long hanging shards, and free flaps of plating hanging over the joints.
+upper edges break into long hanging shards, and torn sheets of plating lapping over the layer
+beneath (flap() - a free-hanging flap - is kept but not used by the body).
 """
 import math
 import numpy as np

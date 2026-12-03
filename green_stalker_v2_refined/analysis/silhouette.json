@@ -1,0 +1,260 @@
+{
+ "method": "    bvenv/bin/python green_stalker_v2_refined/src/gsr_silhouette.py",
+ "azimuths": {
+  "front": 0,
+  "three_quarter": 20,
+  "side": 82
+ },
+ "models": {
+  "refined": {
+   "front": {
+    "iou": 0.901,
+    "widths": {
+     "2.25": {
+      "concept": 0.347,
+      "model": 0.371
+     },
+     "2.10": {
+      "concept": 0.419,
+      "model": 0.371
+     },
+     "1.95": {
+      "concept": 0.67,
+      "model": 0.626
+     },
+     "1.80": {
+      "concept": 1.287,
+      "model": 1.331
+     },
+     "1.55": {
+      "concept": 1.176,
+      "model": 1.26
+     },
+     "1.25": {
+      "concept": 1.224,
+      "model": 1.272
+     },
+     "0.95": {
+      "concept": 1.26,
+      "model": 1.208
+     },
+     "0.60": {
+      "concept": 0.61,
+      "model": 0.674
+     },
+     "0.25": {
+      "concept": 0.729,
+      "model": 0.642
+     }
+    }
+   },
+   "three_quarter": {
+    "iou": 0.889,
+    "widths": {
+     "2.25": {
+      "concept": 0.355,
+      "model": 0.387
+     },
+     "2.10": {
+      "concept": 0.442,
+      "model": 0.423
+     },
+     "1.95": {
+      "concept": 0.57,
+      "model": 0.646
+     },
+     "1.80": {
+      "concept": 1.196,
+      "model": 1.303
+     },
+     "1.55": {
+      "concept": 1.188,
+      "model": 1.379
+     },
+     "1.25": {
+      "concept": 1.295,
+      "model": 1.407
+     },
+     "0.95": {
+      "concept": 1.403,
+      "model": 1.435
+     },
+     "0.60": {
+      "concept": 0.71,
+      "model": 0.781
+     },
+     "0.25": {
+      "concept": 0.885,
+      "model": 0.813
+     }
+    }
+   },
+   "side": {
+    "iou": 0.828,
+    "widths": {
+     "2.25": {
+      "concept": 0.466,
+      "model": 0.518
+     },
+     "2.10": {
+      "concept": 0.542,
+      "model": 0.454
+     },
+     "1.95": {
+      "concept": 0.67,
+      "model": 0.634
+     },
+     "1.80": {
+      "concept": 0.626,
+      "model": 0.642
+     },
+     "1.55": {
+      "concept": 0.586,
+      "model": 0.566
+     },
+     "1.25": {
+      "concept": 0.522,
+      "model": 0.502
+     },
+     "0.95": {
+      "concept": 0.474,
+      "model": 0.53
+     },
+     "0.60": {
+      "concept": 0.47,
+      "model": 0.438
+     },
+     "0.25": {
+      "concept": 0.606,
+      "model": 0.542
+     }
+    }
+   }
+  },
+  "v2": {
+   "front": {
+    "iou": 0.814,
+    "widths": {
+     "2.25": {
+      "concept": 0.347,
+      "model": 0.355
+     },
+     "2.10": {
+      "concept": 0.419,
+      "model": 0.347
+     },
+     "1.95": {
+      "concept": 0.67,
+      "model": 1.252
+     },
+     "1.80": {
+      "concept": 1.287,
+      "model": 1.363
+     },
+     "1.55": {
+      "concept": 1.176,
+      "model": 1.295
+     },
+     "1.25": {
+      "concept": 1.224,
+      "model": 1.196
+     },
+     "0.95": {
+      "concept": 1.26,
+      "model": 1.2
+     },
+     "0.60": {
+      "concept": 0.61,
+      "model": 0.618
+     },
+     "0.25": {
+      "concept": 0.729,
+      "model": 0.574
+     }
+    }
+   },
+   "three_quarter": {
+    "iou": 0.815,
+    "widths": {
+     "2.25": {
+      "concept": 0.355,
+      "model": 0.379
+     },
+     "2.10": {
+      "concept": 0.442,
+      "model": 0.399
+     },
+     "1.95": {
+      "concept": 0.57,
+      "model": 1.331
+     },
+     "1.80": {
+      "concept": 1.196,
+      "model": 1.375
+     },
+     "1.55": {
+      "concept": 1.188,
+      "model": 1.359
+     },
+     "1.25": {
+      "concept": 1.295,
+      "model": 1.391
+     },
+     "0.95": {
+      "concept": 1.403,
+      "model": 1.439
+     },
+     "0.60": {
+      "concept": 0.71,
+      "model": 0.769
+     },
+     "0.25": {
+      "concept": 0.885,
+      "model": 0.737
+     }
+    }
+   },
+   "side": {
+    "iou": 0.809,
+    "widths": {
+     "2.25": {
+      "concept": 0.466,
+      "model": 0.371
+     },
+     "2.10": {
+      "concept": 0.542,
+      "model": 0.407
+     },
+     "1.95": {
+      "concept": 0.67,
+      "model": 0.781
+     },
+     "1.80": {
+      "concept": 0.626,
+      "model": 0.674
+     },
+     "1.55": {
+      "concept": 0.586,
+      "model": 0.522
+     },
+     "1.25": {
+      "concept": 0.522,
+      "model": 0.482
+     },
+     "0.95": {
+      "concept": 0.474,
+      "model": 0.506
+     },
+     "0.60": {
+      "concept": 0.47,
+      "model": 0.383
+     },
+     "0.25": {
+      "concept": 0.606,
+      "model": 0.442
+     }
+    }
+   }
+  }
+ }
+}

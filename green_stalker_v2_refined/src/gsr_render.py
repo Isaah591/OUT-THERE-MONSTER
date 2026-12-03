@@ -10,7 +10,7 @@ three-quarter and side views above the refined model's, with the first reconstru
 reference (renders/GreenStalkerV2R_vs_concept.png).
 
 The three-quarter and side cameras are turned to the azimuths that fit the concept's own views best
-(25 and 80 degrees - see gsr_silhouette.py), so the rows line up with the sheet.  For the bottom row
+(20 and 82 degrees - see gsr_silhouette.py), so the rows line up with the sheet.  For the bottom row
 the first reconstruction's high-detail model (green_stalker_v2/model, opened read-only, never saved)
 is rendered again from the same cameras into renders/v2_same_views/.
     bvenv/bin/python green_stalker_v2_refined/src/gsr_render.py v2     (only that re-render)
@@ -33,8 +33,8 @@ FR = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 # name: (azimuth, elevation, target, distance, width of view at the target (m), size)
 VIEWS = {
     "front": (0, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
-    "three_quarter": (25, 4, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
-    "side": (80, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "three_quarter": (20, 4, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
+    "side": (82, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "side_90": (90, 2, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "rear_three_quarter": (145, 5, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
     "rear": (180, 3, (0, -0.02, 1.17), 6.5, 2.60, (760, 920)),
