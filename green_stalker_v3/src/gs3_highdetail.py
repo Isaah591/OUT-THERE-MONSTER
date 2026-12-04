@@ -4,10 +4,12 @@
     bvenv/bin/python green_stalker_v3/src/gs3_highdetail.py materials   (refresh the materials only)
         env: HD_H (body voxel size, m, default 0.0025), HD_HEAD_H (head, 0.0014),
              HD_KEEP (share of triangles kept by the clean-up decimation, default 0.24),
+             HD_JOBS (pieces meshed at once, in separate worker processes, default 4),
              HD_ONLY=Torso,Skull,...  (rebuild those pieces inside the saved file)
 
 Every piece is meshed from its signed-distance field (gs3_body, gs3_head) in the bind pose, tagged
-per vertex (material, depth below the plating, torn walls) and given the procedural materials
+per vertex (material, depth below the plating, torn walls) - several at once, each in its own worker
+process (gs3_meshjob.py, numpy only; results in model/work/) - and given the procedural materials
 (gs3_materials).  Marching cubes gives a dense, even triangulation; a collapse decimation then
 keeps HD_KEEP of the triangles, concentrating them where the surface bends (the detail survives,
 the flat stretches thin out).
@@ -31,6 +33,8 @@ COLL = "GreenStalkerV3_HighDetail"
 HB = float(os.environ.get("HD_H", "0.0025"))
 HH = float(os.environ.get("HD_HEAD_H", "0.0014"))
 KEEP = float(os.environ.get("HD_KEEP", "0.24"))
+JOBS = int(os.environ.get("HD_JOBS", "4"))
+WORK = os.path.join(ROOT, "model", "work")
 
 # piece -> (bone, game mesh group)
 HEAD_PARTS = {"skull": ("Skull", "Head", "Head"), "teeth_upper": ("TeethUpper", "Head", "Head"),
@@ -74,27 +78,59 @@ def add(name, V, F, at, mats, bone, group, keep, coll):
     return ob
 
 
+def mesh_all():
+    """Mesh every piece in worker processes (JOBS at a time, the slowest first); returns
+    {piece: (V world metres, F, attributes)}."""
+    import subprocess
+    os.makedirs(WORK, exist_ok=True)
+    tasks = [("Torso", HB), ("skull", HH), ("LeftArm", HB), ("RightArm", HB), ("LeftLeg", HB), ("RightLeg", HB),
+             ("mandible,cheeks,teeth_upper,teeth_lower,pupils", HH)]
+    job = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gs3_meshjob.py")
+    running, out = [], {}
+    pending = list(tasks)
+    while pending or running:
+        while pending and len(running) < JOBS:
+            name, h = pending.pop(0)
+            path = os.path.join(WORK, "mesh_%s.npz" % name.split(",")[0])
+            if os.path.exists(path):
+                os.remove(path)
+            running.append((name, path, subprocess.Popen([sys.executable, job, name, str(h), path])))
+        time.sleep(2.0)
+        for r in list(running):
+            if r[2].poll() is not None:
+                if r[2].returncode != 0:
+                    raise RuntimeError(f"meshing {r[0]} failed ({r[2].returncode})")
+                running.remove(r)
+                z = np.load(r[1])
+                keys = sorted({k.split(":")[0] for k in z.files})
+                for k in keys:
+                    at = {a.split(":", 2)[2]: z[a] for a in z.files if a.startswith(k + ":at:")}
+                    out[k] = (z[k + ":V"], z[k + ":F"], at)
+                log(f"meshed {r[0]}")
+    return out
+
+
 def main():
     t0 = time.time()
     sc = SC.new_scene()
     mats = M.procedural()
     stats = dict(voxel_body_m=HB, voxel_head_m=HH, keep=KEEP, pieces={})
+    meshes = mesh_all()
+    log(f"every piece meshed ({time.time() - t0:.0f} s)")
     for name, bone, pc in B.pieces():
         t = time.time()
-        V, F, at = B.build_piece(pc, h=HB, verbose=False)
+        V, F, at = meshes[name]
         n0 = len(F)
         ob = add(name + "_HD", V, F, at, mats, bone, group_of(name), KEEP, COLL)
         stats["pieces"][name] = dict(bone=bone, group=group_of(name), marching_cubes_triangles=n0, triangles=len(ob.data.polygons))
         log(f"{name}: {n0:,} -> {len(ob.data.polygons):,} triangles ({time.time() - t:.0f} s)")
-    t = time.time()
-    parts = H.build(h=HH, verbose=False)
-    log(f"head fields meshed ({time.time() - t:.0f} s)")
-    for key, (V, F, at) in parts.items():
+    for key in HEAD_PARTS:
+        V, F, at = meshes[key]
         nm, bone, group = HEAD_PARTS[key]
         keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
         if key == "pupils":
             bone = "Eyes"
-        ob = add(nm + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        ob = add(nm + "_HD", V, F, at, mats, bone, group, keep, COLL)
         if key == "pupils":
             ob.visible_diffuse = False
             ob.visible_glossy = False

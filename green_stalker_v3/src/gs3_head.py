@@ -43,7 +43,7 @@ GUM_UP_Z, GUM_LO_Z = -0.072, -0.196                    # gum lines at the front 
 SLOPE = -0.06
 POSE_PITCH = 4.0                                       # the head's pitch in the body's pose (degrees)
 DOWN_H = np.array([0.0, -math.sin(math.radians(POSE_PITCH)), -math.cos(math.radians(POSE_PITCH))])   # world down, head frame
-CRAN = dict(c=(0.0, 0.012, -0.020), r=(0.205, 0.245, 0.200), p=2.0)     # the cranium's mass: a broad dome, widest at the sockets
+CRAN = dict(c=(0.0, 0.012, -0.020), r=(0.205, 0.245, 0.200), p=2.5)     # the cranium's mass: a broad, squarish dome, widest at the sockets
 
 
 # ----------------------------------------------------------------------------- dental arches
@@ -196,6 +196,40 @@ def face_y(z):
     return SOCK["face"] + (np.asarray(z, float) - SOCK["z"]) * TAN_FT
 
 
+def brow_arc_points(sx, n=11):
+    """Points along the ridge over one socket (following its slanted rim) and the ridge's radius at each."""
+    a = sx * math.radians(SOCK["slant"])
+    out = []
+    for phi in np.radians(np.linspace(8.0, 172.0, n)):
+        u, v = (SOCK["hx"] + 0.012) * math.cos(phi), (SOCK["hz"] + 0.010) * math.sin(phi)
+        u0, v0 = u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a)
+        z = SOCK["z"] + v0
+        out.append((np.array([sx * SOCK["x"] + u0, float(face_y(z)) + 0.004, z]), 0.010 + 0.008 * math.sin(phi)))
+    return out
+
+
+def brow_arcs(P):
+    D = None
+    for sx in (-1, 1):
+        pts = brow_arc_points(sx)
+        for (a, ra), (b, rb) in zip(pts[:-1], pts[1:]):
+            d = S.capsule(P, a, b, 0.5 * (ra + rb))
+            D = d if D is None else S.smin(D, d, 0.008)
+    return D
+
+
+def brow_edge(x):
+    """The height of the brow plate's edge across the face: the arcs over the two sockets."""
+    x = np.asarray(x, float)
+    e = np.full(x.shape, -1.0)
+    t = math.tan(math.radians(SOCK["slant"]))
+    for sx in (-1, 1):
+        du = x - sx * SOCK["x"]
+        q = np.clip(1.0 - (du / (SOCK["hx"] + 0.020)) ** 2, 0.0, 1.0)
+        e = np.maximum(e, SOCK["z"] + (SOCK["hz"] + 0.010) * np.sqrt(q) + sx * du * t)
+    return e
+
+
 def skull_form(P):
     """The skull's mass before anything is carved out of it."""
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
@@ -209,11 +243,13 @@ def skull_form(P):
     D = D + 0.008 * S.fbm(P, 3.2, 2, seed=5)
     # the skull base: broad and low behind the mouth, down to the neck (no waist under the cranium)
     D = S.smin(D, S.rbox(P, (0.0, 0.120, -0.090), (0.150, 0.120, 0.060), 0.055), 0.040)
-    # the face block: holds the sockets and, under them, the upper jaw
-    D = S.smin(D, S.rbox(P, (0.0, -0.165, -0.040), (0.180, 0.105, 0.052), 0.045), 0.040)
-    # low brow ridges, one over each socket
-    for sx in (-1, 1):
-        D = S.smin(D, S.ellipsoid(P, (sx * 0.082, float(face_y(0.050)) + 0.016, 0.050), (0.070, 0.026, 0.024)), 0.020)
+    # the face block: holds the sockets and, under them, the upper jaw; above the sockets' middle its
+    # sides lean in, running up into the dome as temples (no brim round the cranium)
+    fb = S.rbox(P, (0.0, -0.165, -0.040), (0.180, 0.105, 0.052), 0.045)
+    fb = S.smax(fb, (np.abs(x) - (0.182 - 0.85 * np.maximum(z + 0.045, 0.0))) * 0.76, 0.020)
+    D = S.smin(D, fb, 0.050)
+    # brow ridges: one arc over each socket (not a bar across the face)
+    D = S.smin(D, brow_arcs(P), 0.018)
     # the face leans back: an inclined front
     D = S.smax(D, (face_y(z) - y) * math.cos(math.radians(FACE_TILT)), 0.030)
     # under the sockets the face draws in to the upper jaw: in front the snout's sides and rounded
@@ -252,7 +288,7 @@ def head_plates(P, F):
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
     th = np.arctan2(x, -y)
     w = th * HEAD_R
-    edge = BROW["z"] + 0.006 * np.sin(3.0 * th + 1.0) + 0.006 * S.fbm(P, 6.0, 2, seed=901)
+    edge = brow_edge(x) + 0.004 * S.fbm(P, 6.0, 2, seed=901)
     edge = edge - C.leaf(w, BROW["amp"], BROW["width"], seed=911, loop=HEAD_LOOP)
     dz = z - edge
     on = S.sstep(-0.0012, 0.0012, dz) * S.sstep(0.80, 0.50, np.abs(th))
@@ -573,11 +609,11 @@ def cheek_quad(sx, deg=JAW_OPEN):
     """The corners of one cheek wall (head frame, jaw open): top front, top back (along the upper
     jaw's side), bottom front, bottom back (along the opened mandible's side).  The wall flares out
     toward the back, so that seen from the front it frames the mouth."""
-    yt0, yt1, yb0, yb1 = -0.192, 0.045, -0.198, 0.035
+    yt0, yt1, yb0, yb1 = -0.192, 0.094, -0.198, 0.080
     TF = np.array([sx * (UPA.A + 0.004), yt0, float(UPA.zat(yt0)) + 0.012])
     TB = np.array([sx * (UPA.A + 0.058), yt1, float(UPA.zat(yt1)) + 0.012])
     BF, BB = to_open(np.array([[sx * (LOA.A + 0.010), yb0, float(LOA.zat(yb0)) - 0.016],
-                               [sx * (LOA.A + 0.048), yb1, float(LOA.zat(yb1)) - 0.016]]), deg)
+                               [sx * (LOA.A + 0.058), yb1, float(LOA.zat(yb1)) - 0.016]]), deg)
     return TF, TB, BF, BB
 
 

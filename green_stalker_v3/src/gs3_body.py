@@ -105,8 +105,10 @@ class Row:
 
 
 def body_decay(P, F, seed, amp=1.0):
-    """Irregular, overlapping bark plates, then the weathering (cracks, pores, pits, chips, flaking)."""
+    """Irregular, overlapping bark plates, a finer layer of small scale-plates over them (the concept's
+    leafy, scaly bark), then the weathering (cracks, pores, pits, chips, flaking)."""
     F = F + amp * C.plates(P, scale=7.0, depth=0.012, seed=seed + 61, warp=0.028, tilt=0.05, rim=0.0026)
+    F = F + amp * C.plates(P, scale=17.0, depth=0.0045, seed=seed + 67, warp=0.012, tilt=0.030, rim=0.0016)
     return C.decay_bark(P, F, seed, amp=amp, size=1.0)
 
 
@@ -260,13 +262,13 @@ def arm(side):
             Seg(el, wr, side, (0.145, 0.170), (0.153, 0.174), (0.075, 0.074), bow=(0.010, 0.012), ext=(0.08, 0.07), seed=sd + 111),
             Seg(wr, he, side, (0.153, 0.174), (0.148, 0.166), (0.066, 0.064), bow=(-0.004, 0.008), ext=(0.06, 0.0), cap=0.014, seed=sd + 121)]
     ch = Chain(("Left" if side > 0 else "Right") + "Arm", side, segs, 0.190, seed=sd + 100)
-    rows = [(1.840, 0.082), (1.690, 0.088), (1.540, 0.084), (1.390, 0.088), (1.240, 0.084), (1.090, 0.082), (0.940, 0.074)]
-    big = {0: [(70 + 25 * side, 0.040, 0.22)], 2: [(100, 0.050, 0.30), (-60, 0.036, 0.16)], 4: [(80, 0.046, 0.26), (200, 0.034, 0.18)],
-           5: [(-20 - 30 * side, 0.040, 0.18)]}
+    rows = [(1.830, 0.104), (1.610, 0.118), (1.390, 0.112), (1.170, 0.116), (0.960, 0.096)]
+    big = {0: [(70 + 25 * side, 0.062, 0.26)], 1: [(100, 0.082, 0.36), (-60, 0.056, 0.22)], 2: [(170, 0.058, 0.24), (40, 0.060, 0.24)],
+           3: [(80, 0.078, 0.32), (200, 0.052, 0.22)], 4: [(-20 - 30 * side, 0.058, 0.22)]}
     for k, (z0, amp) in enumerate(rows):
-        ch.rows.append(Row(wave(z0, 0.048, 1.0 + 0.2 * k, sd + 1.7 * k, n=0.030, seed=sd + 131 + k), seed=sd + 140 + 10 * k, amp=amp,
-                           width=0.066 + 0.006 * (k % 3), step=0.021, rise=0.150, cover=0.88,
-                           win=(0.15, 0.70, (0.06, 0.16), (0.024, 0.048)), big=big.get(k, ())))
+        ch.rows.append(Row(wave(z0, 0.052, 1.0 + 0.2 * k, sd + 1.7 * k, n=0.032, seed=sd + 131 + k), seed=sd + 140 + 10 * k, amp=amp,
+                           width=0.086 + 0.010 * (k % 3), step=0.017, rise=0.220, cover=0.88,
+                           win=(0.17, 0.86, (0.11, 0.24), (0.040, 0.072)), big=big.get(k, ())))
     return ch
 
 
@@ -290,12 +292,14 @@ def leg(side):
     ch = Chain(("Left" if side > 0 else "Right") + "Leg", side, segs, 0.170, seed=sd + 200, extra=foot_form_fn(side), extra_k=0.11)
     ch.extra_lo = np.array([an[0] + side * 0.005 - 0.24, -0.33, -0.02])
     ch.extra_hi = np.array([an[0] + side * 0.005 + 0.24, 0.34, 0.30])
-    rows = [(1.000, 0.086), (0.850, 0.088), (0.700, 0.086), (0.550, 0.084), (0.400, 0.080), (0.255, 0.066)]
-    big = {0: [(95, 0.042, 0.20)], 2: [(70, 0.050, 0.26), (-100, 0.036, 0.16)], 3: [(160, 0.036, 0.16)], 4: [(100, 0.040, 0.15)]}
+    rows = [(0.990, 0.110), (0.770, 0.118), (0.550, 0.112), (0.350, 0.100), (0.240, 0.070)]
+    big = {0: [(95, 0.068, 0.26)], 1: [(70, 0.080, 0.32), (-100, 0.058, 0.22)], 2: [(160, 0.056, 0.22), (40, 0.066, 0.24)],
+           3: [(100, 0.056, 0.16)]}
     for k, (z0, amp) in enumerate(rows):
-        ch.rows.append(Row(wave(z0, 0.045, 1.0 + 0.25 * k, sd + 2.1 * k, n=0.028, seed=sd + 231 + k), seed=sd + 240 + 10 * k, amp=amp,
-                           width=0.068 + 0.006 * (k % 2), step=0.021, rise=0.15, cover=0.88 if k < 5 else 1.0,
-                           win=(0.15, 0.70, (0.06, 0.16), (0.024, 0.048)) if k < 5 else (0.16, 0.35, (0.03, 0.07), (0.020, 0.034)),
+        last = k == len(rows) - 1
+        ch.rows.append(Row(wave(z0, 0.045, 1.0 + 0.25 * k, sd + 2.1 * k, n=0.030, seed=sd + 231 + k), seed=sd + 240 + 10 * k, amp=amp,
+                           width=0.088 + 0.010 * (k % 2), step=0.017, rise=0.22 if not last else 0.10, cover=0.88 if not last else 1.0,
+                           win=(0.17, 0.86, (0.11, 0.24), (0.040, 0.072)) if not last else (0.16, 0.35, (0.03, 0.07), (0.020, 0.034)),
                            big=big.get(k, ())))
     return ch
 
@@ -456,15 +460,16 @@ def torso_ropes(P, F, t):
 def _torso_rows():
     rows = []
     # (front height, back height, lobe length, seed): the waist's edge hangs over the thighs
-    spec = [(1.900, 1.915, 0.084, 10), (1.745, 1.780, 0.090, 20), (1.595, 1.640, 0.086, 30), (1.445, 1.500, 0.086, 40),
-            (1.300, 1.360, 0.084, 50), (1.150, 1.215, 0.090, 60)]
-    big = {2: [(150, 0.040, 0.15)], 3: [(-150, 0.042, 0.16), (175, 0.036, 0.13)], 4: [(120, 0.036, 0.13)]}
+    spec = [(1.900, 1.915, 0.100, 10), (1.710, 1.750, 0.112, 20), (1.520, 1.570, 0.110, 30), (1.335, 1.395, 0.108, 40),
+            (1.150, 1.215, 0.104, 60)]
+    big = {1: [(150, 0.056, 0.20), (-120, 0.048, 0.18)], 2: [(-150, 0.058, 0.22), (175, 0.050, 0.18), (95, 0.046, 0.16)],
+           3: [(120, 0.050, 0.18), (-95, 0.046, 0.16)]}
     for k, (zf, zb, amp, sd) in enumerate(spec):
         def base(P, th, zf=zf, zb=zb, sd=sd):
             back = 0.5 - 0.5 * np.cos(th)                     # 0 at the front centre, 1 at the back
             return S.lerp(zf, zb, back) + 0.034 * np.sin(2.0 * th + sd) + 0.026 * S.fbm(P, 4.0, 2, seed=850 + sd)
-        rows.append(Row(base, seed=860 + sd, amp=amp, width=0.070, step=0.023, rise=0.16, cover=0.90,
-                        win=(0.15, 0.68, (0.06, 0.17), (0.026, 0.050)), big=big.get(k, ())))
+        rows.append(Row(base, seed=860 + sd, amp=amp, width=0.088, step=0.019, rise=0.21, cover=0.90,
+                        win=(0.16, 0.80, (0.10, 0.22), (0.036, 0.066)), big=big.get(k, ())))
     return rows
 
 

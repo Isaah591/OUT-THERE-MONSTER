@@ -1,14 +1,15 @@
 """Green Stalker V3 - procedural Cycles materials.
 
 The concept's weathered, moss-covered bark plating: warm olive-khaki brown (hue 33-36 degrees, the lit
-pixels about 0.45 saturated - measured on the concept's close-up panels), soft mottling, a stretched fibrous grain, pores and pits all over,
-the crests catching the light and the hollows dark; olive moss (hue about 50 degrees, not a bright
-green) settled on the upward faces and in patches; the plates' edges and torn thickness paler;
+pixels about 0.45 saturated - measured on the concept's close-up panels), soft mottling, a stretched
+fibrous grain, pores and pits all over, the crests catching the light and the hollows dark; yellow-green
+moss (hue 55-65 degrees; about a tenth of the concept's pixels) settled on the upward faces and in
+patches; the plates' edges and torn thickness paler;
 darker with depth; under the plating, dark burgundy-brown fibrous ropes with moist highlights.
 
 Palette (sRGB, sampled from the concept's close-up panels):
     plating      #2B1E0F dark, #46341A khaki-brown, #6E5631 light, #A08455 crests; crevices #0C0907, pores #150F09
-    moss         #403614 olive, #7A6A2E lit, #8C7C30 flecks
+    moss         #3A3714 deep olive, #6E7428 yellow-green, #8E9636 flecks
     edges        #A3845A pale at the lip, #3E2D18 deeper in
     fibres       #4A2219 burgundy-brown, #5E2C20, #2A110C / highlights #8A4A38 / gaps #120706
     gum          #1E0E09     mouth and holes  #0D0806
@@ -39,9 +40,9 @@ PLATE_LIGHT = lin("#6E5631")
 PLATE_CREST = lin("#A08455")
 CREVICE = lin("#0C0907")
 PORE = lin("#150F09")
-MOSS_DEEP = lin("#403614")
-MOSS = lin("#7A6A2E")
-MOSS_FLECK = lin("#8C7C30")
+MOSS_DEEP = lin("#3A3714")
+MOSS = lin("#6E7428")
+MOSS_FLECK = lin("#8E9636")
 RIM = lin("#A3845A")
 RIM_DEEP = lin("#3E2D18")
 FIBRE = lin("#4A2219")
