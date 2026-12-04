@@ -31,11 +31,12 @@ X, Y, Z = np.eye(3)
 
 HEAD_PITCH = H.POSE_PITCH                # degrees, face turned down (rotation about +x)
 HEAD_T = np.array([0.0, -0.330, 2.170])  # where the head frame's origin goes (the cranium's centre)
+HEAD_SX = 0.88                           # the head is modelled 1/0.88 wide and narrowed to the concept's width here
 
 
 def head_to_world(V):
     R = S.rot_x(math.radians(HEAD_PITCH))
-    return np.asarray(V, float) @ R.T + HEAD_T
+    return (np.asarray(V, float) * np.array([HEAD_SX, 1.0, 1.0])) @ R.T + HEAD_T
 
 
 def _m(p, side):
@@ -268,7 +269,7 @@ def arm(side):
     for k, (z0, amp) in enumerate(rows):
         ch.rows.append(Row(wave(z0, 0.052, 1.0 + 0.2 * k, sd + 1.7 * k, n=0.032, seed=sd + 131 + k), seed=sd + 140 + 10 * k, amp=amp,
                            width=0.086 + 0.010 * (k % 3), step=0.017, rise=0.220, cover=0.88,
-                           win=(0.17, 0.86, (0.11, 0.24), (0.040, 0.072)), big=big.get(k, ())))
+                           win=(0.17, 0.88, (0.12, 0.26), (0.045, 0.078)), big=big.get(k, ())))
     return ch
 
 
@@ -469,7 +470,7 @@ def _torso_rows():
             back = 0.5 - 0.5 * np.cos(th)                     # 0 at the front centre, 1 at the back
             return S.lerp(zf, zb, back) + 0.034 * np.sin(2.0 * th + sd) + 0.026 * S.fbm(P, 4.0, 2, seed=850 + sd)
         rows.append(Row(base, seed=860 + sd, amp=amp, width=0.088, step=0.019, rise=0.21, cover=0.90,
-                        win=(0.16, 0.80, (0.10, 0.22), (0.036, 0.066)), big=big.get(k, ())))
+                        win=(0.16, 0.84, (0.11, 0.24), (0.040, 0.071)), big=big.get(k, ())))
     return rows
 
 

@@ -78,13 +78,15 @@ def add(name, V, F, at, mats, bone, group, keep, coll):
     return ob
 
 
-def mesh_all():
-    """Mesh every piece in worker processes (JOBS at a time, the slowest first); returns
+ALL_TASKS = [("Torso", HB), ("skull", HH), ("LeftArm", HB), ("RightArm", HB), ("LeftLeg", HB), ("RightLeg", HB),
+             ("mandible,cheeks,teeth_upper,teeth_lower,pupils", HH)]
+
+
+def mesh_all(tasks=ALL_TASKS):
+    """Mesh pieces in worker processes (JOBS at a time, the slowest first); returns
     {piece: (V world metres, F, attributes)}."""
     import subprocess
     os.makedirs(WORK, exist_ok=True)
-    tasks = [("Torso", HB), ("skull", HH), ("LeftArm", HB), ("RightArm", HB), ("LeftLeg", HB), ("RightLeg", HB),
-             ("mandible,cheeks,teeth_upper,teeth_lower,pupils", HH)]
     job = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gs3_meshjob.py")
     running, out = [], {}
     pending = list(tasks)
@@ -170,32 +172,36 @@ def refresh_materials():
 
 
 def rebuild(names):
-    """Rebuild only the named pieces inside the saved model (same settings as main())."""
+    """Rebuild only the named pieces inside the saved model (same settings as main(); meshed in
+    worker processes like main())."""
     t0 = time.time()
+    body = {n for n, b, pc in B.pieces()}
+    part_of = {v[0]: k for k, v in HEAD_PARTS.items()}          # object name -> head part key
+    tasks = [(n, HB) for n in names if n in body]
+    heads = [part_of[n] for n in names if n in part_of]
+    if "skull" in heads:
+        tasks.append(("skull", HH))
+    rest = [k for k in heads if k != "skull"]
+    if rest:
+        tasks.append((",".join(rest), HH))
+    meshes = mesh_all(tasks)
+    log(f"meshed {', '.join(names)} ({time.time() - t0:.0f} s)")
     bpy.ops.wm.open_mainfile(filepath=OUT)
     mats = {k: next(m for m in bpy.data.materials if m.name.startswith("GS3_" + k)) for k in M.KEYS}
     stats = json.load(open(os.path.join(ROOT, "analysis", "highdetail_stats.json")))
-    head_parts = None
     for name in names:
         old = bpy.data.objects.get(name + "_HD")
         bone, group = old["bone"], old["group"]
         hidden = (old.visible_diffuse, old.visible_glossy, old.visible_transmission)
         bpy.data.objects.remove(old)
-        body = {n: pc for n, b, pc in B.pieces()}
-        if name in body:
-            V, F, at = B.build_piece(body[name], h=HB, verbose=False)
-            ob = add(name + "_HD", V, F, at, mats, bone, group, KEEP, COLL)
-        else:
-            key = {v[0]: k for k, v in HEAD_PARTS.items()}[name]
-            if head_parts is None:
-                head_parts = H.build(h=HH, verbose=False, only={k for k in HEAD_PARTS if HEAD_PARTS[k][0] in names})
-            V, F, at = head_parts[key]
-            keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
-            ob = add(name + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        key = name if name in body else part_of[name]
+        V, F, at = meshes[key]
+        keep = KEEP if (name in body or key in ("skull", "mandible", "cheeks")) else 1.0
+        ob = add(name + "_HD", V, F, at, mats, bone, group, keep, COLL)
         ob.visible_diffuse, ob.visible_glossy, ob.visible_transmission = hidden
         stats["pieces"][name]["triangles"] = len(ob.data.polygons)
         stats["pieces"][name]["marching_cubes_triangles"] = len(F)
-        log(f"rebuilt {name}: {len(ob.data.polygons):,} triangles")
+        log(f"rebuilt {name}: {len(F):,} -> {len(ob.data.polygons):,} triangles")
     obs = list(bpy.data.collections[COLL].objects)
     stats["triangles_total"] = int(sum(len(o.data.polygons) for o in obs))
     bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)

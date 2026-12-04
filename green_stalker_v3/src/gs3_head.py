@@ -21,7 +21,8 @@ side views are the authority; measurements in docs/MODEL_PLAN.md).  A skull, not
 The expression is neutral (level brow, level gum lines): it is not screaming, it is watching.
 
 Head frame (before the head is pitched into the body's pose): origin at the cranium's centre,
-+x = the creature's left, -y = front, +z = up.  The mandible is modelled closed (teeth interleaved)
++x = the creature's left, -y = front, +z = up.  The head is modelled a little wide in this frame:
+gs3_body.head_to_world narrows it to the concept's width (x times HEAD_SX = 0.88) as it places it.  The mandible is modelled closed (teeth interleaved)
 and turned open about the hinge to the bind pose (JAW_OPEN degrees).
 
     build(h, detail) -> dict of meshes (V, F, attributes) in the head frame
@@ -33,8 +34,8 @@ import gs3_sdf as S
 import gs3_crust as C
 
 HINGE = np.array([0.0, 0.080, -0.150])     # jaw hinge; axis along x
-JAW_OPEN = 31.0                             # bind pose, degrees (closed = 0)
-SOCK = dict(x=0.079, z=-0.008, hx=0.058, hz=0.056, r=0.034, face=-0.242, depth=0.112, taper=0.28, tilt=4.0, slant=10.0)
+JAW_OPEN = 36.0                             # bind pose, degrees (closed = 0)
+SOCK = dict(x=0.074, z=-0.008, hx=0.058, hz=0.056, r=0.034, face=-0.242, depth=0.112, taper=0.28, tilt=4.0, slant=10.0)
 FACE_TILT = 22.0                            # the face leans back (degrees from upright): forehead back, upper jaw forward
 TAN_FT = math.tan(math.radians(FACE_TILT))
 PUPIL_R = 0.0042
@@ -43,7 +44,7 @@ GUM_UP_Z, GUM_LO_Z = -0.072, -0.196                    # gum lines at the front 
 SLOPE = -0.06
 POSE_PITCH = 4.0                                       # the head's pitch in the body's pose (degrees)
 DOWN_H = np.array([0.0, -math.sin(math.radians(POSE_PITCH)), -math.cos(math.radians(POSE_PITCH))])   # world down, head frame
-CRAN = dict(c=(0.0, 0.012, -0.020), r=(0.205, 0.245, 0.200), p=2.5)     # the cranium's mass: a broad, squarish dome, widest at the sockets
+CRAN = dict(c=(0.0, 0.012, -0.026), r=(0.205, 0.245, 0.184), p=2.5)     # the cranium's mass: a broad, squarish dome, widest at the sockets
 
 
 # ----------------------------------------------------------------------------- dental arches
@@ -104,8 +105,8 @@ class Arch:
         return d - r
 
 
-UPA = Arch(A=0.098, yf=-0.258, yb=0.060, rc=0.052, z=GUM_UP_Z, droop=-0.006)   # the upper jaw: teeth straight under the sockets
-LOA = Arch(A=0.068, yf=-0.244, yb=0.060, rc=0.040, z=GUM_LO_Z, droop=-0.006)   # the lower jaw: a narrower U
+UPA = Arch(A=0.090, yf=-0.258, yb=0.060, rc=0.050, z=GUM_UP_Z, droop=-0.006)   # the upper jaw: teeth straight under the sockets
+LOA = Arch(A=0.062, yf=-0.244, yb=0.060, rc=0.037, z=GUM_LO_Z, droop=-0.006)   # the lower jaw: a narrower U
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -237,8 +238,8 @@ def skull_form(P):
     taper = 1.0 - 0.07 * S.sstep(0.00, 0.20, y)
     D = superellipsoid(np.stack([x / taper, y, z], 1), CRAN["c"], CRAN["r"], CRAN["p"]) * taper
     # an uneven crown: low swellings
-    for c, r in (((0.060, -0.040, 0.120), (0.070, 0.080, 0.030)), ((-0.070, 0.040, 0.122), (0.070, 0.085, 0.028)),
-                 ((0.010, 0.140, 0.092), (0.080, 0.070, 0.030))):
+    for c, r in (((0.060, -0.040, 0.104), (0.070, 0.080, 0.028)), ((-0.070, 0.040, 0.106), (0.070, 0.085, 0.026)),
+                 ((0.010, 0.140, 0.078), (0.080, 0.070, 0.028))):
         D = S.smin(D, S.ellipsoid(P, c, r), 0.030)
     D = D + 0.008 * S.fbm(P, 3.2, 2, seed=5)
     # the skull base: broad and low behind the mouth, down to the neck (no waist under the cranium)
@@ -252,6 +253,11 @@ def skull_form(P):
     D = S.smin(D, brow_arcs(P), 0.018)
     # the face leans back: an inclined front
     D = S.smax(D, (face_y(z) - y) * math.cos(math.radians(FACE_TILT)), 0.030)
+    # the cheekbones: under the sockets the face's sides run diagonally in toward the upper jaw - a
+    # skull's taper, not a brim under a dome (the face's front half only)
+    hwv = 0.196 - 0.80 * np.clip(-0.004 - z, 0.0, None)
+    frontish = S.sstep(-0.01, -0.10, y)
+    D = S.smax(D, (np.abs(x) - hwv) * 0.78 * frontish - 0.20 * (1.0 - frontish), 0.020)
     # under the sockets the face draws in to the upper jaw: in front the snout's sides and rounded
     # corners follow the dental arch; behind, the cheekbones stay wide
     lower = S.sstep(-0.030, -0.075, z) * S.sstep(-0.04, -0.12, y)
@@ -408,12 +414,12 @@ def mandible_shape(P):
     rad = LOA.inside(x, y, 0.0)
     front = S.sstep(-0.10, -0.200, y)
     zl = LOA.zat(np.minimum(y, 0.03))
-    hz = 0.020 + 0.007 * front                        # the bar: 54 mm deep at the chin, 40 at the back
+    hz = 0.028 + 0.012 * front                        # the bar: 80 mm deep at the chin, 56 at the back
     zc = zl - hz
     bulge = 0.003 * S.sstep(zl - 0.012, zl - 0.045, z)
-    body = S.rrect2(rad - 0.002 - bulge * 0.5, z - zc, 0.016 + 0.005 * front + bulge, hz, 0.011)
+    body = S.rrect2(rad - 0.002 - bulge * 0.5, z - zc, 0.018 + 0.006 * front + bulge, hz, 0.012)
     body = S.smax(body, y - 0.070, 0.020)
-    D = S.smin(body, S.ellipsoid(P, (0.0, LOA.yf - 0.002, GUM_LO_Z - 0.050), (0.046, 0.020, 0.020)), 0.016)    # chin
+    D = S.smin(body, S.ellipsoid(P, (0.0, LOA.yf + 0.002, GUM_LO_Z - 0.068), (0.050, 0.024, 0.028)), 0.018)    # chin
     z_back = float(LOA.zat(0.050))
     for sx in (-1, 1):
         a = (sx * (LOA.A + 0.010), 0.040, z_back - 0.030)
@@ -422,7 +428,7 @@ def mandible_shape(P):
         cond = S.cylinder(P, (sx * (LOA.A + 0.014), HINGE[1], HINGE[2]), (sx * (LOA.A + 0.050), HINGE[1], HINGE[2]), 0.016, 0.006)
         D = S.smin(D, cond, 0.010)
     inside = LOA.inside(x, y, 0.006)
-    floor = np.maximum(inside, np.maximum(z - (zl - 0.034), (zl - 0.054) - z))
+    floor = np.maximum(inside, np.maximum(z - (zl - 0.036), (zl - 0.066) - z))
     floor = np.maximum(floor, y - 0.080)
     return S.smin(D, floor, 0.012)
 
@@ -609,7 +615,7 @@ def cheek_quad(sx, deg=JAW_OPEN):
     """The corners of one cheek wall (head frame, jaw open): top front, top back (along the upper
     jaw's side), bottom front, bottom back (along the opened mandible's side).  The wall flares out
     toward the back, so that seen from the front it frames the mouth."""
-    yt0, yt1, yb0, yb1 = -0.192, 0.094, -0.198, 0.080
+    yt0, yt1, yb0, yb1 = -0.204, 0.094, -0.206, 0.080
     TF = np.array([sx * (UPA.A + 0.004), yt0, float(UPA.zat(yt0)) + 0.012])
     TB = np.array([sx * (UPA.A + 0.058), yt1, float(UPA.zat(yt1)) + 0.012])
     BF, BB = to_open(np.array([[sx * (LOA.A + 0.010), yb0, float(LOA.zat(yb0)) - 0.016],
@@ -665,16 +671,16 @@ def cheek_field(P, deg=JAW_OPEN, parts=False):
         holes = S.fbm(np.stack([u * 5.0, v * 3.0, np.full(len(u), sx * 1.3)], 1), 1.0, 2, seed=35 + sx)
         memb = np.maximum(memb, (holes - 0.30) * 0.04)
         front = 0.012 * S.fbm(np.stack([v * 6.0, np.full(len(v), sx * 2.1), u * 0], 1), 1.0, 2, seed=37 + sx)
-        bound = np.maximum(np.maximum(-((u - 0.35) * W) + 0.004 + 2.5 * front, (u - 1.0) * W),
+        bound = np.maximum(np.maximum(-((u - 0.20) * W) + 0.004 + 2.5 * front, (u - 1.0) * W),
                            np.maximum(-(v + 0.06) * Lv, (v - 1.06) * Lv))
         r_ = np.maximum(ropes, bound)
         mb = np.maximum(memb, bound)
         # the cheek's outer skin: a plate like the skull's, its front edge ragged (the corner of the
         # mouth), torn through in places so the fibres show
-        bulge = 0.011 * np.sin(np.pi * np.clip((u - 0.25) / 0.75, 0, 1)) * np.sin(np.pi * np.clip(v, 0, 1)) ** 0.7
+        bulge = 0.011 * np.sin(np.pi * np.clip((u - 0.13) / 0.87, 0, 1)) * np.sin(np.pi * np.clip(v, 0, 1)) ** 0.7
         relief = 0.0030 * S.fbm(Q, 16.0, 2, seed=40 + sx) + C.plates(Q, 11.0, 0.0030, seed=941 + sx, warp=0.016, tilt=0.03, rim=0.0012)
         plate = np.abs(depth + 0.0065 + bulge + relief) - 0.0045
-        lip = 0.30 + 0.07 * S.fbm(np.stack([v * 5.0, np.full(len(v), sx * 3.3), np.zeros(len(v))], 1), 1.0, 2, seed=38 + sx)
+        lip = 0.18 + 0.06 * S.fbm(np.stack([v * 5.0, np.full(len(v), sx * 3.3), np.zeros(len(v))], 1), 1.0, 2, seed=38 + sx)
         win = S.fbm(np.stack([u * 3.6, v * 2.4, np.full(len(u), sx * 2.7)], 1), 1.0, 2, seed=36 + sx)
         win = win + 0.35 * S.fbm(np.stack([u * 10.0, v * 7.0, np.full(len(u), sx * 4.1)], 1), 1.0, 2, seed=37 + sx)
         pb = np.maximum(np.maximum(-((u - lip) * W), (u - 1.0) * W), np.maximum(-(v + 0.05) * Lv, (v - 1.05) * Lv))

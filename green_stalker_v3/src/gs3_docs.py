@@ -7,6 +7,7 @@ analysis/game_animations.json, analysis/joint_audit.json and analysis/fbx_verifi
 """
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gs3_head as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AN = os.path.join(ROOT, "analysis")
@@ -137,7 +138,7 @@ point is at (-X, Z, Y) (Z up, the creature faces -Y).  Also as CSV: `bones.csv`.
   the soles rest on Y = 0 and Root sits at the origin.
 - **Rest pose** (the bind pose): standing, hunched - the head low and thrust forward, its face turned
   a little down toward a standing player's eyes - arms hanging a little away from the body, the mouth
-  open 31 degrees.  Clips are stored as rotations from it.
+  open {H.JAW_OPEN:.0f} degrees.  Clips are stored as rotations from it.
 - **Bone axes** (FBX primary axis Y, secondary X): every bone's local Y runs from its head to its tail;
   on every bone that is not itself sideways its local X points to the creature's left.  So: for a limb
   hanging down, +X swings it **back** (-X forward; elbows and knees: -X / +X bend them); for the spine,
@@ -282,6 +283,19 @@ Studio itself.
         "TIMINGS": (f"The high-detail build takes about {round(HDS.get('seconds', 0) / 60)} minutes on four CPU cores; the game model with "
                     "its texture bakes most of an hour; clips, export, checks and the audit a few minutes; the renders about an hour."),
     }
+    # the comparison with the concept: silhouettes (gs3_silhouette) and colours (gs3_render)
+    sil = json.load(open(os.path.join(AN, "silhouette.json")))["views"]
+    col = json.load(open(os.path.join(AN, "render_colour.json")))
+    tab = ["| Concept panel | Silhouette IoU (camera) | Hue, concept / model | Burgundy share, concept / model | Moss share, concept / model |",
+           "|---|---|---|---|---|"]
+    for n, c in col.items():
+        s_ = sil.get(n)
+        iou = f"{s_['best_iou']:.2f} ({s_['best_azimuth']} deg)" if s_ else "-"
+        cc, mm = c["concept"], c["model"]
+        tab.append(f"| {n.replace('_', ' ')} | {iou} | {cc['hue_lit_deg']:.0f} / {mm['hue_lit_deg']:.0f} deg | "
+                   f"{100 * cc['burgundy_share']:.0f} % / {100 * mm['burgundy_share']:.0f} % | "
+                   f"{100 * cc['moss_share']:.0f} % / {100 * mm['moss_share']:.0f} % |")
+    vals["COMPARISON"] = "\n\n" + "\n".join(tab) + "\n\n"
     rd = os.path.join(ROOT, "README.md")
     txt = open(rd).read()
     for k, v in vals.items():

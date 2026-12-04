@@ -3,15 +3,16 @@
 The concept's weathered, moss-covered bark plating: warm olive-khaki brown (hue 33-36 degrees, the lit
 pixels about 0.45 saturated - measured on the concept's close-up panels), soft mottling, a stretched
 fibrous grain, pores and pits all over, the crests catching the light and the hollows dark; yellow-green
-moss (hue 55-65 degrees; about a tenth of the concept's pixels) settled on the upward faces and in
-patches; the plates' edges and torn thickness paler;
+moss (hue 48-65 degrees; about a tenth of the concept's pixels) in patches over the plates - thickest on
+the upward faces, spreading down the sides, never down in the openings; the plates' edges and torn
+thickness paler;
 darker with depth; under the plating, dark burgundy-brown fibrous ropes with moist highlights.
 
 Palette (sRGB, sampled from the concept's close-up panels):
     plating      #2B1E0F dark, #46341A khaki-brown, #6E5631 light, #A08455 crests; crevices #0C0907, pores #150F09
     moss         #3A3714 deep olive, #6E7428 yellow-green, #8E9636 flecks
     edges        #A3845A pale at the lip, #3E2D18 deeper in
-    fibres       #4A2219 burgundy-brown, #5E2C20, #2A110C / highlights #8A4A38 / gaps #120706
+    fibres       #4A2A22 burgundy-brown, #5E352B, #2A1813 / highlights #8A4F40 / gaps #120706
     gum          #1E0E09     mouth and holes  #0D0806
     teeth        #B4A07C aged bone, #7C6A49 stains, #4E3C25 toward the gum
     pupils       #FF1A0A emission (small and dim)
@@ -45,10 +46,10 @@ MOSS = lin("#6E7428")
 MOSS_FLECK = lin("#8E9636")
 RIM = lin("#A3845A")
 RIM_DEEP = lin("#3E2D18")
-FIBRE = lin("#4A2219")
-FIBRE_MID = lin("#5E2C20")
-FIBRE_DARK = lin("#2A110C")
-FIBRE_HI = lin("#8A4A38")
+FIBRE = lin("#4A2A22")
+FIBRE_MID = lin("#5E352B")
+FIBRE_DARK = lin("#2A1813")
+FIBRE_HI = lin("#8A4F40")
 FIBRE_GAP = lin("#120706")
 GUM = lin("#1E0E09")
 DARK = lin("#0D0806")
@@ -92,15 +93,19 @@ def crust(name="GS3_crust", scale=1.0):
     point = geo.outputs["Pointiness"]
     col = m.mix(m.math("MULTIPLY", m.sstep(0.53, 0.62, point), 0.70), col, PLATE_CREST)
     col = m.mix(m.math("MULTIPLY", m.sstep(0.48, 0.40, point), 0.55), col, PLATE_DARK)
-    # moss: upward faces, patchy, plus flecks
+    # moss: patches over the plates - thickest on upward faces, spreading down the sides - plus flecks;
+    # none down in the openings or on the torn thickness
     mpatch = m.noise(p, 4.0, 5.0, 0.62)
-    moss = m.math("MULTIPLY", m.sstep(0.10, 0.75, up), m.sstep(0.44, 0.60, mpatch))
-    moss = m.math("MAXIMUM", moss, m.math("MULTIPLY", m.sstep(0.60, 0.68, mpatch), 0.45))
+    moss = m.math("MULTIPLY", m.sstep(-0.50, 0.60, up), m.sstep(0.445, 0.585, mpatch))
+    moss = m.math("MAXIMUM", moss, m.math("MULTIPLY", m.sstep(0.57, 0.65, mpatch), 0.65))
+    clump = m.sstep(0.36, 0.60, m.noise(p, 55.0, 3.0, 0.6))          # moss grows in clumps: break it up
+    moss = m.math("MULTIPLY", moss, m.math("ADD", 0.62, m.math("MULTIPLY", clump, 0.38)))
     n3 = m.noise(p, 24.0, 3.0, 0.6)
-    fleck = m.math("MULTIPLY", m.sstep(0.60, 0.68, n3), 0.40)
-    moss = m.math("MAXIMUM", moss, m.math("MULTIPLY", fleck, m.sstep(-0.2, 0.5, up)))
-    col = m.mix(m.math("MULTIPLY", moss, 0.60), col, MOSS_DEEP)
-    col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", moss, m.sstep(0.38, 0.62, n3)), 0.55), col, MOSS)
+    fleck = m.math("MULTIPLY", m.sstep(0.59, 0.67, n3), 0.45)
+    moss = m.math("MAXIMUM", moss, m.math("MULTIPLY", fleck, m.sstep(-0.4, 0.5, up)))
+    moss = m.math("MULTIPLY", moss, m.math("MULTIPLY", m.sstep(0.012, 0.003, depth), m.sstep(0.6, 0.2, wall)))
+    col = m.mix(m.math("MULTIPLY", moss, 0.78), col, MOSS_DEEP)
+    col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", moss, m.sstep(0.40, 0.64, n3)), 0.50), col, MOSS)
     col = m.mix(m.math("MULTIPLY", m.math("MULTIPLY", fleck, m.sstep(0.0, 0.6, up)), 0.55), col, MOSS_FLECK)
     # floors of flaked layers and chips: darker with depth
     col = m.mix(m.math("MULTIPLY", m.sstep(0.002, 0.022, depth), 0.65), col, CREVICE)
@@ -135,7 +140,11 @@ def tendon(name="GS3_tendon"):
     n1 = m.noise(p, 30.0, 3.0, 0.55)
     col = m.mix(m.sstep(0.35, 0.70, n1), FIBRE, FIBRE_MID)
     col = m.mix(m.math("MULTIPLY", m.sstep(0.40, 0.72, m.noise(p, 7.0, 3.0, 0.5)), 0.75), col, FIBRE_DARK)
+    # lengthwise striations (most ropes run up and down) and dark grooves between the strands
+    streak = m.noise(m.coords((48.0, 48.0, 5.0)), 1.0, 3.0, 0.6)
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.50, 0.68, streak), 0.50), col, FIBRE_DARK)
     col = m.mix(m.math("MULTIPLY", m.sstep(0.52, 0.60, point), 0.55), col, FIBRE_HI)
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.47, 0.41, point), 0.65), col, FIBRE_GAP)
     ao = _ao(m, 0.04)
     col = m.mix(m.math("MULTIPLY", m.math("SUBTRACT", 1.0, ao, clamp=True), 0.75), col, FIBRE_GAP)
     h = m.noise(m.coords((1.0, 1.0, 1.0)), 240.0, 2.0, 0.5)

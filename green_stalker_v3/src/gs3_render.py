@@ -9,8 +9,11 @@ leg).  Then:
     renders/GreenStalkerV3_highdetail_sheet.png   every view above every close-up
     renders/GreenStalkerV3_vs_concept.png         the concept's views above the model's, and the
                                                   concept's detail panels above the model's close-ups
+    analysis/render_colour.json                   colour of each concept panel and of the matching render
+                                                  (gs3_concept.colour: hue, saturation, value, burgundy
+                                                  and moss shares)
 """
-import os, sys, time
+import os, sys, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from PIL import Image, ImageDraw, ImageFont
@@ -31,15 +34,15 @@ PANELS = {"front": (6, 53, 455, 550), "three_quarter": (457, 53, 854, 550), "sid
 
 # name: (azimuth, elevation, target, distance, width of view at the target (m), size)
 VIEWS = {
-    "front": (0, 2, (0, -0.06, 1.17), 6.5, 2.75, (760, 920)),
-    "three_quarter": (38, 3, (0, -0.06, 1.17), 6.5, 2.75, (760, 920)),
-    "side": (92, 2, (0, -0.06, 1.17), 6.5, 2.75, (760, 920)),
-    "rear": (180, 2, (0, -0.06, 1.17), 6.5, 2.75, (760, 920)),
-    "rear_three_quarter": (145, 4, (0, -0.06, 1.17), 6.5, 2.75, (760, 920)),
+    "front": (0, 2, (0, -0.06, 1.17), 6.5, 2.20, (760, 920)),
+    "three_quarter": (38, 3, (0, -0.06, 1.17), 6.5, 2.20, (760, 920)),
+    "side": (92, 2, (0, -0.06, 1.17), 6.5, 2.20, (760, 920)),
+    "rear": (180, 2, (0, -0.06, 1.17), 6.5, 2.20, (760, 920)),
+    "rear_three_quarter": (145, 4, (0, -0.06, 1.17), 6.5, 2.20, (760, 920)),
     "head": (6, 2, (0, -0.42, 2.02), 6.0, 0.80, (800, 800)),
     "mouth": (-14, -3, (0, -0.47, 1.96), 5.0, 0.46, (900, 700)),
     "torso": (10, 3, (0, -0.15, 1.52), 6.0, 0.95, (820, 820)),
-    "arm": (-50, 3, (-0.54, -0.04, 1.22), 6.0, 0.95, (700, 860)),
+    "arm": (-40, -10, (-0.56, -0.08, 1.00), 3.4, 0.85, (700, 860)),      # the forearm and stump from below, as on the sheet
     "leg": (-25, 4, (-0.22, 0.0, 0.44), 5.0, 0.90, (720, 900)),
 }
 TOP = ("front", "three_quarter", "side", "rear", "rear_three_quarter")
@@ -137,6 +140,22 @@ def versus(tiles, rh=500, gap=4):
     return out
 
 
+def colour_report(tiles):
+    """The colour of the concept's panels and of the matching renders, measured the same way."""
+    import gs3_concept as GC
+    ref = Image.open(CONCEPT).convert("RGB")
+    boxes = dict(PANELS)
+    boxes.update(GC.DETAIL_PANELS)                     # the detail panels without their captions
+    out = {n: dict(concept=GC.colour(ref.crop(boxes[n])), model=GC.colour(tiles[n]))
+           for n in ("front", "three_quarter", "side", "rear", "head", "torso", "arm", "leg") if n in tiles}
+    json.dump(out, open(os.path.join(ROOT, "analysis", "render_colour.json"), "w"), indent=1)
+    for n, c in out.items():
+        print(f"[gs3_render] colour {n:<14} concept hue {c['concept']['hue_lit_deg']:5.1f} burgundy {c['concept']['burgundy_share']:.3f} "
+              f"moss {c['concept']['moss_share']:.3f} | model hue {c['model']['hue_lit_deg']:5.1f} burgundy "
+              f"{c['model']['burgundy_share']:.3f} moss {c['model']['moss_share']:.3f}", flush=True)
+    return out
+
+
 def main(path=MODEL):
     t0 = time.time()
     samples = int(os.environ.get("SAMPLES", "64"))
@@ -155,6 +174,7 @@ def main(path=MODEL):
         print(f"[gs3_render] {name} ({time.time() - t0:.0f} s)", flush=True)
     sheet(tiles).save(os.path.join(ROOT, "renders", f"{PREFIX}_highdetail_sheet.png"))
     versus(tiles).save(os.path.join(ROOT, "renders", f"{PREFIX}_vs_concept.png"))
+    colour_report(tiles)
     print(f"[gs3_render] done ({time.time() - t0:.0f} s)", flush=True)
 
 

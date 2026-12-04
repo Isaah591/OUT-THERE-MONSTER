@@ -7,7 +7,7 @@ PIECE is a body piece (Torso, LeftArm, RightArm, LeftLeg, RightLeg) or a comma l
 several pieces can be meshed at once in separate processes.  The npz holds, per piece k: k:V (world
 metres, bind pose), k:F and k:at:<name> for each vertex attribute.
 """
-import os, sys, time
+import os, sys, time, resource
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import gs3_body as B
@@ -33,7 +33,7 @@ def main(piece, h, out):
     tmp = out + ".part.npz"
     np.savez(tmp, **arrays)
     os.replace(tmp, out)
-    print(f"[gs3_meshjob] {piece}: " + ", ".join(f"{k} {len(r[1]):,} triangles" for k, r in res.items()) + f" ({time.time() - t0:.0f} s)", flush=True)
+    print(f"[gs3_meshjob] {piece}: " + ", ".join(f"{k} {len(r[1]):,} triangles" for k, r in res.items()) + f" ({time.time() - t0:.0f} s, peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} MB)", flush=True)
 
 
 if __name__ == "__main__":
