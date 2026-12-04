@@ -25,8 +25,10 @@ head, +X bends them forward; +Y turns them toward the creature's left; for the j
 
 Skin (smooth, for continuous meshes): the arms and legs are single columns, so their weights blend
 along each limb across the shoulder, elbow, wrist, knee and ankle (bands about 0.18 m wide); the
-torso blends Pelvis - Spine - Chest by height and, up the neck, Chest - Neck - Head; the cheek fibres
-blend from Head (top) to Jaw (bottom) so they stretch as the jaw moves.  Every vertex has at most 4
+torso blends Pelvis - Spine - Chest by height and, up the neck, Chest - Neck - Head, and the throat
+under the mandible follows the Jaw part of the way (so the opening jaw stretches it instead of sinking
+into it); the cheek fibres blend from Head (top) to Jaw (bottom) so they stretch as the jaw moves.
+Every vertex has at most 4
 influences (Roblox's limit), normalised to 1.
 """
 import math
@@ -204,7 +206,28 @@ def torso_weights(V):
     w = {k: v * keep for k, v in w.items()}
     w["Neck"] = wn
     w["Head"] = wh
+    # the throat under the mandible follows the jaw part of the way
+    wj = throat_jaw(V)
+    w = {k: v * (1.0 - wj) for k, v in w.items()}
+    w["Jaw"] = wj
     return w
+
+
+THROAT = dict(top=0.8, reach=0.24)       # tuned with the audit limits: jaw -20..+22 degrees stays clean
+
+
+def throat_jaw(V, top=None, reach=None):
+    """How much of the throat's skin (world metres, bind pose) follows the jaw: `top` on the mandible,
+    fading to nothing `reach` metres away, and only below the hinge.  Without it an opening jaw sinks
+    into the throat; with it the throat stretches as the mouth opens."""
+    top = THROAT["top"] if top is None else top
+    reach = THROAT["reach"] if reach is None else reach
+    R = S.rot_x(math.radians(B.HEAD_PITCH))
+    Vh = ((np.asarray(V, float) - B.HEAD_T) @ R) / np.array([B.HEAD_SX, 1.0, 1.0])
+    Pc = (Vh - H.HINGE) @ H.jaw_rotation() + H.HINGE       # undo the bind-pose opening
+    d = H.mandible_shape(Pc)
+    below = S.sstep(H.HINGE[2], H.HINGE[2] - 0.05, Vh[:, 2])
+    return top * S.sstep(reach, 0.0, d) * below
 
 
 def cheek_weights(V):

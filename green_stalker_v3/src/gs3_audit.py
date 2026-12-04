@@ -3,7 +3,7 @@
     bvenv/bin/python green_stalker_v3/src/gs3_audit.py [game.blend]
 
 The V3 game meshes are continuous and smoothly skinned (each arm and leg is one MeshPart blended
-across its joints; the torso across pelvis, spine, chest and neck; the cheek fibres from head to
+across its joints; the torso across pelvis, spine, chest and neck, its throat partly to the jaw; the cheek fibres from head to
 jaw), so the audit measures how the skin deforms rather than whether rigid pieces stay interlocked:
 
   1. independence - each bone turned 25 degrees on its own: which MeshParts move (they must be ones

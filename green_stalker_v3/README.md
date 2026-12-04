@@ -105,7 +105,8 @@ The skin is smooth:
 
 - each arm and leg is one column blended across its shoulder, elbow, wrist, knee and ankle;
 - the torso blends Pelvis, Spine and Chest by height, and Chest, Neck and Head up the neck;
-- the cheek fibres stretch from the head (top) to the jaw (bottom) as the mouth moves.
+- the cheek fibres stretch from the head (top) to the jaw (bottom) as the mouth moves;
+- the throat under the mandible follows the jaw part of the way, so it stretches as the mouth opens instead of the jaw sinking into it.
 
 Seven test clips, all in place at 30 fps. They are rig tests and starting points, not gameplay:
 

@@ -583,7 +583,13 @@ def tooth_mesh(spec, down, rings=34, segs=16, sink=0.006):
     tt.append(1.0); stain.append(0.5 if broken else 0.0); crk.append(0.0)
     for j in range(segs):
         F.append((c1, top + j, top + (j + 1) % segs))
-    return V, np.array(F), dict(tt=np.array(tt), stain=np.array(stain), crack=np.array(crk))
+    F = np.array(F)
+    # wind outward whatever the handedness of the tooth's frame (single-sided renderers such as
+    # Roblox would otherwise show the inside): a closed mesh wound outward has a positive volume
+    q = V - V.mean(0)
+    if np.einsum("ij,ij->i", q[F[:, 0]], np.cross(q[F[:, 1]], q[F[:, 2]])).sum() < 0:
+        F = F[:, ::-1].copy()
+    return V, F, dict(tt=np.array(tt), stain=np.array(stain), crack=np.array(crk))
 
 
 def teeth(which, rings=34, segs=16):

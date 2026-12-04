@@ -3,6 +3,7 @@ Built from the same fields as the high-detail model, but kept entirely separate 
 
     bvenv/bin/python green_stalker_v3/src/gs3_game.py
         env: BAKE_RES (2048); SKIP_BAKE=1, or BAKE_ONLY=Head,Torso,... (re-bake those MeshParts only)
+    bvenv/bin/python green_stalker_v3/src/gs3_game.py reskin    (recompute the skin of the saved model)
 
   1. meshes   every piece's own field again with the fine surface detail turned down (the fibrous
               ropes become a smooth bed), meshed at 3-7 mm and decimated to its share of the budget;
@@ -13,11 +14,14 @@ Built from the same fields as the high-detail model, but kept entirely separate 
   2. textures colour, tangent-space normal (OpenGL), roughness and ambient occlusion baked from the
               high-detail model at 2048 px per MeshPart (textures/source/), reduced to 1024 px for
               Roblox (textures/); metalness is zero (a black map).  Each piece is baked against its
-              own high-detail piece, moved apart from the rest, so neighbours never bleed together.
+              own high-detail piece, moved apart from the rest, so neighbours never bleed together;
+              everything else is hidden from render meanwhile (a game mesh lying on the high-detail
+              surface would shade it as an occluder).
   3. skeleton 23 bones (gs3_rig.bones()).
   4. skin     smooth weights (gs3_rig.weights_for): the limbs blend along their length across the
               elbow, wrist, knee and ankle; the torso blends pelvis - spine - chest and, up the neck,
-              chest - neck - head; the cheek fibres blend head (top) to jaw (bottom).  At most four
+              chest - neck - head, and the throat under the mandible follows the jaw part of the way;
+              the cheek fibres blend head (top) to jaw (bottom).  At most four
               influences per vertex.  The skull, teeth, mandible and pupils are rigid.
   5. units    studs (1 stud = 0.28 m) in the data, every object transform at identity.
 
@@ -219,6 +223,31 @@ def clean_degenerate(ob):
     return n0 - len(ob.data.polygons)
 
 
+def fill_holes(ob):
+    """Close the slits the flap removal can open (they sit on flat caps, so a planar fill is exact);
+    returns the number of triangles added. The caller re-unwraps, since the new faces have no UV space."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    n0 = len(bm.faces)
+    res = bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+    new = [f for f in res["faces"] if f.is_valid]
+    # wind each fill face against its neighbours before splitting it, so its triangles agree with each other too
+    for f in new:
+        same = opp = 0
+        for lp in f.loops:
+            for l in lp.edge.link_loops:
+                if l.face is not f:
+                    same += l.vert is lp.vert
+                    opp += l.vert is not lp.vert
+        if same > opp:
+            f.normal_flip()
+    bmesh.ops.triangulate(bm, faces=new, quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+    return len(ob.data.polygons) - n0
+
+
 def open_edges(me):
     """Directed edges without a reverse twin (holes) and directed edges used twice (bad winding)."""
     lt = np.zeros(len(me.loops), np.int32)
@@ -242,6 +271,25 @@ def uv_stats(me):
 
 
 # ------------------------------------------------------------------------------- 2. textures
+
+class only_render:
+    """Hide every other object from render while baking. A game mesh lying on the high-detail
+    surface (the MeshPart being baked, or its copy) is an occluder for the material's AO node and
+    for the AO pass, and turns the maps nearly black; the bake target itself is not."""
+    def __init__(self, keep):
+        self.keep = {o.name for o in keep}
+
+    def __enter__(self):
+        self.hidden = [o for o in bpy.data.objects if o.name not in self.keep and not o.hide_render]
+        for o in self.hidden:
+            o.hide_render = True
+        return self
+
+    def __exit__(self, *exc):
+        for o in self.hidden:
+            o.hide_render = False
+        return False
+
 
 def _bake_pass(sc, ps, kw):
     if ps == "albedo":
@@ -297,6 +345,18 @@ def bake_group(key, low, hd_by_name, coll):
     me.materials.clear()
     me.materials.append(mat)
     out = {}
+    with only_render([tgt] + highs):
+        _bake_main(key, sc, tgt, highs, tex, out)
+    small = [i for i, p in enumerate(order) if p["name"] in SMALL_CAGE]
+    if small:
+        bake_small(key, tgt, highs, small, order, tex, out)
+    for h in highs:
+        bpy.data.objects.remove(h)
+    bpy.data.objects.remove(tgt)
+    return out
+
+
+def _bake_main(key, sc, tgt, highs, tex, out):
     for ps in ("albedo", "roughness", "normal", "ao"):
         t = time.time()
         img = bpy.data.images.new(f"{key}_{ps}", RES, RES, alpha=False, is_data=(ps != "albedo"))
@@ -316,13 +376,6 @@ def bake_group(key, low, hd_by_name, coll):
         img.save()
         out[ps] = path
         log(f"   {key} {ps}: {time.time() - t:.1f} s")
-    small = [i for i, p in enumerate(order) if p["name"] in SMALL_CAGE]
-    if small:
-        bake_small(key, tgt, highs, small, order, tex, out)
-    for h in highs:
-        bpy.data.objects.remove(h)
-    bpy.data.objects.remove(tgt)
-    return out
 
 
 def uv_mask(me, faces_keep, size, grow=3):
@@ -361,6 +414,12 @@ def bake_small(key, tgt, highs, small, order, tex, out):
     bm.to_mesh(me)
     bm.free()
     cage, ray = min(SMALL_CAGE[order[i]["name"]] for i in small)
+    with only_render([sub] + [highs[i] for i in small]):
+        _bake_small_passes(key, sc, sub, highs, small, tex, out, mask, cage, ray)
+    bpy.data.objects.remove(sub)
+
+
+def _bake_small_passes(key, sc, sub, highs, small, tex, out, mask, cage, ray):
     for ps in ("albedo", "roughness", "normal", "ao"):
         t = time.time()
         img = bpy.data.images.new(f"{key}_{ps}_small", RES, RES, alpha=False, is_data=(ps != "albedo"))
@@ -382,7 +441,6 @@ def bake_small(key, tgt, highs, small, order, tex, out):
         small_im = Image.open(tmp).convert(base.mode)
         Image.composite(small_im, base, mask).save(out[ps])
         log(f"   {key} {ps} (small pieces, tight cage): {time.time() - t:.1f} s")
-    bpy.data.objects.remove(sub)
 
 
 def compose(key):
@@ -451,14 +509,17 @@ def eyes_material():
 
 # ------------------------------------------------------------------------------- 4. skin
 
-def skin(ob, ao):
-    """Vertex groups from gs3_rig.weights_for (metres, bind pose) and the armature modifier."""
+def skin(ob, ao, to_m=1.0):
+    """Vertex groups from gs3_rig.weights_for (metres, bind pose) and the armature modifier; to_m
+    converts the mesh's units to metres (STUD once the model is in studs)."""
     me = ob.data
     pc = np.zeros(len(me.vertices), np.int32)
     me.attributes["piece"].data.foreach_get("value", pc)
     co = np.zeros(len(me.vertices) * 3)
     me.vertices.foreach_get("co", co)
-    co = co.reshape(-1, 3)
+    co = co.reshape(-1, 3) * to_m
+    for md in [m for m in ob.modifiers if m.type == "ARMATURE"]:
+        ob.modifiers.remove(md)
     order = json.loads(ob["pieces"])
     for vg in list(ob.vertex_groups):
         ob.vertex_groups.remove(vg)
@@ -525,6 +586,13 @@ def main(out=OUT):
         oe, de = open_edges(ob.data)
         if nd:
             log(f"  {ob.name}: {nd} degenerate triangles removed")
+        if oe:
+            nf = fill_holes(ob)
+            clean_degenerate(ob)
+            unwrap(ob, margin=0.003)
+            oe1, de = open_edges(ob.data)
+            log(f"  {ob.name}: {oe} open edges closed with {nf} fill triangles ({oe1} left); UVs redone")
+            oe = oe1
         log(f"  {ob.name}: {len(ob.data.polygons):,} triangles, open edges {oe}, doubled edges {de}")
         low[key] = ob
     log("MeshParts: " + ", ".join(f"{k} {len(o.data.polygons):,}" for k, o in low.items()) + f" ({time.time() - t0:.0f} s)")
@@ -607,6 +675,27 @@ def main(out=OUT):
         f"({report['height_m']} m), {len(ao.data.bones)} bones ({time.time() - t0:.0f} s)")
 
 
+def reskin(path=OUT):
+    """Recompute every MeshPart's skin in the saved game model from the current gs3_rig weights,
+    keeping meshes, maps and clips:  bvenv/bin/python green_stalker_v3/src/gs3_game.py reskin"""
+    bpy.ops.wm.open_mainfile(filepath=path)
+    ao = bpy.data.objects[ARMATURE]
+    jpath = os.path.join(ROOT, "analysis", "game_model.json")
+    report = json.load(open(jpath))
+    for key in GROUPS:
+        ob = bpy.data.objects[RIG.MESHES[key]]
+        bones = skin(ob, ao, to_m=STUD)
+        r = report["meshparts"][ob.name]
+        r["bones"], r["weights"] = bones, weight_stats(ob)
+        log(f"  skin {ob.name}: {bones} {r['weights']}")
+    json.dump(report, open(jpath, "w"), indent=1)
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, relative_remap=True)
+    log(f"re-skinned {path}")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(*args[:1])
+    if args[:1] == ["reskin"]:
+        reskin(*args[1:2])
+    else:
+        main(*args[:1])

@@ -20,6 +20,7 @@ import gs3_scene as SC
 import gs3_anim as GA
 import gs3_render as GR
 import gs3_rig as RIG
+import gs3_head as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, "model", "green_stalker_v3_game.blend")
@@ -111,7 +112,8 @@ BENDS = [("R elbow 110", [("RightLowerArm", "X", -110)]), ("L knee 110", [("Left
          ("R shoulder fwd 90", [("RightUpperArm", "X", -90)]), ("L hip fwd 80", [("LeftUpperLeg", "X", -80)]),
          ("Spine + chest bend 15+15", [("Spine", "X", 15), ("Chest", "X", 15)]), ("Head turn 60", [("Head", "Y", 60)]),
          ("Neck + head turn 40+50", [("Neck", "Y", 40), ("Head", "Y", 50)]), ("Head tilt 25", [("Head", "Z", 25)]),
-         ("Jaw open +25 (50 total)", [("Jaw", "X", 25)]), ("Jaw closed (-25)", [("Jaw", "X", -25)]),
+         (f"Jaw open +20 ({H.JAW_OPEN + 20:.0f} total)", [("Jaw", "X", 20)]),
+         (f"Jaw closing -20 ({H.JAW_OPEN - 20:.0f} total)", [("Jaw", "X", -20)]),
          ("Shoulder out 40", [("LeftUpperArm", "Z", -40)]), ("Ankles 25", [("LeftFoot", "X", -25), ("RightFoot", "X", 25)])]
 
 

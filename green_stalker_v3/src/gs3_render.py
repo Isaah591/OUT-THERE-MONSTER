@@ -128,12 +128,13 @@ def versus(tiles, rh=500, gap=4):
     d = ImageDraw.Draw(out)
     y = 0
     for title, names, c, ci, m, mi in blocks:
-        for lab, row, items in (("APPROVED CONCEPT - " + title, c, ci), ("BLENDER MODEL (high detail) - " + title, m, mi)):
+        for lab, row, items, own in (("APPROVED CONCEPT - " + title, c, ci, False), ("BLENDER MODEL (high detail) - " + title, m, mi, True)):
             label(d, (12, y + 10), lab, fb)
             out.paste(row, (0, y + 40))
             x = 0
             for i, n in zip(items, names):
-                label(d, (x + 10, y + 46), n.replace("_", " ").upper(), fr)
+                if own:                                    # the concept's panels carry their own captions
+                    label(d, (x + 10, y + 46), n.replace("_", " ").upper(), fr)
                 x += i.width + gap
             y += rh + 40
         y += 10

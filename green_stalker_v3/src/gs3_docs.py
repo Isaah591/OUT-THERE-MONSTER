@@ -20,7 +20,7 @@ CARRIES = {
     "Chest": "the chest with its V-shaped opening, the upper back and shoulders' mass; blended into the neck",
     "Neck": "the neck (skinned along its length, Chest below, Head above)",
     "Head": "the skull: cranium, sockets, upper jaw, gums, the upper teeth, the skull-base knuckle; the top of the neck; the top of the cheek fibres",
-    "Jaw": "the mandible, the lower gums and teeth; the bottom of the cheek fibres (they stretch as it opens)",
+    "Jaw": "the mandible, the lower gums and teeth; the bottom of the cheek fibres (they stretch as it opens); part of the throat under the mandible",
     "LeftEye": "the left pupil (glowing); anchor for a red glow light", "RightEye": "the right pupil (glowing); anchor for a red glow light",
 }
 for S, s_ in (("Left", "left"), ("Right", "right")):
@@ -123,7 +123,9 @@ point is at (-X, Z, Y) (Z up, the creature faces -Y).  Also as CSV: `bones.csv`.
   bind pose (`src/gs3_rig.py`).
 - **Torso.**  One piece skinned across `Pelvis`, `Spine` and `Chest` in wide, overlapping bands by
   height, and up the neck from `Chest` to `Neck` to `Head` along the neck's axis, so the neck bends
-  and turns as one surface into the skull.
+  and turns as one surface into the skull.  The throat under the mandible follows `Jaw` part of the
+  way (80 % at the mandible, fading out 24 cm away), so an opening jaw stretches the throat instead
+  of sinking into it.
 - **Head and jaw.**  The skull and the upper teeth follow `Head` rigidly; the mandible and the lower
   teeth follow `Jaw`, hinged under the cheekbones.  The **cheek fibres** - the walls of plating and
   fibre that close the sides of the open mouth - are skinned from `Head` (top) to `Jaw` (bottom), so

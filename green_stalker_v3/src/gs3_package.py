@@ -130,7 +130,8 @@ Details, priorities and troubleshooting: `docs/EXPORT.md`.
 UpperArm > LowerArm > Hand; per leg UpperLeg > LowerLeg > Foot.  Each arm and each leg is one continuous
 MeshPart, smoothly skinned across its joints (at most four bones per vertex); the torso blends Pelvis, Spine,
 Chest, Neck and Head up into the skull; the skull and upper teeth follow Head, the mandible and lower teeth
-follow Jaw, and the cheek fibres stretch between them as the mouth opens.  Measured
+follow Jaw, the cheek fibres stretch between them as the mouth opens, and the throat follows the jaw part
+of the way.  Measured
 ({sum(r['all_clean'] for r in J['ranges'])} of {len(J['ranges'])} joint tests within the limits in `docs/SKELETON.md`):
 elbow {rr('R elbow')}, knee {rr('R knee')}, shoulder {rr('R shoulder - swing fore/aft')}, hip
 {rr('R hip - swing fore/aft')}, head turn {rr('Head turn')} and jaw {rr('Jaw')} degrees.
