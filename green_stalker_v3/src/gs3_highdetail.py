@@ -1,0 +1,176 @@
+"""Green Stalker V3 - the high-detail source model (kept separate from the game model).
+
+    bvenv/bin/python green_stalker_v3/src/gs3_highdetail.py
+    bvenv/bin/python green_stalker_v3/src/gs3_highdetail.py materials   (refresh the materials only)
+        env: HD_H (body voxel size, m, default 0.0025), HD_HEAD_H (head, 0.0014),
+             HD_KEEP (share of triangles kept by the clean-up decimation, default 0.24),
+             HD_ONLY=Torso,Skull,...  (rebuild those pieces inside the saved file)
+
+Every piece is meshed from its signed-distance field (gs3_body, gs3_head) in the bind pose, tagged
+per vertex (material, depth below the plating, torn walls) and given the procedural materials
+(gs3_materials).  Marching cubes gives a dense, even triangulation; a collapse decimation then
+keeps HD_KEEP of the triangles, concentrating them where the surface bends (the detail survives,
+the flat stretches thin out).
+
+Writes model/green_stalker_v3_highdetail.blend (collection GreenStalkerV3_HighDetail; each object
+carries "bone" and "group" custom properties for the game model) and analysis/highdetail_stats.json.
+"""
+import os, sys, json, time, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+import bpy
+
+import gs3_scene as SC
+import gs3_materials as M
+import gs3_body as B
+import gs3_head as H
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "model", "green_stalker_v3_highdetail.blend")
+COLL = "GreenStalkerV3_HighDetail"
+HB = float(os.environ.get("HD_H", "0.0025"))
+HH = float(os.environ.get("HD_HEAD_H", "0.0014"))
+KEEP = float(os.environ.get("HD_KEEP", "0.24"))
+
+# piece -> (bone, game mesh group)
+HEAD_PARTS = {"skull": ("Skull", "Head", "Head"), "teeth_upper": ("TeethUpper", "Head", "Head"),
+              "mandible": ("Mandible", "Jaw", "Jaw"), "teeth_lower": ("TeethLower", "Jaw", "Jaw"),
+              "cheeks": ("CheekFibres", "Jaw", "Jaw"), "pupils": ("Pupils", "Eyes", "Eyes")}
+
+
+def group_of(name):
+    """The game mesh a piece belongs to: the torso carries the neck; each arm and each leg (with its
+    foot) is one continuous piece."""
+    return name
+
+
+def log(*a):
+    print("[gs3_highdetail]", *a, flush=True)
+
+
+def decimate(ob, keep):
+    if keep >= 0.999:
+        return
+    m = ob.modifiers.new("dec", "DECIMATE")
+    m.decimate_type = "COLLAPSE"
+    m.ratio = keep
+    m.use_collapse_triangulate = True
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    old = ob.data
+    ob.data = me
+    bpy.data.meshes.remove(old)
+
+
+def add(name, V, F, at, mats, bone, group, keep, coll):
+    ob = SC.add_mesh(name, dict(V=V, T=F, vattr=at), smooth=True, coll=coll)
+    M.assign(ob, mats)
+    if "mat" in ob.data.attributes:                 # now in the face material indices
+        ob.data.attributes.remove(ob.data.attributes["mat"])
+    decimate(ob, keep)
+    ob["bone"] = bone
+    ob["group"] = group
+    return ob
+
+
+def main():
+    t0 = time.time()
+    sc = SC.new_scene()
+    mats = M.procedural()
+    stats = dict(voxel_body_m=HB, voxel_head_m=HH, keep=KEEP, pieces={})
+    for name, bone, pc in B.pieces():
+        t = time.time()
+        V, F, at = B.build_piece(pc, h=HB, verbose=False)
+        n0 = len(F)
+        ob = add(name + "_HD", V, F, at, mats, bone, group_of(name), KEEP, COLL)
+        stats["pieces"][name] = dict(bone=bone, group=group_of(name), marching_cubes_triangles=n0, triangles=len(ob.data.polygons))
+        log(f"{name}: {n0:,} -> {len(ob.data.polygons):,} triangles ({time.time() - t:.0f} s)")
+    t = time.time()
+    parts = H.build(h=HH, verbose=False)
+    log(f"head fields meshed ({time.time() - t:.0f} s)")
+    for key, (V, F, at) in parts.items():
+        nm, bone, group = HEAD_PARTS[key]
+        keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
+        if key == "pupils":
+            bone = "Eyes"
+        ob = add(nm + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        if key == "pupils":
+            ob.visible_diffuse = False
+            ob.visible_glossy = False
+            ob.visible_transmission = False
+        stats["pieces"][nm] = dict(bone=bone, group=group, marching_cubes_triangles=len(F), triangles=len(ob.data.polygons))
+        log(f"{nm}: {len(F):,} -> {len(ob.data.polygons):,} triangles")
+    obs = list(bpy.data.collections[COLL].objects)
+    stats["triangles_total"] = int(sum(len(o.data.polygons) for o in obs))
+    zs = np.concatenate([np.array([v.co.z for v in o.data.vertices]) for o in obs])
+    xs = np.concatenate([np.array([v.co.x for v in o.data.vertices]) for o in obs])
+    ys = np.concatenate([np.array([v.co.y for v in o.data.vertices]) for o in obs])
+    stats["bounds_m"] = dict(x=[round(float(xs.min()), 3), round(float(xs.max()), 3)], y=[round(float(ys.min()), 3), round(float(ys.max()), 3)],
+                             z=[round(float(zs.min()), 3), round(float(zs.max()), 3)])
+    stats["height_m"] = round(float(zs.max() - zs.min()), 3)
+    stats["seconds"] = round(time.time() - t0)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    json.dump(stats, open(os.path.join(ROOT, "analysis", "highdetail_stats.json"), "w"), indent=1)
+    log(f"saved {OUT}: {stats['triangles_total']:,} triangles, height {stats['height_m']} m ({stats['seconds']} s)")
+
+
+def refresh_materials():
+    """Replace the materials in the saved model with fresh ones from gs3_materials (same slots)."""
+    bpy.ops.wm.open_mainfile(filepath=OUT)
+    old = list(bpy.data.materials)
+    mats = M.procedural()
+    for ob in bpy.data.collections[COLL].objects:
+        for i, k in enumerate(M.KEYS):
+            if i < len(ob.data.materials):
+                ob.data.materials[i] = mats[k]
+    for m in old:
+        bpy.data.materials.remove(m)
+    for m in mats.values():
+        m.name = m.name.split(".")[0]
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    log("materials refreshed")
+
+
+def rebuild(names):
+    """Rebuild only the named pieces inside the saved model (same settings as main())."""
+    t0 = time.time()
+    bpy.ops.wm.open_mainfile(filepath=OUT)
+    mats = {k: next(m for m in bpy.data.materials if m.name.startswith("GS3_" + k)) for k in M.KEYS}
+    stats = json.load(open(os.path.join(ROOT, "analysis", "highdetail_stats.json")))
+    head_parts = None
+    for name in names:
+        old = bpy.data.objects.get(name + "_HD")
+        bone, group = old["bone"], old["group"]
+        hidden = (old.visible_diffuse, old.visible_glossy, old.visible_transmission)
+        bpy.data.objects.remove(old)
+        body = {n: pc for n, b, pc in B.pieces()}
+        if name in body:
+            V, F, at = B.build_piece(body[name], h=HB, verbose=False)
+            ob = add(name + "_HD", V, F, at, mats, bone, group, KEEP, COLL)
+        else:
+            key = {v[0]: k for k, v in HEAD_PARTS.items()}[name]
+            if head_parts is None:
+                head_parts = H.build(h=HH, verbose=False, only={k for k in HEAD_PARTS if HEAD_PARTS[k][0] in names})
+            V, F, at = head_parts[key]
+            keep = KEEP if key in ("skull", "mandible", "cheeks") else 1.0
+            ob = add(name + "_HD", B.head_to_world(V), F, at, mats, bone, group, keep, COLL)
+        ob.visible_diffuse, ob.visible_glossy, ob.visible_transmission = hidden
+        stats["pieces"][name]["triangles"] = len(ob.data.polygons)
+        stats["pieces"][name]["marching_cubes_triangles"] = len(F)
+        log(f"rebuilt {name}: {len(ob.data.polygons):,} triangles")
+    obs = list(bpy.data.collections[COLL].objects)
+    stats["triangles_total"] = int(sum(len(o.data.polygons) for o in obs))
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    json.dump(stats, open(os.path.join(ROOT, "analysis", "highdetail_stats.json"), "w"), indent=1)
+    log(f"saved {OUT}: {stats['triangles_total']:,} triangles ({time.time() - t0:.0f} s)")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[-1] == "materials":
+        refresh_materials()
+    elif os.environ.get("HD_ONLY"):
+        rebuild(os.environ["HD_ONLY"].split(","))
+    else:
+        main()

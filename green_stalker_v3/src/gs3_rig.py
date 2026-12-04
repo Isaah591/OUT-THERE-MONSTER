@@ -1,0 +1,244 @@
+"""Green Stalker V3 - the skeleton: 23 bones, names, hierarchy, bind pose, bone axes and skin weights.
+
+    Root
+    └ Pelvis
+      ├ Spine
+      │ └ Chest
+      │   ├ Neck
+      │   │ └ Head
+      │   │   ├ Jaw
+      │   │   ├ LeftEye
+      │   │   └ RightEye
+      │   ├ LeftShoulder > LeftUpperArm > LeftLowerArm > LeftHand
+      │   └ RightShoulder > RightUpperArm > RightLowerArm > RightHand
+      ├ LeftUpperLeg > LeftLowerLeg > LeftFoot
+      └ RightUpperLeg > RightLowerLeg > RightFoot
+
+The joints are the V3 body's (gs3_body.J, measured from the concept) and the head's (gs3_head:
+the skull-base knuckle, the jaw hinge, the pupils).  The bind pose is the model's own: standing,
+hunched, head thrust forward, arms hanging a little away from the body, mouth open JAW_OPEN degrees.
+
+Bone axes (Blender convention): local Y runs along the bone; local X points to the creature's left
+(square to the bone), except for bones that themselves run sideways (the shoulders), whose local Z
+points up.  So for a limb hanging down, +X rotation swings it backward; for the spine, chest, neck and
+head, +X bends them forward; +Y turns them toward the creature's left; for the jaw, +X opens it.
+
+Skin (smooth, for continuous meshes): the arms and legs are single columns, so their weights blend
+along each limb across the shoulder, elbow, wrist, knee and ankle (bands about 0.18 m wide); the
+torso blends Pelvis - Spine - Chest by height and, up the neck, Chest - Neck - Head; the cheek fibres
+blend from Head (top) to Jaw (bottom) so they stretch as the jaw moves.  Every vertex has at most 4
+influences (Roblox's limit), normalised to 1.
+"""
+import math
+import numpy as np
+import gs3_sdf as S
+import gs3_body as B
+import gs3_head as H
+
+STUD = 0.28
+ARMATURE = "GreenStalkerV3"
+MESHES = {g: "GreenStalkerV3_" + g for g in ("Head", "Jaw", "Eyes", "Torso", "LeftArm", "RightArm", "LeftLeg", "RightLeg")}
+
+
+def hw(p):
+    return B.head_to_world(np.asarray([p], float))[0]
+
+
+def skull_joint():
+    return hw(H.BALL["c"])
+
+
+def bones():
+    """(name, parent, head, tail) in metres, bind pose."""
+    j = lambda n, s=1: B.joint(n, s)
+    skull = skull_joint()
+    out = [
+        ("Root", None, (0.0, 0.0, 0.0), (0.0, 0.0, 0.30)),
+        ("Pelvis", "Root", j("Pelvis"), j("Spine")),
+        ("Spine", "Pelvis", j("Spine"), j("Chest")),
+        ("Chest", "Spine", j("Chest"), j("Neck")),
+        ("Neck", "Chest", j("Neck"), skull),
+        ("Head", "Neck", skull, hw((0.0, 0.020, 0.170))),
+        ("Jaw", "Head", hw(H.HINGE), hw(H.to_open(np.array([[0.0, H.LOA.yf - 0.01, H.GUM_LO_Z - 0.06]]))[0])),
+    ]
+    for i, c in enumerate(H.pupil_centres()):
+        nm = "LeftEye" if i == 0 else "RightEye"
+        out.append((nm, "Head", hw(c), hw(c + np.array([0.0, -0.05, 0.0]))))
+    for side, nm in ((1, "Left"), (-1, "Right")):
+        out += [
+            (nm + "Shoulder", "Chest", j("Shoulder", side), j("UpperArm", side)),
+            (nm + "UpperArm", nm + "Shoulder", j("UpperArm", side), j("LowerArm", side)),
+            (nm + "LowerArm", nm + "UpperArm", j("LowerArm", side), j("Hand", side)),
+            (nm + "Hand", nm + "LowerArm", j("Hand", side), j("HandEnd", side)),
+        ]
+    for side, nm in ((1, "Left"), (-1, "Right")):
+        out += [
+            (nm + "UpperLeg", "Pelvis", j("UpperLeg", side), j("LowerLeg", side)),
+            (nm + "LowerLeg", nm + "UpperLeg", j("LowerLeg", side), j("Foot", side)),
+            (nm + "Foot", nm + "LowerLeg", j("Foot", side), j("FootEnd", side)),
+        ]
+    return [(n, p, tuple(float(v) for v in h), tuple(float(v) for v in t)) for n, p, h, t in out]
+
+
+def unit(v):
+    v = np.asarray(v, float)
+    return v / np.linalg.norm(v)
+
+
+def build_armature(bone_list=None):
+    import bpy
+    from mathutils import Vector
+    bl = bone_list or bones()
+    arm = bpy.data.armatures.new(ARMATURE + "_Skeleton")
+    ao = bpy.data.objects.new(ARMATURE, arm)
+    bpy.context.scene.collection.objects.link(ao)
+    bpy.context.view_layer.update()
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    ao.select_set(True)
+    bpy.context.view_layer.objects.active = ao
+    bpy.ops.object.mode_set(mode="EDIT")
+    X, Z = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+    for (name, parent, head, tail) in bl:
+        eb = arm.edit_bones.new(name)
+        eb.head, eb.tail = Vector(head), Vector(tail)
+        y = unit(np.array(tail) - np.array(head))
+        if abs(y @ X) < 0.80:
+            x = unit(X - (X @ y) * y)
+            z = np.cross(x, y)
+        else:
+            z = unit(Z - (Z @ y) * y)
+        eb.align_roll(Vector(z))
+        if parent:
+            eb.parent = arm.edit_bones[parent]
+            eb.use_connect = False
+    bpy.ops.object.mode_set(mode="OBJECT")
+    arm.display_type = "OCTAHEDRAL"
+    ao.show_in_front = True
+    return ao
+
+
+# ----------------------------------------------------------------------------- skin weights (metres, bind pose)
+
+def _along(V, pts):
+    """Arc length along the polyline pts of each vertex's nearest point (metres from pts[0]; negative
+    before the first point, past the end beyond the last)."""
+    pts = np.asarray(pts, float)
+    best = np.full(len(V), 1e9)
+    s_out = np.zeros(len(V))
+    s0 = 0.0
+    nseg = len(pts) - 1
+    for k in range(nseg):
+        a, b = pts[k], pts[k + 1]
+        ab = b - a
+        L = float(np.linalg.norm(ab))
+        t = (V - a) @ ab / (L * L)
+        tc = np.clip(t, -np.inf if k == 0 else 0.0, np.inf if k == nseg - 1 else 1.0)
+        q = a + tc[:, None] * ab
+        d = np.linalg.norm(V - q, axis=1)
+        m = d < best
+        best[m] = d[m]
+        s_out[m] = s0 + tc[m] * L
+        s0 += L
+    return s_out
+
+
+def _chain_weights(s, joints, names, band):
+    """Weights for bones in sequence along a chain: joints[k] (arc length) separates names[k] from
+    names[k+1]; the weight passes from one to the next over band[k] metres centred on the joint."""
+    n = len(names)
+    w = np.zeros((len(s), n))
+    for i in range(n):
+        a = np.ones(len(s)) if i == 0 else S.sstep(joints[i - 1] - band[i - 1] / 2, joints[i - 1] + band[i - 1] / 2, s)
+        b = np.ones(len(s)) if i == n - 1 else 1.0 - S.sstep(joints[i] - band[i] / 2, joints[i] + band[i] / 2, s)
+        w[:, i] = a * b
+    w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
+    return {nm: w[:, i] for i, nm in enumerate(names)}
+
+
+def arm_weights(V, side):
+    nm = "Left" if side > 0 else "Right"
+    sh, el, wr, he = (B.joint(k, side) for k in ("UpperArm", "LowerArm", "Hand", "HandEnd"))
+    s = _along(V, [sh, el, wr, he])
+    L1 = float(np.linalg.norm(el - sh))
+    L2 = L1 + float(np.linalg.norm(wr - el))
+    w = _chain_weights(s, [L1, L2], [nm + "UpperArm", nm + "LowerArm", nm + "Hand"], [0.20, 0.16])
+    # the shoulder bone takes part of the dome over the joint (above it along the arm), nothing below
+    ws = 0.45 * S.sstep(0.04, -0.12, s)
+    w = {k: v * (1.0 - ws) for k, v in w.items()}
+    w[nm + "Shoulder"] = ws
+    return w
+
+
+def leg_weights(V, side):
+    nm = "Left" if side > 0 else "Right"
+    hp, kn, an = (B.joint(k, side) for k in ("UpperLeg", "LowerLeg", "Foot"))
+    s = _along(V, [hp, kn, an])
+    L1 = float(np.linalg.norm(kn - hp))
+    w = _chain_weights(s, [L1], [nm + "UpperLeg", nm + "LowerLeg"], [0.20])
+    # the foot: the plinth and the ankle above it, by height
+    wf = S.sstep(an[2] + 0.07, an[2] - 0.06, V[:, 2])
+    w = {k: v * (1.0 - wf) for k, v in w.items()}
+    w[nm + "Foot"] = wf
+    return w
+
+
+def torso_weights(V):
+    z = V[:, 2]
+    wp = 1.0 - S.sstep(1.17, 1.36, z)
+    wc = S.sstep(1.42, 1.64, z)
+    ws = np.clip(1.0 - wp - wc, 0.0, 1.0)
+    w = {"Pelvis": wp, "Spine": ws, "Chest": wc}
+    # up the neck: Chest -> Neck -> Head along the neck's axis, only near the axis (not the shoulders)
+    a, b = B.neck_axis()
+    L = float(np.linalg.norm(b - a))
+    ax = (b - a) / L
+    d = V - a
+    t = (d @ ax) / L
+    r = np.linalg.norm(d - (d @ ax)[:, None] * ax[None], axis=1)
+    near = S.sstep(0.30, 0.20, r)
+    wn = near * S.sstep(0.05, 0.40, t)
+    wh = near * S.sstep(0.80, 1.05, t)
+    wn = wn * (1.0 - wh)
+    keep = 1.0 - wn - wh
+    w = {k: v * keep for k, v in w.items()}
+    w["Neck"] = wn
+    w["Head"] = wh
+    return w
+
+
+def cheek_weights(V):
+    """Head at the top of the cheek fibres and the throat curtain, Jaw at the bottom (head frame)."""
+    R = S.rot_x(math.radians(B.HEAD_PITCH))
+    Vh = (V - B.HEAD_T) @ R
+    TF, TB, BF, BB = H.cheek_quad(1)
+    zt = 0.5 * (TF[2] + TB[2])
+    zb = 0.5 * (BF[2] + BB[2])
+    wj = np.clip((zt - Vh[:, 2]) / (zt - zb), 0, 1)
+    return {"Head": 1.0 - wj, "Jaw": wj}
+
+
+def limit(w, k=4):
+    """At most k influences per vertex, renormalised."""
+    names = list(w)
+    M = np.stack([w[n] for n in names], 1)
+    if M.shape[1] > k:
+        idx = np.argsort(-M, axis=1)[:, k:]
+        np.put_along_axis(M, idx, 0.0, axis=1)
+    M /= np.maximum(M.sum(1, keepdims=True), 1e-9)
+    return {n: M[:, i] for i, n in enumerate(names)}
+
+
+def weights_for(piece, V):
+    """Skin weights for a piece's vertices (world metres, bind pose): {bone: array}."""
+    if piece == "Torso":
+        return limit(torso_weights(V))
+    if piece in ("LeftArm", "RightArm"):
+        return limit(arm_weights(V, 1 if piece.startswith("Left") else -1))
+    if piece in ("LeftLeg", "RightLeg"):
+        return limit(leg_weights(V, 1 if piece.startswith("Left") else -1))
+    if piece == "CheekFibres":
+        return cheek_weights(V)
+    rigid = {"Skull": "Head", "TeethUpper": "Head", "Mandible": "Jaw", "TeethLower": "Jaw",
+             "LeftPupil": "LeftEye", "RightPupil": "RightEye"}
+    return {rigid[piece]: np.ones(len(V))}
