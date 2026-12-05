@@ -1,0 +1,192 @@
+{
+ "method": "    bvenv/bin/python green_stalker_v3/src/gs3_silhouette.py [model.blend]",
+ "height_m": 2.35,
+ "views": {
+  "front": {
+   "iou_by_azimuth": {
+    "0": 0.892
+   },
+   "best_azimuth": 0,
+   "best_iou": 0.892,
+   "widths": {
+    "2.25": {
+     "concept": 0.39,
+     "model": 0.307
+    },
+    "2.10": {
+     "concept": 0.395,
+     "model": 0.312
+    },
+    "1.95": {
+     "concept": 0.878,
+     "model": 0.902
+    },
+    "1.80": {
+     "concept": 1.136,
+     "model": 1.107
+    },
+    "1.55": {
+     "concept": 1.151,
+     "model": 1.092
+    },
+    "1.25": {
+     "concept": 1.229,
+     "model": 1.165
+    },
+    "0.95": {
+     "concept": 1.199,
+     "model": 1.258
+    },
+    "0.60": {
+     "concept": 0.614,
+     "model": 0.644
+    },
+    "0.25": {
+     "concept": 0.746,
+     "model": 0.717
+    }
+   }
+  },
+  "three_quarter": {
+   "iou_by_azimuth": {
+    "30": 0.869,
+    "38": 0.9,
+    "46": 0.909,
+    "54": 0.875
+   },
+   "best_azimuth": 46,
+   "best_iou": 0.909,
+   "widths": {
+    "2.25": {
+     "concept": 0.434,
+     "model": 0.389
+    },
+    "2.10": {
+     "concept": 0.448,
+     "model": 0.532
+    },
+    "1.95": {
+     "concept": 0.665,
+     "model": 0.773
+    },
+    "1.80": {
+     "concept": 0.926,
+     "model": 0.867
+    },
+    "1.55": {
+     "concept": 1.02,
+     "model": 1.015
+    },
+    "1.25": {
+     "concept": 1.177,
+     "model": 1.158
+    },
+    "0.95": {
+     "concept": 1.202,
+     "model": 1.197
+    },
+    "0.60": {
+     "concept": 0.714,
+     "model": 0.783
+    },
+    "0.25": {
+     "concept": 0.847,
+     "model": 0.857
+    }
+   }
+  },
+  "side": {
+   "iou_by_azimuth": {
+    "80": 0.844,
+    "86": 0.896,
+    "92": 0.88,
+    "98": 0.866
+   },
+   "best_azimuth": 86,
+   "best_iou": 0.896,
+   "widths": {
+    "2.25": {
+     "concept": 0.424,
+     "model": 0.419
+    },
+    "2.10": {
+     "concept": 0.564,
+     "model": 0.429
+    },
+    "1.95": {
+     "concept": 0.639,
+     "model": 0.679
+    },
+    "1.80": {
+     "concept": 0.649,
+     "model": 0.699
+    },
+    "1.55": {
+     "concept": 0.549,
+     "model": 0.569
+    },
+    "1.25": {
+     "concept": 0.554,
+     "model": 0.519
+    },
+    "0.95": {
+     "concept": 0.524,
+     "model": 0.559
+    },
+    "0.60": {
+     "concept": 0.459,
+     "model": 0.459
+    },
+    "0.25": {
+     "concept": 0.489,
+     "model": 0.504
+    }
+   }
+  },
+  "rear": {
+   "iou_by_azimuth": {
+    "180": 0.884
+   },
+   "best_azimuth": 180,
+   "best_iou": 0.884,
+   "widths": {
+    "2.25": {
+     "concept": 0.369,
+     "model": 0.304
+    },
+    "2.10": {
+     "concept": 0.434,
+     "model": 0.309
+    },
+    "1.95": {
+     "concept": 1.013,
+     "model": 0.923
+    },
+    "1.80": {
+     "concept": 1.128,
+     "model": 1.103
+    },
+    "1.55": {
+     "concept": 1.232,
+     "model": 1.088
+    },
+    "1.25": {
+     "concept": 1.287,
+     "model": 1.168
+    },
+    "0.95": {
+     "concept": 1.222,
+     "model": 1.257
+    },
+    "0.60": {
+     "concept": 0.649,
+     "model": 0.644
+    },
+    "0.25": {
+     "concept": 0.763,
+     "model": 0.723
+    }
+   }
+  }
+ }
+}

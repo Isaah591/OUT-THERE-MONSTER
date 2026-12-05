@@ -24,7 +24,8 @@ points up.  So for a limb hanging down, +X rotation swings it backward; for the 
 head, +X bends them forward; +Y turns them toward the creature's left; for the jaw, +X opens it.
 
 Skin (smooth, for continuous meshes): the arms and legs are single columns, so their weights blend
-along each limb across the shoulder, elbow, wrist, knee and ankle (bands about 0.18 m wide); the
+along each limb across the shoulder, elbow, wrist, knee and ankle (bands 0.2-0.4 m long, about
+the limb's thickness); the
 torso blends Pelvis - Spine - Chest by height and, up the neck, Chest - Neck - Head, and the throat
 under the mandible follows the Jaw part of the way (so the opening jaw stretches it instead of sinking
 into it); the cheek fibres blend from Head (top) to Jaw (bottom) so they stretch as the jaw moves.
@@ -122,27 +123,37 @@ def build_armature(bone_list=None):
 
 # ----------------------------------------------------------------------------- skin weights (metres, bind pose)
 
+# blend bands (metres; neck_t and head_t are fractions of the neck's length): how far each joint's
+# weight change is spread.  The limbs are 40-50 cm thick and the neck is short and broad, so the bands
+# are about as long as the limb is thick (shorter ones shear the plating far from the bone axis: at
+# 0.20 m a 30 degree elbow bend squashed edges to 0.28); measured with src/gs3_audit.py.
+BANDS = dict(elbow=0.42, wrist=0.28, knee=0.42, ankle=(0.13, 0.10),
+             neck_r=(0.08, 0.45), neck_t=(-0.35, 0.55), head_t=(0.35, 1.06))
+
+
 def _along(V, pts):
-    """Arc length along the polyline pts of each vertex's nearest point (metres from pts[0]; negative
-    before the first point, past the end beyond the last)."""
+    """A smooth coordinate along the polyline pts (metres from pts[0]; negative before the first point,
+    past the end beyond the last).  Each interior point has a plane bisecting the angle of the two
+    segments meeting there (the end points have planes square to their segments); a vertex between the
+    planes of points k and k+1, at signed distances dk >= 0 and dk1 < 0, sits at arc length
+    c_k + (c_k1 - c_k) * dk / (dk - dk1).  This is continuous everywhere, however far a vertex lies off
+    the axis; the nearest point on a bent polyline is not - it jumps from one segment to the next across
+    the inside of a bend, which split the weights of neighbouring vertices at the elbows and knees."""
     pts = np.asarray(pts, float)
-    best = np.full(len(V), 1e9)
-    s_out = np.zeros(len(V))
-    s0 = 0.0
-    nseg = len(pts) - 1
-    for k in range(nseg):
-        a, b = pts[k], pts[k + 1]
-        ab = b - a
-        L = float(np.linalg.norm(ab))
-        t = (V - a) @ ab / (L * L)
-        tc = np.clip(t, -np.inf if k == 0 else 0.0, np.inf if k == nseg - 1 else 1.0)
-        q = a + tc[:, None] * ab
-        d = np.linalg.norm(V - q, axis=1)
-        m = d < best
-        best[m] = d[m]
-        s_out[m] = s0 + tc[m] * L
-        s0 += L
-    return s_out
+    V = np.asarray(V, float)
+    m = len(pts) - 1
+    u = [(pts[k + 1] - pts[k]) / np.linalg.norm(pts[k + 1] - pts[k]) for k in range(m)]
+    c = np.concatenate([[0.0], np.cumsum([np.linalg.norm(pts[k + 1] - pts[k]) for k in range(m)])])
+    nrm = [u[0]] + [(u[k - 1] + u[k]) / np.linalg.norm(u[k - 1] + u[k]) for k in range(1, m)] + [u[m - 1]]
+    d = np.stack([(V - pts[k]) @ nrm[k] for k in range(m + 1)], 1)
+    s = np.where(d[:, 0] < 0.0, d[:, 0], c[m] + d[:, m])          # before the start / past the end
+    done = (d[:, 0] < 0.0) | (d[:, m] >= 0.0)
+    for k in range(m):
+        inside = ~done & (d[:, k] >= 0.0) & (d[:, k + 1] < 0.0)
+        t = d[inside, k] / (d[inside, k] - d[inside, k + 1])
+        s[inside] = c[k] + t * (c[k + 1] - c[k])
+        done |= inside
+    return s
 
 
 def _chain_weights(s, joints, names, band):
@@ -164,7 +175,7 @@ def arm_weights(V, side):
     s = _along(V, [sh, el, wr, he])
     L1 = float(np.linalg.norm(el - sh))
     L2 = L1 + float(np.linalg.norm(wr - el))
-    w = _chain_weights(s, [L1, L2], [nm + "UpperArm", nm + "LowerArm", nm + "Hand"], [0.20, 0.16])
+    w = _chain_weights(s, [L1, L2], [nm + "UpperArm", nm + "LowerArm", nm + "Hand"], [BANDS["elbow"], BANDS["wrist"]])
     # the shoulder bone takes part of the dome over the joint (above it along the arm), nothing below
     ws = 0.45 * S.sstep(0.04, -0.12, s)
     w = {k: v * (1.0 - ws) for k, v in w.items()}
@@ -177,9 +188,9 @@ def leg_weights(V, side):
     hp, kn, an = (B.joint(k, side) for k in ("UpperLeg", "LowerLeg", "Foot"))
     s = _along(V, [hp, kn, an])
     L1 = float(np.linalg.norm(kn - hp))
-    w = _chain_weights(s, [L1], [nm + "UpperLeg", nm + "LowerLeg"], [0.20])
+    w = _chain_weights(s, [L1], [nm + "UpperLeg", nm + "LowerLeg"], [BANDS["knee"]])
     # the foot: the plinth and the ankle above it, by height
-    wf = S.sstep(an[2] + 0.07, an[2] - 0.06, V[:, 2])
+    wf = S.sstep(an[2] + BANDS["ankle"][0], an[2] - BANDS["ankle"][1], V[:, 2])
     w = {k: v * (1.0 - wf) for k, v in w.items()}
     w[nm + "Foot"] = wf
     return w
@@ -198,9 +209,9 @@ def torso_weights(V):
     d = V - a
     t = (d @ ax) / L
     r = np.linalg.norm(d - (d @ ax)[:, None] * ax[None], axis=1)
-    near = S.sstep(0.30, 0.20, r)
-    wn = near * S.sstep(0.05, 0.40, t)
-    wh = near * S.sstep(0.80, 1.05, t)
+    near = S.sstep(BANDS["neck_r"][1], BANDS["neck_r"][0], r)
+    wn = near * S.sstep(BANDS["neck_t"][0], BANDS["neck_t"][1], t)
+    wh = near * S.sstep(BANDS["head_t"][0], BANDS["head_t"][1], t)
     wn = wn * (1.0 - wh)
     keep = 1.0 - wn - wh
     w = {k: v * keep for k, v in w.items()}
@@ -213,7 +224,10 @@ def torso_weights(V):
     return w
 
 
-THROAT = dict(top=0.8, reach=0.24)       # tuned with the audit limits: jaw -20..+22 degrees stays clean
+# 0.7 / 0.36 m: the most jaw share that still keeps the head's turns (+-30), nods and tilts (+-25) within the
+# audit limits - the jaw swings across the upper chest whenever the head moves, and a steeper or stronger
+# share drags the chest with it; a weaker one lets more of the mandible sink in as it opens
+THROAT = dict(top=0.7, reach=0.36)
 
 
 def throat_jaw(V, top=None, reach=None):

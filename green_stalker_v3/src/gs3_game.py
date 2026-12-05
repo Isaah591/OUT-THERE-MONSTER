@@ -528,8 +528,15 @@ def skin(ob, ao, to_m=1.0):
         idx = np.nonzero(pc == i)[0]
         if not len(idx):
             continue
-        for bone, w in RIG.weights_for(p["name"], co[idx]).items():
-            keep = w > 1e-3
+        W = RIG.weights_for(p["name"], co[idx])
+        names = list(W)
+        M = np.stack([W[bn] for bn in names], 1)
+        M[M <= 1e-3] = 0.0
+        M = np.round(M / M.sum(1, keepdims=True), 3)
+        M[np.arange(len(M)), M.argmax(1)] += 1.0 - M.sum(1)    # the rounding residual onto the largest: sums exactly 1
+        M = np.round(M, 3)
+        for bone, w in zip(names, M.T):
+            keep = w > 0.0
             if not keep.any():
                 continue
             if bone not in groups:
@@ -543,6 +550,29 @@ def skin(ob, ao, to_m=1.0):
     ob.parent = ao
     ob.matrix_parent_inverse = Matrix.Identity(4)
     return sorted(groups)
+
+
+def ground(ob, floor=0.0):
+    """The soles rest on the floor: the few vertices of the plinths' eroded bottoms that dip below it
+    (up to a centimetre) are lifted onto it.  The faces there all face down, so none collapses; the
+    smallest area among the triangles touched is returned with the count."""
+    me = ob.data
+    co = np.zeros(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    low = co[:, 2] < floor
+    if low.any():
+        co[low, 2] = floor
+        me.vertices.foreach_set("co", co.reshape(-1))
+        me.update()
+    if not low.any():
+        return 0, 0.0
+    lt = np.zeros(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", lt)
+    lt = lt.reshape(-1, 3)
+    T = co[lt[low[lt].any(1)]]
+    area = 0.5 * np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    return int(low.sum()), float(area.min())
 
 
 def weight_stats(ob):
@@ -637,6 +667,9 @@ def main(out=OUT):
         sc.collection.objects.unlink(ao)
     report = dict(meshparts={})
     for key, ob in low.items():
+        n, amin = ground(ob)
+        if n:
+            log(f"  {ob.name}: {n} sole vertices lifted onto the floor (smallest triangle touched {amin * 1e4:.2f} cm^2)")
         bones = skin(ob, ao)
         me = ob.data
         report["meshparts"][ob.name] = dict(triangles=len(me.polygons), vertices=len(me.vertices),
@@ -676,18 +709,25 @@ def main(out=OUT):
 
 
 def reskin(path=OUT):
-    """Recompute every MeshPart's skin in the saved game model from the current gs3_rig weights,
-    keeping meshes, maps and clips:  bvenv/bin/python green_stalker_v3/src/gs3_game.py reskin"""
+    """Redo the build's last stage on the saved game model - soles onto the floor, skin from the
+    current gs3_rig weights - keeping meshes, maps and clips:
+        bvenv/bin/python green_stalker_v3/src/gs3_game.py reskin"""
     bpy.ops.wm.open_mainfile(filepath=path)
     ao = bpy.data.objects[ARMATURE]
     jpath = os.path.join(ROOT, "analysis", "game_model.json")
     report = json.load(open(jpath))
     for key in GROUPS:
         ob = bpy.data.objects[RIG.MESHES[key]]
+        n, amin = ground(ob)
+        if n:
+            log(f"  {ob.name}: {n} sole vertices lifted onto the floor (smallest triangle touched {amin * STUD * STUD * 1e4:.2f} cm^2)")
         bones = skin(ob, ao, to_m=STUD)
         r = report["meshparts"][ob.name]
         r["bones"], r["weights"] = bones, weight_stats(ob)
         log(f"  skin {ob.name}: {bones} {r['weights']}")
+    zs = np.concatenate([np.array([v.co.z for v in bpy.data.objects[RIG.MESHES[k]].data.vertices]) for k in GROUPS])
+    report["height_studs"] = round(float(zs.max() - zs.min()), 3)
+    report["height_m"] = round(float(zs.max() - zs.min()) * STUD, 3)
     json.dump(report, open(jpath, "w"), indent=1)
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True, relative_remap=True)
     log(f"re-skinned {path}")

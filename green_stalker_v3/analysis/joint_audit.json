@@ -1,0 +1,3735 @@
+{
+ "model": "model/green_stalker_v3_game.blend",
+ "saved": false,
+ "limits": {
+  "stretch": 1.6,
+  "squash": 0.45,
+  "turned_over_cm2": 4.0,
+  "volume": 0.08
+ },
+ "independence": {
+  "Pelvis": {
+   "moves": [
+    "GreenStalkerV3_Head",
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Eyes",
+    "GreenStalkerV3_Torso",
+    "GreenStalkerV3_LeftArm",
+    "GreenStalkerV3_RightArm",
+    "GreenStalkerV3_LeftLeg",
+    "GreenStalkerV3_RightLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Spine": {
+   "moves": [
+    "GreenStalkerV3_Head",
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Eyes",
+    "GreenStalkerV3_Torso",
+    "GreenStalkerV3_LeftArm",
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Chest": {
+   "moves": [
+    "GreenStalkerV3_Head",
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Eyes",
+    "GreenStalkerV3_Torso",
+    "GreenStalkerV3_LeftArm",
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Neck": {
+   "moves": [
+    "GreenStalkerV3_Head",
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Eyes",
+    "GreenStalkerV3_Torso"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Head": {
+   "moves": [
+    "GreenStalkerV3_Head",
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Eyes",
+    "GreenStalkerV3_Torso"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "Jaw": {
+   "moves": [
+    "GreenStalkerV3_Jaw",
+    "GreenStalkerV3_Torso"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftEye": {
+   "moves": [],
+   "unrelated": [],
+   "own_not_moved": [
+    "GreenStalkerV3_Eyes"
+   ]
+  },
+  "RightEye": {
+   "moves": [],
+   "unrelated": [],
+   "own_not_moved": [
+    "GreenStalkerV3_Eyes"
+   ]
+  },
+  "LeftShoulder": {
+   "moves": [
+    "GreenStalkerV3_LeftArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftUpperArm": {
+   "moves": [
+    "GreenStalkerV3_LeftArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftLowerArm": {
+   "moves": [
+    "GreenStalkerV3_LeftArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftHand": {
+   "moves": [
+    "GreenStalkerV3_LeftArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightShoulder": {
+   "moves": [
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightUpperArm": {
+   "moves": [
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightLowerArm": {
+   "moves": [
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightHand": {
+   "moves": [
+    "GreenStalkerV3_RightArm"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftUpperLeg": {
+   "moves": [
+    "GreenStalkerV3_LeftLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftLowerLeg": {
+   "moves": [
+    "GreenStalkerV3_LeftLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "LeftFoot": {
+   "moves": [
+    "GreenStalkerV3_LeftLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightUpperLeg": {
+   "moves": [
+    "GreenStalkerV3_RightLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightLowerLeg": {
+   "moves": [
+    "GreenStalkerV3_RightLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  },
+  "RightFoot": {
+   "moves": [
+    "GreenStalkerV3_RightLeg"
+   ],
+   "unrelated": [],
+   "own_not_moved": []
+  }
+ },
+ "ranges": [
+  {
+   "test": "R shoulder - shrug",
+   "bone": "RightShoulder",
+   "axis": "Z",
+   "angles": [
+    10,
+    5,
+    -5,
+    -10
+   ],
+   "results": [
+    {
+     "angle": 10,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 5,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -5,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -10,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -10,
+   "clean_to": 10
+  },
+  {
+   "test": "R shoulder - swing fore/aft",
+   "bone": "RightUpperArm",
+   "axis": "X",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    30,
+    45
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.725,
+       "squash": 0.052,
+       "turned_over": 36,
+       "turned_over_largest_cm2": 7.33,
+       "volume_ratio": 0.9546,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.584,
+       "squash": 0.267,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9786,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.337,
+       "squash": 0.655,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9952,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.287,
+       "squash": 0.601,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9917,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.4,
+       "squash": 0.392,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9832,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -30,
+   "clean_to": 30
+  },
+  {
+   "test": "R shoulder - swing out/in",
+   "bone": "RightUpperArm",
+   "axis": "Z",
+   "angles": [
+    45,
+    20,
+    -10
+   ],
+   "results": [
+    {
+     "angle": 45,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.367,
+       "squash": 0.514,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9846,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.186,
+       "squash": 0.791,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9965,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -10,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.096,
+       "squash": 0.895,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9995,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -10,
+   "clean_to": 45
+  },
+  {
+   "test": "R elbow",
+   "bone": "RightLowerArm",
+   "axis": "X",
+   "angles": [
+    -110,
+    -90,
+    -60,
+    -30,
+    5
+   ],
+   "results": [
+    {
+     "angle": -110,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.73,
+       "squash": 0.065,
+       "turned_over": 73,
+       "turned_over_largest_cm2": 13.96,
+       "volume_ratio": 0.927,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -90,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.697,
+       "squash": 0.086,
+       "turned_over": 29,
+       "turned_over_largest_cm2": 7.98,
+       "volume_ratio": 0.9468,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.56,
+       "squash": 0.214,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.38,
+       "volume_ratio": 0.975,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.321,
+       "squash": 0.619,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9944,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 5,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.058,
+       "squash": 0.94,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9994,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -30,
+   "clean_to": 5
+  },
+  {
+   "test": "R wrist - fore/aft",
+   "bone": "RightHand",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.634,
+       "squash": 0.237,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9872,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -20,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.336,
+       "squash": 0.612,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9959,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.363,
+       "squash": 0.64,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.999,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.686,
+       "squash": 0.291,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9931,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -20,
+   "clean_to": 20
+  },
+  {
+   "test": "R wrist - side",
+   "bone": "RightHand",
+   "axis": "Z",
+   "angles": [
+    -25,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.351,
+       "squash": 0.573,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9944,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "meshparts": {
+      "RightArm": {
+       "stretch": 1.382,
+       "squash": 0.611,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9976,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -25,
+   "clean_to": 25
+  },
+  {
+   "test": "R hip - swing fore/aft",
+   "bone": "RightUpperLeg",
+   "axis": "X",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    20,
+    35
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 35,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -90,
+   "clean_to": 35
+  },
+  {
+   "test": "R hip - swing out/in",
+   "bone": "RightUpperLeg",
+   "axis": "Z",
+   "angles": [
+    30,
+    15,
+    -10
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -10,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -10,
+   "clean_to": 30
+  },
+  {
+   "test": "R knee",
+   "bone": "RightLowerLeg",
+   "axis": "X",
+   "angles": [
+    30,
+    60,
+    90,
+    110
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.372,
+       "squash": 0.551,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9929,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.651,
+       "squash": 0.096,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.78,
+       "volume_ratio": 0.9749,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": 90,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.818,
+       "squash": 0.081,
+       "turned_over": 97,
+       "turned_over_largest_cm2": 12.2,
+       "volume_ratio": 0.951,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": 110,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.861,
+       "squash": 0.055,
+       "turned_over": 155,
+       "turned_over_largest_cm2": 13.91,
+       "volume_ratio": 0.9349,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": 0,
+   "clean_to": 30
+  },
+  {
+   "test": "R ankle",
+   "bone": "RightFoot",
+   "axis": "X",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.608,
+       "squash": 0.307,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9839,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -15,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.313,
+       "squash": 0.64,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9928,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.354,
+       "squash": 0.673,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0051,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "meshparts": {
+      "RightLeg": {
+       "stretch": 1.69,
+       "squash": 0.35,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0078,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -15,
+   "clean_to": 15
+  },
+  {
+   "test": "L shoulder - shrug",
+   "bone": "LeftShoulder",
+   "axis": "Z",
+   "angles": [
+    -10,
+    -5,
+    5,
+    10
+   ],
+   "results": [
+    {
+     "angle": -10,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -5,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 5,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -10,
+   "clean_to": 10
+  },
+  {
+   "test": "L shoulder - swing fore/aft",
+   "bone": "LeftUpperArm",
+   "axis": "X",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    30,
+    45
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.652,
+       "squash": 0.112,
+       "turned_over": 40,
+       "turned_over_largest_cm2": 4.98,
+       "volume_ratio": 0.9479,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.53,
+       "squash": 0.236,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9741,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.307,
+       "squash": 0.633,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9932,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.301,
+       "squash": 0.636,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9927,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.42,
+       "squash": 0.449,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9843,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -30,
+   "clean_to": 30
+  },
+  {
+   "test": "L shoulder - swing out/in",
+   "bone": "LeftUpperArm",
+   "axis": "Z",
+   "angles": [
+    -45,
+    -20,
+    10
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.328,
+       "squash": 0.491,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9844,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -20,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.166,
+       "squash": 0.788,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9967,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.095,
+       "squash": 0.907,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9992,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -45,
+   "clean_to": 10
+  },
+  {
+   "test": "L elbow",
+   "bone": "LeftLowerArm",
+   "axis": "X",
+   "angles": [
+    -110,
+    -90,
+    -60,
+    -30,
+    5
+   ],
+   "results": [
+    {
+     "angle": -110,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.641,
+       "squash": 0.076,
+       "turned_over": 92,
+       "turned_over_largest_cm2": 11.55,
+       "volume_ratio": 0.9312,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -90,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.607,
+       "squash": 0.139,
+       "turned_over": 42,
+       "turned_over_largest_cm2": 11.55,
+       "volume_ratio": 0.9485,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.499,
+       "squash": 0.225,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.974,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.291,
+       "squash": 0.621,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9928,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 5,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.058,
+       "squash": 0.945,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9999,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -30,
+   "clean_to": 5
+  },
+  {
+   "test": "L wrist - fore/aft",
+   "bone": "LeftHand",
+   "axis": "X",
+   "angles": [
+    -40,
+    -20,
+    20,
+    40
+   ],
+   "results": [
+    {
+     "angle": -40,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.656,
+       "squash": 0.251,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9914,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -20,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.348,
+       "squash": 0.635,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9979,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.335,
+       "squash": 0.624,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9975,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 40,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.63,
+       "squash": 0.245,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9906,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -20,
+   "clean_to": 20
+  },
+  {
+   "test": "L wrist - side",
+   "bone": "LeftHand",
+   "axis": "Z",
+   "angles": [
+    -25,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.393,
+       "squash": 0.588,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9987,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "meshparts": {
+      "LeftArm": {
+       "stretch": 1.372,
+       "squash": 0.569,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9941,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -25,
+   "clean_to": 25
+  },
+  {
+   "test": "L hip - swing fore/aft",
+   "bone": "LeftUpperLeg",
+   "axis": "X",
+   "angles": [
+    -90,
+    -60,
+    -30,
+    20,
+    35
+   ],
+   "results": [
+    {
+     "angle": -90,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -60,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 35,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -90,
+   "clean_to": 35
+  },
+  {
+   "test": "L hip - swing out/in",
+   "bone": "LeftUpperLeg",
+   "axis": "Z",
+   "angles": [
+    -30,
+    -15,
+    10
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -15,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -30,
+   "clean_to": 10
+  },
+  {
+   "test": "L knee",
+   "bone": "LeftLowerLeg",
+   "axis": "X",
+   "angles": [
+    30,
+    60,
+    90,
+    110
+   ],
+   "results": [
+    {
+     "angle": 30,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.361,
+       "squash": 0.566,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.996,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.632,
+       "squash": 0.105,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9813,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": 90,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.793,
+       "squash": 0.098,
+       "turned_over": 105,
+       "turned_over_largest_cm2": 11.49,
+       "volume_ratio": 0.9596,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": 110,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.834,
+       "squash": 0.07,
+       "turned_over": 164,
+       "turned_over_largest_cm2": 11.49,
+       "volume_ratio": 0.9442,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": 0,
+   "clean_to": 30
+  },
+  {
+   "test": "L ankle",
+   "bone": "LeftFoot",
+   "axis": "X",
+   "angles": [
+    -30,
+    -15,
+    15,
+    30
+   ],
+   "results": [
+    {
+     "angle": -30,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.771,
+       "squash": 0.233,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.992,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -15,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.397,
+       "squash": 0.611,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.997,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.381,
+       "squash": 0.59,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0008,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "meshparts": {
+      "LeftLeg": {
+       "stretch": 1.746,
+       "squash": 0.203,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.23,
+       "volume_ratio": 0.9992,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -15,
+   "clean_to": 15
+  },
+  {
+   "test": "Waist bend (spine)",
+   "bone": "Spine",
+   "axis": "X",
+   "angles": [
+    -12,
+    -6,
+    6,
+    12,
+    20
+   ],
+   "results": [
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.335,
+       "squash": 0.623,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9965,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.169,
+       "squash": 0.811,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9983,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.188,
+       "squash": 0.828,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0014,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.373,
+       "squash": 0.655,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.19,
+       "volume_ratio": 1.0026,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.616,
+       "squash": 0.422,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.19,
+       "volume_ratio": 1.0037,
+       "clean": false
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -12,
+   "clean_to": 12
+  },
+  {
+   "test": "Chest bend",
+   "bone": "Chest",
+   "axis": "X",
+   "angles": [
+    -12,
+    -6,
+    6,
+    12,
+    20
+   ],
+   "results": [
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.35,
+       "squash": 0.601,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9937,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.176,
+       "squash": 0.801,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.997,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.198,
+       "squash": 0.822,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0026,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.393,
+       "squash": 0.643,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 0.76,
+       "volume_ratio": 1.0047,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.647,
+       "squash": 0.408,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 0.76,
+       "volume_ratio": 1.0069,
+       "clean": false
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -12,
+   "clean_to": 12
+  },
+  {
+   "test": "Chest twist",
+   "bone": "Chest",
+   "axis": "Y",
+   "angles": [
+    -10,
+    -5,
+    5,
+    10
+   ],
+   "results": [
+    {
+     "angle": -10,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.234,
+       "squash": 0.794,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9996,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -5,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.112,
+       "squash": 0.894,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 5,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.114,
+       "squash": 0.903,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9996,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.24,
+       "squash": 0.809,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9987,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -10,
+   "clean_to": 10
+  },
+  {
+   "test": "Chest side",
+   "bone": "Chest",
+   "axis": "Z",
+   "angles": [
+    -12,
+    -6,
+    6,
+    12
+   ],
+   "results": [
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.335,
+       "squash": 0.642,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.26,
+       "volume_ratio": 1.0011,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.168,
+       "squash": 0.82,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0008,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 6,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.18,
+       "squash": 0.83,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.76,
+       "volume_ratio": 0.9988,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.357,
+       "squash": 0.661,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.76,
+       "volume_ratio": 0.9973,
+       "clean": true
+      },
+      "LeftArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      },
+      "RightArm": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -12,
+   "clean_to": 12
+  },
+  {
+   "test": "Neck nod",
+   "bone": "Neck",
+   "axis": "X",
+   "angles": [
+    -25,
+    -12,
+    12,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.402,
+       "squash": 0.622,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.01,
+       "volume_ratio": 0.994,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.196,
+       "squash": 0.817,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9989,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.179,
+       "squash": 0.805,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9978,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.37,
+       "squash": 0.591,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9918,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -25,
+   "clean_to": 25
+  },
+  {
+   "test": "Neck turn",
+   "bone": "Neck",
+   "axis": "Y",
+   "angles": [
+    -45,
+    -20,
+    20,
+    45
+   ],
+   "results": [
+    {
+     "angle": -45,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.734,
+       "squash": 0.363,
+       "turned_over": 6,
+       "turned_over_largest_cm2": 1.87,
+       "volume_ratio": 0.962,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -20,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.317,
+       "squash": 0.675,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 0.47,
+       "volume_ratio": 0.9919,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.332,
+       "squash": 0.687,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.993,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 45,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.802,
+       "squash": 0.398,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 3.71,
+       "volume_ratio": 0.9643,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -20,
+   "clean_to": 20
+  },
+  {
+   "test": "Neck tilt",
+   "bone": "Neck",
+   "axis": "Z",
+   "angles": [
+    -15,
+    15
+   ],
+   "results": [
+    {
+     "angle": -15,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.303,
+       "squash": 0.727,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9978,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.301,
+       "squash": 0.712,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.01,
+       "volume_ratio": 0.9979,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -15,
+   "clean_to": 15
+  },
+  {
+   "test": "Head nod",
+   "bone": "Head",
+   "axis": "X",
+   "angles": [
+    -25,
+    -12,
+    12,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.535,
+       "squash": 0.689,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0322,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.257,
+       "squash": 0.846,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0165,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.157,
+       "squash": 0.745,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9822,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.334,
+       "squash": 0.488,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 1.87,
+       "volume_ratio": 0.9625,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -25,
+   "clean_to": 25
+  },
+  {
+   "test": "Head turn",
+   "bone": "Head",
+   "axis": "Y",
+   "angles": [
+    -60,
+    -30,
+    30,
+    60
+   ],
+   "results": [
+    {
+     "angle": -60,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.876,
+       "squash": 0.318,
+       "turned_over": 12,
+       "turned_over_largest_cm2": 3.55,
+       "volume_ratio": 0.9461,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -30,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.464,
+       "squash": 0.518,
+       "turned_over": 3,
+       "turned_over_largest_cm2": 1.87,
+       "volume_ratio": 0.9851,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 30,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.482,
+       "squash": 0.539,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 0.62,
+       "volume_ratio": 0.987,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 60,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.907,
+       "squash": 0.324,
+       "turned_over": 5,
+       "turned_over_largest_cm2": 3.71,
+       "volume_ratio": 0.9495,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -30,
+   "clean_to": 30
+  },
+  {
+   "test": "Head tilt",
+   "bone": "Head",
+   "axis": "Z",
+   "angles": [
+    -25,
+    -12,
+    12,
+    25
+   ],
+   "results": [
+    {
+     "angle": -25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.492,
+       "squash": 0.574,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 1.14,
+       "volume_ratio": 0.9969,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": -12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.237,
+       "squash": 0.788,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9988,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 12,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.211,
+       "squash": 0.77,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0007,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 25,
+     "meshparts": {
+      "Head": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Jaw": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Eyes": {
+       "stretch": 1.0,
+       "squash": 1.0,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.431,
+       "squash": 0.525,
+       "turned_over": 2,
+       "turned_over_largest_cm2": 0.47,
+       "volume_ratio": 1.0008,
+       "clean": true
+      }
+     },
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -25,
+   "clean_to": 25
+  },
+  {
+   "test": "Jaw",
+   "bone": "Jaw",
+   "axis": "X",
+   "angles": [
+    -20,
+    -10,
+    10,
+    15,
+    20
+   ],
+   "results": [
+    {
+     "angle": -20,
+     "meshparts": {
+      "Jaw": {
+       "stretch": 1.096,
+       "squash": 0.655,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.04,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.649,
+       "squash": 0.785,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0304,
+       "clean": false
+      }
+     },
+     "clean": false
+    },
+    {
+     "angle": -10,
+     "meshparts": {
+      "Jaw": {
+       "stretch": 1.044,
+       "squash": 0.823,
+       "turned_over": 1,
+       "turned_over_largest_cm2": 0.04,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.324,
+       "squash": 0.879,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 1.0156,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 10,
+     "meshparts": {
+      "Jaw": {
+       "stretch": 1.178,
+       "squash": 0.954,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.136,
+       "squash": 0.687,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.984,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {
+      "Jaw": {
+       "stretch": 1.267,
+       "squash": 0.93,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.207,
+       "squash": 0.532,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9761,
+       "clean": true
+      }
+     },
+     "clean": true
+    },
+    {
+     "angle": 20,
+     "meshparts": {
+      "Jaw": {
+       "stretch": 1.356,
+       "squash": 0.906,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "clean": true
+      },
+      "Torso": {
+       "stretch": 1.28,
+       "squash": 0.381,
+       "turned_over": 0,
+       "turned_over_largest_cm2": 0.0,
+       "volume_ratio": 0.9682,
+       "clean": false
+      }
+     },
+     "clean": false
+    }
+   ],
+   "all_clean": false,
+   "clean_from": -10,
+   "clean_to": 15
+  },
+  {
+   "test": "Eyes",
+   "bone": "LeftEye",
+   "axis": "Z",
+   "angles": [
+    -15,
+    15
+   ],
+   "results": [
+    {
+     "angle": -15,
+     "meshparts": {},
+     "clean": true
+    },
+    {
+     "angle": 15,
+     "meshparts": {},
+     "clean": true
+    }
+   ],
+   "all_clean": true,
+   "clean_from": -15,
+   "clean_to": 15
+  }
+ ],
+ "jaw_clearance": {
+  "at_rest_inside": 230,
+  "rows": [
+   {
+    "angle": -20,
+    "gape": 16.0,
+    "vertices": 0,
+    "of": 3326,
+    "deepest_cm": 0.0
+   },
+   {
+    "angle": 10,
+    "gape": 46.0,
+    "vertices": 1,
+    "of": 3326,
+    "deepest_cm": 0.6
+   },
+   {
+    "angle": 16,
+    "gape": 52.0,
+    "vertices": 19,
+    "of": 3326,
+    "deepest_cm": 1.1
+   },
+   {
+    "angle": 20,
+    "gape": 56.0,
+    "vertices": 32,
+    "of": 3326,
+    "deepest_cm": 1.4
+   }
+  ]
+ },
+ "clips": [
+  {
+   "clip": "Idle",
+   "frames": 91,
+   "bad_frames": 0,
+   "stretch": 1.019,
+   "squash": 0.979,
+   "turned_over_largest_cm2": 0.0,
+   "volume_min": 0.9985,
+   "volume_max": 1.0005,
+   "worst": null,
+   "jaw_inside_vertices": 0,
+   "jaw_inside_deepest_cm": 0.0,
+   "clean": true
+  },
+  {
+   "clip": "SlowWalk",
+   "frames": 52,
+   "bad_frames": 0,
+   "stretch": 1.528,
+   "squash": 0.458,
+   "turned_over_largest_cm2": 0.0,
+   "volume_min": 0.9819,
+   "volume_max": 1.0038,
+   "worst": null,
+   "jaw_inside_vertices": 0,
+   "jaw_inside_deepest_cm": 0.0,
+   "clean": true
+  },
+  {
+   "clip": "HeadTrack",
+   "frames": 106,
+   "bad_frames": 0,
+   "stretch": 1.545,
+   "squash": 0.466,
+   "turned_over_largest_cm2": 1.87,
+   "volume_min": 0.9827,
+   "volume_max": 1.0166,
+   "worst": null,
+   "jaw_inside_vertices": 12,
+   "jaw_inside_deepest_cm": 0.9,
+   "clean": true
+  },
+  {
+   "clip": "Stare",
+   "frames": 91,
+   "bad_frames": 0,
+   "stretch": 1.099,
+   "squash": 0.881,
+   "turned_over_largest_cm2": 0.0,
+   "volume_min": 0.9982,
+   "volume_max": 1.0001,
+   "worst": null,
+   "jaw_inside_vertices": 0,
+   "jaw_inside_deepest_cm": 0.0,
+   "clean": true
+  },
+  {
+   "clip": "HeadTilt",
+   "frames": 76,
+   "bad_frames": 0,
+   "stretch": 1.335,
+   "squash": 0.715,
+   "turned_over_largest_cm2": 1.14,
+   "volume_min": 0.9964,
+   "volume_max": 1.0,
+   "worst": null,
+   "jaw_inside_vertices": 1,
+   "jaw_inside_deepest_cm": 0.7,
+   "clean": true
+  },
+  {
+   "clip": "PsychAttack",
+   "frames": 151,
+   "bad_frames": 0,
+   "stretch": 1.437,
+   "squash": 0.523,
+   "turned_over_largest_cm2": 1.14,
+   "volume_min": 0.9865,
+   "volume_max": 1.0023,
+   "worst": null,
+   "jaw_inside_vertices": 6,
+   "jaw_inside_deepest_cm": 1.3,
+   "clean": true
+  },
+  {
+   "clip": "JawOpen",
+   "frames": 38,
+   "bad_frames": 0,
+   "stretch": 1.267,
+   "squash": 0.532,
+   "turned_over_largest_cm2": 0.0,
+   "volume_min": 0.9761,
+   "volume_max": 1.0,
+   "worst": null,
+   "jaw_inside_vertices": 17,
+   "jaw_inside_deepest_cm": 1.0,
+   "clean": true
+  }
+ ],
+ "summary": {
+  "tests": 32,
+  "clean": 17,
+  "clips": 7,
+  "clips_clean": 7
+ }
+}

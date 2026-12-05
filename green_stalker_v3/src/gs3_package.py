@@ -82,7 +82,8 @@ def readme(V, G, A, J):
 
     def rr(name):
         r = ranges[name]
-        return f"{min(r['angles']):+d} to {max(r['angles']):+d}"
+        d = lambda a: "0" if a == 0 else f"{a:+d}"
+        return f"{d(r['clean_from'])} to {d(r['clean_to'])}"
     parts = "; ".join(f"`{k}` {v:,}" for k, v in tri.items())
     return f"""# Green Stalker V3 - Roblox Studio handoff
 
@@ -131,10 +132,10 @@ UpperArm > LowerArm > Hand; per leg UpperLeg > LowerLeg > Foot.  Each arm and ea
 MeshPart, smoothly skinned across its joints (at most four bones per vertex); the torso blends Pelvis, Spine,
 Chest, Neck and Head up into the skull; the skull and upper teeth follow Head, the mandible and lower teeth
 follow Jaw, the cheek fibres stretch between them as the mouth opens, and the throat follows the jaw part
-of the way.  Measured
-({sum(r['all_clean'] for r in J['ranges'])} of {len(J['ranges'])} joint tests within the limits in `docs/SKELETON.md`):
-elbow {rr('R elbow')}, knee {rr('R knee')}, shoulder {rr('R shoulder - swing fore/aft')}, hip
-{rr('R hip - swing fore/aft')}, head turn {rr('Head turn')} and jaw {rr('Jaw')} degrees.
+of the way.  Measured (`docs/SKELETON.md`): {sum(c['clean'] for c in J['clips'])} of the {len(J['clips'])} clips stay within the
+deformation limits on every frame; bent on its own, each joint stays within them through elbow {rr('R elbow')}, knee {rr('R knee')},
+wrist {rr('R wrist - fore/aft')}, ankle {rr('R ankle')}, shoulder {rr('R shoulder - swing fore/aft')}, neck turn
+{rr('Neck turn')}, head turn {rr('Head turn')} and jaw {rr('Jaw')} degrees; past that the inside of the joint creases.
 """
 
 

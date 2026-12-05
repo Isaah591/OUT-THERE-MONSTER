@@ -36,7 +36,9 @@ STUD = 0.28
 import gs3_body as _B
 LEGS = dict(L1=float(np.linalg.norm(_B.joint("LowerLeg") - _B.joint("UpperLeg"))) / STUD,
             L2=float(np.linalg.norm(_B.joint("Foot") - _B.joint("LowerLeg"))) / STUD)
-WALK = dict(T=3.4, stride=0.46 / STUD, stance=0.66, crouch=0.05 / STUD, lift=0.07 / STUD)
+# a short, low, flat-footed stride: the legs barely fold (knee within 36 degrees of rest, ankle 20), so
+# the skin stays within the audit's limits on every frame; the ankle relaxes a little in the swing
+WALK = dict(T=3.4, stride=0.30 / STUD, stance=0.66, crouch=0.015 / STUD, lift=0.027 / STUD, toe=5.0, relax=0.45)
 GROUND_SPEED = {"SlowWalk": WALK["stride"] / (WALK["stance"] * WALK["T"])}       # studs per second
 PARTIAL = {"HeadTrack": ["Neck", "Head", "LeftEye", "RightEye"], "HeadTilt": ["Neck", "Head"], "JawOpen": ["Jaw"]}
 
@@ -75,10 +77,11 @@ class Rig:
             p.keyframe_insert("rotation_quaternion", frame=frame, group=p.name)
             p.keyframe_insert("location", frame=frame, group=p.name)
 
-    def leg(self, side, foot_y, foot_z, hip_drop, foot_pitch=0.0):
+    def leg(self, side, foot_y, foot_z, hip_drop, foot_pitch=0.0, level=1.0):
         """Two-bone solve in the leg's plane: the ankle `foot_y` studs ahead (-) / behind (+) of its
         rest place and `foot_z` studs above it, with the hips lowered by `hip_drop`.  Angles are
-        measured from the rest pose, whose knee is already bent a little."""
+        measured from the rest pose, whose knee is already bent a little.  The ankle takes back
+        `level` of the shin's tilt (1: the foot stays level; less: it follows the shin part of the way)."""
         hip = self.rest[f"{side}UpperLeg"].translation
         kne = self.rest[f"{side}LowerLeg"].translation
         ank = self.rest[f"{side}Foot"].translation
@@ -95,7 +98,7 @@ class Rig:
         thigh = alpha + beta
         self.rot(f"{side}UpperLeg", x=-math.degrees(thigh - t0))
         self.rot(f"{side}LowerLeg", x=math.degrees(knee - k0))
-        self.rot(f"{side}Foot", x=math.degrees((thigh - knee) - (t0 - k0)) + foot_pitch)
+        self.rot(f"{side}Foot", x=level * math.degrees((thigh - knee) - (t0 - k0)) + foot_pitch)
 
 
 # ------------------------------------------------------------------------------- clips
@@ -129,8 +132,9 @@ def slow_walk(g, u):
             k = (ph - st) / (1 - st)
             fy = S / 2 - S * sm(k)
             fz = WALK["lift"] * math.sin(math.pi * k)
-            pitch = -6.0 * math.sin(math.pi * k)             # toe raised to clear the ground
-        g.leg(side, fy, fz, drop, pitch)
+            pitch = -WALK["toe"] * math.sin(math.pi * k)      # toe raised to clear the ground
+        level = 1.0 - WALK["relax"] * (math.sin(math.pi * k) if ph >= st else 0.0)
+        g.leg(side, fy, fz, drop, pitch, level)
     sway = math.sin(2 * math.pi * u)
     g.rot("Pelvis", y=2.5 * sway, z=1.4 * sway)
     g.rot("Spine", x=1.5, y=-1.5 * sway)
@@ -145,8 +149,10 @@ def slow_walk(g, u):
 
 def head_track(g, u):
     # (time, neck yaw, head yaw, head pitch, eye yaw, eye pitch); the eyes lead by about 0.4 s
-    keys = [(0.00, 0, 0, 0, 0, 0), (0.05, 0, 0, 0, 12, 0), (0.24, 24, 30, 0, 3, 0), (0.38, 24, 30, 0, 3, 0),
-            (0.43, 24, 30, 0, -12, 0), (0.64, -24, -30, 0, -3, 0), (0.74, -24, -30, 0, -3, 0),
+    # neck 12 + head 22 degrees: each within its clean range in the audit, 34 degrees together,
+    # and the eyes take the gaze 12 degrees further
+    keys = [(0.00, 0, 0, 0, 0, 0), (0.05, 0, 0, 0, 12, 0), (0.24, 12, 22, 0, 3, 0), (0.38, 12, 22, 0, 3, 0),
+            (0.43, 12, 22, 0, -12, 0), (0.64, -12, -22, 0, -3, 0), (0.74, -12, -22, 0, -3, 0),
             (0.78, -8, -8, 0, 0, 8), (0.86, 0, 0, -12, 0, 3), (0.92, 0, 0, 10, 0, -6), (1.00, 0, 0, 0, 0, 0)]
     for (a, b) in zip(keys[:-1], keys[1:]):
         if a[0] <= u <= b[0]:
@@ -186,7 +192,7 @@ def psych_attack(g, u):
     t = u * 10.0
     tilt = seg(t, 1.8, 5.0)
     lean = seg(t, 2.2, 5.5) + 0.6 * seg(t, 9.4, 9.8)
-    jaw = 16.0 * seg(t, 4.8, 7.4) + 6.0 * seg(t, 9.4, 9.75)
+    jaw = 11.0 * seg(t, 4.8, 7.4) + 4.0 * seg(t, 9.4, 9.75)     # 15 past rest at the end: 51 degrees in all
     snap = seg(t, 7.6, 7.82)
     trem = math.sin(2 * math.pi * 9.0 * t) * (seg(t, 7.8, 8.2) - seg(t, 9.2, 9.5))
     reach = seg(t, 5.5, 7.5)
@@ -207,7 +213,7 @@ def psych_attack(g, u):
 
 
 def jaw_open(g, u):
-    g.rot("Jaw", x=18.0 * (seg(u, 0.05, 0.45) - seg(u, 0.65, 0.98)))
+    g.rot("Jaw", x=15.0 * (seg(u, 0.05, 0.45) - seg(u, 0.65, 0.98)))
 
 
 CLIPS = [("Idle", 6.0, True, idle), ("SlowWalk", WALK["T"], True, slow_walk), ("HeadTrack", 7.0, False, head_track),

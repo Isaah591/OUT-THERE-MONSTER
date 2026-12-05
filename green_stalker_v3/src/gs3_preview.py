@@ -108,13 +108,14 @@ POSES = [("Idle", 0.5, "idle - almost still"), ("SlowWalk", 0.12, "slow walk - l
          ("HeadTilt", 0.55, "head tilt - held"), ("PsychAttack", 0.40, "psych attack 4 s - lean, tilt"),
          ("PsychAttack", 0.70, "psych attack 7 s - jaw falls open"), ("PsychAttack", 0.88, "psych attack 8.8 s - snapped upright"),
          ("PsychAttack", 0.995, "psych attack 10 s - the gape"), (None, 0, "rest (bind pose)")]
-BENDS = [("R elbow 110", [("RightLowerArm", "X", -110)]), ("L knee 110", [("LeftLowerLeg", "X", 110)]),
-         ("R shoulder fwd 90", [("RightUpperArm", "X", -90)]), ("L hip fwd 80", [("LeftUpperLeg", "X", -80)]),
-         ("Spine + chest bend 15+15", [("Spine", "X", 15), ("Chest", "X", 15)]), ("Head turn 60", [("Head", "Y", 60)]),
-         ("Neck + head turn 40+50", [("Neck", "Y", 40), ("Head", "Y", 50)]), ("Head tilt 25", [("Head", "Z", 25)]),
-         (f"Jaw open +20 ({H.JAW_OPEN + 20:.0f} total)", [("Jaw", "X", 20)]),
-         (f"Jaw closing -20 ({H.JAW_OPEN - 20:.0f} total)", [("Jaw", "X", -20)]),
-         ("Shoulder out 40", [("LeftUpperArm", "Z", -40)]), ("Ankles 25", [("LeftFoot", "X", -25), ("RightFoot", "X", 25)])]
+# each joint at the edge of its clean range in the audit (analysis/joint_audit.json), as the clips use them
+BENDS = [("R elbow -30", [("RightLowerArm", "X", -30)]), ("L knee +30", [("LeftLowerLeg", "X", 30)]),
+         ("R shoulder fwd 30", [("RightUpperArm", "X", -30)]), ("L hip fwd 60", [("LeftUpperLeg", "X", -60)]),
+         ("Spine + chest bend 12+12", [("Spine", "X", 12), ("Chest", "X", 12)]), ("Head turn 30", [("Head", "Y", 30)]),
+         ("Neck + head turn 12+22 (HeadTrack)", [("Neck", "Y", 12), ("Head", "Y", 22)]), ("Head tilt 25", [("Head", "Z", 25)]),
+         (f"Jaw open +15 ({H.JAW_OPEN + 15:.0f} total)", [("Jaw", "X", 15)]),
+         (f"Jaw closing -10 ({H.JAW_OPEN - 10:.0f} total)", [("Jaw", "X", -10)]),
+         ("Shoulder out 40", [("LeftUpperArm", "Z", -40)]), ("Ankles 15", [("LeftFoot", "X", -15), ("RightFoot", "X", 15)])]
 
 
 def poses(samples=16, res=420):
@@ -147,8 +148,8 @@ def poses(samples=16, res=420):
     rows = math.ceil(len(tiles) / per)
     sheet = Image.new("RGB", (per * tw, rows * th + 90), BG)
     d = ImageDraw.Draw(sheet)
-    label(d, (14, 10), "GREEN STALKER V3 - GAME MODEL: CLIP FRAMES (rows 1-2) AND JOINTS BENT ON THEIR OWN (rows 3-4)", 20)
-    label(d, (14, 40), "continuous limbs, smoothly skinned across shoulder, elbow, wrist, hip, knee and ankle; the torso across pelvis, "
+    label(d, (14, 10), "GREEN STALKER V3 - GAME MODEL: CLIP FRAMES (rows 1-2) AND JOINTS BENT TO THE EDGE OF THEIR CLEAN RANGE (rows 3-4)", 20)
+    label(d, (14, 40), "continuous limbs, smoothly skinned across shoulder, elbow, wrist, knee and ankle (each leg swings whole at the hip); the torso across pelvis, "
           "spine, chest and neck; the cheek fibres stretch from head to jaw", 13, DIM, False)
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % per) * tw, 70 + (i // per) * th))
