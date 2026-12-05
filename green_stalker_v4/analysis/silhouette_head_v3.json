@@ -1,0 +1,192 @@
+{
+ "front": {
+  "azimuth": 0,
+  "iou_whole_figure": 0.9043,
+  "metres_per_pixel": 0.00488,
+  "outline_difference_by_height": {
+   "2.32": {
+    "left_cm": -1.0,
+    "right_cm": -2.0
+   },
+   "2.30": {
+    "left_cm": 0.0,
+    "right_cm": -1.5
+   },
+   "2.28": {
+    "left_cm": -0.5,
+    "right_cm": -0.5
+   },
+   "2.26": {
+    "left_cm": 1.0,
+    "right_cm": -1.0
+   },
+   "2.24": {
+    "left_cm": -2.0,
+    "right_cm": -1.5
+   },
+   "2.22": {
+    "left_cm": -0.5,
+    "right_cm": -1.0
+   },
+   "2.20": {
+    "left_cm": -0.5,
+    "right_cm": 0.0
+   },
+   "2.18": {
+    "left_cm": -0.5,
+    "right_cm": -1.0
+   },
+   "2.16": {
+    "left_cm": -1.5,
+    "right_cm": -1.5
+   },
+   "2.14": {
+    "left_cm": 0.5,
+    "right_cm": 0.5
+   },
+   "2.12": {
+    "left_cm": 0.0,
+    "right_cm": -0.5
+   },
+   "2.10": {
+    "left_cm": 0.5,
+    "right_cm": -2.4
+   },
+   "2.08": {
+    "left_cm": 0.0,
+    "right_cm": -2.4
+   },
+   "2.06": {
+    "left_cm": -1.5,
+    "right_cm": -1.0
+   }
+  }
+ },
+ "three_quarter": {
+  "azimuth": 46,
+  "iou_whole_figure": 0.9127,
+  "metres_per_pixel": 0.00493,
+  "outline_difference_by_height": {
+   "2.32": {
+    "left_cm": 8.9,
+    "right_cm": -9.4
+   },
+   "2.30": {
+    "left_cm": 9.9,
+    "right_cm": -5.9
+   },
+   "2.28": {
+    "left_cm": 11.8,
+    "right_cm": -4.4
+   },
+   "2.26": {
+    "left_cm": 4.9,
+    "right_cm": -4.9
+   },
+   "2.24": {
+    "left_cm": 3.0,
+    "right_cm": -5.9
+   },
+   "2.22": {
+    "left_cm": 2.0,
+    "right_cm": -6.4
+   },
+   "2.20": {
+    "left_cm": 2.5,
+    "right_cm": -5.9
+   },
+   "2.18": {
+    "left_cm": 1.5,
+    "right_cm": -5.9
+   },
+   "2.16": {
+    "left_cm": -0.5,
+    "right_cm": -4.9
+   },
+   "2.14": {
+    "left_cm": -1.5,
+    "right_cm": -4.9
+   },
+   "2.12": {
+    "left_cm": 0.5,
+    "right_cm": -3.4
+   },
+   "2.10": {
+    "left_cm": 10.3,
+    "right_cm": -1.5
+   },
+   "2.08": {
+    "left_cm": 6.4,
+    "right_cm": 2.0
+   },
+   "2.06": {
+    "left_cm": 5.9,
+    "right_cm": 5.4
+   }
+  }
+ },
+ "side": {
+  "azimuth": 86,
+  "iou_whole_figure": 0.8963,
+  "metres_per_pixel": 0.00499,
+  "outline_difference_by_height": {
+   "2.32": {
+    "left_cm": 5.5,
+    "right_cm": -3.5
+   },
+   "2.30": {
+    "left_cm": 1.0,
+    "right_cm": -2.0
+   },
+   "2.28": {
+    "left_cm": 3.5,
+    "right_cm": 1.5
+   },
+   "2.26": {
+    "left_cm": -1.0,
+    "right_cm": -2.0
+   },
+   "2.24": {
+    "left_cm": 0.5,
+    "right_cm": 0.0
+   },
+   "2.22": {
+    "left_cm": -0.5,
+    "right_cm": 1.0
+   },
+   "2.20": {
+    "left_cm": -1.0,
+    "right_cm": 2.5
+   },
+   "2.18": {
+    "left_cm": 0.0,
+    "right_cm": 3.5
+   },
+   "2.16": {
+    "left_cm": -1.0,
+    "right_cm": 3.0
+   },
+   "2.14": {
+    "left_cm": -2.0,
+    "right_cm": 3.5
+   },
+   "2.12": {
+    "left_cm": -1.5,
+    "right_cm": 2.5
+   },
+   "2.10": {
+    "left_cm": -0.5,
+    "right_cm": -5.5
+   },
+   "2.08": {
+    "left_cm": -1.0,
+    "right_cm": -2.0
+   },
+   "2.06": {
+    "left_cm": 0.5,
+    "right_cm": 3.0
+   }
+  }
+ },
+ "note": "left_cm / right_cm: how far the model's outline reaches beyond (+) or short of (-) the concept's on the picture's left and right at each height (world metres); in the side view left is the face, right the back"
+}
