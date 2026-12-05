@@ -91,8 +91,8 @@ def crust(name="GS3_crust", scale=1.0):
     col = m.mix(m.math("MULTIPLY", m.sstep(0.52, 0.70, grain), 0.45), col, PLATE_DARK)
     # the hammered relief: crests catch the light, hollows darken
     point = geo.outputs["Pointiness"]
-    col = m.mix(m.math("MULTIPLY", m.sstep(0.53, 0.62, point), 0.70), col, PLATE_CREST)
-    col = m.mix(m.math("MULTIPLY", m.sstep(0.48, 0.40, point), 0.55), col, PLATE_DARK)
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.53, 0.62, point), 0.85), col, PLATE_CREST)
+    col = m.mix(m.math("MULTIPLY", m.sstep(0.48, 0.40, point), 0.68), col, PLATE_DARK)
     # moss: patches over the plates - thickest on upward faces, spreading down the sides - plus flecks;
     # none down in the openings or on the torn thickness
     mpatch = m.noise(p, 4.0, 5.0, 0.62)
@@ -122,12 +122,12 @@ def crust(name="GS3_crust", scale=1.0):
     ao = _ao(m, 0.06)
     shade = m.math("POWER", ao, 2.2)
     col = m.mix(m.math("SUBTRACT", 1.0, shade, clamp=True), col, CREVICE)
-    rough = m.mixf(moss, 0.58, 0.88)
+    rough = m.mixf(moss, 0.74, 0.92)
     rough = m.mixf(pore, rough, 0.95)
     h = m.math("ADD", m.math("MULTIPLY", pore, -1.0), m.math("MULTIPLY", m.noise(p, 120.0, 2.0, 0.5), 0.30))
     h = m.math("ADD", h, m.math("MULTIPLY", grain, 0.35))
     bump = m.bump(h, strength=0.50, dist=0.0020)
-    m.principled(**{"Base Color": col, "Roughness": rough, "Normal": bump, "Specular IOR Level": 0.45})
+    m.principled(**{"Base Color": col, "Roughness": rough, "Normal": bump, "Specular IOR Level": 0.32})
     return m.mat
 
 

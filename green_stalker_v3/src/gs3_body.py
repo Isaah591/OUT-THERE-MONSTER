@@ -4,10 +4,10 @@ Built to the V3 concept sheet (reference/green_stalker_v3_concept_sheet.webp; me
 plan in docs/MODEL_PLAN.md):
 
 * proportions: 2.35 m to the crown; broad, rounded, balanced shoulders (1.17 m across); two arms of
-  the same length and thickness hanging a little away from the body, bowed, the forearms heavier,
-  ending in blunt, fingerless stumps cut flat at mid-thigh; strong legs that widen toward the ground
-  into heavy, flared feet; a narrower waist; the head thrust forward and down on a short, thick
-  neck, hunched between the shoulders;
+  the same length and thickness hanging away from the body in a gentle outward line from shoulder
+  to stump, bowed, the forearms heavier, ending in blunt, fingerless stumps cut flat at mid-thigh;
+  strong legs that widen toward the ground into heavy, flared feet; a narrower waist; the head
+  thrust forward and down on a short, thick neck, hunched between the shoulders;
 * plating: the whole body is shingled with rows of thick, weathered, bark-like plates whose lower
   edges are lobed and serrated like holly or oak leaves, each row overlapping the one below; under
   the rows' edges the plating is broken open in almond-shaped windows, with larger openings on the
@@ -31,7 +31,7 @@ X, Y, Z = np.eye(3)
 
 HEAD_PITCH = H.POSE_PITCH                # degrees, face turned down (rotation about +x)
 HEAD_T = np.array([0.0, -0.330, 2.170])  # where the head frame's origin goes (the cranium's centre)
-HEAD_SX = 0.88                           # the head is modelled 1/0.88 wide and narrowed to the concept's width here
+HEAD_SX = 1.05                           # the head frame's x is widened to the concept's skull here (0.41 m at the temples)
 
 
 def head_to_world(V):
@@ -48,8 +48,8 @@ J = {
     "Root": (0.0, 0.0, 0.0),
     "Pelvis": (0.0, 0.025, 1.130), "Spine": (0.0, 0.025, 1.330), "Chest": (0.0, 0.010, 1.560),
     "Neck": (0.0, -0.080, 1.890),
-    "Shoulder": (0.130, 0.040, 1.820), "UpperArm": (0.420, 0.060, 1.770), "LowerArm": (0.528, 0.015, 1.320),
-    "Hand": (0.556, -0.080, 0.975), "HandEnd": (0.562, -0.150, 0.700),
+    "Shoulder": (0.130, 0.040, 1.820), "UpperArm": (0.420, 0.060, 1.770), "LowerArm": (0.530, 0.015, 1.320),
+    "Hand": (0.566, -0.080, 0.975), "HandEnd": (0.588, -0.150, 0.700),
     "UpperLeg": (0.170, 0.030, 1.080), "LowerLeg": (0.235, 0.012, 0.620), "Foot": (0.270, 0.040, 0.200),
     "FootEnd": (0.275, -0.240, 0.050),
 }
@@ -259,9 +259,9 @@ def limb_tear(chain, i, s, theta, a, b, seed, jag=0.010, shards=0.016):
 def arm(side):
     sd = 0 if side > 0 else 50
     sh, el, wr, he = joint("UpperArm", side), joint("LowerArm", side), joint("Hand", side), joint("HandEnd", side)
-    segs = [Seg(sh, el, side, (0.128, 0.158), (0.142, 0.168), (0.078, 0.078), bow=(0.012, -0.010), ext=(0.22, 0.08), seed=sd + 101),
-            Seg(el, wr, side, (0.145, 0.170), (0.153, 0.174), (0.075, 0.074), bow=(0.010, 0.012), ext=(0.08, 0.07), seed=sd + 111),
-            Seg(wr, he, side, (0.153, 0.174), (0.148, 0.166), (0.066, 0.064), bow=(-0.004, 0.008), ext=(0.06, 0.0), cap=0.014, seed=sd + 121)]
+    segs = [Seg(sh, el, side, (0.128, 0.158), (0.146, 0.169), (0.078, 0.078), bow=(0.012, -0.010), ext=(0.22, 0.08), seed=sd + 101),
+            Seg(el, wr, side, (0.150, 0.171), (0.143, 0.172), (0.075, 0.074), bow=(0.010, 0.012), ext=(0.08, 0.07), seed=sd + 111),
+            Seg(wr, he, side, (0.146, 0.172), (0.168, 0.163), (0.066, 0.064), bow=(-0.004, 0.008), ext=(0.06, 0.0), cap=0.014, seed=sd + 121)]   # the stump flares a little sideways
     ch = Chain(("Left" if side > 0 else "Right") + "Arm", side, segs, 0.190, seed=sd + 100)
     rows = [(1.830, 0.104), (1.610, 0.118), (1.390, 0.112), (1.170, 0.116), (0.960, 0.096)]
     big = {0: [(70 + 25 * side, 0.062, 0.26)], 1: [(100, 0.082, 0.36), (-60, 0.056, 0.22)], 2: [(170, 0.058, 0.24), (40, 0.060, 0.24)],
@@ -333,7 +333,7 @@ def trunk_form(P):
     hx = hx * (1.0 + 0.03 * S.fbm(q, 1.0, 2, seed=801))
     F = S.rrect2(x - 0.008 * S.fbm(q, 1.0, 2, seed=802), y - cy, hx, hy, r)
     # the roof: a rounded hump behind the neck sloping down to the shoulders; the hips' underside
-    top = 1.975 + 0.090 * S.sstep(0.36, 0.16, np.abs(x)) * S.sstep(0.22, 0.04, y) + 0.022 * S.sstep(0.0, 0.16, y) - 0.04 * S.sstep(0.0, -0.20, y)
+    top = 1.950 + 0.112 * S.sstep(0.34, 0.10, np.abs(x)) * S.sstep(0.22, 0.04, y) + 0.022 * S.sstep(0.0, 0.16, y) - 0.04 * S.sstep(0.0, -0.20, y)
     F = S.smax(F, z - top, 0.07)
     F = S.smax(F, 1.035 - z, 0.04)
     # hips: round masses over the thighs' balls
@@ -369,7 +369,7 @@ def neck_form(P):
     q = d - s[:, None] * ax[None]
     yv = np.cross(ax, X)
     t = np.clip(s / L, 0, 1)
-    F = S.rrect2(q @ X, q @ yv, 0.150 + 0.040 * t, 0.120 - 0.025 * t, 0.060)     # widening into the skull base
+    F = S.rrect2(q @ X, q @ yv, 0.155 - 0.005 * t, 0.120 - 0.025 * t, 0.060)     # a column into the skull base
     return S.smax(F, np.maximum(s - (L - 0.010), -0.20 - s), 0.040)
 
 

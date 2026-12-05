@@ -3,27 +3,32 @@
 Built to the V3 concept sheet (its head-detail panel and the head in the front, three-quarter and
 side views are the authority; measurements in docs/MODEL_PLAN.md).  A skull, not a helmet:
 
-* a long, wide cranium (0.39 m across the temples, 0.49 m from brow to back), as wide as the face
-  at the sockets and rounding in to a lower, lumpy top only about 0.2 m above them; its bark-like
-  plating lies in lobed, overlapping rows (holly or oak-leaf edges, like the body's) and is eaten
-  through by ragged holes - on the forehead, the temples (opening into the sockets), the crown and
-  the back;
-* two large, round, deep sockets set close together, each a dark tunnel narrowing inward with a
-  small red pupil far back inside; the lowest row of plates hangs over them as a lobed brow;
+* a long, wide cranium (about 0.40 m across the temples), as wide as the face at the sockets and
+  rounding in to a lumpy top about 0.2 m above their centres, with a full, low occiput coming down over the
+  neck at the back; its bark-like plating lies in lobed, overlapping rows (holly or oak-leaf edges,
+  like the body's) and is eaten through by ragged holes - on the forehead, the temples, the crown
+  and the back;
+* two deep sockets about 8 cm across either side of a bony bridge, squarish (a little wider under
+  the brow than at the cheek) with ragged rims, their outer corners lower than their inner ones (as
+  on the concept: a still, watching look rather than an angry one); each is ringed by bone - a heavy
+  brow ridge over it, a cheekbone under it - stained dark for a few centimetres round the opening
+  (no clean, lit frame), and is a dark tunnel narrowing inward to a small red pupil far back inside;
 * no nose;
-* under the sockets the face narrows at once to the upper jaw, which carries a curtain of long,
-  irregular, aged teeth - the central ones the longest;
-* a long lower jaw, a narrow U of peg-like teeth (the front ones the longest), dropped open into a
+* under the sockets the face draws in to the upper jaw - the cheekbones run diagonally from under
+  the sockets' outer halves down to the corners of the teeth - a rounded U carrying a curtain of long,
+  irregular, aged teeth - the central ones the longest, shortening toward the corners;
+* a long lower jaw, a narrower U of peg-like teeth (the front ones the longest), dropped open into a
   very tall mouth;
-* no cheeks: the sides of the mouth are open, bridged by stretched fibres, and a curtain of the
-  same tissue closes the throat.
+* no cheeks: the sides of the mouth are set in under the cheekbones, bridged by stretched fibres
+  and patches of plating, and a curtain of the same tissue closes the throat.
 
-The expression is neutral (level brow, level gum lines): it is not screaming, it is watching.
+The expression is neutral (no scowl: the brows droop a little at their outer corners; level gum
+lines): it is not screaming, it is watching.
 
 Head frame (before the head is pitched into the body's pose): origin at the cranium's centre,
-+x = the creature's left, -y = front, +z = up.  The head is modelled a little wide in this frame:
-gs3_body.head_to_world narrows it to the concept's width (x times HEAD_SX = 0.88) as it places it.  The mandible is modelled closed (teeth interleaved)
-and turned open about the hinge to the bind pose (JAW_OPEN degrees).
++x = the creature's left, -y = front, +z = up.  gs3_body.head_to_world widens it a little to the
+concept's skull (x times HEAD_SX = 1.05) as it places it.  The mandible is modelled closed (teeth
+interleaved) and turned open about the hinge to the bind pose (JAW_OPEN degrees).
 
     build(h, detail) -> dict of meshes (V, F, attributes) in the head frame
 """
@@ -35,7 +40,8 @@ import gs3_crust as C
 
 HINGE = np.array([0.0, 0.080, -0.150])     # jaw hinge; axis along x
 JAW_OPEN = 36.0                             # bind pose, degrees (closed = 0)
-SOCK = dict(x=0.074, z=-0.008, hx=0.058, hz=0.056, r=0.034, face=-0.242, depth=0.112, taper=0.28, tilt=4.0, slant=10.0)
+SOCK = dict(x=0.071, z=-0.010, hx=0.034, hz=0.033, r=0.014, face=-0.242, depth=0.112, taper=0.20, tilt=4.0, slant=-9.0, flare=0.14)
+FACE_Z = 0.002                              # the height at which the face plane is SOCK["face"] (its pivot)
 FACE_TILT = 22.0                            # the face leans back (degrees from upright): forehead back, upper jaw forward
 TAN_FT = math.tan(math.radians(FACE_TILT))
 PUPIL_R = 0.0042
@@ -105,8 +111,8 @@ class Arch:
         return d - r
 
 
-UPA = Arch(A=0.090, yf=-0.258, yb=0.060, rc=0.050, z=GUM_UP_Z, droop=-0.006)   # the upper jaw: teeth straight under the sockets
-LOA = Arch(A=0.062, yf=-0.244, yb=0.060, rc=0.037, z=GUM_LO_Z, droop=-0.006)   # the lower jaw: a narrower U
+UPA = Arch(A=0.078, yf=-0.258, yb=0.060, rc=0.068, z=GUM_UP_Z, droop=-0.006)   # the upper jaw: a rounded U under the sockets
+LOA = Arch(A=0.054, yf=-0.244, yb=0.060, rc=0.046, z=GUM_LO_Z, droop=-0.006)   # the lower jaw: a narrower U
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -157,36 +163,45 @@ def decay(P, F, seed, amp=1.0):
 # ----------------------------------------------------------------------------- skull
 
 def socket_cavity(P):
-    """The eye sockets: large, round, deep tunnels looking a little down, narrowing inward; eroded
-    rims; pointed tongues of plating hanging from the upper rims."""
+    """The eye sockets: squarish, deep tunnels looking a little down, narrowing inward; eroded rims;
+    pointed tongues of plating hanging from the upper rims."""
+    return sockets(P)[0]
+
+
+def sockets(P):
+    """(distance to the socket tunnels, distance to their outline across the tunnel - negative
+    inside it, at any depth)."""
     tilt = math.tan(math.radians(SOCK["tilt"]))
-    out = None
+    out = across = None
     for sx in (-1, 1):
         u0 = P[:, 0] - sx * SOCK["x"]
-        w = P[:, 1] - SOCK["face"]
+        w = P[:, 1] - face_y(P[:, 2])                    # depth behind the leaning face: no ledge at the bottom
         v0 = P[:, 2] - (SOCK["z"] - np.clip(w, 0, None) * tilt)
-        a = sx * math.radians(SOCK["slant"])              # the inner upper corners lower: a brooding look
+        a = sx * math.radians(SOCK["slant"])              # the outer corners lower, as on the concept: watching, not angry
         u = u0 * math.cos(a) + v0 * math.sin(a)
         v = -u0 * math.sin(a) + v0 * math.cos(a)
         t = np.clip(w / SOCK["depth"], 0, 1)
         sh = 1 - SOCK["taper"] * t ** 1.2
         hz = SOCK["hz"] * sh
+        u = u / (1.0 + SOCK["flare"] * np.clip(v / hz, -1.0, 1.0))      # wider under the brow than at the cheek
         d2 = S.rrect2(u, v, SOCK["hx"] * sh, hz, SOCK["r"] * sh)
-        d2 = d2 + 0.0060 * S.fbm(P * np.array([1.0, 0.4, 1.0]), 14.0, 2, seed=61 + sx)          # eroded rim
+        d2 = d2 + 0.0100 * S.fbm(P * np.array([1.0, 0.4, 1.0]), 8.0, 2, seed=61 + sx)           # an irregular outline
+        d2 = d2 + 0.0040 * S.fbm(P * np.array([1.0, 0.4, 1.0]), 20.0, 2, seed=63 + sx)          # eroded rim
         stripe = S.fbm(np.stack([u * 60.0, v * 4.0, w * 3.0 + sx * 3.1], 1), 1.0, 2, seed=71 + sx)
         upper = S.sstep(0.15, 0.85, v / hz)
         d2 = d2 + 0.010 * upper * S.sstep(0.05, 0.45, stripe)                                   # hanging tongues
         d = S.smax(d2, w - SOCK["depth"], 0.024)
         out = d if out is None else np.minimum(out, d)
-    return out
+        across = d2 if across is None else np.minimum(across, d2)
+    return out, across
 
 
 def mouth_cavity(P):
     """Inside the upper jaw: the palate, vaulting up behind the teeth, and the throat."""
     x, y, z = P[:, 0], P[:, 1], P[:, 2]
-    inside = UPA.inside(x, y, 0.016)
-    palate = UPA.zat(y) + 0.014 + 0.050 * S.sstep(-0.12, 0.02, y)
-    cav = np.maximum(inside, z - palate)
+    inside = np.maximum(UPA.inside(x, y, 0.016), (UPA.yf + 0.050) - y)   # solid bone above the front teeth
+    palate = UPA.zat(y) + 0.008 + 0.056 * S.sstep(-0.12, 0.02, y)
+    cav = np.maximum(np.maximum(inside, z - palate), y - 0.115)       # closed behind the throat curtain
     throat = S.ellipsoid(P, (0.0, 0.050, -0.100), (0.070, 0.085, 0.048))
     return np.minimum(cav, throat)
 
@@ -194,7 +209,7 @@ def mouth_cavity(P):
 def face_y(z):
     """The face's front at height z: it leans back FACE_TILT degrees, so the forehead is set back, the
     upper jaw juts forward and the face looks a little upward into the light."""
-    return SOCK["face"] + (np.asarray(z, float) - SOCK["z"]) * TAN_FT
+    return SOCK["face"] + (np.asarray(z, float) - FACE_Z) * TAN_FT
 
 
 def brow_arc_points(sx, n=11):
@@ -202,10 +217,10 @@ def brow_arc_points(sx, n=11):
     a = sx * math.radians(SOCK["slant"])
     out = []
     for phi in np.radians(np.linspace(8.0, 172.0, n)):
-        u, v = (SOCK["hx"] + 0.012) * math.cos(phi), (SOCK["hz"] + 0.010) * math.sin(phi)
+        u, v = (SOCK["hx"] * (1.0 + SOCK["flare"]) + 0.010) * math.cos(phi), (SOCK["hz"] + 0.010) * math.sin(phi)
         u0, v0 = u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a)
         z = SOCK["z"] + v0
-        out.append((np.array([sx * SOCK["x"] + u0, float(face_y(z)) + 0.004, z]), 0.010 + 0.008 * math.sin(phi)))
+        out.append((np.array([sx * SOCK["x"] + u0, float(face_y(z)) + 0.001, z]), 0.011 + 0.010 * math.sin(phi)))   # heavy over the top: it shades the opening
     return out
 
 
@@ -237,10 +252,14 @@ def skull_form(P):
     # the cranium: a broad dome, widest at the sockets, a little narrower at the back
     taper = 1.0 - 0.07 * S.sstep(0.00, 0.20, y)
     D = superellipsoid(np.stack([x / taper, y, z], 1), CRAN["c"], CRAN["r"], CRAN["p"]) * taper
-    # an uneven crown: low swellings
-    for c, r in (((0.060, -0.040, 0.104), (0.070, 0.080, 0.028)), ((-0.070, 0.040, 0.106), (0.070, 0.085, 0.026)),
-                 ((0.010, 0.140, 0.078), (0.080, 0.070, 0.028))):
+    # a lumpy, uneven crown: swellings and knots of different sizes, none of them mirrored
+    for c, r in (((0.060, -0.040, 0.104), (0.070, 0.080, 0.034)), ((-0.070, 0.040, 0.106), (0.070, 0.085, 0.032)),
+                 ((0.010, 0.140, 0.078), (0.080, 0.070, 0.032)), ((-0.112, -0.150, 0.098), (0.062, 0.052, 0.030)),
+                 ((0.004, -0.110, 0.146), (0.034, 0.090, 0.020)), ((-0.186, -0.020, 0.024), (0.030, 0.060, 0.040)),
+                 ((0.150, 0.090, 0.040), (0.040, 0.080, 0.050))):
         D = S.smin(D, S.ellipsoid(P, c, r), 0.030)
+    # the occiput: the back of the skull full and low, coming down over the top of the neck
+    D = S.smin(D, S.ellipsoid(P, (0.0, 0.150, -0.060), (0.170, 0.136, 0.124)), 0.045)
     D = D + 0.008 * S.fbm(P, 3.2, 2, seed=5)
     # the skull base: broad and low behind the mouth, down to the neck (no waist under the cranium)
     D = S.smin(D, S.rbox(P, (0.0, 0.120, -0.090), (0.150, 0.120, 0.060), 0.055), 0.040)
@@ -251,11 +270,14 @@ def skull_form(P):
     D = S.smin(D, fb, 0.050)
     # brow ridges: one arc over each socket (not a bar across the face)
     D = S.smin(D, brow_arcs(P), 0.018)
+    # the bridge between the sockets: a bony ridge down the middle of the face into the upper jaw
+    # (thick enough that the weathering cannot eat through it)
+    D = S.smin(D, S.capsule(P, (0.0, float(face_y(0.012)) + 0.004, 0.012), (0.0, float(face_y(-0.066)) + 0.004, -0.066), 0.026), 0.016)
     # the face leans back: an inclined front
     D = S.smax(D, (face_y(z) - y) * math.cos(math.radians(FACE_TILT)), 0.030)
     # the cheekbones: under the sockets the face's sides run diagonally in toward the upper jaw - a
     # skull's taper, not a brim under a dome (the face's front half only)
-    hwv = 0.196 - 0.80 * np.clip(-0.004 - z, 0.0, None)
+    hwv = 0.196 - 1.25 * np.clip(-0.004 - z, 0.0, None)
     frontish = S.sstep(-0.01, -0.10, y)
     D = S.smax(D, (np.abs(x) - hwv) * 0.78 * frontish - 0.20 * (1.0 - frontish), 0.020)
     # under the sockets the face draws in to the upper jaw: in front the snout's sides and rounded
@@ -263,13 +285,19 @@ def skull_form(P):
     lower = S.sstep(-0.030, -0.075, z) * S.sstep(-0.04, -0.12, y)
     snout = UPA.inside(x, y, -0.032)
     D = S.smax(D, snout - 0.12 * (1.0 - lower), 0.016)
+    # the cheekbones: from the corner of the upper teeth a bony bar runs up and out under each socket's
+    # outer half (the face's diagonal taper seen from the front), then back to the temple as an arch -
+    # the socket is ringed by bone all round, and the corners of the mouth sit in under the bars
+    for sx in (-1, 1):
+        D = S.smin(D, S.capsule(P, (sx * 0.094, -0.226, -0.068), (sx * 0.156, -0.152, -0.026), 0.015), 0.020)
+        D = S.smin(D, S.capsule(P, (sx * 0.156, -0.152, -0.026), (sx * 0.188, -0.062, -0.030), 0.014), 0.020)
     # underside: the gum line in front; behind the mouth the skull base, stepping down past the jaw
     # hinge toward the neck
     bot = UPA.zat(np.minimum(y, 0.04)) + 0.004 - 0.050 * S.sstep(0.02, 0.10, y) - 0.035 * S.sstep(0.12, 0.22, y)
     # the cheekbones: beyond the sockets' outer rims the face's lower edge curves up toward the temples
     # (no shelf under the cranium); the skull base behind stays low
-    bot = bot + 0.062 * S.sstep(0.148, 0.212, np.abs(x)) * S.sstep(0.05, -0.05, y)
-    bot = bot + 0.075 * S.sstep(0.150, 0.205, np.abs(x)) * S.sstep(-0.02, 0.08, y)      # and behind, the flanks
+    bot = bot + 0.062 * S.sstep(0.100, 0.212, np.abs(x)) * S.sstep(0.05, -0.05, y)
+    bot = bot + 0.075 * S.sstep(0.150, 0.205, np.abs(x)) * S.sstep(-0.02, 0.08, y) * S.sstep(0.27, 0.13, y)    # the flanks over the hinge (the back comes down to the neck)
     D = S.smax(D, bot - z, 0.012)
     return D
 
@@ -374,9 +402,16 @@ def ball_field(P):
 
 
 def skull_field(P, detail=1.0, parts=False):
-    F = head_plates(P, skull_shape(P))
+    F0 = skull_shape(P)
+    F = head_plates(P, F0)
     if detail > 0:
         F = decay(P, F, 11, detail)
+    # gentler under the sockets, where the bone between the sockets and the mouth is thin: the
+    # weathering roughens the floor but cannot eat through it
+    x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
+    thin = S.sstep(-0.022, -0.048, z) * S.sstep(-0.10, -0.15, y) * S.sstep(0.018, 0.040, x) * S.sstep(0.170, 0.135, x)
+    thin = thin * S.sstep(0.004, 0.016, y - face_y(z))     # inside the sockets only: the rims stay ragged
+    F = F0 + (1.0 - 0.7 * thin) * (F - F0)
     Fc = carve_cavities(P, F)
     D = Fc
     gum = UPA.ridge(P - np.array([0, 0, 0.004]), 0.0060, 3, UPPER_ROOTS)
@@ -392,8 +427,18 @@ def skull_tags(P, N):
     c = skull_field(P, parts=True)
     mat = np.full(len(P), C.CRUST, np.int32)
     depth = np.clip(-c["F"], 0, 0.08)                     # below the surface before the holes were cut
-    insock = (socket_cavity(P) < 0.004) & (P[:, 1] - SOCK["face"] > 0.016)
+    # inside the sockets - within their outline (the weathering moves the walls about), set back from
+    # the face round them and short of the back wall: in shadow, so only the pupil shows
+    sd, across = sockets(P)
+    w = P[:, 1] - face_y(P[:, 2])
+    insock = (across < 0.008) & (sd < 0.030) & (w > 0.010)
     mat[insock] = C.DARK
+    # the bone round each opening is stained dark, unevenly, for 1-3 cm out - the darkness bleeds into
+    # the bone as on the concept, so the opening has no clean lit frame (less so up under the brow)
+    reach = 0.020 + 0.022 * S.fbm(P, 24.0, 3, seed=83)
+    soot = np.clip(1.0 - (across - 0.008) / np.maximum(reach, 0.004), 0.0, 1.0) * (across >= 0.008)
+    soot = soot * S.sstep(-0.012, 0.000, w) * S.sstep(0.060, 0.030, sd) * (1.0 - 0.6 * S.sstep(0.3, 1.1, (P[:, 2] - SOCK["z"]) / SOCK["hz"]))
+    depth = np.maximum(depth, 0.026 * soot ** 1.3)
     inmouth = (mouth_cavity(P) < 0.004) & (P[:, 2] > UPA.zat(P[:, 1]) + 0.002) & (UPA.inside(P[:, 0], P[:, 1], 0.010) < 0)
     mat[inmouth] = C.DARK
     mat[(depth > 0.026) & (c["Fc"] > c["F"] + 0.002)] = C.DARK          # deep in the holes
@@ -481,7 +526,7 @@ def tooth_specs(arch, which, seed):
             if side:
                 L, r0 = rng.uniform(0.045, 0.068), rng.uniform(0.0058, 0.0068)
             else:
-                L, r0 = rng.uniform(0.100, 0.128) * (1.0 - 0.24 * fx ** 1.5), rng.uniform(0.0076, 0.0092)
+                L, r0 = rng.uniform(0.094, 0.134) * (1.0 - 0.40 * fx ** 1.4), rng.uniform(0.0076, 0.0092)
         else:
             if side:
                 L, r0 = rng.uniform(0.040, 0.058), rng.uniform(0.0058, 0.0068)
@@ -620,12 +665,12 @@ def to_open(V, deg=JAW_OPEN):
 def cheek_quad(sx, deg=JAW_OPEN):
     """The corners of one cheek wall (head frame, jaw open): top front, top back (along the upper
     jaw's side), bottom front, bottom back (along the opened mandible's side).  The wall flares out
-    toward the back, so that seen from the front it frames the mouth."""
+    toward the back a little, set in under the cheekbones."""
     yt0, yt1, yb0, yb1 = -0.204, 0.094, -0.206, 0.080
     TF = np.array([sx * (UPA.A + 0.004), yt0, float(UPA.zat(yt0)) + 0.012])
-    TB = np.array([sx * (UPA.A + 0.058), yt1, float(UPA.zat(yt1)) + 0.012])
+    TB = np.array([sx * (UPA.A + 0.036), yt1, float(UPA.zat(yt1)) + 0.012])
     BF, BB = to_open(np.array([[sx * (LOA.A + 0.010), yb0, float(LOA.zat(yb0)) - 0.016],
-                               [sx * (LOA.A + 0.058), yb1, float(LOA.zat(yb1)) - 0.016]]), deg)
+                               [sx * (LOA.A + 0.036), yb1, float(LOA.zat(yb1)) - 0.016]]), deg)
     return TF, TB, BF, BB
 
 
@@ -684,13 +729,13 @@ def cheek_field(P, deg=JAW_OPEN, parts=False):
         # the cheek's outer skin: a plate like the skull's, its front edge ragged (the corner of the
         # mouth), torn through in places so the fibres show
         bulge = 0.011 * np.sin(np.pi * np.clip((u - 0.13) / 0.87, 0, 1)) * np.sin(np.pi * np.clip(v, 0, 1)) ** 0.7
-        relief = 0.0030 * S.fbm(Q, 16.0, 2, seed=40 + sx) + C.plates(Q, 11.0, 0.0030, seed=941 + sx, warp=0.016, tilt=0.03, rim=0.0012)
+        relief = 0.0045 * S.fbm(Q, 16.0, 2, seed=40 + sx) + C.plates(Q, 11.0, 0.0050, seed=941 + sx, warp=0.016, tilt=0.03, rim=0.0012)
         plate = np.abs(depth + 0.0065 + bulge + relief) - 0.0045
-        lip = 0.18 + 0.06 * S.fbm(np.stack([v * 5.0, np.full(len(v), sx * 3.3), np.zeros(len(v))], 1), 1.0, 2, seed=38 + sx)
+        lip = 0.40 + 0.08 * S.fbm(np.stack([v * 5.0, np.full(len(v), sx * 3.3), np.zeros(len(v))], 1), 1.0, 2, seed=38 + sx)
         win = S.fbm(np.stack([u * 3.6, v * 2.4, np.full(len(u), sx * 2.7)], 1), 1.0, 2, seed=36 + sx)
         win = win + 0.35 * S.fbm(np.stack([u * 10.0, v * 7.0, np.full(len(u), sx * 4.1)], 1), 1.0, 2, seed=37 + sx)
         pb = np.maximum(np.maximum(-((u - lip) * W), (u - 1.0) * W), np.maximum(-(v + 0.05) * Lv, (v - 1.05) * Lv))
-        pb = np.maximum(pb, (win - 0.22) * 0.05)
+        pb = np.maximum(pb, (win - 0.12) * 0.05)
         pl = np.maximum(plate, pb)
         D[m] = np.minimum(D[m], np.minimum(np.minimum(r_, mb), pl))
         M[m] = np.minimum(M[m], mb)
@@ -723,16 +768,18 @@ def cheek_tags(P):
     c = cheek_field(P, parts=True)
     mat = np.full(len(P), C.TENDON, np.int32)
     mat[c["membrane"] < c["D"] + 2e-4] = C.GUM
-    mat[c["plate"] < c["D"] + 2e-4] = C.CRUST
-    return dict(mat=mat.astype(np.float32), depth=np.zeros(len(P), np.float32), wall=np.zeros(len(P), np.float32))
+    pl = c["plate"] < c["D"] + 2e-4
+    mat[pl] = C.CRUST
+    depth = np.where(pl, 0.012, 0.0)
+    return dict(mat=mat.astype(np.float32), depth=depth.astype(np.float32), wall=np.zeros(len(P), np.float32))
 
 
 # ----------------------------------------------------------------------------- pupils
 
 def pupil_centres():
     w = SOCK["depth"] - 0.022
-    y = SOCK["face"] + w
     z = SOCK["z"] - w * math.tan(math.radians(SOCK["tilt"])) - 0.002
+    y = float(face_y(z)) + w
     return [np.array([sx * SOCK["x"], y, z]) for sx in (1, -1)]   # left, right
 
 
@@ -761,7 +808,7 @@ def sphere_mesh(c, r, nu=24, nv=16):
 
 # ----------------------------------------------------------------------------- assembly
 
-SKULL_BOX = ((-0.245, -0.290, -0.200), (0.245, 0.290, 0.235))
+SKULL_BOX = ((-0.250, -0.290, -0.200), (0.250, 0.330, 0.240))
 MANDIBLE_BOX = ((-0.140, -0.290, -0.300), (0.140, 0.165, -0.090))
 CHEEK_BOX = ((-0.180, -0.225, -0.440), (0.180, 0.120, -0.040))
 

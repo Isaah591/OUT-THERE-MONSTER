@@ -217,31 +217,41 @@ def torso_weights(V):
     w = {k: v * keep for k, v in w.items()}
     w["Neck"] = wn
     w["Head"] = wh
-    # the throat under the mandible follows the jaw part of the way
-    wj = throat_jaw(V)
-    w = {k: v * (1.0 - wj) for k, v in w.items()}
+    # the throat under the mandible follows the jaw part of the way; behind the hinge that share goes to the head
+    share, wj = throat_jaw(V)
+    w = {k: v * (1.0 - share) for k, v in w.items()}
     w["Jaw"] = wj
+    w["Head"] = w["Head"] + (share - wj)
     return w
 
 
-# 0.7 / 0.36 m: the most jaw share that still keeps the head's turns (+-30), nods and tilts (+-25) within the
-# audit limits - the jaw swings across the upper chest whenever the head moves, and a steeper or stronger
-# share drags the chest with it; a weaker one lets more of the mandible sink in as it opens
-THROAT = dict(top=0.7, reach=0.36)
+# 0.7 / 0.36 m: the most share that still keeps the head's turns (+-30), nods and tilts (+-25) within the
+# audit limits - the share swings across the upper chest whenever the head moves, and a steeper or stronger
+# one drags the chest with it; a weaker one lets more of the mandible sink in as it opens.  back 0.18 m:
+# the sides of the neck behind the hinge, where the share rises steeply just under the hinge, follow the
+# head rather than the jaw - following the jaw they were pinched (squash 0.39 at +15 degrees) as the
+# opening jaw swung them upwards; the head's own tests are unchanged, as the head carries the jaw
+THROAT = dict(top=0.7, reach=0.36, back=0.18)
 
 
-def throat_jaw(V, top=None, reach=None):
-    """How much of the throat's skin (world metres, bind pose) follows the jaw: `top` on the mandible,
-    fading to nothing `reach` metres away, and only below the hinge.  Without it an opening jaw sinks
-    into the throat; with it the throat stretches as the mouth opens."""
+def throat_jaw(V, top=None, reach=None, back=None):
+    """(share, jaw): how much of the throat's skin (world metres, bind pose) follows the skull - `top`
+    on the mandible, fading to nothing `reach` metres away, and only below the hinge - and how much
+    of that follows the jaw: all of it in front of the hinge, fading to none `back` metres behind it,
+    where the rest follows the head (the nape does not lift as the mouth opens, and a turning head
+    still carries the whole share).  Without it an opening jaw sinks into the throat; with it the
+    throat stretches as the mouth opens."""
     top = THROAT["top"] if top is None else top
     reach = THROAT["reach"] if reach is None else reach
+    back = THROAT.get("back") if back is None else back
     R = S.rot_x(math.radians(B.HEAD_PITCH))
     Vh = ((np.asarray(V, float) - B.HEAD_T) @ R) / np.array([B.HEAD_SX, 1.0, 1.0])
     Pc = (Vh - H.HINGE) @ H.jaw_rotation() + H.HINGE       # undo the bind-pose opening
     d = H.mandible_shape(Pc)
     below = S.sstep(H.HINGE[2], H.HINGE[2] - 0.05, Vh[:, 2])
-    return top * S.sstep(reach, 0.0, d) * below
+    share = top * S.sstep(reach, 0.0, d) * below
+    jaw = share * S.sstep(H.HINGE[1] + back, H.HINGE[1], Vh[:, 1]) if back else share
+    return share, jaw
 
 
 def cheek_weights(V):

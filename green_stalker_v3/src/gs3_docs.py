@@ -139,7 +139,9 @@ point is at (-X, Z, Y) (Z up, the creature faces -Y).  Also as CSV: `bones.csv`.
   and turns as one surface into the skull.  The throat under the mandible follows `Jaw` part of the
   way (70 % at the mandible, fading out 36 cm away), so an opening jaw stretches the throat instead
   of sinking into it.  More than that would drag the upper chest whenever the head turns, since the
-  jaw hangs in front of it.
+  jaw hangs in front of it.  Behind the hinge that share passes from `Jaw` to `Head` over 18 cm, so
+  the sides of the neck and the nape do not lift and pinch as the mouth opens; a turning head moves
+  them exactly as before, because the head carries the jaw.
 - **Head and jaw.**  The skull and the upper teeth follow `Head` rigidly; the mandible and the lower
   teeth follow `Jaw`, hinged under the cheekbones.  The **cheek fibres** - the walls of plating and
   fibre that close the sides of the open mouth - are skinned from `Head` (top) to `Jaw` (bottom), so

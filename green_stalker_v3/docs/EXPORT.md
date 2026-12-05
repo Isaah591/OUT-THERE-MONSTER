@@ -4,10 +4,10 @@
 
 | File | What it is |
 |---|---|
-| `export/GreenStalkerV3.fbx` | The character: `GreenStalkerV3_Head` (8,428), `GreenStalkerV3_Jaw` (6,592), `GreenStalkerV3_Eyes` (160), `GreenStalkerV3_Torso` (9,596), `GreenStalkerV3_LeftArm` (7,398), `GreenStalkerV3_RightArm` (7,396), `GreenStalkerV3_LeftLeg` (6,996), `GreenStalkerV3_RightLeg` (7,000) triangles - 53,566 in all - skinned to the 23-bone skeleton; one material per mesh with its 1024 x 1024 maps embedded; rest pose; no animation |
+| `export/GreenStalkerV3.fbx` | The character: `GreenStalkerV3_Head` (8,440), `GreenStalkerV3_Jaw` (6,606), `GreenStalkerV3_Eyes` (160), `GreenStalkerV3_Torso` (9,598), `GreenStalkerV3_LeftArm` (7,400), `GreenStalkerV3_RightArm` (7,400), `GreenStalkerV3_LeftLeg` (6,996), `GreenStalkerV3_RightLeg` (7,000) triangles - 53,600 in all - skinned to the 23-bone skeleton; one material per mesh with its 1024 x 1024 maps embedded; rest pose; no animation |
 | `export/animations/GreenStalkerV3_<Clip>.fbx` | One clip per file (Roblox reads one animation from an FBX), all on the same skeleton and bind pose |
 | `model/green_stalker_v3_game.blend` | The rigged game model with the clips as actions; textures linked from `textures/` |
-| `model/green_stalker_v3_highdetail.blend` | The high-detail source model (2,895,531 triangles) the maps were baked from |
+| `model/green_stalker_v3_highdetail.blend` | The high-detail source model (2,862,488 triangles) the maps were baked from |
 | `textures/GreenStalkerV3_<MeshPart>_<Color, Normal, Roughness, Metalness>.png` | The Roblox maps, 1024 x 1024 (Color / Normal 24-bit RGB, the normal map OpenGL tangent space; Roughness / Metalness 8-bit grey; Metalness is zero - the creature is not metal); `textures/source/` the 2048 masters plus albedo and ambient occlusion |
 
 ## Blender FBX export settings (Roblox's Blender guide)

@@ -11,12 +11,12 @@
   },
   "model": {
    "hue_lit_deg": 35.0,
-   "saturation_lit": 0.475,
-   "value_lit": 0.259,
-   "value_median": 0.192,
-   "value_p90": 0.318,
+   "saturation_lit": 0.547,
+   "value_lit": 0.243,
+   "value_median": 0.184,
+   "value_p90": 0.294,
    "burgundy_share": 0.157,
-   "moss_share": 0.09
+   "moss_share": 0.1
   }
  },
  "three_quarter": {
@@ -30,13 +30,13 @@
    "moss_share": 0.093
   },
   "model": {
-   "hue_lit_deg": 34.8,
-   "saturation_lit": 0.481,
-   "value_lit": 0.263,
-   "value_median": 0.2,
-   "value_p90": 0.314,
+   "hue_lit_deg": 35.0,
+   "saturation_lit": 0.551,
+   "value_lit": 0.243,
+   "value_median": 0.192,
+   "value_p90": 0.294,
    "burgundy_share": 0.141,
-   "moss_share": 0.093
+   "moss_share": 0.103
   }
  },
  "side": {
@@ -50,13 +50,13 @@
    "moss_share": 0.087
   },
   "model": {
-   "hue_lit_deg": 35.0,
-   "saturation_lit": 0.453,
-   "value_lit": 0.271,
-   "value_median": 0.196,
-   "value_p90": 0.329,
-   "burgundy_share": 0.087,
-   "moss_share": 0.09
+   "hue_lit_deg": 35.5,
+   "saturation_lit": 0.526,
+   "value_lit": 0.247,
+   "value_median": 0.188,
+   "value_p90": 0.298,
+   "burgundy_share": 0.097,
+   "moss_share": 0.105
   }
  },
  "rear": {
@@ -70,13 +70,13 @@
    "moss_share": 0.109
   },
   "model": {
-   "hue_lit_deg": 35.0,
-   "saturation_lit": 0.471,
-   "value_lit": 0.263,
-   "value_median": 0.196,
-   "value_p90": 0.322,
-   "burgundy_share": 0.103,
-   "moss_share": 0.084
+   "hue_lit_deg": 35.2,
+   "saturation_lit": 0.54,
+   "value_lit": 0.243,
+   "value_median": 0.188,
+   "value_p90": 0.294,
+   "burgundy_share": 0.102,
+   "moss_share": 0.094
   }
  },
  "head": {
@@ -91,12 +91,12 @@
   },
   "model": {
    "hue_lit_deg": 36.5,
-   "saturation_lit": 0.445,
-   "value_lit": 0.298,
+   "saturation_lit": 0.521,
+   "value_lit": 0.278,
    "value_median": 0.208,
-   "value_p90": 0.361,
-   "burgundy_share": 0.072,
-   "moss_share": 0.11
+   "value_p90": 0.345,
+   "burgundy_share": 0.077,
+   "moss_share": 0.119
   }
  },
  "torso": {
@@ -111,12 +111,12 @@
   },
   "model": {
    "hue_lit_deg": 35.6,
-   "saturation_lit": 0.485,
-   "value_lit": 0.267,
-   "value_median": 0.196,
-   "value_p90": 0.322,
-   "burgundy_share": 0.178,
-   "moss_share": 0.093
+   "saturation_lit": 0.558,
+   "value_lit": 0.247,
+   "value_median": 0.188,
+   "value_p90": 0.298,
+   "burgundy_share": 0.184,
+   "moss_share": 0.102
   }
  },
  "arm": {
@@ -130,13 +130,13 @@
    "moss_share": 0.098
   },
   "model": {
-   "hue_lit_deg": 32.5,
-   "saturation_lit": 0.463,
-   "value_lit": 0.282,
-   "value_median": 0.196,
-   "value_p90": 0.353,
-   "burgundy_share": 0.13,
-   "moss_share": 0.068
+   "hue_lit_deg": 32.6,
+   "saturation_lit": 0.53,
+   "value_lit": 0.263,
+   "value_median": 0.192,
+   "value_p90": 0.314,
+   "burgundy_share": 0.127,
+   "moss_share": 0.075
   }
  },
  "leg": {
@@ -150,13 +150,13 @@
    "moss_share": 0.072
   },
   "model": {
-   "hue_lit_deg": 34.3,
-   "saturation_lit": 0.486,
-   "value_lit": 0.227,
-   "value_median": 0.165,
-   "value_p90": 0.286,
-   "burgundy_share": 0.1,
-   "moss_share": 0.086
+   "hue_lit_deg": 34.6,
+   "saturation_lit": 0.552,
+   "value_lit": 0.212,
+   "value_median": 0.157,
+   "value_p90": 0.271,
+   "burgundy_share": 0.096,
+   "moss_share": 0.096
   }
  }
 }

@@ -4,38 +4,38 @@
  "views": {
   "front": {
    "iou_by_azimuth": {
-    "0": 0.892
+    "0": 0.904
    },
    "best_azimuth": 0,
-   "best_iou": 0.892,
+   "best_iou": 0.904,
    "widths": {
     "2.25": {
      "concept": 0.39,
-     "model": 0.307
+     "model": 0.371
     },
     "2.10": {
      "concept": 0.395,
-     "model": 0.312
+     "model": 0.375
     },
     "1.95": {
      "concept": 0.878,
-     "model": 0.902
+     "model": 0.892
     },
     "1.80": {
      "concept": 1.136,
-     "model": 1.107
+     "model": 1.102
     },
     "1.55": {
      "concept": 1.151,
-     "model": 1.092
+     "model": 1.102
     },
     "1.25": {
      "concept": 1.229,
-     "model": 1.165
+     "model": 1.175
     },
     "0.95": {
      "concept": 1.199,
-     "model": 1.258
+     "model": 1.238
     },
     "0.60": {
      "concept": 0.614,
@@ -49,25 +49,25 @@
   },
   "three_quarter": {
    "iou_by_azimuth": {
-    "30": 0.869,
-    "38": 0.9,
-    "46": 0.909,
-    "54": 0.875
+    "30": 0.867,
+    "38": 0.899,
+    "46": 0.913,
+    "54": 0.88
    },
    "best_azimuth": 46,
-   "best_iou": 0.909,
+   "best_iou": 0.913,
    "widths": {
     "2.25": {
      "concept": 0.434,
-     "model": 0.389
+     "model": 0.419
     },
     "2.10": {
      "concept": 0.448,
-     "model": 0.532
+     "model": 0.537
     },
     "1.95": {
      "concept": 0.665,
-     "model": 0.773
+     "model": 0.759
     },
     "1.80": {
      "concept": 0.926,
@@ -75,15 +75,15 @@
     },
     "1.55": {
      "concept": 1.02,
-     "model": 1.015
+     "model": 1.025
     },
     "1.25": {
      "concept": 1.177,
-     "model": 1.158
+     "model": 1.168
     },
     "0.95": {
      "concept": 1.202,
-     "model": 1.197
+     "model": 1.202
     },
     "0.60": {
      "concept": 0.714,
@@ -97,7 +97,7 @@
   },
   "side": {
    "iou_by_azimuth": {
-    "80": 0.844,
+    "80": 0.845,
     "86": 0.896,
     "92": 0.88,
     "98": 0.866
@@ -107,15 +107,15 @@
    "widths": {
     "2.25": {
      "concept": 0.424,
-     "model": 0.419
+     "model": 0.424
     },
     "2.10": {
      "concept": 0.564,
-     "model": 0.429
+     "model": 0.549
     },
     "1.95": {
      "concept": 0.639,
-     "model": 0.679
+     "model": 0.659
     },
     "1.80": {
      "concept": 0.649,
@@ -145,22 +145,22 @@
   },
   "rear": {
    "iou_by_azimuth": {
-    "180": 0.884
+    "180": 0.894
    },
    "best_azimuth": 180,
-   "best_iou": 0.884,
+   "best_iou": 0.894,
    "widths": {
     "2.25": {
      "concept": 0.369,
-     "model": 0.304
+     "model": 0.369
     },
     "2.10": {
      "concept": 0.434,
-     "model": 0.309
+     "model": 0.374
     },
     "1.95": {
      "concept": 1.013,
-     "model": 0.923
+     "model": 0.903
     },
     "1.80": {
      "concept": 1.128,
@@ -168,15 +168,15 @@
     },
     "1.55": {
      "concept": 1.232,
-     "model": 1.088
+     "model": 1.098
     },
     "1.25": {
      "concept": 1.287,
-     "model": 1.168
+     "model": 1.177
     },
     "0.95": {
      "concept": 1.222,
-     "model": 1.257
+     "model": 1.237
     },
     "0.60": {
      "concept": 0.649,

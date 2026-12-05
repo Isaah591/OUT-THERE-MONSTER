@@ -1,8 +1,8 @@
 {
  "meshparts": {
   "GreenStalkerV3_Head": {
-   "triangles": 8428,
-   "vertices": 4100,
+   "triangles": 8440,
+   "vertices": 4146,
    "pieces": [
     "Skull",
     "TeethUpper"
@@ -11,7 +11,7 @@
     "Head"
    ],
    "uv": {
-    "coverage": 0.22,
+    "coverage": 0.21,
     "outside_0_1": 0
    },
    "weights": {
@@ -22,8 +22,8 @@
    }
   },
   "GreenStalkerV3_Jaw": {
-   "triangles": 6592,
-   "vertices": 3326,
+   "triangles": 6606,
+   "vertices": 3347,
    "pieces": [
     "Mandible",
     "CheekFibres",
@@ -34,7 +34,7 @@
     "Jaw"
    ],
    "uv": {
-    "coverage": 0.575,
+    "coverage": 0.554,
     "outside_0_1": 0
    },
    "weights": {
@@ -56,7 +56,7 @@
     "RightEye"
    ],
    "uv": {
-    "coverage": 0.564,
+    "coverage": 0.541,
     "outside_0_1": 0
    },
    "weights": {
@@ -67,8 +67,8 @@
    }
   },
   "GreenStalkerV3_Torso": {
-   "triangles": 9596,
-   "vertices": 4728,
+   "triangles": 9598,
+   "vertices": 4717,
    "pieces": [
     "Torso"
    ],
@@ -81,7 +81,7 @@
     "Spine"
    ],
    "uv": {
-    "coverage": 0.256,
+    "coverage": 0.244,
     "outside_0_1": 0
    },
    "weights": {
@@ -92,8 +92,8 @@
    }
   },
   "GreenStalkerV3_LeftArm": {
-   "triangles": 7398,
-   "vertices": 3657,
+   "triangles": 7400,
+   "vertices": 3652,
    "pieces": [
     "LeftArm"
    ],
@@ -104,7 +104,7 @@
     "LeftUpperArm"
    ],
    "uv": {
-    "coverage": 0.451,
+    "coverage": 0.446,
     "outside_0_1": 0
    },
    "weights": {
@@ -115,8 +115,8 @@
    }
   },
   "GreenStalkerV3_RightArm": {
-   "triangles": 7396,
-   "vertices": 3676,
+   "triangles": 7400,
+   "vertices": 3682,
    "pieces": [
     "RightArm"
    ],
@@ -127,7 +127,7 @@
     "RightUpperArm"
    ],
    "uv": {
-    "coverage": 0.32,
+    "coverage": 0.416,
     "outside_0_1": 0
    },
    "weights": {
@@ -182,7 +182,7 @@
    }
   }
  },
- "triangles_total": 53566,
+ "triangles_total": 53600,
  "height_studs": 8.314,
  "height_m": 2.328,
  "bones": [
@@ -400,14 +400,14 @@
    "name": "LeftEye",
    "parent": "Head",
    "head_studs": [
-    0.2326,
-    -1.716,
-    7.6541
+    0.2663,
+    -1.7448,
+    7.6449
    ],
    "tail_studs": [
-    0.2326,
-    -1.8942,
-    7.6416
+    0.2663,
+    -1.9229,
+    7.6325
    ],
    "length_studs": 0.1786,
    "x_axis": [
@@ -416,7 +416,7 @@
     0.0
    ],
    "y_axis": [
-    0.0,
+    -0.0,
     -0.9976,
     -0.0698
    ],
@@ -430,14 +430,14 @@
    "name": "RightEye",
    "parent": "Head",
    "head_studs": [
-    -0.2326,
-    -1.716,
-    7.6541
+    -0.2663,
+    -1.7448,
+    7.6449
    ],
    "tail_studs": [
-    -0.2326,
-    -1.8942,
-    7.6416
+    -0.2663,
+    -1.9229,
+    7.6325
    ],
    "length_studs": 0.1786,
    "x_axis": [
@@ -446,7 +446,7 @@
     0.0
    ],
    "y_axis": [
-    0.0,
+    -0.0,
     -0.9976,
     -0.0698
    ],
@@ -495,20 +495,20 @@
     6.3214
    ],
    "tail_studs": [
-    1.8857,
+    1.8929,
     0.0536,
     4.7143
    ],
-   "length_studs": 1.6606,
+   "length_studs": 1.6622,
    "x_axis": [
-    0.9726,
-    0.0231,
-    0.2311
+    0.9717,
+    0.0235,
+    0.2352
    ],
    "y_axis": [
-    0.2323,
-    -0.0968,
-    -0.9678
+    0.2363,
+    -0.0967,
+    -0.9668
    ],
    "z_axis": [
     -0.0,
@@ -520,25 +520,25 @@
    "name": "LeftLowerArm",
    "parent": "LeftUpperArm",
    "head_studs": [
-    1.8857,
+    1.8929,
     0.0536,
     4.7143
    ],
    "tail_studs": [
-    1.9857,
+    2.0214,
     -0.2857,
     3.4821
    ],
-   "length_studs": 1.2819,
+   "length_studs": 1.2845,
    "x_axis": [
-    0.997,
-    0.0207,
-    0.0752
+    0.995,
+    0.0266,
+    0.0965
    ],
    "y_axis": [
-    0.078,
-    -0.2647,
-    -0.9612
+    0.1001,
+    -0.2641,
+    -0.9593
    ],
    "z_axis": [
     0.0,
@@ -550,25 +550,25 @@
    "name": "LeftHand",
    "parent": "LeftLowerArm",
    "head_studs": [
-    1.9857,
+    2.0214,
     -0.2857,
     3.4821
    ],
    "tail_studs": [
-    2.0071,
+    2.1,
     -0.5357,
     2.5
    ],
-   "length_studs": 1.0137,
+   "length_studs": 1.0165,
    "x_axis": [
-    0.9998,
-    0.0052,
-    0.0205
+    0.997,
+    0.0191,
+    0.0749
    ],
    "y_axis": [
-    0.0211,
-    -0.2466,
-    -0.9689
+    0.0773,
+    -0.2459,
+    -0.9662
    ],
    "z_axis": [
     0.0,
@@ -615,20 +615,20 @@
     6.3214
    ],
    "tail_studs": [
-    -1.8857,
+    -1.8929,
     0.0536,
     4.7143
    ],
-   "length_studs": 1.6606,
+   "length_studs": 1.6622,
    "x_axis": [
-    0.9726,
-    -0.0231,
-    -0.2311
+    0.9717,
+    -0.0235,
+    -0.2352
    ],
    "y_axis": [
-    -0.2323,
-    -0.0968,
-    -0.9678
+    -0.2363,
+    -0.0967,
+    -0.9668
    ],
    "z_axis": [
     0.0,
@@ -640,25 +640,25 @@
    "name": "RightLowerArm",
    "parent": "RightUpperArm",
    "head_studs": [
-    -1.8857,
+    -1.8929,
     0.0536,
     4.7143
    ],
    "tail_studs": [
-    -1.9857,
+    -2.0214,
     -0.2857,
     3.4821
    ],
-   "length_studs": 1.2819,
+   "length_studs": 1.2845,
    "x_axis": [
-    0.997,
-    -0.0207,
-    -0.0752
+    0.995,
+    -0.0266,
+    -0.0965
    ],
    "y_axis": [
-    -0.078,
-    -0.2647,
-    -0.9612
+    -0.1001,
+    -0.2641,
+    -0.9593
    ],
    "z_axis": [
     0.0,
@@ -670,25 +670,25 @@
    "name": "RightHand",
    "parent": "RightLowerArm",
    "head_studs": [
-    -1.9857,
+    -2.0214,
     -0.2857,
     3.4821
    ],
    "tail_studs": [
-    -2.0071,
+    -2.1,
     -0.5357,
     2.5
    ],
-   "length_studs": 1.0137,
+   "length_studs": 1.0165,
    "x_axis": [
-    0.9998,
-    -0.0052,
-    -0.0205
+    0.997,
+    -0.0191,
+    -0.0749
    ],
    "y_axis": [
-    -0.0211,
-    -0.2466,
-    -0.9689
+    -0.0773,
+    -0.2459,
+    -0.9662
    ],
    "z_axis": [
     0.0,
