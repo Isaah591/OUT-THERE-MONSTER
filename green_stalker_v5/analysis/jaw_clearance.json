@@ -1,0 +1,94 @@
+{
+ "method": "    bvenv/bin/python green_stalker_v5/src/gs5_checks.py",
+ "upper_teeth": 19,
+ "lower_teeth": 17,
+ "positions": {
+  "Neutral": {
+   "degrees": 0.0,
+   "vertices_inside_another_piece": {
+    "upper teeth vs lower teeth": 0,
+    "upper teeth vs lower gum": 0,
+    "upper teeth vs tongue": 0,
+    "upper teeth vs mandible": 0,
+    "lower teeth vs upper teeth": 0,
+    "lower teeth vs upper gum": 0,
+    "lower teeth vs skull": 0
+   },
+   "collisions": 0,
+   "lower_jaw_into_body_more_than_3mm": {
+    "Mandible": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "TeethLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "GumLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    }
+   },
+   "smallest_gap_upper_lower_teeth_mm": 10.4,
+   "front_tips_vertical_gap_mm": -71.9
+  },
+  "PartlyOpen": {
+   "degrees": 18.0,
+   "vertices_inside_another_piece": {
+    "upper teeth vs lower teeth": 0,
+    "upper teeth vs lower gum": 0,
+    "upper teeth vs tongue": 0,
+    "upper teeth vs mandible": 0,
+    "lower teeth vs upper teeth": 0,
+    "lower teeth vs upper gum": 0,
+    "lower teeth vs skull": 0
+   },
+   "collisions": 0,
+   "lower_jaw_into_body_more_than_3mm": {
+    "Mandible": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "TeethLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "GumLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    }
+   },
+   "smallest_gap_upper_lower_teeth_mm": 38.8,
+   "front_tips_vertical_gap_mm": 11.4
+  },
+  "FullyOpen": {
+   "degrees": 40.0,
+   "vertices_inside_another_piece": {
+    "upper teeth vs lower teeth": 0,
+    "upper teeth vs lower gum": 0,
+    "upper teeth vs tongue": 0,
+    "upper teeth vs mandible": 0,
+    "lower teeth vs upper teeth": 0,
+    "lower teeth vs upper gum": 0,
+    "lower teeth vs skull": 0
+   },
+   "collisions": 0,
+   "lower_jaw_into_body_more_than_3mm": {
+    "Mandible": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "TeethLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    },
+    "GumLower": {
+     "vertices": 0,
+     "deepest_mm": 0.0
+    }
+   },
+   "smallest_gap_upper_lower_teeth_mm": 88.1,
+   "front_tips_vertical_gap_mm": 103.4
+  }
+ }
+}

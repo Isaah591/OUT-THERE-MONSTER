@@ -21,3 +21,6 @@ green_stalker_v3/renders/game/_*.png
 green_stalker_v3/renders/silhouette/
 green_stalker_v4/model/work/
 green_stalker_v4/model/build.log
+green_stalker_v5/model/work/
+green_stalker_v5/model/build.log
+green_stalker_v5/renders/render.log

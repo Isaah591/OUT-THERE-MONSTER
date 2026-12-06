@@ -1,0 +1,705 @@
+{
+ "V4": {
+  "openings": {
+   "left": {
+    "area_cm2": 77.08,
+    "width_mm": 99.8,
+    "height_mm": 102.0,
+    "solidity": 0.919,
+    "edge_radius_variation": 0.125
+   },
+   "right": {
+    "area_cm2": 73.0,
+    "width_mm": 102.0,
+    "height_mm": 97.5,
+    "solidity": 0.901,
+    "edge_radius_variation": 0.196
+   }
+  },
+  "pupils": {
+   "left": {
+    "centre_world": [
+     0.0725,
+     -0.5016,
+     2.1257
+    ],
+    "radius_mm": 3.15,
+    "by_azimuth": [
+     {
+      "azimuth": -60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -50,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -45,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -40,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -35,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -30,
+      "visible_mm2": 22.86,
+      "disc_diameter_mm": 5.4
+     },
+     {
+      "azimuth": -25,
+      "visible_mm2": 23.69,
+      "disc_diameter_mm": 5.49
+     },
+     {
+      "azimuth": -20,
+      "visible_mm2": 24.37,
+      "disc_diameter_mm": 5.57
+     },
+     {
+      "azimuth": -15,
+      "visible_mm2": 25.11,
+      "disc_diameter_mm": 5.65
+     },
+     {
+      "azimuth": -10,
+      "visible_mm2": 25.74,
+      "disc_diameter_mm": 5.72
+     },
+     {
+      "azimuth": -5,
+      "visible_mm2": 25.99,
+      "disc_diameter_mm": 5.75
+     },
+     {
+      "azimuth": 0,
+      "visible_mm2": 26.1,
+      "disc_diameter_mm": 5.76
+     },
+     {
+      "azimuth": 5,
+      "visible_mm2": 26.19,
+      "disc_diameter_mm": 5.77
+     },
+     {
+      "azimuth": 10,
+      "visible_mm2": 25.79,
+      "disc_diameter_mm": 5.73
+     },
+     {
+      "azimuth": 15,
+      "visible_mm2": 25.24,
+      "disc_diameter_mm": 5.67
+     },
+     {
+      "azimuth": 20,
+      "visible_mm2": 24.61,
+      "disc_diameter_mm": 5.6
+     },
+     {
+      "azimuth": 25,
+      "visible_mm2": 23.87,
+      "disc_diameter_mm": 5.51
+     },
+     {
+      "azimuth": 30,
+      "visible_mm2": 23.04,
+      "disc_diameter_mm": 5.42
+     },
+     {
+      "azimuth": 35,
+      "visible_mm2": 22.07,
+      "disc_diameter_mm": 5.3
+     },
+     {
+      "azimuth": 40,
+      "visible_mm2": 20.97,
+      "disc_diameter_mm": 5.17
+     },
+     {
+      "azimuth": 45,
+      "visible_mm2": 19.91,
+      "disc_diameter_mm": 5.04
+     },
+     {
+      "azimuth": 50,
+      "visible_mm2": 18.77,
+      "disc_diameter_mm": 4.89
+     },
+     {
+      "azimuth": 55,
+      "visible_mm2": 16.18,
+      "disc_diameter_mm": 4.54
+     },
+     {
+      "azimuth": 60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     }
+    ]
+   },
+   "right": {
+    "centre_world": [
+     -0.0724,
+     -0.5016,
+     2.1257
+    ],
+    "radius_mm": 3.15,
+    "by_azimuth": [
+     {
+      "azimuth": -60,
+      "visible_mm2": 9.22,
+      "disc_diameter_mm": 3.43
+     },
+     {
+      "azimuth": -55,
+      "visible_mm2": 17.39,
+      "disc_diameter_mm": 4.71
+     },
+     {
+      "azimuth": -50,
+      "visible_mm2": 18.77,
+      "disc_diameter_mm": 4.89
+     },
+     {
+      "azimuth": -45,
+      "visible_mm2": 19.91,
+      "disc_diameter_mm": 5.04
+     },
+     {
+      "azimuth": -40,
+      "visible_mm2": 20.97,
+      "disc_diameter_mm": 5.17
+     },
+     {
+      "azimuth": -35,
+      "visible_mm2": 22.07,
+      "disc_diameter_mm": 5.3
+     },
+     {
+      "azimuth": -30,
+      "visible_mm2": 23.04,
+      "disc_diameter_mm": 5.42
+     },
+     {
+      "azimuth": -25,
+      "visible_mm2": 23.87,
+      "disc_diameter_mm": 5.51
+     },
+     {
+      "azimuth": -20,
+      "visible_mm2": 24.61,
+      "disc_diameter_mm": 5.6
+     },
+     {
+      "azimuth": -15,
+      "visible_mm2": 25.24,
+      "disc_diameter_mm": 5.67
+     },
+     {
+      "azimuth": -10,
+      "visible_mm2": 25.79,
+      "disc_diameter_mm": 5.73
+     },
+     {
+      "azimuth": -5,
+      "visible_mm2": 26.19,
+      "disc_diameter_mm": 5.77
+     },
+     {
+      "azimuth": 0,
+      "visible_mm2": 26.1,
+      "disc_diameter_mm": 5.76
+     },
+     {
+      "azimuth": 5,
+      "visible_mm2": 25.99,
+      "disc_diameter_mm": 5.75
+     },
+     {
+      "azimuth": 10,
+      "visible_mm2": 25.74,
+      "disc_diameter_mm": 5.72
+     },
+     {
+      "azimuth": 15,
+      "visible_mm2": 25.11,
+      "disc_diameter_mm": 5.65
+     },
+     {
+      "azimuth": 20,
+      "visible_mm2": 24.37,
+      "disc_diameter_mm": 5.57
+     },
+     {
+      "azimuth": 25,
+      "visible_mm2": 23.69,
+      "disc_diameter_mm": 5.49
+     },
+     {
+      "azimuth": 30,
+      "visible_mm2": 22.86,
+      "disc_diameter_mm": 5.4
+     },
+     {
+      "azimuth": 35,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 40,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 45,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 50,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "V5": {
+  "openings": {
+   "left": {
+    "area_cm2": 54.94,
+    "width_mm": 96.8,
+    "height_mm": 90.8,
+    "solidity": 0.781,
+    "edge_radius_variation": 0.184
+   },
+   "right": {
+    "area_cm2": 49.53,
+    "width_mm": 96.0,
+    "height_mm": 79.5,
+    "solidity": 0.849,
+    "edge_radius_variation": 0.167
+   }
+  },
+  "pupils": {
+   "left": {
+    "centre_world": [
+     0.0729,
+     -0.5032,
+     2.1233
+    ],
+    "radius_mm": 1.79,
+    "by_azimuth": [
+     {
+      "azimuth": -60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -50,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -45,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -40,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -35,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -30,
+      "visible_mm2": 0.61,
+      "disc_diameter_mm": 0.88
+     },
+     {
+      "azimuth": -25,
+      "visible_mm2": 8.37,
+      "disc_diameter_mm": 3.26
+     },
+     {
+      "azimuth": -20,
+      "visible_mm2": 8.64,
+      "disc_diameter_mm": 3.32
+     },
+     {
+      "azimuth": -15,
+      "visible_mm2": 8.8,
+      "disc_diameter_mm": 3.35
+     },
+     {
+      "azimuth": -10,
+      "visible_mm2": 8.98,
+      "disc_diameter_mm": 3.38
+     },
+     {
+      "azimuth": -5,
+      "visible_mm2": 9.0,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 0,
+      "visible_mm2": 9.02,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 5,
+      "visible_mm2": 9.0,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 10,
+      "visible_mm2": 9.04,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 15,
+      "visible_mm2": 8.82,
+      "disc_diameter_mm": 3.35
+     },
+     {
+      "azimuth": 20,
+      "visible_mm2": 8.66,
+      "disc_diameter_mm": 3.32
+     },
+     {
+      "azimuth": 25,
+      "visible_mm2": 8.41,
+      "disc_diameter_mm": 3.27
+     },
+     {
+      "azimuth": 30,
+      "visible_mm2": 8.23,
+      "disc_diameter_mm": 3.24
+     },
+     {
+      "azimuth": 35,
+      "visible_mm2": 7.9,
+      "disc_diameter_mm": 3.17
+     },
+     {
+      "azimuth": 40,
+      "visible_mm2": 7.65,
+      "disc_diameter_mm": 3.12
+     },
+     {
+      "azimuth": 45,
+      "visible_mm2": 7.38,
+      "disc_diameter_mm": 3.07
+     },
+     {
+      "azimuth": 50,
+      "visible_mm2": 0.04,
+      "disc_diameter_mm": 0.24
+     },
+     {
+      "azimuth": 55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     }
+    ]
+   },
+   "right": {
+    "centre_world": [
+     -0.0729,
+     -0.5021,
+     2.1264
+    ],
+    "radius_mm": 1.79,
+    "by_azimuth": [
+     {
+      "azimuth": -60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -50,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": -45,
+      "visible_mm2": 7.38,
+      "disc_diameter_mm": 3.07
+     },
+     {
+      "azimuth": -40,
+      "visible_mm2": 7.65,
+      "disc_diameter_mm": 3.12
+     },
+     {
+      "azimuth": -35,
+      "visible_mm2": 7.9,
+      "disc_diameter_mm": 3.17
+     },
+     {
+      "azimuth": -30,
+      "visible_mm2": 8.23,
+      "disc_diameter_mm": 3.24
+     },
+     {
+      "azimuth": -25,
+      "visible_mm2": 8.41,
+      "disc_diameter_mm": 3.27
+     },
+     {
+      "azimuth": -20,
+      "visible_mm2": 8.66,
+      "disc_diameter_mm": 3.32
+     },
+     {
+      "azimuth": -15,
+      "visible_mm2": 8.82,
+      "disc_diameter_mm": 3.35
+     },
+     {
+      "azimuth": -10,
+      "visible_mm2": 9.04,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": -5,
+      "visible_mm2": 9.0,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 0,
+      "visible_mm2": 9.02,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 5,
+      "visible_mm2": 9.0,
+      "disc_diameter_mm": 3.39
+     },
+     {
+      "azimuth": 10,
+      "visible_mm2": 8.98,
+      "disc_diameter_mm": 3.38
+     },
+     {
+      "azimuth": 15,
+      "visible_mm2": 8.8,
+      "disc_diameter_mm": 3.35
+     },
+     {
+      "azimuth": 20,
+      "visible_mm2": 8.64,
+      "disc_diameter_mm": 3.32
+     },
+     {
+      "azimuth": 25,
+      "visible_mm2": 8.37,
+      "disc_diameter_mm": 3.26
+     },
+     {
+      "azimuth": 30,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 35,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 40,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 45,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 50,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 55,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     },
+     {
+      "azimuth": 60,
+      "visible_mm2": 0.0,
+      "disc_diameter_mm": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "skull_V5_vs_V4": [
+  {
+   "from_socket_m": [
+    0.0,
+    0.06
+   ],
+   "vertices": 5934,
+   "mean_mm": 9.02,
+   "p99_mm": 24.58,
+   "max_mm": 31.36,
+   "share_over_1mm": 0.9132
+  },
+  {
+   "from_socket_m": [
+    0.06,
+    0.09
+   ],
+   "vertices": 14330,
+   "mean_mm": 3.42,
+   "p99_mm": 16.42,
+   "max_mm": 22.78,
+   "share_over_1mm": 0.6184
+  },
+  {
+   "from_socket_m": [
+    0.09,
+    0.12
+   ],
+   "vertices": 13605,
+   "mean_mm": 2.49,
+   "p99_mm": 13.87,
+   "max_mm": 24.4,
+   "share_over_1mm": 0.4839
+  },
+  {
+   "from_socket_m": [
+    0.12,
+    0.15
+   ],
+   "vertices": 13074,
+   "mean_mm": 0.41,
+   "p99_mm": 8.49,
+   "max_mm": 13.45,
+   "share_over_1mm": 0.087
+  },
+  {
+   "from_socket_m": [
+    0.15,
+    1.0
+   ],
+   "vertices": 154024,
+   "mean_mm": 0.0,
+   "p99_mm": 0.02,
+   "max_mm": 3.73,
+   "share_over_1mm": 0.0
+  }
+ ],
+ "skull_raw_V5_vs_V4": {
+  "v4_vertices": 823115,
+  "v5_vertices": 845426,
+  "by_depth": [
+   {
+    "depth_behind_face_m": [
+     -1.0,
+     0.03
+    ],
+    "vertices": 59518,
+    "exactly_v4": 0.06474,
+    "max_mm": 31.561
+   },
+   {
+    "depth_behind_face_m": [
+     0.03,
+     0.06
+    ],
+    "vertices": 57169,
+    "exactly_v4": 0.33359,
+    "max_mm": 28.712
+   },
+   {
+    "depth_behind_face_m": [
+     0.06,
+     0.115
+    ],
+    "vertices": 92094,
+    "exactly_v4": 0.5003,
+    "max_mm": 19.806
+   },
+   {
+    "depth_behind_face_m": [
+     0.115,
+     0.16
+    ],
+    "vertices": 104523,
+    "exactly_v4": 0.98713,
+    "max_mm": 2.998
+   },
+   {
+    "depth_behind_face_m": [
+     0.16,
+     0.25
+    ],
+    "vertices": 191763,
+    "exactly_v4": 1.0,
+    "max_mm": 0.0
+   },
+   {
+    "depth_behind_face_m": [
+     0.25,
+     1.0
+    ],
+    "vertices": 340359,
+    "exactly_v4": 1.0,
+    "max_mm": 0.0
+   }
+  ]
+ },
+ "about": {
+  "openings": "front camera 6 m away, 2 deg up; a ray is in the opening when it meets the eyeball, the pupil or anything more than 30 mm behind the face",
+  "skull": "distance from each V5 skull vertex to V4's skull, both at rest, by distance from the nearer socket's opening",
+  "skull_raw": "the raw (undecimated) skull meshes: share of V5's vertices at exactly a V4 vertex, by depth behind the face",
+  "pupils": "visible area of each pupil, camera 6 m from (0.0, -0.46, 2.11), 3 deg up; azimuth 0 = front, + = from the creature's left (the renders' three-quarter view is +35)"
+ }
+}
