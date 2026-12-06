@@ -15,14 +15,18 @@ rebuilt rather than exaggerated:
   carries a tiny red pupil;
 * the cheekbones: a mass under each socket's outer half, the zygomatic arch running back from it to
   its root above the jaw hinge, a hollowed temple above the arch;
-* the upper jaw: the face draws in under the cheekbones to a forward-set muzzle carrying a wide,
-  rounded U of teeth, a vaulted palate behind them, plating hanging over the teeth's roots in shards;
-* gums: a fleshy ridge along each jaw, swollen round the roots and receded in places (separate pieces);
+* the upper jaw: the face draws in under the cheekbones to a forward-set muzzle; under it the jaw's
+  bone, a U-shaped ridge along the dental arch, comes down into the upper gum and holds a wide,
+  rounded U of teeth, a vaulted palate behind them; plating hangs over the teeth's roots in shards;
+* gums: a thick fleshy band along each jaw over the bone's edge - the bone runs into it, so gum and
+  teeth are held by the jaw, not hung under it - standing proud of the roots, wrapped round each
+  tooth in a swollen sleeve, drawn back in places (separate pieces);
 * the lower jaw: a heavy U-shaped mandible - deep, squarish chin, plated outer faces whose ragged top
-  edge rises round the teeth's roots, a gonial angle and a broad ramus each side rising to the
-  condyle at the hinge; a dark floor and a tongue inside it;
+  edge rises round the teeth's roots, its top running up into the lower gum, a gonial angle and a
+  broad ramus each side rising to the condyle at the hinge; a dark floor and a tongue inside it;
 * teeth: irregular and aged on both jaws - the upper front ones the longest, long canines at the
-  corners, shorter along the sides; some leaning, some cracked or snapped, one lost;
+  corners, shorter along the sides; some leaning, some cracked or snapped, one lost; stained brown
+  up from the gum and in streaks, some darker than others;
 * the sides of the mouth: walls of stretched fibre and plating between the jaws, and a curtain of the
   same tissue across the throat; they are skinned from the head (top) to the jaw (bottom).
 
@@ -262,10 +266,10 @@ def upper_lip(P):
     zg = UPA.zat(np.minimum(y, 0.0), x)
     s = arch_s(UPA, x, y)
     shell = np.abs(arch_inside(UPA, x, y, -0.0175) + 0.0015 * S.fbm(P[m], 30.0, 2, seed=405)) - 0.0028
-    hang = C.shards(s, 0.032, scale=24.0, seed=401, short=0.30, fine=0.25)
+    hang = C.shards(s, 0.040, scale=24.0, seed=401, short=0.30, fine=0.25)
     patch = S.fbm(np.stack([s * 7.0, np.full(len(s), 4.1), np.zeros(len(s))], 1), 1.0, 2, seed=403)
-    hang = hang * S.sstep(-0.35, 0.05, patch)
-    edge = zg + 0.004 - hang
+    hang = hang * (0.55 + 0.45 * S.sstep(-0.35, 0.05, patch))        # ragged everywhere, longer in places
+    edge = zg + 0.004 - hang + 0.004 * S.vnoise(np.stack([s * 40.0, np.full(len(s), 1.7), np.zeros(len(s))], 1), 409)
     top = zg + 0.024 + 0.014 * S.fbm(np.stack([s * 9.0, np.full(len(s), 6.7), np.zeros(len(s))], 1), 1.0, 2, seed=407)
     d = np.maximum(np.maximum(shell, edge - z), z - top)
     out[m] = np.maximum(d, y - 0.000)
@@ -284,6 +288,22 @@ def brow_frame(P):
         d = S.smin(shelf, S.capsule(P, a, b, 0.017), 0.016)
         D = d if D is None else np.minimum(D, d)
     return D
+
+
+def maxilla(P):
+    """The upper jaw's bone along the dental arch: a U-shaped ridge from the face down into the gum,
+    thick enough to hold the upper teeth's roots (its front 15 mm outside their line at the gum,
+    leaning out as it rises into the face; 16 mm inside it), ending behind the last teeth, clear of
+    the jaw's coronoid process.  The gum covers its lower edge.  (In front, skull_form trims it back
+    to the face's line, so it runs up into the face rather than standing out under the sockets; the
+    untrimmed volume is also where skull_field keeps the erosion shallow.)"""
+    x, y, z = P[:, 0], P[:, 1], P[:, 2]
+    u = UPA.inside(x, y, 0.0)
+    v = z - UPA.zat(np.minimum(y, 0.0), x)
+    outer = 0.0150 + 0.12 * np.clip(v, 0.0, 0.05)
+    edge = -0.007 + 0.004 * S.fbm(P, 40.0, 2, seed=417)          # its lower edge, ragged, inside the gum
+    d = np.maximum(np.maximum(u - outer, -0.016 - u), np.maximum(edge - v, v - 0.055))
+    return S.smax(d, y + 0.022, 0.010)
 
 
 def skull_form(P):
@@ -325,6 +345,14 @@ def skull_form(P):
     bot = UPA.zat(np.minimum(y, 0.0)) + 0.002 - 0.040 * S.sstep(0.03, 0.12, y) - 0.035 * S.sstep(0.12, 0.22, y)
     bot = bot + 0.038 * S.sstep(0.100, 0.155, np.abs(x)) * S.sstep(0.06, -0.04, y)
     D = S.smax(D, bot - z, 0.010)
+    # the upper jaw's bone, down into the gum all along the arch (so the gum and the teeth are held
+    # by bone, not hung under it)
+    D = S.smin(D, maxilla(P), 0.012)
+    # below the sockets nothing stands out in front of the face's front, which leans back: the jaw's
+    # bone runs up into the face instead of making a shelf under the sockets
+    ahead = (face_y(z, x) - y) * math.cos(math.radians(FACE["tilt"]))
+    lim = 0.004 + 0.003 * S.fbm(P, 30.0, 2, seed=421) + 0.5 * S.sstep(-0.040, -0.020, z)
+    D = S.smax(D, ahead - lim, 0.008)
     # the plating hanging over the teeth's roots
     D = S.smin(D, upper_lip(P), 0.009)
     # the cheekbones and the arches stand out under the face's edge
@@ -417,11 +445,20 @@ def skull_field(P, detail=1.0, parts=False):
     sd, across, w = sockets(P)
     below = S.sstep(-0.5, -1.0, (P[:, 2] - SOCK["z"]) / SOCK["hz"])
     keep = S.sstep(0.030, 0.006, across) * S.sstep(-0.004, 0.010, w) * (1.0 - 0.6 * below)
-    F = F0 + (1.0 - 0.6 * keep) * (F - F0)
-    # ... and the brows, the sockets' outer rims and the bone round the openings are eaten at most
-    # about 8 mm deep (thin there: deeper plates would cut the brow loose)
+    # ... the upper jaw's bone and the socket floors over it (under the sockets' outer halves the bone
+    # is only 1.5-2 cm tall between the socket and the gum: deeper, the socket would open down into
+    # the mouth), and the bone just above the gum (deeper, it would come away from the gum): there the
+    # plating is made shallower, so it stays plated and pitted rather than being cut off flat
+    gm = S.sstep(0.006, -0.004, maxilla(P))
+    gg = gum_guard(UPA, P, -1.0)
+    F = F0 + (1.0 - 0.6 * keep) * (1.0 - 0.55 * gm) * (1.0 - 0.45 * gg) * (F - F0)
+    # ... and, at most, the brows, the sockets' outer rims and the bone round the openings are eaten
+    # about 8 mm deep (thin there: deeper plates would cut the brow loose), the upper jaw's bone 6 mm
+    # and the bone just above the gum 3 mm
     guard = np.maximum(keep, S.sstep(0.006, -0.008, brow_frame(P)))
     F = np.minimum(F, F0 + 0.008 + 0.040 * (1.0 - guard))
+    F = np.minimum(F, F0 + 0.006 + 0.050 * (1.0 - gm))
+    F = np.minimum(F, F0 + 0.003 + 0.060 * (1.0 - gg))
     Fc = carve_cavities(P, F)
     ball = H3.ball_field(P)
     D = np.minimum(Fc, ball)
@@ -436,9 +473,11 @@ def skull_tags(P, N):
     depth = np.clip(-c["F"], 0, 0.08)
     sd, across, w = sockets(P)
     # the socket's walls: plating near the opening, darkening going in; black far inside
-    wall_in = (across < 0.006) & (sd < 0.030) & (w > 0.004)
-    depth = np.where(wall_in, np.maximum(depth, 0.003 + 0.026 * S.sstep(0.004, 0.030, w)), depth)
-    mat[wall_in & (w > 0.030)] = C.DARK
+    # (the floor darkens sooner, so the opening's lower edge is not a lit shelf under the eye)
+    low = S.sstep(-0.3, -0.9, (P[:, 2] - SOCK["z"]) / SOCK["hz"])
+    wall_in = (across < 0.006) & (sd < 0.030) & (w > 0.004 * (1.0 - low))
+    depth = np.where(wall_in, np.maximum(depth, 0.003 + 0.026 * S.sstep(0.004 * (1.0 - low), 0.030 - 0.014 * low, w)), depth)
+    mat[wall_in & (w > 0.030 - 0.012 * low)] = C.DARK
     # the bone round each opening is stained dark, unevenly, for 1-3 cm out (no clean, lit frame)
     reach = 0.020 + 0.022 * S.fbm(P, 24.0, 3, seed=83)
     soot = np.clip(1.0 - (across - 0.006) / np.maximum(reach, 0.004), 0.0, 1.0) * (across >= 0.006)
@@ -462,17 +501,61 @@ def skull_tags(P, N):
 
 # ----------------------------------------------------------------------------- gums
 
-def gum_field(arch, P, r0, seed, roots, sign):
-    """A fleshy ridge along an arch, swollen round each root, receded (thinner) in places; `sign` = -1
-    for the upper gum (it hangs under the bone), +1 for the lower (it sits on the bone)."""
-    d = arch.ridge(P - np.array([0.0, 0.0, sign * 0.002]), r0, seed, roots)
-    s_i = arch.tree.query(P, workers=4)[1]
-    s = arch.s[np.clip(s_i, 0, len(arch.s) - 1)]
-    recede = S.sstep(0.25, 0.65, S.fbm(np.stack([s * 9.0, s * 0 + seed, s * 0], 1), 1.0, 2, seed=seed + 7))
-    d = d + 0.0028 * recede                                       # aged: the gum pulled back in places
-    d = d + 0.0012 * S.fbm(P, 60.0, 2, seed=seed + 9)              # lumpy, fleshy
-    ends = np.minimum(s, arch.L - s)
-    return S.smax(d, 0.012 - ends, 0.006)
+def gum_guard(arch, P, sg):
+    """1 in the bone along a jaw's edge, from the gum line to about 2 cm into the bone (0 elsewhere):
+    where the plating and the decay may roughen the bone only a little.  sg: -1 upper jaw, +1 lower."""
+    x, y, z = P[:, 0], P[:, 1], P[:, 2]
+    u = arch.inside(x, y, 0.0)
+    into = -sg * (z - arch.zat(np.minimum(y, 0.0), x))           # how far into the bone from the gum line
+    return S.sstep(0.022, 0.010, into) * S.sstep(0.032, 0.016, u) * S.sstep(-0.034, -0.018, u) * S.sstep(0.0, -0.02, y)
+
+
+def _round_cone(P, a, b, ra, rb):
+    """Distance (approximate) to a cone with rounded ends, radius ra at a and rb at b."""
+    ab = b - a
+    t = np.clip(((P - a) @ ab) / float(ab @ ab), 0.0, 1.0)
+    return np.linalg.norm(P - (a + t[:, None] * ab), axis=1) - (ra + (rb - ra) * t)
+
+
+def gum_band(arch, P, specs, sg, seed):
+    """A gum: a fleshy band along the jaw's edge, over the bone's lip (it runs about 6 mm into the
+    bone), its outer face standing a little proud of the teeth's roots and of the bone, its margin
+    about 13 mm toward the teeth's tips; wrapped round each root in a swollen sleeve that creeps down
+    the tooth; thicker and thinner along its length, drawn back in places (some roots stand bare),
+    lumpy.  It runs round from just behind the last tooth on one side to the other.
+    sg: -1 the upper gum (the teeth point down), +1 the lower."""
+    x, y, z = P[:, 0], P[:, 1], P[:, 2]
+    u = arch.inside(x, y, 0.0)                                      # + outside the roots' line, in plan
+    i = np.clip(arch.tree.query(P, workers=4)[1], 0, len(arch.s) - 1)
+    s = arch.s[i]
+    zq = arch.zat(arch.P[i, 1], arch.P[i, 0]) + arch.zoff(s)       # the roots' line, as the teeth stand
+    w = sg * (z - zq)                                               # + toward the teeth's tips
+    nz = lambda f, k: S.vnoise(np.stack([s * f, s * 0 + seed + k, s * 0], 1), seed + k)
+    recede = S.sstep(0.2, 0.7, nz(11.0, 1))                         # stretches where it has drawn back
+    au = 0.0100 * (1.0 + 0.12 * nz(37.0, 2))                        # (its front 2 mm inside the bone's)
+    aw = 0.0100 * (1.0 + 0.15 * nz(23.0, 3)) - 0.0030 * recede
+    u0, w0, k = 0.003, 0.002 - 0.0018 * recede, 2.6
+    e = (np.abs(u - u0) / au) ** k + (np.abs(w - w0) / aw) ** k
+    d = (e ** (1.0 / k) - 1.0) * np.minimum(au, aw)
+    rng = np.random.default_rng(seed)
+    for sp in specs:                                                # the swollen sleeves round the roots
+        dd = np.array([0.0, 0.0, sg]) + sp["lean"] * sp["out"] + sp["tilt"] * sp["tang"]
+        dd = dd / np.linalg.norm(dd)
+        creep = rng.uniform(0.016, 0.028) * (0.5 if rng.random() < 0.2 else 1.0)    # how far down the tooth
+        ra, rb = 1.20 * sp["r0"] + 0.0032, 0.95 * sp["r0"] + 0.0012
+        # swollen most at the gum's margin, where the tooth comes out (not up by the bone)
+        sl = _round_cone(P, sp["p"] + 0.006 * dd, sp["p"] + max(creep - rb, 0.008) * dd, ra, rb)
+        d = S.smin(d, sl, 0.004)
+    d = d + 0.0018 * S.fbm(P, 55.0, 3, seed=seed + 9)              # lumpy, fleshy, folded
+    return S.smax(d, y + 0.028, 0.008)                              # it ends just behind the last teeth
+
+
+def gum_upper_field(P):
+    return gum_band(UPA, P, UPPER, -1.0, 3)
+
+
+def gum_lower_field(P):
+    return gum_band(LOA, P, LOWER, 1.0, 5)
 
 
 def gum_tags(P):
@@ -492,10 +575,10 @@ def lower_lip(P):
     zg = LOA.zat(np.minimum(y, 0.0), x)
     s = arch_s(LOA, x, y)
     shell = np.abs(arch_inside(LOA, x, y, -0.0215) + 0.0015 * S.fbm(P[m], 30.0, 2, seed=415)) - 0.0030
-    rise = C.shards(s + 0.05, 0.024, scale=24.0, seed=411, short=0.35, fine=0.25)
+    rise = C.shards(s + 0.05, 0.030, scale=24.0, seed=411, short=0.35, fine=0.25)
     patch = S.fbm(np.stack([s * 7.0, np.full(len(s), 2.3), np.zeros(len(s))], 1), 1.0, 2, seed=413)
-    rise = rise * S.sstep(-0.35, 0.05, patch)
-    edge = zg - 0.003 + rise
+    rise = rise * (0.55 + 0.45 * S.sstep(-0.35, 0.05, patch))        # ragged everywhere, taller in places
+    edge = zg - 0.003 + rise - 0.004 * S.vnoise(np.stack([s * 40.0, np.full(len(s), 2.9), np.zeros(len(s))], 1), 417)
     d = np.maximum(np.maximum(shell, z - edge), (zg - 0.052) - z)
     out[m] = np.maximum(d, y - 0.012)
     return out
@@ -535,10 +618,11 @@ def mandible_shape(P):
     front = S.sstep(-0.10, -0.21, y)
     zl = LOA.zat(np.minimum(y, 0.0), x)
     Hh = 0.058 + 0.020 * front
-    zc = zl - 0.5 * Hh - 0.002
     bulge = 0.008 * S.sstep(zl - 0.008, zl - 0.030, z) * S.sstep(zl - Hh - 0.004, zl - Hh + 0.026, z)
     th = 0.016 + 0.004 * front
-    body = S.rrect2(rad - (-0.003 + 0.5 * bulge), z - zc, th + 0.5 * bulge, 0.5 * Hh, 0.008)
+    top = 0.007 + 0.004 * S.fbm(P, 40.0, 2, seed=419)  # its top runs up into the gum, ragged
+    Hb = Hh + 0.002 + top
+    body = S.rrect2(rad - (-0.003 + 0.5 * bulge), z - (zl + top - 0.5 * Hb), th + 0.5 * bulge, 0.5 * Hb, 0.008)
     body = S.smax(body, y - 0.030, 0.020)
     zf = float(LOA.zat(LOA.yf))
     chin = S.rbox(P, (0.0, LOA.yf + 0.002, zf - 0.060), (0.038, 0.022, 0.024), 0.016)
@@ -570,8 +654,11 @@ def mandible_field(P, detail=1.0, parts=False):
     if detail > 0:
         F = strata(P, F)
         F = C.decay_bark(P, F, 23, amp=0.85 * detail, size=0.80)
-    # the ramus and the condyle (behind the cheek walls) roughened only lightly: they carry the hinge
-    F = F0 + (1.0 - 0.6 * S.sstep(-0.040, 0.000, P[:, 1]) - 0.3 * S.sstep(0.010, 0.030, P[:, 1])) * (F - F0)
+    # the ramus and the condyle (behind the cheek walls) roughened only lightly: they carry the hinge;
+    # the bone under the gum plated shallowly and eaten at most 3 mm, so it stays joined to the gum
+    gg = gum_guard(LOA, P, 1.0)
+    F = F0 + (1.0 - 0.6 * S.sstep(-0.040, 0.000, P[:, 1]) - 0.3 * S.sstep(0.010, 0.030, P[:, 1])) * (1.0 - 0.75 * gg) * (F - F0)
+    F = np.minimum(F, F0 + 0.003 + 0.060 * (1.0 - gg))
     Fc = carve_holes(P, F, mandible_cavities(), MAND_DEPTHS, MAND_TAUS)
     if parts:
         return dict(D=Fc, F=F, F0=F0, Fc=Fc)
@@ -660,12 +747,24 @@ UPPER_ROOTS = [t["p"] for t in UPPER]
 LOWER_ROOTS = [t["p"] for t in LOWER]
 
 
+def aged(V, a, seed):
+    """Old teeth: on top of the tooth generator's stains and pits, stained brown up from the gum and
+    in streaks down the tooth, some teeth darker than others (the 'stain' vertex attribute, which the
+    shared tooth material reads; the material itself is V3's, unchanged)."""
+    rng = np.random.default_rng(seed + 17)
+    age = rng.uniform(0.35, 0.90)
+    streak = 0.5 + 0.5 * S.vnoise(np.stack([V[:, 0] * 160.0, V[:, 1] * 160.0, V[:, 2] * 14.0], 1), seed % 991 + 31)
+    root = np.clip(1.0 - a["tt"] / 0.50, 0.0, 1.0) ** 1.2
+    return np.clip(np.maximum(a["stain"], age * (0.90 * root + 0.70 * S.sstep(0.40, 0.80, streak))), 0.0, 1.0)
+
+
 def teeth(which, rings=34, segs=16):
     spec, sgn = (UPPER, -1.0) if which == "upper" else (LOWER, 1.0)
     Vs, Fs, At = [], [], {"tt": [], "stain": [], "crack": []}
     n = 0
     for sp in spec:
         V, F, a = H3.tooth_mesh(sp, np.array([0.0, 0.0, sgn]), rings, segs, sink=0.008)
+        a = dict(a, stain=aged(V, a, sp["seed"]))
         Vs.append(V)
         Fs.append(F + n)
         n += len(V)
@@ -797,8 +896,8 @@ def pupil_centres():
 
 SKULL_BOX = ((-0.240, -0.305, -0.215), (0.240, 0.300, 0.215))
 MANDIBLE_BOX = ((-0.150, -0.295, -0.300), (0.150, 0.080, -0.090))
-GUM_UP_BOX = ((-0.125, -0.300, -0.115), (0.125, 0.030, -0.060))
-GUM_LO_BOX = ((-0.100, -0.270, -0.225), (0.100, 0.030, -0.160))
+GUM_UP_BOX = ((-0.125, -0.300, -0.140), (0.125, -0.010, -0.060))
+GUM_LO_BOX = ((-0.105, -0.275, -0.225), (0.105, -0.010, -0.140))
 TONGUE_BOX = ((-0.060, -0.215, -0.250), (0.060, 0.050, -0.170))
 CHEEK_BOX = ((-0.180, -0.240, -0.330), (0.180, 0.090, -0.040))
 
@@ -833,11 +932,11 @@ def build(h=0.0014, detail=1.0, teeth_rings=34, teeth_segs=16, verbose=True, onl
         V, F = largest(*S.clean(V, F))
         out["skull"] = (V, F, skull_tags(V, S.vertex_normals(V, F)))
     if want("gum_upper"):
-        V, F = S.mesh_field(lambda P: gum_field(UPA, P, 0.0080, 3, UPPER_ROOTS, -1), *GUM_UP_BOX, min(h, 0.0012), verbose=verbose)
+        V, F = S.mesh_field(gum_upper_field, *GUM_UP_BOX, min(h, 0.0012), verbose=verbose)
         V, F = S.clean(V, F)
         out["gum_upper"] = (V, F, gum_tags(V))
     if want("gum_lower"):
-        V, F = S.mesh_field(lambda P: gum_field(LOA, P, 0.0072, 5, LOWER_ROOTS, 1), *GUM_LO_BOX, min(h, 0.0012), verbose=verbose)
+        V, F = S.mesh_field(gum_lower_field, *GUM_LO_BOX, min(h, 0.0012), verbose=verbose)
         V, F = S.clean(V, F)
         out["gum_lower"] = (V, F, gum_tags(V))
     if want("mandible"):

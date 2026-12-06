@@ -29,10 +29,10 @@ RIG = "GreenStalkerV4_HeadRig"
 SAMPLES = int(os.environ.get("SAMPLES", "64"))
 RES = int(os.environ.get("RES", "1000"))
 POSITIONS = ("Neutral", "PartlyOpen", "FullyOpen")
-CLOSE = {   # view: (azimuth, elevation, target, distance, width)
-    "front": (0, 2, (0.0, -0.40, 2.02), 6.0, 0.66),
-    "three_quarter": (35, 3, (0.0, -0.38, 2.02), 6.0, 0.72),
-    "side": (90, 2, (0.0, -0.32, 2.02), 6.0, 0.80),
+CLOSE = {   # view: (azimuth, elevation, target, distance, width); V4's crown reaches 2.37 m, the open chin 1.72 m
+    "front": (0, 2, (0.0, -0.40, 2.04), 6.0, 0.72),
+    "three_quarter": (35, 3, (0.0, -0.38, 2.04), 6.0, 0.76),
+    "side": (90, 2, (0.0, -0.32, 2.04), 6.0, 0.82),
 }
 BODY = {
     "front": (0, 4, (0.0, -0.10, 1.20), 14.0, 2.70),
@@ -101,10 +101,10 @@ def font(size, bold=False):
 def concept_heads():
     """The concept's head: the head-detail panel and the head in the front, three-quarter and side views."""
     ref = Image.open(CONCEPT).convert("RGB")
-    return [("concept - head detail", ref.crop((6, 575, 431, 984))),
-            ("concept - front", ref.crop((6 + 150, 53, 6 + 300, 53 + 150))),
-            ("concept - three-quarter", ref.crop((457 + 120, 53, 457 + 270, 53 + 150))),
-            ("concept - side", ref.crop((856 + 30, 53, 856 + 180, 53 + 150)))]
+    return [("concept - head detail", ref.crop((6, 556, 430, 984))),      # (the panel, crown included)
+            ("concept - front", ref.crop((172, 53, 322, 203))),
+            ("concept - three-quarter", ref.crop((592, 53, 742, 203))),   # (clear of the panels' labels)
+            ("concept - side", ref.crop((906, 53, 1056, 203)))]
 
 
 def grid(rows, tile, title, path, note=None):

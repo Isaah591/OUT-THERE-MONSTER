@@ -1,0 +1,245 @@
+{
+ "head_voxel_m": 0.0014,
+ "keep": 0.24,
+ "jaw_positions_degrees": {
+  "Neutral": 0.0,
+  "PartlyOpen": 18.0,
+  "FullyOpen": 40.0
+ },
+ "hinge_world_m": [
+  0.0,
+  -0.2767,
+  2.0534
+ ],
+ "bones": {
+  "Neck": {
+   "parent": null,
+   "head": [
+    0.0,
+    -0.08,
+    1.89
+   ],
+   "tail": [
+    0.0,
+    -0.1723,
+    2.0647
+   ],
+   "deform": false
+  },
+  "Head": {
+   "parent": "Neck",
+   "head": [
+    0.0,
+    -0.1723,
+    2.0647
+   ],
+   "tail": [
+    0.0,
+    -0.3219,
+    2.341
+   ],
+   "deform": true
+  },
+  "Jaw": {
+   "parent": "Head",
+   "head": [
+    0.0,
+    -0.2767,
+    2.0534
+   ],
+   "tail": [
+    0.0,
+    -0.5652,
+    1.8929
+   ],
+   "deform": true
+  },
+  "LeftEye": {
+   "parent": "Head",
+   "head": [
+    0.0724,
+    -0.5016,
+    2.1257
+   ],
+   "tail": [
+    0.0724,
+    -0.5514,
+    2.1222
+   ],
+   "deform": true
+  },
+  "RightEye": {
+   "parent": "Head",
+   "head": [
+    -0.0724,
+    -0.5016,
+    2.1257
+   ],
+   "tail": [
+    -0.0724,
+    -0.5514,
+    2.1222
+   ],
+   "deform": true
+  }
+ },
+ "pieces": {
+  "Skull_HD": {
+   "piece": "skull",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 1651194,
+   "triangles": 396286
+  },
+  "GumUpper_HD": {
+   "piece": "gum_upper",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 101452,
+   "triangles": 50726
+  },
+  "TeethUpper_HD": {
+   "piece": "teeth_upper",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 20672,
+   "triangles": 20672
+  },
+  "Eyeballs_HD": {
+   "piece": "eyes",
+   "bone": "LeftEye/RightEye",
+   "group": "Eyes",
+   "marching_cubes_triangles": 2432,
+   "triangles": 2432
+  },
+  "Pupils_HD": {
+   "piece": "pupils",
+   "bone": "LeftEye/RightEye",
+   "group": "Eyes",
+   "marching_cubes_triangles": 1440,
+   "triangles": 1440
+  },
+  "Mandible_HD": {
+   "piece": "mandible",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 260126,
+   "triangles": 62430
+  },
+  "GumLower_HD": {
+   "piece": "gum_lower",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 86716,
+   "triangles": 43358
+  },
+  "TeethLower_HD": {
+   "piece": "teeth_lower",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 18496,
+   "triangles": 18496
+  },
+  "Tongue_HD": {
+   "piece": "tongue",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 43272,
+   "triangles": 21636
+  },
+  "CheekWalls_HD": {
+   "piece": "cheeks",
+   "bone": "Head+Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 566418,
+   "triangles": 135940
+  }
+ },
+ "checks": {
+  "jaw_positions": {
+   "action Jaw_Neutral": {
+    "degrees": 0.0,
+    "jaw_bone_rotation_x": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 5.960464477539063e-08,
+     "Pupils_HD": 5.960464477539063e-08,
+     "Mandible_HD": 2.384185791015625e-07,
+     "GumLower_HD": 1.1920928955078125e-07,
+     "TeethLower_HD": 2.384185791015625e-07,
+     "Tongue_HD": 1.1920928955078125e-07,
+     "CheekWalls_HD": 2.384185791015625e-07
+    }
+   },
+   "action Jaw_PartlyOpen": {
+    "degrees": 18.0,
+    "jaw_bone_rotation_x": 18.0,
+    "max_vertex_error_m": 3.568337452186654e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 5.960464477539063e-08,
+     "Pupils_HD": 5.960464477539063e-08,
+     "Mandible_HD": 2.6124319196796364e-07,
+     "GumLower_HD": 2.6322757840091526e-07,
+     "TeethLower_HD": 2.629241531160176e-07,
+     "Tongue_HD": 2.480312417674213e-07,
+     "CheekWalls_HD": 3.568337452186654e-07
+    }
+   },
+   "action Jaw_FullyOpen": {
+    "degrees": 40.0,
+    "jaw_bone_rotation_x": 40.0,
+    "max_vertex_error_m": 3.661134497234819e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 5.960464477539063e-08,
+     "Pupils_HD": 5.960464477539063e-08,
+     "Mandible_HD": 3.661134497234819e-07,
+     "GumLower_HD": 3.5976086593114687e-07,
+     "TeethLower_HD": 3.543662731586572e-07,
+     "Tongue_HD": 3.3583947622872756e-07,
+     "CheekWalls_HD": 3.6327645747125104e-07
+    }
+   },
+   "action Jaw_Positions frame 1 (Neutral)": {
+    "degrees": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07
+   },
+   "action Jaw_Positions frame 30 (PartlyOpen)": {
+    "degrees": 18.0,
+    "max_vertex_error_m": 3.568337452186654e-07
+   },
+   "action Jaw_Positions frame 60 (FullyOpen)": {
+    "degrees": 40.0,
+    "max_vertex_error_m": 3.661134497234819e-07
+   }
+  },
+  "body_meshes_identical_to_v3": {
+   "Torso": true,
+   "LeftArm": true,
+   "RightArm": true,
+   "LeftLeg": true,
+   "RightLeg": true
+  },
+  "materials_identical_to_v3": {
+   "GS3_crust": true,
+   "GS3_dark": true,
+   "GS3_eye": true,
+   "GS3_gum": true,
+   "GS3_tendon": true,
+   "GS3_tooth": true
+  }
+ },
+ "triangles_total": 2959526,
+ "head_triangles": 753416,
+ "height_m": 2.366,
+ "file_mb": 85.9,
+ "seconds": 687
+}
