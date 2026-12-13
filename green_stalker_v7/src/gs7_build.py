@@ -9,25 +9,27 @@ rebuilt to the concept-front.  No game export (that waits for the head's approva
 
 V7 is a pass on the face round the eyes only.  It opens V6's saved model (green_stalker_v6/model/
 green_stalker_v6_highdetail.blend, which it does not change) and replaces three of its objects with
-ones meshed from gs7_head: the skull (Skull_HD - the eye openings, the bone round them, the bridge,
-the nasal hollow and the two forehead holes are rebuilt; the rest of the skull is V6's code,
+ones meshed from gs7_head: the skull (Skull_HD - the eye openings, the bone round them and between
+them, the forehead over them and its two holes are rebuilt; the rest of the skull is V6's code,
 unchanged), the eyeballs (Eyeballs_HD) and the pupils (Pupils_HD).  Everything else is carried over
 from V6's file exactly as it is: the body, the lower jaw (Mandible_HD), both gums, both rows of teeth,
 the tongue, the cheek walls, the rig's Neck, Head and Jaw bones, the hinge and the jaw actions
 (Jaw_Neutral, Jaw_PartlyOpen, Jaw_FullyOpen, Jaw_Positions), and the materials - the shared GS3_*
-ones, V5's two eye materials (GS5_eyeball, matte black, and GS5_pupil, the dim red) and V6's
-GS6_socket (the sockets' matte black walls), which the new pieces use as V6's did.  One material is
-new: the skull's plating, V6's crust with a last step that takes it to GS6_socket's black by the
-skull's 'shade' attribute (gs7_materials: GS7_skull_crust), so the openings' edges fade into the
-dark; only the skull uses it.  The two eye bones move to the new pupils.  The rig and the collection
-are renamed for V7 (GreenStalkerV7_HeadRig, GreenStalkerV7_HighDetail).
+ones and V5's two eye materials (GS5_eyeball, matte black, and GS5_pupil, the dim red), which the
+new pieces use as V6's did.  Two materials are new, both on the skull only (gs7_materials): its
+sockets' black, GS7_socket - V6's GS6_socket made blacker, so the openings read black to their edges
+where light falls into them - and its plating, GS7_skull_crust: V6's crust with a last step that
+takes it to that black by the skull's 'shade' attribute, so the openings' edges fade into the dark.
+The two eye bones move to the new pupils.  The rig and the collection are renamed for V7
+(GreenStalkerV7_HeadRig, GreenStalkerV7_HighDetail).
 
 Checks, written to analysis/v7_build.json:
   * in each jaw position, posed through the rig's actions, every vertex of every head piece is where
     gs7_head's own jaw transform puts it;
   * every object carried over from V6 - the body and the head pieces other than the three replaced -
     is identical to V6's (vertex positions, faces, material slots, vertex groups and weights,
-    transform, parent, modifiers), and so are the GS3_*, GS5_* and GS6_* materials;
+    transform, parent, modifiers), and so are the GS3_* and GS5_* materials (V6's GS6_socket, which
+    only V6's skull used, is not in V7's file: GS7_socket replaces it);
   * the Neck, Head and Jaw bones and the four jaw actions (their keyframes and pose markers) are V6's.
 """
 import os, sys, json, time, math, hashlib, subprocess
@@ -147,7 +149,7 @@ def add_piece(key, V, F, at, mats, coll, ao):
     nm, keep, group = PIECES[key]
     ob = SC.add_mesh(nm + "_HD", dict(V=V, T=F, vattr=dict(at)), smooth=True, coll=coll)
     M.assign(ob, mats)
-    if key == "skull":                              # the sockets' walls, matte black (mat 6: V6's GS6_socket)
+    if key == "skull":                              # the sockets' walls, matte black (mat 6: GS7_socket)
         ob["socket_faces"] = M7.add_slot(ob)
         ob["crust"] = M7.use_skull_crust(ob)        # V7: the crust shaded to that black by 'shade'
 
@@ -353,11 +355,11 @@ def bone_print(ao):
 
 
 def fingerprint(rig):
-    """Every carried-over object, the GS3_, GS5_ and GS6_ materials, the jaw actions and the bones."""
+    """Every carried-over object, the GS3_ and GS5_ materials, the jaw actions and the bones."""
     ao = bpy.data.objects[rig]
     objs = [n + "_HD" for n in BODY] + [PIECES[k][0] + "_HD" for k in CARRIED]
     return dict(objects={n: object_hash(bpy.data.objects[n]) for n in objs},
-                materials={m.name: material_hash(m) for m in bpy.data.materials if m.name.startswith(("GS3_", "GS5_", "GS6_"))},
+                materials={m.name: material_hash(m) for m in bpy.data.materials if m.name.startswith(("GS3_", "GS5_"))},
                 actions={a.name: action_print(a) for a in bpy.data.actions if a.name.startswith("Jaw_")},
                 bones=bone_print(ao))
 
@@ -420,6 +422,7 @@ def main():
     stats["eye_materials"] = {k: [m.name for m in bpy.data.objects[PIECES[k][0] + "_HD"].data.materials] for k in EYE_MATS}
     stats["skull_materials"] = [m.name for m in bpy.data.objects["Skull_HD"].data.materials]
     stats["new_materials"] = sorted(m.name for m in bpy.data.materials if m.name.startswith("GS7_"))
+    stats["replaced_materials"] = {"GS6_socket": M7.SOCKET_NAME}      # V6's sockets' black: only V6's skull used it
     stats["file_mb"] = round(os.path.getsize(OUT) / 1e6, 1)
     stats["seconds"] = round(time.time() - t0)
     os.makedirs(os.path.dirname(STATS), exist_ok=True)

@@ -1,4 +1,45 @@
-"""Green Stalker V6 - the head: V5's, with the brow ridges taken out and the eye sockets set deeper.
+"""Green Stalker V7 - the head: V6's, with the eye openings and the face round them rebuilt to the concept's front.
+
+V7 is a pass on the face round the eyes, to the concept sheet's front panel ("concept - front").  V6's
+sockets were deep and dark, but from the front they read as two neat round holes of a size, side by
+side under a plated forehead.  The concept's are large cavities in eroded bone, black almost to their
+edges, each its own irregular shape, the forehead running down into them through broken, pitted bone,
+and the tiny red pupils far inside.  V7 rebuilds them to it:
+
+* the openings (OPEN): traced from the concept's front view - the dark round each pupil - and set on
+  the head at the same size and place relative to its width at the eyes and the top of its crown;
+  each its own outline, neither round nor the other's mirror image: the creature's right one the
+  larger, its top peaked toward the bridge, its lower outer side running on down and out; the left
+  one smaller and higher, its outer top cut back on a slant.  A few small points and bites of bone
+  break their edges (POINTS, CRACKS) without shaping them;
+* the sockets: V6's narrowing tunnels, each running from its opening straight back to its eye
+  (open_axis; EYE: the eyeballs a little in toward the bridge, as the concept's pupils are), the
+  pupils V5's tiny, dim red points (PUPIL_R), small beside the black round them;
+* the darkness (SHADE): the skull's 'shade' attribute, which gs7_materials' GS7_skull_crust mixes to
+  the sockets' matte black (GS7_socket, blacker than V6's, so the openings stay black where light
+  falls into them).  It grades from the bone round each opening into it smoothly (tagging whole
+  triangles black, as V6 did, gives a sawtoothed edge), so the cavities are black from their outline
+  in and the bone round them goes into shadow - its pits and cracks more than its surface; the
+  forehead's holes, the pocks' floors and the stains under the eyes darken the same way;
+* the bone round the openings (RIM_FILL): no deeper than 1-2 cm behind the face's front, and worn no
+  more than 1.3 cm, so it is lit right up to the black (V6's wear sank it 3-7 cm in places, in troughs
+  whose shadow ran each opening's dark on 1-1.5 cm past its outline); sinking into each opening
+  (RECESS; less on the side toward the bridge, so the bridge stays lit), rounded over the top (ROUND)
+  with nothing hanging over it;
+* the forehead: no brow, no ledge - V6's easing of the plating's edges (EASE) carried on up over the
+  forehead, so no plate's edge runs across it as a visor or a brow; the bone all round the openings
+  and between them eaten into a honeycomb of pits (POCKS), smaller next to the rims and never
+  breaking through into a socket (which added lobes to the openings); two holes through it (CAVITY_SPECS): a large round one on the left of the dome, turned to face
+  forward (TEAR_FACE), and a tall one up and outside the left opening, a bar of bone (ORBIT_BAR)
+  between them;
+* the bridge: lit, from the forehead down to the muzzle, as the concept's is (no nasal hollow).
+
+The eye region is no longer mirror-symmetric (V6's SYM is gone): the concept's openings are not.  The
+head's silhouette and proportions, the jaw, hinge, teeth, gums, mouth and body are V6's (gs7_build
+carries the other objects over from V6's file unchanged); V7's changes stay in the face round the eyes
+and over them, fading out behind the face as V6's did (face_zone).  V6's notes follow.
+
+Green Stalker V6 - the head: V5's, with the brow ridges taken out and the eye sockets set deeper.
 
 V6 is an eye-socket and upper-face pass on V5.  V5's two layered slabs of bone over the sockets read
 as eyebrows - with the plating's edges over them they gave the face an angry, expressive look.  V6
@@ -127,13 +168,14 @@ SOCK = dict(depth=0.125, taper=0.40, under=0.20, under_top=0.05)
 # bridge (180) and down (270), mm; the seed of its small-scale wear
 OPEN = {
     -1: dict(c=(-0.0768, -0.0177), seed=3,
-             R=(42, 37, 33, 31, 31, 31, 36, 44, 46, 52, 50, 46, 46, 46, 49, 57, 45, 41,
+             R=(42, 37, 33, 31, 31, 31, 36, 44, 46, 52, 50, 46, 46, 46, 49, 61, 45, 41,
                 41, 39, 40, 39, 39, 41, 39, 40, 37, 39, 42, 46, 51, 52, 54, 55, 48, 46)),
     1: dict(c=(0.0633, 0.0089), seed=7,
             R=(43, 41, 36, 31, 30, 30, 33, 34, 39, 44, 43, 46, 43, 41, 42, 42, 35, 35,
                33, 34, 36, 37, 40, 41, 40, 37, 37, 36, 37, 38, 38, 39, 40, 41, 44, 43)),
 }
-OPEN_HARMONICS = 6           # the trace (from a 150-pixel picture) smoothed to its first harmonics
+OPEN_HARMONICS = 9           # the trace (from a 150-pixel picture) smoothed to its first harmonics (6 lost
+                             # the right one's peak toward the bridge, at 150 degrees, re-traced at 61 mm)
 OPEN_SCALE = 1.0             # the cut's outline as a share of the traced dark
 # V7: the eyeballs, deep in the openings, a little in toward the bridge from each opening's middle as the
 # concept's pupils are; each socket's tunnel runs from its opening straight back to its eye.  (The
@@ -141,15 +183,15 @@ OPEN_SCALE = 1.0             # the cut's outline as a share of the traced dark
 # while the openings keep their places.)  at: the eyeball's centre seen from the front (x, z, m)
 EYE = dict(depth=0.096, r=0.014, at={-1: (-0.0690, -0.0108), 1: (0.0525, -0.0010)})
 PUPIL_R = 0.0017                             # V5: a tiny red point (V4: 3 mm)
-SOCKET_MAT = 6                               # V6: 'mat' tag of the sockets' matte black walls (gs7_materials: V6's GS6_socket)
+SOCKET_MAT = 6                               # V6: 'mat' tag of the sockets' matte black walls (gs7_materials: GS7_socket)
 # V7: the shading to black (the skull's 'shade' attribute, read by gs7_materials' GS7_skull_crust):
 # full: inside an opening's outline from this share of its size in; rim: fading out by this share -
-# along the top, plus this much more round the sides and below, give or take this much (noise); back:
+# along the top, plus this much more round the sides and below, give or take this much (noise) -
+# there, on the bone's worn surface only `surface` of that (its pits and cracks take all of it); back:
 # not deeper behind the face than this (m: out at the back of the skull the openings' lines come out);
-# nose: from this far outside the nasal hollow (m), at most this dark, its edge wandering this much
-# (m); under: the stain under the eyes at most this dark; tears: the forehead holes (by seed) at most
+# under: the stain under the eyes at most this dark; tears: the forehead holes (by seed) at most
 # this dark inside, from 6 mm down to 3 cm; pocks: the pocks' floors at most this dark (from 1.2 cm down)
-SHADE = dict(full=1.03, rim=(1.08, 0.16, 0.05), back=0.17, nose=(0.012, 0.90, 0.004), under=0.85,
+SHADE = dict(full=1.03, rim=(1.08, 0.08, 0.05), surface=0.4, back=0.17, under=0.55,
              tears={1: 0.92, 2: 0.92}, pocks=0.55)
 HINGE = np.array([0.0, 0.045, -0.120])       # the jaw hinge; axis along x
 CONDYLE_X = 0.118
@@ -384,6 +426,41 @@ def rim_zone(P):
 RECESS = dict(out=1.55, depth=0.011, low=0.40, top=0.30, inner=0.30)
 
 
+# V7: the bone round each opening stands no deeper than this behind the face's front (RIM_FILL: depth,
+# give or take rough (two scales, m)) - filled up to it, and its wear held to `wear` (m) - within
+# ring[0] times the opening's radius, fading out by ring[1]; over the top (65-115 degrees) only `top` of
+# that, so the forehead still breaks off at the opening.  Worn as deep as the rest (V6's), the bone
+# there sank 3-7 cm behind the face in troughs - under the right opening, at the left one's outer top
+# corner (where the form itself is sunk), along its side toward the bridge - which lay in shadow, so
+# from the front each opening's dark ran on 1-1.5 cm past its outline there; the concept's bone is lit
+# up to the edge of the black.  (rough: fbm at two scales and ridges (m); low: it fades out going down
+# between these heights (m: above the gum); back: it reaches no deeper than this (m))
+RIM_FILL = dict(depth=0.010, rough=(0.008, 0.004, 0.003), ring=(1.30, 1.70), top=0.35, k=0.008, wear=0.013,
+                low=(-0.085, -0.068), back=0.095)
+
+
+def rim_ring(P):
+    """V7: 0..1 - 1 within RIM_FILL['ring'][0] times either opening's radius (any depth, at the face:
+    face_zone), fading out by ring[1]; less over the top."""
+    g = np.zeros(len(P))
+    for sx in (-1, 1):
+        rho, vn, th = open_polar(P, sx)
+        k = 1.0 - (1.0 - RIM_FILL["top"]) * S.sstep(0.82, 0.95, np.sin(th))
+        g = np.maximum(g, k * S.sstep(RIM_FILL["ring"][1], RIM_FILL["ring"][0], rho))
+    return g * face_zone(P) * S.sstep(RIM_FILL["low"][0], RIM_FILL["low"][1], P[:, 2])
+
+
+def rim_fill(P, g=None):
+    """V7: distance-like field of the bone filled up to RIM_FILL['depth'] behind the face's front round
+    the openings (rim_ring); no effect beyond the ring."""
+    g = rim_ring(P) if g is None else g
+    w = P[:, 1] - face_y(P[:, 2], P[:, 0])
+    ro = RIM_FILL["rough"]
+    d = (RIM_FILL["depth"] + ro[0] * S.fbm(P, 22.0, 2, seed=191) + ro[1] * S.fbm(P, 55.0, 2, seed=193)
+         + ro[2] * S.ridged(P, 34.0, 2, seed=195) ** 2 + 0.05 * (1.0 - g) + 0.30 * S.sstep(0.08, 0.0, g))
+    return np.maximum((d - w) * math.cos(math.radians(FACE["tilt"])), w - RIM_FILL["back"])
+
+
 def recess(P):
     """V6: how far the bone round the openings is sunk (m, >= 0): nothing from RECESS['out'] times the
     radius out, the full depth at the opening's outline; at the face only (face_zone)."""
@@ -610,8 +687,8 @@ BRIDGE_UP = (0.085, 0.022)
 # the opening and the hole beside it (forehead hole B); without it the forehead and the side of the face
 # met in a dark crease there that ran into the opening.  (side; the angles round the opening it runs
 # between (degrees: 0 = outward, 90 = up); how far out (share of the opening's radius); its radius and
-# how far behind the face's front its axis lies (m))
-ORBIT_BAR = dict(sx=1, at=(72.0, 12.0), out=1.38, r=0.012, back=0.010)
+# how far behind the face's front its axis lies (m) - it is worn back 2-3 cm, as the bone round it is)
+ORBIT_BAR = dict(sx=1, at=(72.0, 12.0), out=1.38, r=0.016, back=0.000)
 
 
 def orbit_sides(P):
@@ -798,8 +875,8 @@ def carve_cavities(P, F):
 # V7: up to 12 cm above the eyes' middles (fading out by 16 cm) and out to 16.5 cm either side (20.5): V7's
 # openings reach 2-3 cm higher than V6's sockets, and a large plate's lower edge ran across the forehead
 # 3-4 cm over them - a straight step from temple to temple that read as a visor over the eyes - and
-# out to 15 cm either side (18.5: the sides of the orbits keep their plates)
-EASE = dict(z=(0.000, 0.015, 0.120, 0.160), x=(0.150, 0.185), to=0.5, big=(0.9, 0.85, 0.85), small=(0.5, 0.5, 0.0))
+# out to 14 cm either side (18: the sides of the orbits keep their plates)
+EASE = dict(z=(0.000, 0.015, 0.120, 0.160), x=(0.140, 0.180), to=0.5, big=(0.9, 0.85, 0.85), small=(0.5, 0.5, 0.0))
 
 
 def plate_ease(P):
@@ -836,36 +913,77 @@ def strata(P, F):
     return F + step * (0.5 + 0.5 * S.sstep(-0.10, 0.06, P[:, 2]))
 
 
-# V7: the bone over and between the openings is pocked - shallow, flat-bottomed, ragged hollows a
-# centimetre or two across, eaten into the worn surface, thickest just over the openings and thinning
-# out up the forehead; some break through an opening's upper edge, so the forehead comes down into
-# the dark over broken, uneven bone (the concept-front's) rather than over a smooth roll or a step.
-# (cells per metre; the share of cells holding one; radius (m); depth at most (m); from the openings'
-# outlines out to this many times their size, fading from the first)
-POCKS = dict(scale=18.0, share=0.60, r=(0.010, 0.024), cap=0.013, reach=(1.15, 1.95))
+# V7: the bone round and between the openings is pocked - shallow, bowl-shaped, ragged pits a
+# centimetre or more across, eaten into the worn surface, all round each opening (fewer well below it)
+# and thinning out up the forehead and down the cheeks, so the bone round the dark is broken and
+# uneven (the concept-front's honeycomb) rather than smooth.  Near each rim they are smaller, and they
+# stop short of the socket behind it (clear): where they broke into it they added lobes to the outline
+# that the concept's openings do not have.  (cells per metre across the face; the share of cells
+# holding one; radius (m); depth at most (m); out to this many times the openings' size, fading from
+# the first; near the rim - from this share of the size out to this one - this share of their size;
+# how close to a socket cavity a pit may come (m))
+POCKS = dict(scale=24.0, share=0.75, r=(0.009, 0.020), cap=0.013, reach=(1.28, 1.95), near=(1.28, 1.60, 0.45),
+             clear=0.006)
 
 
 def pock_zone(P):
-    """V7: 0..1 - where the pocks are: round each opening's upper half and between the two, at the face."""
+    """V7: 0..1 - where the pocks are: all round each opening, from a little way out from its outline
+    (fewer well below it), and between the two, at the face; smaller nearer the opening (near: from
+    this share of the radius out to that one, from this share of their size)."""
     out = np.zeros(len(P))
     for sx in (-1, 1):
         rho, vn, _ = open_polar(P, sx)
-        out = np.maximum(out, S.sstep(POCKS["reach"][1], POCKS["reach"][0], rho) * S.sstep(-0.35, 0.15, vn))
+        nr = POCKS["near"]
+        size = nr[2] + (1.0 - nr[2]) * S.sstep(nr[0], nr[1], rho)
+        out = np.maximum(out, S.sstep(POCKS["reach"][1], POCKS["reach"][0], rho) * S.sstep(-1.25, -0.55, vn) * size)
     return out * face_zone(P)
 
 
-def pocks(P, F):
-    """V7: the pocks (POCKS), as a field to take from F (gs3_crust.bites' way, sized by pock_zone)."""
+def cells_face(P, scale, seed=0, jitter=0.85):
+    """V7: cellular noise across the face - in (x, z) only, so every cell's point is on the face, whatever
+    the depth: (distance to the nearest point (m), a random number in [0, 1) for its cell)."""
+    Q = np.stack([P[:, 0], P[:, 2]], 1) * scale
+    i = np.floor(Q).astype(np.int64)
+    f = Q - i
+    F1 = np.full(len(Q), 1e9)
+    cid = np.zeros(len(Q))
+    for dx in (-1, 0, 1):
+        for dz in (-1, 0, 1):
+            cx, cz = i[:, 0] + dx, i[:, 1] + dz
+            hx = S._u01(S._hash(cx, cz, 0, seed))
+            hz = S._u01(S._hash(cx, cz, 0, seed + 101))
+            d2 = (dx + 0.5 + jitter * (hx - 0.5) - f[:, 0]) ** 2 + (dz + 0.5 + jitter * (hz - 0.5) - f[:, 1]) ** 2
+            closer = d2 < F1
+            F1 = np.where(closer, d2, F1)
+            cid = np.where(closer, S._u01(S._hash(cx, cz, 0, seed + 303)), cid)
+    return np.sqrt(F1) / scale, cid
+
+
+def pocks(P, F, sd=None):
+    """V7: the pocks (POCKS), as a field to take from F: in a share of the cells of a pattern across the
+    face (cells_face), a bowl-shaped pit eaten into the worn surface, sized by pock_zone.  (A pattern in
+    space, as gs3_crust.bites', put most cells' points away from the surface, so few pits opened.)
+
+    sd: the distance to the socket cavities (sockets()); a pit stops POCKS['clear'] short of them.  Each
+    cavity opens wider behind its rim than at it, so the bone round an opening is a thin shell over a
+    hollow: a pit eaten through it opened a window into the socket, which read as a lobe on the
+    opening's outline (one at each opening's upper inner corner) - the pits now break the bone round
+    the openings without breaking through it."""
     out = np.ones(len(P))
     z = pock_zone(P)
-    m = z > 0.02
+    m = z > 0.06
     if not m.any():
         return out
     Q = P[m]
-    F1, F2, cid = S.cells(Q, POCKS["scale"], seed=171)
+    F1, cid = cells_face(Q, POCKS["scale"], seed=171)
     r = POCKS["r"][0] + (POCKS["r"][1] - POCKS["r"][0]) * S.hash01((cid * 1e6).astype(np.int64), 172)
-    r = r * z[m] * (1.0 + 0.35 * S.fbm(Q, 40.0, 2, seed=173))
-    chip = np.maximum(F1 - r, -(F[m] + POCKS["cap"] * (0.45 + 0.55 * cid / POCKS["share"])))
+    r = r * (0.30 + 0.70 * S.sstep(0.06, 0.55, z[m])) * (1.0 + 0.50 * S.fbm(Q, 40.0, 2, seed=173))
+    cap = POCKS["cap"] * (0.45 + 0.55 * cid / POCKS["share"])
+    d = -F[m]                                                    # how far below the worn surface
+    bowl = r * np.sqrt(np.clip(1.0 - (np.clip(d, 0.0, None) / cap) ** 2, 0.0, 1.0))
+    chip = np.maximum(F1 - bowl, d - cap)
+    if sd is not None:                                           # never within `clear` of a cavity
+        chip = np.maximum(chip, POCKS["clear"] - sd[m])
     out[m] = np.where(cid < POCKS["share"], chip, 1.0)
     return out
 
@@ -888,44 +1006,6 @@ def rim_top(P):
         out = np.maximum(out, S.sstep(0.15, 0.65, vn) * S.sstep(1.45, 1.0, rho))
     lo, hi = ROUND["ragged"]
     return out * S.sstep(0.060, 0.035, w) * (lo + (hi - lo) * S.sstep(-0.25, 0.35, S.fbm(P, 22.0, 2, seed=141)))
-
-
-# V7: the nasal opening - a ragged recess in the face under the bridge's tip, between the openings'
-# lower inner corners, as the concept-front's: the bridge comes down between the eyes to a point 4 cm
-# below their middle and under it the face falls away into a dark hollow some 5 cm across, out of which
-# the front teeth come.  Its top is a V - the bridge's tip coming down into it, the hollow reaching up
-# either side of it toward the openings' lower inner corners - and its bottom is rounded; it stops
-# 1.4 cm above the front teeth's roots (which reach 7.6 cm below the face's middle) and goes 3-4 cm in
-# behind the muzzle's front.  It is shaded dark (SHADE), not cut clean and black.  (the bridge's tip
-# (m); how fast the top rises either side of it (m per m across); the bottom (m); half-widths at the
-# top and the bottom (m); its floor's depth behind the face's line (m: the muzzle itself is 2-3 cm
-# back); a lean across, m per m of height; the roughness of its sides (share of the width) and of its
-# walls (m); how fast it widens going down - the power of the height's share)
-NOSE = dict(tip=-0.040, notch=0.55, bottom=-0.062, hw=(0.016, 0.028), depth=0.055, lean=0.05,
-            rough=(0.30, 0.0035), widen=0.5)
-
-
-def nasal(P):
-    """V7: the nasal opening's volume (negative inside; NOSE) - 0.1 m (outside) away from it."""
-    out = np.full(len(P), 0.1)
-    w = P[:, 1] - face_y(P[:, 2], P[:, 0])
-    top = NOSE["tip"] + NOSE["notch"] * NOSE["hw"][1]          # the top's highest, at its sides
-    m = (np.abs(P[:, 0]) < 0.07) & (P[:, 2] > NOSE["bottom"] - 0.02) & (P[:, 2] < top + 0.02) & (w < NOSE["depth"] + 0.02)
-    if not m.any():
-        return out
-    Q = P[m]
-    x, z = Q[:, 0], Q[:, 2]
-    xc = NOSE["lean"] * (z - NOSE["bottom"]) - 0.002
-    ax = np.abs(x - xc)
-    s = np.clip((top - z) / (top - NOSE["bottom"]), 0.0, 1.0)
-    hw = NOSE["hw"][0] + (NOSE["hw"][1] - NOSE["hw"][0]) * s ** NOSE["widen"]
-    hw = hw * (1.0 + NOSE["rough"][0] * S.fbm(np.stack([z * 40.0, np.sign(x) * 2.3, np.zeros(len(Q))], 1), 1.0, 2, seed=151))
-    ztop = NOSE["tip"] + NOSE["notch"] * ax                        # a V: the bridge's tip comes down into it
-    zbot = NOSE["bottom"] + 0.010 * (ax / NOSE["hw"][1]) ** 2      # rounded below
-    d = np.maximum(ax - hw, np.maximum(z - ztop, zbot - z) * 0.8)
-    d = S.smax(d, w[m] - NOSE["depth"] * (0.7 + 0.3 * s), 0.008)
-    out[m] = d + NOSE["rough"][1] * S.fbm(Q, 45.0, 2, seed=153) + 0.0015 * S.ridged(Q, 70.0, 2, seed=155)
-    return out
 
 
 def smax_k(a, b, k):
@@ -968,6 +1048,9 @@ def _skull_field_raw(P, detail=1.0, parts=False):
     F0 = F0 + recess(P)
     # V6: the bridge between the sockets given a core, so it is worn no deeper than the bone over them
     F0 = S.smin(F0, bridge_core(P), BRIDGE["k"])
+    # V7: the bone round the openings filled up to near the face's front (RIM_FILL), its wear held back
+    rg = rim_ring(P)
+    F0 = S.smin(F0, rim_fill(P, rg), RIM_FILL["k"])
     ease = plate_ease(P)
     F = F0 + plates_eased(P, ease, scale=7.0, depth=0.016, seed=921, warp=0.026, tilt=0.07, rim=0.0030) * S.sstep(-0.11, -0.06, P[:, 2])
     F = F + plates_eased(P, ease, scale=17.0, depth=0.005, seed=931, warp=0.012, tilt=0.03, rim=0.0014, layer="small")
@@ -993,23 +1076,22 @@ def _skull_field_raw(P, detail=1.0, parts=False):
     guard = 0.4 * S.sstep(0.006, -0.008, orbit_sides(P))
     # ... and deep in the head, along the lines of V4's sockets, V4's own easing (v4_keep_deep)
     keep = v4_keep_deep(P)
-    F = F0 + (1.0 - 0.6 * keep) * (1.0 - 0.45 * guard) * (1.0 - 0.55 * gm) * (1.0 - 0.45 * gg) * (F - F0)
+    F = F0 + (1.0 - 0.6 * keep) * (1.0 - 0.45 * guard) * (1.0 - 0.55 * gm) * (1.0 - 0.45 * gg) * (1.0 - 0.4 * rg) * (F - F0)
     # ... and, at most, the sockets' outer rims are eaten about 2.8 cm deep (deeper plates would cut
     # them loose), V4's eased bone 8 mm, the upper jaw's bone 6 mm and the bone just above the gum 3 mm
     F = np.minimum(F, F0 + 0.014 + 0.034 * (1.0 - guard))
     F = np.minimum(F, F0 + 0.008 + 0.040 * (1.0 - keep))
     F = np.minimum(F, F0 + 0.006 + 0.050 * (1.0 - gm))
     F = np.minimum(F, F0 + 0.003 + 0.060 * (1.0 - gg))
+    F = np.minimum(F, F0 + RIM_FILL["wear"] + 0.050 * (1.0 - rg))      # V7: round the openings, 1.3 cm
     # V5: the sockets, cut into the worn surface with tight edges, so each rim is the worn outer bone
     # broken off - its points, layers and pits included
     sd = sockets(P, wl=-F)[0]
     Fs = smax_k(F, -sd, ROUND["k"] + ROUND["top"] * rim_top(P))
-    # V7: the nasal opening, cut the same way (a tight edge: the worn bone broken off)
-    Fs = S.smax(Fs, -nasal(P), 0.003)
     # V7: the pocks over and between the openings, eaten into the worn surface after the openings are
     # cut (they are holes, not wear: so they break the openings' edges, and the crust's depth - below the
     # worn surface - darkens their floors)
-    Fs = S.smax(Fs, -pocks(P, F), 0.0015)
+    Fs = S.smax(Fs, -pocks(P, F, sd), 0.0015)
     Fc = carve_cavities(P, Fs)
     ball = H3.ball_field(P)
     D = np.minimum(Fc, ball)
@@ -1064,7 +1146,7 @@ def _skull_tags_raw(P, N):
     inmouth = (mouth_cavity(P) < 0.004) & (P[:, 2] > UPA.zat(P[:, 1]) + 0.003) & (UPA.inside(P[:, 0], P[:, 1], 0.008) < 0)
     mat[inmouth] = C.DARK
     mat[(depth > 0.026) & (c["Fc"] > c["F"] + 0.002)] = C.DARK            # deep in the holes
-    # V6: the sockets' walls from a little way in: matte black (GS6_socket; deep in the head, behind
+    # V6: the sockets' walls from a little way in: matte black (GS7_socket; deep in the head, behind
     # the eyeballs, V4's marks stand)
     mat[wall_in & (wl > 0.007 - 0.002 * low) & (w < V4_CUT_ZONE[0])] = SOCKET_MAT
     # V7: whatever is seen inside an opening behind its rim - its walls, and any bone beyond them seen
@@ -1079,6 +1161,10 @@ def _skull_tags_raw(P, N):
     rl, vl, _ = open_polar(P, 1)
     rho_in = np.minimum(rr, rl)
     mat[(rho_in < 0.90) & (w > 0.020) & (w < SHADE["back"])] = SOCKET_MAT
+    # ... and the dark of the walls' edges and of the deep places (GS3_dark: a dark brown with a little
+    # sheen) is the sockets' black too anywhere within an opening's outline: it ran a dotted brown ring
+    # round the black inside each opening, and lit the bone seen through its lower side brown
+    mat[(mat == C.DARK) & (rho_in < 1.10) & (w > -0.010) & (w < SHADE["back"])] = SOCKET_MAT
     # the temples: the plating worn through to the dark fibre under it, deep in the hollows
     for sx in (-1, 1):
         cc = TEMPLE["c"]
@@ -1092,15 +1178,16 @@ def _skull_tags_raw(P, N):
     # V7: 'shade' - how far GS7_skull_crust takes the crust to the sockets' black.  Per vertex, so the
     # dark comes on smoothly across the faces: each opening black inside its outline and fading out
     # round it - narrowly along its top, where the forehead is broken off at it, more widely round its
-    # sides and below, unevenly - the nasal hollow and the two forehead holes dark inside, the bone
-    # under the eyes stained down to the teeth
+    # sides and below, unevenly, and more in the bone's pits and cracks than on its surface - the two
+    # forehead holes dark inside, the bone under the eyes stained down to the teeth
     vno = np.where(rr < rl, vr, vl)
     r_out = (SHADE["rim"][0] + SHADE["rim"][1] * S.sstep(0.35, -0.45, vno)
              + SHADE["rim"][2] * S.fbm(P, 28.0, 2, seed=161))
-    shade = S.sstep(r_out, SHADE["full"], rho_in) * S.sstep(SHADE["back"], SHADE["back"] - 0.03, w)
+    fade = S.sstep(r_out, SHADE["full"], rho_in)
+    fade = np.maximum(S.sstep(SHADE["full"] + 0.02, SHADE["full"] - 0.02, rho_in),
+                      fade * (SHADE["surface"] + (1.0 - SHADE["surface"]) * S.sstep(0.002, 0.010, depth0)))
+    shade = fade * S.sstep(SHADE["back"], SHADE["back"] - 0.03, w)
     shade = np.maximum(shade, wall_in * S.sstep(0.001, 0.005, wl))      # anything cut into a socket, from 5 mm in
-    nose = nasal(P) + SHADE["nose"][2] * S.fbm(P, 60.0, 2, seed=163)
-    shade = np.maximum(shade, SHADE["nose"][1] * S.sstep(SHADE["nose"][0], -0.004, nose))
     shade = np.maximum(shade, SHADE["under"] * under_eyes * (0.55 + 0.45 * streak))
     for t in cavities():
         if t.seed in SHADE["tears"]:
@@ -1110,6 +1197,10 @@ def _skull_tags_raw(P, N):
     depth[mat != C.CRUST] = 0.0
     wall[mat != C.CRUST] = 0.0
     shade[mat != C.CRUST] = 0.0
+    # ... except the sockets' black: a crust face beside it has some of its vertices tagged black, and
+    # shaded 0 there it lightened toward them - a dotted ring of lit specks round the black inside each
+    # opening.  1 there, it is as black as the faces beside it.
+    shade[mat == SOCKET_MAT] = 1.0
     return dict(mat=mat.astype(np.float32), depth=depth.astype(np.float32), wall=wall.astype(np.float32),
                 shade=np.clip(shade, 0.0, 1.0).astype(np.float32))
 
