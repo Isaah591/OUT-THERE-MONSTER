@@ -8,11 +8,11 @@ so, and keeps the face calm: at rest the jaw hangs a little open, without expres
 snarl, no scream; the horror is in the anatomy.
 
 * the opening: tall, not wide - the lower arch (LOA, a TArch) a V narrowing to the front, well inside
-  the upper one, the mouth's corners drawn in (cheek_quad), and the jaw hanging REST_OPEN degrees open
-  at rest.  It is modelled so: the rig's hinge, bones and actions are V7's, so the rig's neutral is
-  this rest and it opens 18 and 40 degrees further from it, and from the front the mouth is a dark
-  gap between two jaws held apart, not a row of teeth across the face (V4's note below, that the mouth
-  is modelled closed, no longer holds);
+  the upper one, the mouth's lower corners drawn in (cheek_quad), and the jaw hanging REST_OPEN
+  degrees open at rest.  It is modelled so: the rig's hinge, bones and actions are V7's, so the rig's
+  neutral is this rest and it opens 18 and 40 degrees further from it, and from the front the mouth
+  is a dark gap between two jaws held apart, not a row of teeth across the face (V4's note below,
+  that the mouth is modelled closed, no longer holds);
 * the dark: the palate, the jaw's floor, the inside of its lip and the throat's curtain black
   (GS8_mouth; MOUTH_MAT on the skull), the walls' membrane near-black burgundy, and the bone round the
   upper teeth's roots shaded dark (MOUTH_SHADE), so the teeth come out of the dark, not from under a
@@ -30,8 +30,10 @@ snarl, no scream; the horror is in the anatomy.
 * the lower jaw (mandible_shape, MAND): a long, narrow, bony U - deepest at the chin, which narrows
   down to a keel (no squared human chin), plated in large, irregular, tilted slabs over smaller ones;
   each side a gonial angle hooked down and a ramus rising to V7's condyle at the hinge;
-* the sides of the mouth: the walls' ropes a matte dark red (gs8_materials.GS8_sinew), their plating
-  on the back half only (CHEEK_PLATES), so the sides read as dark tissue.
+* the sides of the mouth (cheek_quad): the walls come further forward and follow the narrower lower
+  jaw in at the bottom, but stand clear of the upper teeth all the way down (CHEEK_OUT; less tissue
+  inside their line, WALL); their ropes a matte dark red (gs8_materials.GS8_sinew), their plating on
+  the back half only (CHEEK_PLATES), so the sides read as dark tissue with red strands.
 
 The eyes, the forehead, the head's silhouette above the mouth and the body are V7's: on the skull V8
 changes only the upper jaw, below the eyes (gs8_mouth_check compares the rest with V7's), and
@@ -1664,9 +1666,12 @@ def tooth_specs(arch, which, seed):
                 if rng.random() < 0.15:
                     shift += rng.choice([-1.0, 1.0]) * rng.uniform(0.004, 0.007)
                 lean = (0.05 if up else 0.0) + rng.normal(0.0, 0.11 if up else 0.08)
-                lean = float(np.clip(lean, -0.05, 0.22) if up else np.clip(lean, -0.18, 0.10))   # (clear of the other jaw's teeth)
+                # (clear of the other jaw's teeth; V8: the upper ones from the corners back hardly leaning
+                # out, and in both jaws the corners' splay along the jaw held to +-0.12 - clear of the cheek walls)
+                lean = float(np.clip(lean, -0.05, 0.22 if f < 0.18 else 0.05) if up else np.clip(lean, -0.18, 0.10))
                 out.append(dict(p=p + nrm * shift, out=nrm, tang=tg, L=float(L), r0=float(r0), lean=lean,
-                                tilt=float(sx * 0.05 * (1.0 - f) + rng.normal(0.0, 0.15)),
+                                tilt=float(np.clip(sx * 0.05 * (1.0 - f) + rng.normal(0.0, 0.15), -0.12, 0.12) if 0.15 < f < 0.5
+                                           else sx * 0.05 * (1.0 - f) + rng.normal(0.0, 0.15)),
                                 curve=float(rng.uniform(0.002, 0.016 if up else 0.007) * (-0.6 if rng.random() < 0.15 else 1.0)),
                                 broken=float(broken), wear=float(wear), fang=bool(fang), side=sx, f=float(f),
                                 seed=int(seed * 100 + len(out))))
@@ -1812,16 +1817,26 @@ def arch_half(arch, y):
     return float(np.interp(y, left[o, 1], left[o, 0], left=0.0))
 
 
+# V8: how far out of the arches' outlines the walls' corners stand: top front, top back, bottom front,
+# bottom back (m); with WALL, the depth of the tissue inside the wall's line (the membrane's middle and
+# half-thickness, the ropes' axis) and its outward bow
+CHEEK_OUT = (0.026, 0.042, 0.030, 0.038)
+WALL = dict(memb=(0.0115, 0.0030), rope_axis=0.0052, bow=0.016)
+
+
 def cheek_quad(sx, deg=CHEEK_BUILD):
     """One cheek wall's corners (head frame; the jaw `deg` open from its rest, which is REST_OPEN
     open from closed): top front, top back (along the upper jaw's side, above the gum, outside the
     hanging plating), bottom front, bottom back (along the mandible's outer side, under its gum).
-    V8: following the narrower arches, and further forward, so the mouth's corners are closer in."""
+    V8: following the narrower arches, and further forward, so the mouth's corners are closer in -
+    but outside the upper teeth all the way down past their tips (CHEEK_OUT), the lower jaw being
+    narrower than the upper."""
     yt0, yt1, yb0, yb1 = UPA.yf + 0.044, 0.012, LOA.yf + 0.056, 0.010
-    TF = np.array([sx * (arch_half(UPA, yt0) + 0.010), yt0, float(UPA.zat(yt0)) + 0.012])
-    TB = np.array([sx * (UPA.A + 0.030), yt1, float(UPA.zat(yt1)) + 0.006])
-    BF, BB = to_open(np.array([[sx * (arch_half(LOA, yb0) + 0.018), yb0, float(LOA.zat(yb0)) - 0.026],
-                               [sx * (LOA.A + 0.028), yb1, float(LOA.zat(yb1)) - 0.020]]), deg + REST_OPEN)
+    tf, tb, bf, bb = CHEEK_OUT
+    TF = np.array([sx * (arch_half(UPA, yt0) + tf), yt0, float(UPA.zat(yt0)) + 0.012])
+    TB = np.array([sx * (UPA.A + tb), yt1, float(UPA.zat(yt1)) + 0.006])
+    BF, BB = to_open(np.array([[sx * (arch_half(LOA, yb0) + bf), yb0, float(LOA.zat(yb0)) - 0.026],
+                               [sx * (LOA.A + bb), yb1, float(LOA.zat(yb1)) - 0.020]]), deg + REST_OPEN)
     return TF, TB, BF, BB
 
 
@@ -1849,15 +1864,15 @@ def cheek_field(P, deg=CHEEK_BUILD, parts=False):
         u, v = H3.inv_bilinear(Q[:, 1:3], TF[1:], TB[1:], BB[1:], BF[1:])
         uc, vc = np.clip(u, 0, 1), np.clip(v, 0, 1)
         xw = (1 - uc) * (1 - vc) * TF[0] + uc * (1 - vc) * TB[0] + uc * vc * BB[0] + (1 - uc) * vc * BF[0]
-        xw = xw + sx * 0.014 * np.sin(np.pi * vc) * np.sin(np.pi * np.clip(uc * 1.1, 0, 1)) ** 0.5    # bowed outward
+        xw = xw + sx * WALL["bow"] * np.sin(np.pi * vc) * np.sin(np.pi * np.clip(uc * 1.1, 0, 1)) ** 0.5    # bowed outward
         depth = sx * (xw - Q[:, 0])
         W = float(np.linalg.norm(TB - TF))
         Lv = float(np.linalg.norm(BF - TF))
         wv = u * W + 0.011 * S.fbm(np.stack([v * 3.0, u * 2.0, np.full(len(u), sx * 0.7)], 1), 1.0, 2, seed=33 + sx)
-        ropes = C.ropes(depth, wv, v * Lv, r=0.0050, spacing=0.0300, axis_depth=0.0062, seed=31 + sx, strands=3, pitch=0.060)
+        ropes = C.ropes(depth, wv, v * Lv, r=0.0050, spacing=0.0300, axis_depth=WALL["rope_axis"], seed=31 + sx, strands=3, pitch=0.060)
         gaps = S.fbm(np.stack([u * 4.5, v * 1.6, np.full(len(u), sx * 1.9)], 1), 1.0, 2, seed=34 + sx)
         ropes = np.maximum(ropes, (gaps - 0.02) * 0.05)
-        memb = np.abs(depth - 0.0165) - 0.0032
+        memb = np.abs(depth - WALL["memb"][0]) - WALL["memb"][1]
         holes = S.fbm(np.stack([u * 5.0, v * 3.0, np.full(len(u), sx * 1.3)], 1), 1.0, 2, seed=35 + sx)
         memb = np.maximum(memb, (holes - 0.32) * 0.04)
         front = 0.012 * S.fbm(np.stack([v * 6.0, np.full(len(v), sx * 2.1), u * 0], 1), 1.0, 2, seed=37 + sx)

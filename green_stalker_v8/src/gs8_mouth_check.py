@@ -1,7 +1,7 @@
 """Green Stalker V8 - the mouth measured: its dark from the front against the concept's, the teeth's
 irregularity against V7's, and the skull outside the mouth against V7's.
 
-    bvenv/bin/python green_stalker_v8/src/gs8_mouth_check.py       (after gs8_render.py closeups)
+    bvenv/bin/python green_stalker_v8/src/gs8_mouth_check.py       (after gs8_render.py closeups and eyes)
 
 1. The mouth's dark, from the front - the close-up front renders in each jaw position
    (renders/closeups/V8_<position>_front.png, and V7's own, green_stalker_v7/renders/closeups) and the
@@ -12,13 +12,27 @@ irregularity against V7's, and the skull outside the mouth against V7's.
    centimetres (one head width = gs8_concept.HW_M), its height over its width, its area, where it is
    widest (down from its top, as a share of its height), and the share of its outline - its convex
    hull - that is dark (the rest is the teeth and bone in it: how much the dark dominates the mouth).
+   Long teeth crossing a render's mouth split its dark into pieces, and the largest is measured; so
+   also, for each render, the share of the concept's mouth dark - laid on the render at the same head
+   width - that is dark on it (dark_over_concepts_mouth).
 2. The teeth (gs8_head's specs, V7's for comparison): how many on each side of each jaw; lengths and
    thicknesses (range, median, coefficient of variation); the gaps between neighbours along the arch
-   (spread); how far the two sides differ (count, mean length); snapped, worn and long ones.
+   (spread); how far the two sides differ (count, mean length); snapped, worn and long ones; how far
+   they lean out of the jaw and splay along it (degrees: range and spread).
 3. The skull outside the mouth: how far each vertex of V8's Skull_HD lies from V7's surface (rest
-   pose), by region - the eyes and the forehead (above the openings' lower edges), the crown, the back,
-   the temples' rear - and the upper jaw, which V8 rebuilds.  The decimation alone moves vertices up to
-   about a millimetre (V7's README).
+   pose), by region (REGIONS; heights from the eye line, depths behind the face's front): from 3 cm
+   under the eye line up - the face in the head's front 13 cm (the eye openings, the bone round them,
+   the bridge, the forehead), inside the head 13-25 cm back, the back of the skull, the crown, the
+   temples' rear - the sockets' walls (within 4 mm of the sockets' own surface, gs8_head.sockets), and
+   below that, the upper jaw, the mouth's roof and the bone under the openings, which V8 rebuilds.
+   The decimation alone moves vertices up to about a millimetre (V7's README).  Also
+   analysis/skull_change_map.png: V8's skull from the front and the side, each point coloured by its
+   distance to V7's skull.
+4. The eyes, as rendered: the eye openings traced in the front close-ups of each jaw position as V7's
+   were (gs8_concept.measure: the dark round each pupil), V8's against V7's (overlap, middles apart,
+   area ratio) and each against the concept-front's; and in the eye views (renders/eyes, V7's from
+   green_stalker_v7/renders/eyes) the share of pixels inside V7's openings that differ from V7's by
+   more than 8/255.
 Writes analysis/mouth_check.json.
 """
 import os, sys, json, math
@@ -83,7 +97,21 @@ def describe_mouth(reg, frame):
                 widest_at=round(wide_at, 2), dark_share_of_outline=round(K.solidity(reg), 3))
 
 
+def on_frame(reg, frame, shape, ref_frame):
+    """A region traced on ref_frame, laid on a picture of `shape` on `frame` (through head widths)."""
+    w, cx, top = frame
+    ys, xs = np.mgrid[0:shape[0], 0:shape[1]]
+    a, d = (xs + 0.5 - cx) / w, (ys + 0.5 - top) / w
+    rw, rcx, rtop = ref_frame
+    px = np.clip((a * rw + rcx).astype(int), 0, reg.shape[1] - 1)
+    py = np.clip((d * rw + rtop).astype(int), 0, reg.shape[0] - 1)
+    return reg[py, px]
+
+
 def dark_section():
+    """Each front's mouth dark (its largest piece: the teeth crossing the mouth split it), and how much
+    of the concept's mouth - its dark, laid on the render at the same head width - is dark on the
+    render (dark_over_concepts_mouth: teeth, bone or lit tissue there make up the rest)."""
     out = {}
     con = K.concept_front()
     reg = mouth_dark(con, K.FRAMES["concept"], K.THR["concept"])
@@ -97,6 +125,9 @@ def dark_section():
             im = Image.open(p).convert("RGB")
             r = mouth_dark(im, K.FRAMES["front"], K.THR["render"])
             out[f"{tag} {pos}"] = describe_mouth(r, K.FRAMES["front"])
+            if out[f"{tag} {pos}"] is not None:
+                cm = on_frame(reg, K.FRAMES["front"], r.shape, K.FRAMES["concept"])
+                out[f"{tag} {pos}"]["dark_over_concepts_mouth"] = round(float((K.lum(im) < K.THR["render"])[cm].mean()), 3)
             regs[f"{tag} {pos}"] = r
     return out, regs
 
@@ -122,6 +153,10 @@ def teeth_stats(specs, arch):
                gap_mm=dict(min=round(gaps.min() * 1000, 1), median=round(float(np.median(gaps)) * 1000, 1), max=round(gaps.max() * 1000, 1), cv=_cv(gaps)),
                snapped=int(sum(1 for t in specs if t["broken"])), worn=int(sum(1 for t in specs if t.get("wear", 0.0))),
                long_fangs=int(sum(1 for t in specs if t.get("fang", False))),
+               lean_out_deg=dict(min=round(math.degrees(math.atan(min(t["lean"] for t in specs))), 1),
+                                 max=round(math.degrees(math.atan(max(t["lean"] for t in specs))), 1),
+                                 sd=round(float(np.degrees(np.arctan(np.std([t["lean"] for t in specs])))), 1)),
+               splay_deg_sd=round(float(np.degrees(np.arctan(np.std([t["tilt"] for t in specs])))), 1),
                mean_length_right_vs_left_mm=[round(float(L[side < 0].mean()) * 1000, 1), round(float(L[side > 0].mean()) * 1000, 1)])
     return out
 
@@ -135,13 +170,51 @@ def teeth_section():
 
 # ----------------------------------------------------------------------------- 3. the skull outside the mouth
 
-REGIONS = {   # head frame: x across, y back, z up; w = depth behind the face's front
-    "eyes and forehead (above the openings' lower edges)": lambda x, y, z, w: (z > -0.055) & (w < 0.25),
-    "crown": lambda x, y, z, w: z > 0.17,
-    "back": lambda x, y, z, w: w > 0.25,
-    "temples' rear": lambda x, y, z, w: (np.abs(x) > 0.15) & (w > 0.12),
-    "upper jaw and muzzle (rebuilt)": lambda x, y, z, w: (z < -0.055) & (w < 0.25),
+UNDER = -0.03      # m: the lower regions start 3 cm under the eye line (the creature's right opening reaches 6 cm under it)
+REGIONS = {   # head frame: x across, y back, z up; w = depth behind the face's front; sock: on the sockets' walls
+    "the face from 3 cm under the eye line up, in the head's front 13 cm (the eye openings, the bone round them, the bridge, the forehead)":
+        lambda x, y, z, w, sock: (z > UNDER) & (w < 0.13),
+    "the sockets' walls (within 4 mm of the sockets' surface)": lambda x, y, z, w, sock: sock,
+    "the crown": lambda x, y, z, w, sock: z > 0.17,
+    "the temples' rear": lambda x, y, z, w, sock: (np.abs(x) > 0.15) & (w > 0.12),
+    "the back of the skull (over 25 cm behind the face; from 3 cm under the eye line up)": lambda x, y, z, w, sock: (z > UNDER) & (w > 0.25),
+    "inside the head, 13-25 cm behind the face (from 3 cm under the eye line up)":
+        lambda x, y, z, w, sock: (z > UNDER) & (w >= 0.13) & (w <= 0.25),
+    "the upper jaw, the mouth's roof and the bone under the openings (more than 3 cm under the eye line; rebuilt)":
+        lambda x, y, z, w, sock: z <= UNDER,
 }
+
+
+def change_map(V, d, path):
+    """V8's skull seen from the front and from its left side, each vertex coloured by d (its distance
+    to V7's skull): grey under 0.5 mm, orange to 3 mm, red beyond (as V7's eyes check drew V7's against
+    V6's)."""
+    from PIL import ImageDraw, ImageFont
+    size, pad, lab = 560, 16, 30
+    lo, hi = V.min(0), V.max(0)
+    span = float(max(hi - lo)) * 1.04
+    col = np.where(d[:, None] < 0.0005, np.array([150, 150, 142]), np.where(d[:, None] < 0.003, np.array([235, 150, 40]), np.array([220, 40, 30])))
+    img = Image.new("RGB", (2 * size + 3 * pad, size + lab + 2 * pad + 22), (14, 14, 16))
+    dr = ImageDraw.Draw(img)
+    f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
+    # (title, across - to the picture's right, nearness - drawn last): the front from in front (the
+    # creature's left on the right), the side from the creature's left as in the close-ups (face left)
+    views = (("front", V[:, 0], -V[:, 1]), ("side (from the creature's left)", V[:, 1], V[:, 0]))
+    zc = (lo[2] + hi[2]) / 2
+    for k, (title, a, near) in enumerate(views):
+        x0 = pad + k * (size + pad)
+        dr.text((x0, pad), title, fill=(220, 220, 210), font=f)
+        u = ((a - (a.min() + a.max()) / 2) / span + 0.5) * size
+        v = (0.5 - (V[:, 2] - zc) / span) * size
+        order = np.argsort(near)                                          # far first, near last
+        px = np.zeros((size, size, 3), np.uint8)
+        px[:] = (14, 14, 16)
+        ui, vi = np.clip(u.astype(int), 0, size - 1), np.clip(v.astype(int), 0, size - 1)
+        px[vi[order], ui[order]] = col[order]
+        img.paste(Image.fromarray(px), (x0, pad + lab))
+    dr.text((pad, size + lab + pad + 4), "V8's skull, each point coloured by its distance to V7's skull:  grey < 0.5 mm (unchanged),  orange 0.5-3 mm,  red > 3 mm",
+            fill=(170, 170, 160), font=f)
+    img.save(path)
 
 
 def skull_section():
@@ -164,13 +237,20 @@ def skull_section():
     V8, _ = rest(V8_HD)
     tree = BVHTree.FromPolygons([tuple(v) for v in V7], F7.tolist())
     dist = np.array([tree.find_nearest(Vector(tuple(p)))[3] for p in V8])
+    change_map(V8, dist, os.path.join(os.path.dirname(OUT), "skull_change_map.png"))
     R = S.rot_x(math.radians(B.HEAD_PITCH))
     Q = ((V8 - B.HEAD_T) @ R) / np.array([B.HEAD_SX, 1.0, 1.0])
     x, y, z = Q[:, 0], Q[:, 1], Q[:, 2]
     w = y - H.face_y(z, x)
+    sock = np.zeros(len(Q), bool)                       # on the sockets' walls: the sockets' own field, cut
+    near = np.nonzero(w < 0.30)[0]                      # into the worn surface as gs8_head cuts them
+    for i in range(0, len(near), 20000):
+        j = near[i:i + 20000]
+        wl = np.clip(-H.skull_field(Q[j], parts=True)["F"], 0, None)
+        sock[j] = np.abs(H.sockets(Q[j], wl=wl)[0]) < 0.004
     out = {}
     for name, f in REGIONS.items():
-        m = f(x, y, z, w)
+        m = f(x, y, z, w, sock)
         d = dist[m]
         out[name] = dict(vertices=int(m.sum()), moved_over_1mm=round(float((d > 0.001).mean()), 4),
                          moved_over_3mm=round(float((d > 0.003).mean()), 4), max_mm=round(float(d.max()) * 1000, 2))
@@ -179,7 +259,47 @@ def skull_section():
     return out
 
 
-def main(parts=("dark", "teeth", "skull")):
+# ----------------------------------------------------------------------------- 4. the eyes, as rendered
+
+V7_EYES = os.path.join(REPO, "green_stalker_v7", "renders", "eyes")
+EYES = os.path.join(ROOT, "renders", "eyes")
+
+
+def eyes_section():
+    import gs3_body as B
+    import gs8_render as RN
+    out = {}
+    for pos in H.JAW_POSES:
+        p8, p7 = os.path.join(CLOSE, f"V8_{pos}_front.png"), os.path.join(V7_CLOSE, f"V7_{pos}_front.png")
+        if not (os.path.exists(p8) and os.path.exists(p7)):
+            continue
+        im8, im7 = Image.open(p8).convert("RGB"), Image.open(p7).convert("RGB")
+        px = K.project(B.head_to_world(np.array(H.pupil_centres())), RN.CLOSE["front"], im8.width).tolist()
+        m8, r8, _, fr = K.measure(im8, px)               # the pupils are V7's objects: the same in both
+        m7, r7, _, _ = K.measure(im7, px)
+        out[f"front close-up, {pos}"] = {side: dict(V8_against_V7=K.against(a, fr, b, fr),
+                                                    V8_against_concept=m8[side]["against_concept"],
+                                                    V7_against_concept=m7[side]["against_concept"])
+                                         for side, a, b in zip(("right", "left"), r8, r7)}
+    for view in RN.EYES:
+        p8, p7 = os.path.join(EYES, f"V8_{view}.png"), os.path.join(V7_EYES, f"V7_{view}.png")
+        if not (os.path.exists(p8) and os.path.exists(p7)):
+            continue
+        a8 = np.asarray(Image.open(p8).convert("RGB"), float)
+        a7 = np.asarray(Image.open(p7).convert("RGB"), float)
+        px = K.project(B.head_to_world(np.array(H.pupil_centres())), RN.EYES[view], a7.shape[1]).tolist()
+        regs = K.openings(Image.open(p7).convert("RGB"), [p for p in px if 0 <= p[0] < a7.shape[1] and 0 <= p[1] < a7.shape[0]], K.THR["render"])
+        diff = np.abs(a8 - a7).max(axis=2)
+        row = {}
+        for side, r in zip(("right", "left") if len(regs) == 2 else ("near",), regs):
+            if r.any():
+                row[side] = dict(pixels=int(r.sum()), differing_over_8=round(float((diff[r] > 8).mean()), 4),
+                                 mean_difference=round(float(diff[r].mean()), 2))
+        out[f"eye view, {view}"] = row
+    return out
+
+
+def main(parts=("dark", "teeth", "skull", "eyes")):
     res = dict(about=__doc__.strip().split("\n\n", 1)[1])
     if os.path.exists(OUT):
         old = json.load(open(OUT))
@@ -193,10 +313,13 @@ def main(parts=("dark", "teeth", "skull")):
         print(json.dumps(res["teeth"], indent=1), flush=True)
     if "skull" in parts:
         res["skull_V8_vs_V7_by_region"] = skull_section()
+    if "eyes" in parts:
+        res["eyes_V8_vs_V7_as_rendered"] = eyes_section()
+        print(json.dumps(res["eyes_V8_vs_V7_as_rendered"], indent=1), flush=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=1)
     print("[gs8_mouth_check] wrote", OUT, flush=True)
 
 
 if __name__ == "__main__":
-    main(tuple(sys.argv[1].split(",")) if len(sys.argv) > 1 else ("dark", "teeth", "skull"))
+    main(tuple(sys.argv[1].split(",")) if len(sys.argv) > 1 else ("dark", "teeth", "skull", "eyes"))

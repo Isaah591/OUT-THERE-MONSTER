@@ -15,8 +15,9 @@ v7mouth   the same mouth views of V7's model, from V7's file -> renders/mouth/V7
 eyes      V5's eye cameras, as V7's eye views (renders/eyes/V8_<view>.png): the eyes are V7's
 sheets    renders/GreenStalkerV8_mouth_vs_concept.png - the concept's head (front, head detail,
               three-quarter, side) over V8's mouth: front in the three jaw positions, three-quarter and
-              side; the concept-front beside V8's front at the same head width with the mouth's dark
-              traced (concept cyan, V8 red), jaw fully open and neutral (gs8_mouth_check)
+              side; the concept-front beside V8's front close-ups at the same head width, the mouth's
+              dark traced (V8 red; the concept's cyan over V8's open positions), each jaw position
+              (gs8_mouth_check)
           renders/GreenStalkerV8_vs_V7.png - the mouth views, V7 beside V8, jaw neutral and fully open
           renders/GreenStalkerV8_head_closeups.png - the concept's head on top, then a row per jaw position
           renders/GreenStalkerV8_eyes_vs_V7.png - the eye views, V7 beside V8 (unchanged)
@@ -160,13 +161,17 @@ def grid(rows, tile, title, path, note=None):
     log("wrote", os.path.relpath(path, ROOT))
 
 
-def traced(im, frame, reg, ref=None):
-    """The front on gs8_concept's panel with its mouth's dark outlined in red (and the concept's in cyan)."""
+CYAN, RED = (0, 220, 255), (255, 60, 60)
+
+
+def traced(im, frame, reg, ref=None, col=RED):
+    """The front on gs8_concept's panel with its mouth's dark outlined (red: V8's), and the concept's
+    (ref, cyan) laid over it at the same head width."""
     pan, f = K.to_panel(im, frame, below=1.55)
     if ref is not None:
         on = K.concept_on(frame)
-        K.draw_outlines(pan, [ref], lambda pt: f(on(pt)), (0, 220, 255), 2)
-    K.draw_outlines(pan, [reg], f, (255, 60, 60), 2)
+        K.draw_outlines(pan, [ref], lambda pt: f(on(pt)), CYAN, 2)
+    K.draw_outlines(pan, [reg], f, col, 2)
     return pan
 
 
@@ -180,27 +185,31 @@ def mouth_sheet(ld):
     rows.append(("front", [(pname[p], ld(os.path.join(OUT, "mouth", f"V8_{p}_front.png"))) for p in POSITIONS], 560))
     rows.append(("", [(f"three-quarter, {pname[p]}", ld(os.path.join(OUT, "mouth", f"V8_{p}_three_quarter.png"))) for p in ("Neutral", "FullyOpen")]
                  + [(f"side, {pname[p]}", ld(os.path.join(OUT, "mouth", f"V8_{p}_side.png"))) for p in ("Neutral", "FullyOpen")], 420))
-    cells, lines = [("concept - front, the mouth's dark (cyan)", traced(con, K.FRAMES["concept"], creg))], []
+    cells, lines = [("concept - front: its mouth's dark, cyan", traced(con, K.FRAMES["concept"], creg, col=CYAN))], []
     d = MC.describe_mouth(creg, K.FRAMES["concept"])
     lines.append("concept (open): %.1f x %.1f cm (w x h), h/w %.2f, dark %.0f%% of its outline" % (
         d["width_cm"], d["height_cm"], d["height_over_width"], 100 * d["dark_share_of_outline"]))
-    for p in ("Neutral", "FullyOpen"):
+    for p in POSITIONS:
         im = ld(os.path.join(OUT, "closeups", f"V8_{p}_front.png"))
         fr = tuple(v * im.width / 1000.0 for v in K.FRAMES["front"])
         reg = MC.mouth_dark(im, fr, K.THR["render"])
-        cells.append((f"V8 {pname[p]}: its dark red" + (", concept's cyan" if p == "FullyOpen" else ""),
-                      traced(im, fr, reg, creg if p == "FullyOpen" else None)))
+        cells.append((f"V8 {pname[p].split(' (')[0]}: red" + (", concept cyan" if p != "Neutral" else ""),
+                      traced(im, fr, reg, creg if p != "Neutral" else None)))
         d = MC.describe_mouth(reg, fr)
         if d:
-            lines.append("V8 %s: %.1f x %.1f cm, h/w %.2f, dark %.0f%% of its outline" % (
-                pname[p], d["width_cm"], d["height_cm"], d["height_over_width"], 100 * d["dark_share_of_outline"]))
-    rows.append(("same head width (gs8_concept's frame)", cells, (cpan.width, cpan.height)))
+            cm = MC.on_frame(creg, fr, reg.shape, K.FRAMES["concept"])
+            over = float((K.lum(im) < K.THR["render"])[cm].mean())
+            lines.append("V8 %s: %.1f x %.1f cm (its largest piece), h/w %.2f, dark %.0f%% of its outline; dark over %.0f%% of the concept's mouth" % (
+                pname[p], d["width_cm"], d["height_cm"], d["height_over_width"], 100 * d["dark_share_of_outline"], 100 * over))
+    rows.append(("", cells, (int(cpan.width * 0.72), int(cpan.height * 0.72))))
     grid(rows, 560, "Green Stalker V8 - the mouth and the lower jaw against the concept (the visual authority)",
          os.path.join(OUT, "GreenStalkerV8_mouth_vs_concept.png"),
          ["V8's jaw at rest hangs %.0f deg open (the Jaw bone's rest); partly / fully open are the rig's actions, "
           "%.0f / %.0f deg further (V7's).  Lighting: V4's (SC.studio(mood=True)); the mouth cameras are V8's (gs8_render.MOUTH)."
           % (H.REST_OPEN, H.JAW_POSES["PartlyOpen"], H.JAW_POSES["FullyOpen"]),
-          "The mouth's dark (gs8_mouth_check): " + "; ".join(lines) + "."])
+          "Bottom row: the concept-front and V8's front close-ups at the same head width (gs8_concept's frame), the mouth's dark traced (V8 red, the concept's cyan).",
+          "The mouth's dark, measured so (gs8_mouth_check; the teeth crossing V8's mouth split its dark, and the largest piece is measured):"]
+         + ["    " + ln for ln in lines])
 
 
 def sheets():

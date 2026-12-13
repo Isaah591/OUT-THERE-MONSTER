@@ -1,0 +1,456 @@
+{
+ "about": "    bvenv/bin/python green_stalker_v8/src/gs8_mouth_check.py       (after gs8_render.py closeups and eyes)\n\n1. The mouth's dark, from the front - the close-up front renders in each jaw position\n   (renders/closeups/V8_<position>_front.png, and V7's own, green_stalker_v7/renders/closeups) and the\n   concept-front, whose mouth is open - on gs8_concept's frame (one head width, from the middle across\n   and from the top of the crown down): the dark under the eyes (luminance under gs8_concept.THR, as the\n   eye openings are traced), split from the teeth and the bone round it by eroding 2 px and growing\n   back; its largest piece between the eyes and the chin.  Its width and height in head widths and in\n   centimetres (one head width = gs8_concept.HW_M), its height over its width, its area, where it is\n   widest (down from its top, as a share of its height), and the share of its outline - its convex\n   hull - that is dark (the rest is the teeth and bone in it: how much the dark dominates the mouth).\n   Long teeth crossing a render's mouth split its dark into pieces, and the largest is measured; so\n   also, for each render, the share of the concept's mouth dark - laid on the render at the same head\n   width - that is dark on it (dark_over_concepts_mouth).\n2. The teeth (gs8_head's specs, V7's for comparison): how many on each side of each jaw; lengths and\n   thicknesses (range, median, coefficient of variation); the gaps between neighbours along the arch\n   (spread); how far the two sides differ (count, mean length); snapped, worn and long ones; how far\n   they lean out of the jaw and splay along it (degrees: range and spread).\n3. The skull outside the mouth: how far each vertex of V8's Skull_HD lies from V7's surface (rest\n   pose), by region (REGIONS; heights from the eye line, depths behind the face's front): from 3 cm\n   under the eye line up - the face in the head's front 13 cm (the eye openings, the bone round them,\n   the bridge, the forehead), inside the head 13-25 cm back, the back of the skull, the crown, the\n   temples' rear - the sockets' walls (within 4 mm of the sockets' own surface, gs8_head.sockets), and\n   below that, the upper jaw, the mouth's roof and the bone under the openings, which V8 rebuilds.\n   The decimation alone moves vertices up to about a millimetre (V7's README).  Also\n   analysis/skull_change_map.png: V8's skull from the front and the side, each point coloured by its\n   distance to V7's skull.\n4. The eyes, as rendered: the eye openings traced in the front close-ups of each jaw position as V7's\n   were (gs8_concept.measure: the dark round each pupil), V8's against V7's (overlap, middles apart,\n   area ratio) and each against the concept-front's; and in the eye views (renders/eyes, V7's from\n   green_stalker_v7/renders/eyes) the share of pixels inside V7's openings that differ from V7's by\n   more than 8/255.\nWrites analysis/mouth_check.json.",
+ "teeth": {
+  "V8": {
+   "upper": {
+    "count": 18,
+    "right": 8,
+    "left": 10,
+    "length_mm": {
+     "min": 30.0,
+     "median": 80.7,
+     "max": 111.0,
+     "cv": 0.333
+    },
+    "base_radius_mm": {
+     "min": 5.73,
+     "max": 10.47,
+     "cv": 0.172
+    },
+    "gap_mm": {
+     "min": 8.8,
+     "median": 23.0,
+     "max": 57.3,
+     "cv": 0.538
+    },
+    "snapped": 2,
+    "worn": 7,
+    "long_fangs": 3,
+    "lean_out_deg": {
+     "min": -2.9,
+     "max": 4.6,
+     "sd": 2.7
+    },
+    "splay_deg_sd": 5.4,
+    "mean_length_right_vs_left_mm": [
+     69.1,
+     84.4
+    ]
+   },
+   "lower": {
+    "count": 17,
+    "right": 10,
+    "left": 7,
+    "length_mm": {
+     "min": 18.7,
+     "median": 56.4,
+     "max": 90.2,
+     "cv": 0.366
+    },
+    "base_radius_mm": {
+     "min": 6.3,
+     "max": 10.64,
+     "cv": 0.146
+    },
+    "gap_mm": {
+     "min": 10.0,
+     "median": 25.0,
+     "max": 45.3,
+     "cv": 0.374
+    },
+    "snapped": 3,
+    "worn": 0,
+    "long_fangs": 2,
+    "lean_out_deg": {
+     "min": -8.9,
+     "max": 5.6,
+     "sd": 4.2
+    },
+    "splay_deg_sd": 10.0,
+    "mean_length_right_vs_left_mm": [
+     51.7,
+     60.7
+    ]
+   }
+  },
+  "V7": {
+   "upper": {
+    "count": 19,
+    "right": 10,
+    "left": 9,
+    "length_mm": {
+     "min": 27.0,
+     "median": 57.1,
+     "max": 110.2,
+     "cv": 0.369
+    },
+    "base_radius_mm": {
+     "min": 6.86,
+     "max": 10.33,
+     "cv": 0.156
+    },
+    "gap_mm": {
+     "min": 15.8,
+     "median": 26.7,
+     "max": 65.1,
+     "cv": 0.384
+    },
+    "snapped": 3,
+    "worn": 0,
+    "long_fangs": 0,
+    "lean_out_deg": {
+     "min": -4.9,
+     "max": 7.5,
+     "sd": 3.3
+    },
+    "splay_deg_sd": 4.9,
+    "mean_length_right_vs_left_mm": [
+     66.0,
+     68.1
+    ]
+   },
+   "lower": {
+    "count": 17,
+    "right": 8,
+    "left": 9,
+    "length_mm": {
+     "min": 24.0,
+     "median": 70.1,
+     "max": 98.3,
+     "cv": 0.328
+    },
+    "base_radius_mm": {
+     "min": 7.03,
+     "max": 10.37,
+     "cv": 0.135
+    },
+    "gap_mm": {
+     "min": 11.3,
+     "median": 26.5,
+     "max": 45.7,
+     "cv": 0.362
+    },
+    "snapped": 2,
+    "worn": 0,
+    "long_fangs": 0,
+    "lean_out_deg": {
+     "min": -5.8,
+     "max": 7.4,
+     "sd": 4.1
+    },
+    "splay_deg_sd": 6.7,
+    "mean_length_right_vs_left_mm": [
+     67.3,
+     69.6
+    ]
+   }
+  }
+ },
+ "skull_V8_vs_V7_by_region": {
+  "the face from 3 cm under the eye line up, in the head's front 13 cm (the eye openings, the bone round them, the bridge, the forehead)": {
+   "vertices": 33797,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.3
+  },
+  "the sockets' walls (within 4 mm of the sockets' surface)": {
+   "vertices": 5609,
+   "moved_over_1mm": 0.0089,
+   "moved_over_3mm": 0.0,
+   "max_mm": 2.97
+  },
+  "the crown": {
+   "vertices": 574,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.15
+  },
+  "the temples' rear": {
+   "vertices": 26586,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.23
+  },
+  "the back of the skull (over 25 cm behind the face; from 3 cm under the eye line up)": {
+   "vertices": 44157,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.3
+  },
+  "inside the head, 13-25 cm behind the face (from 3 cm under the eye line up)": {
+   "vertices": 49585,
+   "moved_over_1mm": 0.016,
+   "moved_over_3mm": 0.0091,
+   "max_mm": 10.3
+  },
+  "the upper jaw, the mouth's roof and the bone under the openings (more than 3 cm under the eye line; rebuilt)": {
+   "vertices": 74681,
+   "moved_over_1mm": 0.2002,
+   "moved_over_3mm": 0.1563,
+   "max_mm": 29.35
+  }
+ },
+ "mouth_dark_from_the_front": {
+  "concept (mouth open)": {
+   "across": [
+    -0.175,
+    0.27
+   ],
+   "down": [
+    0.81,
+    1.285
+   ],
+   "width_hw": 0.445,
+   "height_hw": 0.475,
+   "width_cm": 17.6,
+   "height_cm": 18.8,
+   "height_over_width": 1.07,
+   "area_hw2": 0.1191,
+   "widest_at": 0.11,
+   "dark_share_of_outline": 0.7
+  },
+  "V8 Neutral": {
+   "across": [
+    -0.167,
+    0.032
+   ],
+   "down": [
+    0.742,
+    1.138
+   ],
+   "width_hw": 0.199,
+   "height_hw": 0.396,
+   "width_cm": 7.8,
+   "height_cm": 15.6,
+   "height_over_width": 1.99,
+   "area_hw2": 0.0379,
+   "widest_at": 0.4,
+   "dark_share_of_outline": 0.685,
+   "dark_over_concepts_mouth": 0.391
+  },
+  "V8 PartlyOpen": {
+   "across": [
+    -0.169,
+    0.109
+   ],
+   "down": [
+    0.742,
+    1.307
+   ],
+   "width_hw": 0.277,
+   "height_hw": 0.566,
+   "width_cm": 10.9,
+   "height_cm": 22.3,
+   "height_over_width": 2.04,
+   "area_hw2": 0.0875,
+   "widest_at": 0.38,
+   "dark_share_of_outline": 0.679,
+   "dark_over_concepts_mouth": 0.646
+  },
+  "V8 FullyOpen": {
+   "across": [
+    -0.247,
+    0.298
+   ],
+   "down": [
+    0.621,
+    1.428
+   ],
+   "width_hw": 0.546,
+   "height_hw": 0.807,
+   "width_cm": 21.5,
+   "height_cm": 31.8,
+   "height_over_width": 1.48,
+   "area_hw2": 0.2071,
+   "widest_at": 0.56,
+   "dark_share_of_outline": 0.603,
+   "dark_over_concepts_mouth": 0.765
+  },
+  "V7 Neutral": {
+   "across": [
+    -0.109,
+    -0.026
+   ],
+   "down": [
+    0.769,
+    1.006
+   ],
+   "width_hw": 0.082,
+   "height_hw": 0.237,
+   "width_cm": 3.2,
+   "height_cm": 9.4,
+   "height_over_width": 2.89,
+   "area_hw2": 0.0111,
+   "widest_at": 0.36,
+   "dark_share_of_outline": 0.725,
+   "dark_over_concepts_mouth": 0.126
+  },
+  "V7 PartlyOpen": {
+   "across": [
+    -0.11,
+    0.03
+   ],
+   "down": [
+    0.769,
+    1.145
+   ],
+   "width_hw": 0.141,
+   "height_hw": 0.376,
+   "width_cm": 5.5,
+   "height_cm": 14.8,
+   "height_over_width": 2.68,
+   "area_hw2": 0.0348,
+   "widest_at": 0.75,
+   "dark_share_of_outline": 0.744,
+   "dark_over_concepts_mouth": 0.473
+  },
+  "V7 FullyOpen": {
+   "across": [
+    -0.293,
+    0.298
+   ],
+   "down": [
+    0.76,
+    1.313
+   ],
+   "width_hw": 0.591,
+   "height_hw": 0.553,
+   "width_cm": 23.3,
+   "height_cm": 21.8,
+   "height_over_width": 0.94,
+   "area_hw2": 0.1845,
+   "widest_at": 0.37,
+   "dark_share_of_outline": 0.616,
+   "dark_over_concepts_mouth": 0.747
+  }
+ },
+ "eyes_V8_vs_V7_as_rendered": {
+  "front close-up, Neutral": {
+   "right": {
+    "V8_against_V7": {
+     "overlap": 0.986,
+     "middles_apart": 0.0,
+     "area_ratio": 0.998
+    },
+    "V8_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.003
+    },
+    "V7_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.005
+    }
+   },
+   "left": {
+    "V8_against_V7": {
+     "overlap": 1.0,
+     "middles_apart": 0.0,
+     "area_ratio": 1.0
+    },
+    "V8_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    },
+    "V7_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    }
+   }
+  },
+  "front close-up, PartlyOpen": {
+   "right": {
+    "V8_against_V7": {
+     "overlap": 0.986,
+     "middles_apart": 0.0,
+     "area_ratio": 0.998
+    },
+    "V8_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.003
+    },
+    "V7_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.005
+    }
+   },
+   "left": {
+    "V8_against_V7": {
+     "overlap": 1.0,
+     "middles_apart": 0.0,
+     "area_ratio": 1.0
+    },
+    "V8_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    },
+    "V7_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    }
+   }
+  },
+  "front close-up, FullyOpen": {
+   "right": {
+    "V8_against_V7": {
+     "overlap": 0.986,
+     "middles_apart": 0.0,
+     "area_ratio": 0.998
+    },
+    "V8_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.003
+    },
+    "V7_against_concept": {
+     "overlap": 0.883,
+     "middles_apart": 0.01,
+     "area_ratio": 1.005
+    }
+   },
+   "left": {
+    "V8_against_V7": {
+     "overlap": 1.0,
+     "middles_apart": 0.0,
+     "area_ratio": 1.0
+    },
+    "V8_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    },
+    "V7_against_concept": {
+     "overlap": 0.86,
+     "middles_apart": 0.009,
+     "area_ratio": 1.073
+    }
+   }
+  },
+  "eye view, front": {
+   "right": {
+    "pixels": 60996,
+    "differing_over_8": 0.0048,
+    "mean_difference": 0.14
+   },
+   "left": {
+    "pixels": 50816,
+    "differing_over_8": 0.0,
+    "mean_difference": 0.01
+   }
+  },
+  "eye view, three_quarter": {
+   "left": {
+    "pixels": 44093,
+    "differing_over_8": 0.0,
+    "mean_difference": 0.01
+   }
+  }
+ }
+}

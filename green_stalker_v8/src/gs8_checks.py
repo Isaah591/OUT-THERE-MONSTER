@@ -3,13 +3,13 @@
     bvenv/bin/python green_stalker_v8/src/gs8_checks.py
 
 For each position (posed through the rig's actions Jaw_Neutral, Jaw_PartlyOpen, Jaw_FullyOpen): does
-any tooth pass into another tooth, a gum, the tongue, the mandible, the skull or (V8) the cheek walls, and does the lower
-jaw (mandible, lower teeth, lower gum) pass into the body - the neck and chest - as it swings open?  Each tooth is one
-closed piece of TeethUpper_HD / TeethLower_HD (split by connectivity) and a vertex inside a tooth's
-convex hull counts as a collision; for the body, a vertex more than 3 mm inside its (closed)
-surface.  Also: the smallest gap between the upper and the lower teeth, and
-the height between the front upper teeth's tips and the front lower teeth's tips (negative: the
-rows overlap, the teeth interlocked - the closed mouth).
+any tooth pass into another tooth, a gum, the tongue, the mandible, the skull or (new in V8) the cheek
+walls, and does the lower jaw (mandible, lower teeth, lower gum) pass into the body - the neck and
+chest - as it swings open?  Each tooth is one closed piece of TeethUpper_HD / TeethLower_HD (split by
+connectivity) and a vertex inside a tooth's convex hull counts as a collision; for the body, a vertex
+more than 3 mm inside its (closed) surface.  Also: the smallest gap between the upper and the lower
+teeth, and the height between the front upper teeth's tips and the front lower teeth's tips
+(negative: the rows overlap, the teeth interlocked - the closed mouth).
 Writes analysis/jaw_clearance.json.
 """
 import os, sys, json
@@ -96,7 +96,8 @@ def main():
     ao = bpy.data.objects[RIG]
     obs = {k: bpy.data.objects[k + "_HD"] for k in ("TeethUpper", "TeethLower", "GumUpper", "GumLower", "Tongue", "Mandible", "Skull", "CheekWalls")}
     up_pieces, lo_pieces = pieces(obs["TeethUpper"]), pieces(obs["TeethLower"])
-    report = dict(method=__doc__.strip().split("\n\n")[1], upper_teeth=len(up_pieces), lower_teeth=len(lo_pieces), positions={})
+    doc = __doc__.strip().split("\n\n")
+    report = dict(command=doc[1].strip(), method=" ".join(doc[2].split()), upper_teeth=len(up_pieces), lower_teeth=len(lo_pieces), positions={})
     for pos, deg in H.JAW_POSES.items():
         ao.animation_data.action = bpy.data.actions["Jaw_" + pos]
         bpy.context.scene.frame_set(1)
