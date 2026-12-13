@@ -927,9 +927,10 @@ POCKS = dict(scale=24.0, share=0.75, r=(0.009, 0.020), cap=0.013, reach=(1.28, 1
 
 
 def pock_zone(P):
-    """V7: 0..1 - where the pocks are: all round each opening, from a little way out from its outline
+    """V7: 0..1 - where the pocks are: all round each opening, from its outline out to POCKS['reach']
     (fewer well below it), and between the two, at the face; smaller nearer the opening (near: from
-    this share of the radius out to that one, from this share of their size)."""
+    this share of the radius out to that one, from this share of their size).  (pocks keeps them clear
+    of the socket behind the rim.)"""
     out = np.zeros(len(P))
     for sx in (-1, 1):
         rho, vn, _ = open_polar(P, sx)
