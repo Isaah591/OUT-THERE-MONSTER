@@ -9,9 +9,10 @@ the middle across (+ = the picture's right, the creature's left) and from the to
 Each eye opening is traced as the connected dark region round its pupil: luminance (Rec. 709, 0..1)
 under a threshold - the concept's blacks are lifted (0.045), the renders' are not (0.025) - found in the
 dark eroded by 2 px (so a thin dark crack does not join it to another dark area) and grown back by 2 px
-within the dark.  For each opening: its extent and area in head widths, and against the concept's: the
-share of the two that overlaps (intersection over union, on a 0.002 head-width grid), how far apart
-their middles are, and the ratio of their areas.
+within the dark.  For each opening: its extent and area in head widths and its solidity (area over the
+area of its convex hull: 1 for a convex outline), and against the concept's: the share of the two that
+overlaps (intersection over union, on a 0.002 head-width grid), how far apart their middles are, and
+the ratio of their areas.
 
 Only numpy and PIL; gs7_render.py (the sheets) and gs7_eyes_check.py use it.
 """
@@ -103,6 +104,30 @@ def to_units(reg, frame):
     return np.stack([(xs + 0.5 - cx) / w, (ys + 0.5 - top) / w], 1)
 
 
+def solidity(reg):
+    """The region's area over its convex hull's (pixels as squares): 1 for a convex outline, lower the
+    deeper its outline turns in on itself."""
+    ys, xs = np.nonzero(reg)
+    pts = []
+    for y in np.unique(ys):
+        row = xs[ys == y]
+        for x in (row.min() - 0.5, row.max() + 0.5):
+            pts += [(float(x), y - 0.5), (float(x), y + 0.5)]
+    pts = sorted(set(pts))
+
+    def half(seq):
+        h = []
+        for p in seq:
+            while len(h) > 1 and ((h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0])) <= 0:
+                h.pop()
+            h.append(p)
+        return h[:-1]
+    hull = np.array(half(pts) + half(pts[::-1]))
+    x, y = hull[:, 0], hull[:, 1]
+    area = 0.5 * abs(float(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))))
+    return float(reg.sum()) / area
+
+
 def describe(reg, frame):
     if not reg.any():
         return None
@@ -110,7 +135,8 @@ def describe(reg, frame):
     return dict(across=[round(float(u[:, 0].min()), 3), round(float(u[:, 0].max()), 3)],
                 down=[round(float(u[:, 1].min()), 3), round(float(u[:, 1].max()), 3)],
                 middle=[round(float(u[:, 0].mean()), 3), round(float(u[:, 1].mean()), 3)],
-                area=round(float(reg.sum()) / frame[0] ** 2, 4))
+                area=round(float(reg.sum()) / frame[0] ** 2, 4),
+                solidity=round(solidity(reg), 3))
 
 
 def _cells(reg, frame):

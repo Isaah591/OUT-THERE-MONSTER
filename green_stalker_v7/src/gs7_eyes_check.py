@@ -39,7 +39,8 @@ symmetry   how far the eye region is from its own mirror image: each skull verte
            the eyes; V7 is not (its two openings are the concept's, each its own shape), so here a
            larger number is intended: it says the two openings are not one shape and its mirror image.
 skull      where the skull changed: for every vertex of V7's skull, its distance to V6's skull's
-           surface (both at rest), in bands by the distance from the nearer opening's middle.  Both
+           surface (both at rest), in bands by the distance from the nearer opening's middle, and in
+           the parts of the skull away from the eyes that V7 leaves as V6's (REGIONS).  Both
            skulls are decimated after meshing, and the decimation runs over the whole mesh, so even
            where the two are the same shape their triangles differ a little.  So, when the meshing work
            files are there (model/work/mesh_skull.npz, V6's and V7's - not kept in git), also the raw
@@ -77,6 +78,14 @@ AZIMUTHS = list(range(-60, 61, 5))
 OPEN_STEP, OPEN_HALF, OPEN_DEPTH = 0.00075, 0.075, 0.030
 PUPIL_STEP = 0.00015
 BANDS = (0.0, 0.06, 0.09, 0.12, 0.15, 1.0)            # m from the nearer opening's middle (at the face)
+# ... and the parts of the skull V7 leaves as V6's, by place in the head's frame (x across, z up from the
+# eye line, w behind the face's front, m)
+REGIONS = (("crown: over 17 cm above the eye line", lambda x, z, w: z > 0.17),
+           ("back of the skull: over 25 cm behind the face", lambda x, z, w: w > 0.25),
+           ("temples' rear: over 15 cm to either side and 12 cm behind the face", lambda x, z, w: (np.abs(x) > 0.15) & (w > 0.12)),
+           ("muzzle and upper jaw: over 10 cm below the eye line", lambda x, z, w: z < -0.10),
+           ("just under the openings: 7 to 10 cm below the eye line", lambda x, z, w: (z >= -0.10) & (z < -0.07)))
+SKULL_REGIONS = []
 FRONT = (0, 2, (0.0, -0.40, 2.04), 6.0, 0.72)        # the close-up front camera (gs7_render.CLOSE)
 V6_PUPILS_FRONT = [(397.0, 384.0), (603.0, 384.0)]   # V6's pupils in its front close-ups (1000 px), measured
 # V6's sockets (gs6_head.SOCK, frozen): middle at the face (x, z), how fast the axis comes in toward the
@@ -263,6 +272,13 @@ def skull_change(old, new):
             out.append(dict(from_opening_m=[a, b], vertices=int(m.sum()), mean_mm=round(float(d[m].mean()) * 1000, 2),
                             p99_mm=round(float(np.percentile(d[m], 99)) * 1000, 2), max_mm=round(float(d[m].max()) * 1000, 2),
                             share_over_1mm=round(float((d[m] > 0.001).mean()), 4)))
+    w = ph[:, 1] - H.face_y(ph[:, 2], ph[:, 0])
+    for name, f in REGIONS:
+        m = f(ph[:, 0], ph[:, 2], w)
+        if m.any():
+            SKULL_REGIONS.append(dict(region=name, vertices=int(m.sum()), mean_mm=round(float(d[m].mean()) * 1000, 2),
+                                      max_mm=round(float(d[m].max()) * 1000, 2),
+                                      share_over_1mm=round(float((d[m] > 0.001).mean()), 4)))
     return out
 
 
@@ -319,12 +335,15 @@ SEEN_WIDTH = {"front": 0.34, "three_quarter": 0.36}       # m across the eye vie
 SEEN_LEVELS = (3, 8)                                       # "black": luminance under 3/255; "near-black": under 8/255
 
 
-def openings_seen(path, width):
+def openings_seen(path, width, view, centres):
     """The black round each pupil in a rendered eye view: the connected region, holding the pupil, of
     pixels whose luminance (3 x 3 mean) is under each of SEEN_LEVELS, its holes (the pupil) filled - its
-    area at the face (cm^2), width and height (mm) and solidity.  The creature's left eye is the one on
-    the picture's right."""
+    area at the face (cm^2), width and height (mm) and solidity.  Each pupil is found where the
+    model's pupil (centres: its middle, world, by side) falls in the picture (gs7_render.EYES[view]);
+    when no red shows there, that pupil is hidden (None).  (Not by the picture's halves: from the
+    three-quarter camera V7's near pupil is just left of the middle.)"""
     from PIL import Image
+    import gs7_render as R
     im = np.asarray(Image.open(path).convert("RGB"), float) / 255.0
     Hh, W, _ = im.shape
     mm = width * 1000.0 / W
@@ -332,7 +351,9 @@ def openings_seen(path, width):
     lum = ndimage.uniform_filter(0.2126 * im[..., 0] + 0.7152 * im[..., 1] + 0.0722 * im[..., 2], 3)
     ry, rx = np.nonzero(red)
     out = {}
-    for side, sel in (("left", rx >= W / 2), ("right", rx < W / 2)):
+    for side in ("left", "right"):
+        px, py = K.project(np.array([centres[side]]), R.EYES[view], W)[0]
+        sel = (rx - px) ** 2 + (ry - py) ** 2 < (0.03 * W) ** 2
         if not sel.any():
             out[side] = None                                # that pupil is hidden
             continue
@@ -407,6 +428,7 @@ def concept_front():
 
 
 SKULLS = {}
+PUPILS_W = {}                                         # each model's pupils' middles (world), by side
 
 
 def measure(tag, path, rig):
@@ -418,6 +440,8 @@ def measure(tag, path, rig):
     dg = bpy.context.evaluated_depsgraph_get()
     pup = bpy.data.objects["Pupils_HD"]
     SKULLS[tag] = skull_rest(bpy.data.objects["Skull_HD"])
+    Pw = posed_world(pup)
+    PUPILS_W[tag] = {"left": Pw[Pw[:, 0] > 0.0].mean(0), "right": Pw[Pw[:, 0] < 0.0].mean(0)}
     return dict(openings={"left": opening(tag, sc, dg, 1), "right": opening(tag, sc, dg, -1)},
                 brow=brow(*SKULLS[tag]),
                 symmetry=symmetry(*SKULLS[tag]),
@@ -429,6 +453,7 @@ def main():
     for tag, (path, rig) in FILES.items():
         res[tag] = measure(tag, path, rig)
     res["skull_V7_vs_V6"] = skull_change(SKULLS["V6"], SKULLS["V7"])
+    res["skull_V7_vs_V6_by_region"] = SKULL_REGIONS
     res["skull_raw_V7_vs_V6"] = raw_change()
     seen = {}
     for tag, (model, _) in FILES.items():
@@ -440,7 +465,7 @@ def main():
             elif tag == "V7" and os.path.getmtime(img) < os.path.getmtime(model):
                 seen[tag][view] = "render older than the model - run gs7_render.py first"
             else:
-                seen[tag][view] = openings_seen(img, width)
+                seen[tag][view] = openings_seen(img, width, view, PUPILS_W[tag])
     res["openings_seen"] = seen
     res["about"] = dict(concept_front=("the front close-ups (renders/closeups, 1000 px), jaw fully open and neutral: the dark round "
                                        "each pupil (luminance < 0.025; the concept's < 0.045), on the concept-front's frame by the "
@@ -463,6 +488,8 @@ def main():
                                   % (SYM_BOX["x"] * 100, SYM_BOX["z"][0] * 100, SYM_BOX["z"][1] * 100, SYM_BOX["w"] * 100,
                                      SYM_BOX["middle"] * 100)),
                         skull="distance from each V7 skull vertex to V6's skull, both at rest, by distance from the nearer opening's middle",
+                        skull_by_region=("the same, in the parts of the skull away from the eyes (REGIONS: the head's frame - "
+                                         "z up from the eye line, w behind the face's front)"),
                         skull_raw="the raw (undecimated) skull meshes: share of V7's vertices at exactly a V6 vertex, by depth behind the face",
                         pupils=("visible area of each pupil, camera %.0f m from %s, %.0f deg up; azimuth 0 = front, + = from "
                                 "the creature's left (the renders' three-quarter view is +35)" % (DIST, TARGET, TURN_ELEV)))
@@ -494,6 +521,8 @@ def main():
         print(line, flush=True)
     for row in res["skull_V7_vs_V6"]:
         print("[gs7_eyes] skull, V7 to V6:", row, flush=True)
+    for row in res["skull_V7_vs_V6_by_region"]:
+        print("[gs7_eyes] skull, V7 to V6, %s" % row, flush=True)
     if res["skull_raw_V7_vs_V6"]:
         for row in res["skull_raw_V7_vs_V6"]["by_depth"]:
             print("[gs7_eyes] raw skull mesh, V7 to V6:", row, flush=True)

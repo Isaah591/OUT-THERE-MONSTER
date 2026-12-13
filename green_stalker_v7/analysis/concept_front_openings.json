@@ -1,0 +1,162 @@
+{
+ "FullyOpen": {
+  "right": {
+   "render": {
+    "across": [
+     -0.337,
+     -0.068
+    ],
+    "down": [
+     0.417,
+     0.672
+    ],
+    "middle": [
+     -0.207,
+     0.555
+    ],
+    "area": 0.0458,
+    "solidity": 0.897
+   },
+   "concept": {
+    "across": [
+     -0.345,
+     -0.063
+    ],
+    "down": [
+     0.418,
+     0.681
+    ],
+    "middle": [
+     -0.21,
+     0.564
+    ],
+    "area": 0.0455,
+    "solidity": 0.882
+   },
+   "against_concept": {
+    "overlap": 0.883,
+    "middles_apart": 0.01,
+    "area_ratio": 1.005
+   }
+  },
+  "left": {
+   "render": {
+    "across": [
+     0.068,
+     0.291
+    ],
+    "down": [
+     0.357,
+     0.59
+    ],
+    "middle": [
+     0.17,
+     0.485
+    ],
+    "area": 0.0381,
+    "solidity": 0.925
+   },
+   "concept": {
+    "across": [
+     0.072,
+     0.298
+    ],
+    "down": [
+     0.371,
+     0.592
+    ],
+    "middle": [
+     0.175,
+     0.493
+    ],
+    "area": 0.0355,
+    "solidity": 0.921
+   },
+   "against_concept": {
+    "overlap": 0.86,
+    "middles_apart": 0.009,
+    "area_ratio": 1.073
+   }
+  }
+ },
+ "Neutral": {
+  "right": {
+   "render": {
+    "across": [
+     -0.337,
+     -0.068
+    ],
+    "down": [
+     0.417,
+     0.672
+    ],
+    "middle": [
+     -0.207,
+     0.555
+    ],
+    "area": 0.0458,
+    "solidity": 0.897
+   },
+   "concept": {
+    "across": [
+     -0.345,
+     -0.063
+    ],
+    "down": [
+     0.418,
+     0.681
+    ],
+    "middle": [
+     -0.21,
+     0.564
+    ],
+    "area": 0.0455,
+    "solidity": 0.882
+   },
+   "against_concept": {
+    "overlap": 0.883,
+    "middles_apart": 0.01,
+    "area_ratio": 1.005
+   }
+  },
+  "left": {
+   "render": {
+    "across": [
+     0.068,
+     0.291
+    ],
+    "down": [
+     0.357,
+     0.59
+    ],
+    "middle": [
+     0.17,
+     0.485
+    ],
+    "area": 0.0381,
+    "solidity": 0.925
+   },
+   "concept": {
+    "across": [
+     0.072,
+     0.298
+    ],
+    "down": [
+     0.371,
+     0.592
+    ],
+    "middle": [
+     0.175,
+     0.493
+    ],
+    "area": 0.0355,
+    "solidity": 0.921
+   },
+   "against_concept": {
+    "overlap": 0.86,
+    "middles_apart": 0.009,
+    "area_ratio": 1.073
+   }
+  }
+ }
+}
