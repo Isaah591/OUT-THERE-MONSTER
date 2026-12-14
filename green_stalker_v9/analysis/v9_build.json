@@ -1,0 +1,313 @@
+{
+ "head_voxel_m": 0.0014,
+ "keep": 0.24,
+ "from_v7": "green_stalker_v7/model/green_stalker_v7_highdetail.blend",
+ "rest_open_degrees": 8.0,
+ "rebuilt": {
+  "Skull_HD": {
+   "piece": "skull",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 1695822,
+   "triangles": 406996,
+   "materials": [
+    "GS7_skull_crust",
+    "GS3_tendon",
+    "GS3_gum",
+    "GS3_dark",
+    "GS3_tooth",
+    "GS3_eye",
+    "GS7_socket",
+    "GS9_mouth"
+   ]
+  },
+  "GumUpper_HD": {
+   "piece": "gum_upper",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 78570,
+   "triangles": 39284,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "TeethUpper_HD": {
+   "piece": "teeth_upper",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 14144,
+   "triangles": 14144,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "Mandible_HD": {
+   "piece": "mandible",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 242226,
+   "triangles": 58134,
+   "materials": [
+    "GS7_skull_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "GumLower_HD": {
+   "piece": "gum_lower",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 56154,
+   "triangles": 28076,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "TeethLower_HD": {
+   "piece": "teeth_lower",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 10880,
+   "triangles": 10880,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "Tongue_HD": {
+   "piece": "tongue",
+   "bone": "Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 28876,
+   "triangles": 14438,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  },
+  "CheekWalls_HD": {
+   "piece": "cheeks",
+   "bone": "Head+Jaw",
+   "group": "Jaw",
+   "marching_cubes_triangles": 554838,
+   "triangles": 133160,
+   "materials": [
+    "GS3_crust",
+    "GS9_sinew",
+    "GS9_gum",
+    "GS9_mouth",
+    "GS9_tooth",
+    "GS3_eye"
+   ]
+  }
+ },
+ "carried_from_v7": [
+  "Eyeballs_HD",
+  "Pupils_HD"
+ ],
+ "checks": {
+  "jaw_positions": {
+   "action Jaw_Neutral": {
+    "degrees": 0.0,
+    "jaw_bone_rotation_x": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 2.384185791015625e-07,
+     "GumLower_HD": 1.1920928955078125e-07,
+     "TeethLower_HD": 1.1920928955078125e-07,
+     "Tongue_HD": 1.1920928955078125e-07,
+     "CheekWalls_HD": 2.384185791015625e-07
+    }
+   },
+   "action Jaw_PartlyOpen": {
+    "degrees": 18.0,
+    "jaw_bone_rotation_x": 18.0,
+    "max_vertex_error_m": 3.568293585054505e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 2.633335474122589e-07,
+     "GumLower_HD": 2.559759924025684e-07,
+     "TeethLower_HD": 2.531762466340126e-07,
+     "Tongue_HD": 2.458657459847302e-07,
+     "CheekWalls_HD": 3.568293585054505e-07
+    }
+   },
+   "action Jaw_FullyOpen": {
+    "degrees": 40.0,
+    "jaw_bone_rotation_x": 40.0,
+    "max_vertex_error_m": 3.6485253263052186e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 3.6485253263052186e-07,
+     "GumLower_HD": 3.5864076930458566e-07,
+     "TeethLower_HD": 3.521129990913252e-07,
+     "Tongue_HD": 3.3840360552650495e-07,
+     "CheekWalls_HD": 3.6082976501150554e-07
+    }
+   },
+   "action Jaw_Positions frame 1 (Neutral)": {
+    "degrees": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07
+   },
+   "action Jaw_Positions frame 30 (PartlyOpen)": {
+    "degrees": 18.0,
+    "max_vertex_error_m": 3.568293585054505e-07
+   },
+   "action Jaw_Positions frame 60 (FullyOpen)": {
+    "degrees": 40.0,
+    "max_vertex_error_m": 3.6485253263052186e-07
+   }
+  },
+  "objects_identical_to_v7": {
+   "Torso_HD": true,
+   "LeftArm_HD": true,
+   "RightArm_HD": true,
+   "LeftLeg_HD": true,
+   "RightLeg_HD": true,
+   "Eyeballs_HD": true,
+   "Pupils_HD": true
+  },
+  "materials_identical_to_v7": {
+   "GS3_crust": true,
+   "GS3_dark": true,
+   "GS3_eye": true,
+   "GS3_gum": true,
+   "GS3_tendon": true,
+   "GS3_tooth": true,
+   "GS5_eyeball": true,
+   "GS5_pupil": true,
+   "GS7_skull_crust": true,
+   "GS7_socket": true
+  },
+  "jaw_actions_identical_to_v7": {
+   "Jaw_FullyOpen": true,
+   "Jaw_Neutral": true,
+   "Jaw_PartlyOpen": true,
+   "Jaw_Positions": true
+  },
+  "bones_identical_to_v7": {
+   "Neck": true,
+   "Head": true,
+   "Jaw": true,
+   "LeftEye": true,
+   "RightEye": true
+  }
+ },
+ "triangles_total": 2915094,
+ "head_triangles": 708984,
+ "skull_materials": [
+  "GS7_skull_crust",
+  "GS3_tendon",
+  "GS3_gum",
+  "GS3_dark",
+  "GS3_tooth",
+  "GS3_eye",
+  "GS7_socket",
+  "GS9_mouth"
+ ],
+ "mouth_materials": {
+  "GumUpper_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "TeethUpper_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "Mandible_HD": [
+   "GS7_skull_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "GumLower_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "TeethLower_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "Tongue_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ],
+  "CheekWalls_HD": [
+   "GS3_crust",
+   "GS9_sinew",
+   "GS9_gum",
+   "GS9_mouth",
+   "GS9_tooth",
+   "GS3_eye"
+  ]
+ },
+ "new_materials": [
+  "GS9_gum",
+  "GS9_mouth",
+  "GS9_sinew",
+  "GS9_tooth"
+ ],
+ "file_mb": 85.0,
+ "seconds": 156
+}
