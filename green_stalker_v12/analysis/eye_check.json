@@ -1,0 +1,700 @@
+{
+ "about": "    bvenv/bin/python green_stalker_v12/src/gs12_eye_check.py [openings,pupils,eyeballs,sight]\n        (after gs12_build.py, and gs12_render.py face, eyes and player for the first)\n\n1. The pupils in the openings, in V10's, V11's and V12's renders (green_stalker_v10/renders/<group>/\n   V10_<view>.png, V11's, and renders/<group>/V12_<view>.png - the same cameras, lighting and\n   settings, the jaw at rest) from the front close-up (CLOSE['front']), the eyes' front camera\n   (EYES['front']), 14 degrees round (EYES['off_front']) and the player's place (PLAYER['player']: 3.2 m\n   in front of the head, 8 degrees under its eyes).  Each opening is the dark round its pupil\n   (gs12_concept.openings: luminance under 0.025, flooded out from the pupil); for each pupil, in cm at\n   the face (each camera's width over its pixels): the share of the way down the dark at its column\n   (and the dark over and under it), the share of the way in from the opening's outer edge toward the\n   nose at its row (and the dark to either side); for the pair, how much higher the left one is, and\n   how far their middle is from the face's centre line (+ = toward the creature's left).  V11's openings\n   are narrowed by its plating (V11 kept V10's pupils); V12's are V10's.\n2. The pupils' places (head and world frames): V12's against V10's - moved across (in toward the nose),\n   up and back; how deep each sits behind the face's front at its height; the pair's middle against the\n   face's centre line; the way each eye looks (V12: at the player's eye in the player's view; V10: 6\n   degrees down in the head, straight ahead) and where the eye bones point, from the saved files.\n3. The eyeballs against the skull (V10's, which V12 carries over): from the skull's field (gs12_head.\n   skull_field) - the share of each eyeball's surface inside the bone - and from the saved meshes\n   (Eyeballs_HD inside Skull_HD: vertices inside by ray parity, and the nearest distances), V10's file\n   and V12's.\n4. Sight: over what angles each pupil can be seen past the skull and the other head pieces (the share of\n   its facing half not hidden, from 3 m) - going round it to either side at 2 degrees above, and from\n   the front going below and above - V10's pupils and V12's, on V12's file (its skull, mouth and body are\n   V10's).  A player 3.2 m off sees the eyes from about 10 degrees below, at 1.5 m from about 20.\nWrites analysis/eye_check.json.",
+ "pupils": {
+  "left": {
+   "world_v10_m": [
+    0.0551,
+    -0.495,
+    2.161
+   ],
+   "world_v12_m": [
+    0.0635,
+    -0.4804,
+    2.1681
+   ],
+   "moved_in_toward_the_nose_cm": -0.84,
+   "moved_up_cm": 0.71,
+   "moved_back_cm": 1.46,
+   "behind_the_face_front_v10_cm": 8.31,
+   "behind_the_face_front_v12_cm": 9.34,
+   "off_the_centre_line_v10_cm": 5.51,
+   "off_the_centre_line_v12_cm": 6.35,
+   "gaze_v10": {
+    "down_deg": 10.0,
+    "in_deg": 0.0
+   },
+   "gaze_v12": {
+    "down_deg": 10.71,
+    "in_deg": 1.16
+   }
+  },
+  "right": {
+   "world_v10_m": [
+    -0.0726,
+    -0.4972,
+    2.141
+   ],
+   "world_v12_m": [
+    -0.0642,
+    -0.4815,
+    2.1311
+   ],
+   "moved_in_toward_the_nose_cm": 0.84,
+   "moved_up_cm": -0.99,
+   "moved_back_cm": 1.57,
+   "behind_the_face_front_v10_cm": 8.31,
+   "behind_the_face_front_v12_cm": 10.52,
+   "off_the_centre_line_v10_cm": 7.26,
+   "off_the_centre_line_v12_cm": 6.42,
+   "gaze_v10": {
+    "down_deg": 10.0,
+    "in_deg": 0.0
+   },
+   "gaze_v12": {
+    "down_deg": 10.06,
+    "in_deg": 1.17
+   }
+  },
+  "pair_middle_off_centre_line_cm": {
+   "V10": -0.87,
+   "V12": -0.03
+  },
+  "left_higher_cm": {
+   "V10": 2.0,
+   "V12": 3.7
+  },
+  "player_eye_world_m": [
+   0.0,
+   -3.6189,
+   1.5746
+  ],
+  "eye_bones": {
+   "V10": {
+    "LeftEye": {
+     "head": [
+      0.0551,
+      -0.495,
+      2.161
+     ],
+     "down_deg": 4.0,
+     "across_deg": 0.0
+    },
+    "RightEye": {
+     "head": [
+      -0.0726,
+      -0.4972,
+      2.141
+     ],
+     "down_deg": 4.0,
+     "across_deg": 0.0
+    }
+   },
+   "V12": {
+    "LeftEye": {
+     "head": [
+      0.0635,
+      -0.4804,
+      2.1681
+     ],
+     "down_deg": 10.71,
+     "across_deg": -1.16,
+     "at_the_players_distance_m": [
+      0.0,
+      -3.619,
+      1.575
+     ]
+    },
+    "RightEye": {
+     "head": [
+      -0.0642,
+      -0.4815,
+      2.1311
+     ],
+     "down_deg": 10.06,
+     "across_deg": 1.17,
+     "at_the_players_distance_m": [
+      -0.0,
+      -3.619,
+      1.575
+     ]
+    }
+   }
+  },
+  "note": "world: x = the creature's left, y = back (its front is -y), z = up.  behind_the_face_front: the pupil's depth behind the face's front at its own height and place across (gs12_head.face_y).  gaze: degrees down from level and in toward the face's middle, in the world (the head is pitched 4 degrees down).  eye_bones: down_deg as gaze; across_deg + = toward the creature's left."
+ },
+ "eyeballs_against_the_skull": {
+  "field": {
+   "V10": {
+    "left": {
+     "radius_mm": 14.0,
+     "surface_in_bone_pct": 0.0
+    },
+    "right": {
+     "radius_mm": 14.0,
+     "surface_in_bone_pct": 0.0
+    }
+   },
+   "V12": {
+    "left": {
+     "radius_mm": 12.0,
+     "surface_in_bone_pct": 0.0
+    },
+    "right": {
+     "radius_mm": 12.0,
+     "surface_in_bone_pct": 0.15
+    }
+   }
+  },
+  "meshes": {
+   "V10": {
+    "left": {
+     "vertices": 610,
+     "inside_the_skull": 0,
+     "nearest_to_the_skull_mm": 2.06
+    },
+    "right": {
+     "vertices": 610,
+     "inside_the_skull": 0,
+     "nearest_to_the_skull_mm": 5.8
+    }
+   },
+   "V12": {
+    "left": {
+     "vertices": 610,
+     "inside_the_skull": 0,
+     "nearest_to_the_skull_mm": 3.68
+    },
+    "right": {
+     "vertices": 610,
+     "inside_the_skull": 0,
+     "nearest_to_the_skull_mm": 0.36
+    }
+   }
+  },
+  "note": "field: the share of each eyeball's surface (6000 points, head frame) inside the skull's field.  meshes: the saved Eyeballs_HD's vertices inside the saved Skull_HD (both of two rays cross it an odd number of times), and the nearest of them to it.  Both are matte black (GS5_eyeball, the sockets' GS7_socket) and out of sight in the sockets."
+ },
+ "sight": {
+  "V10": {
+   "left": {
+    "round_to_its_left_deg": 55,
+    "round_to_its_right_deg": 15,
+    "from_below_deg": -15,
+    "from_above_deg": 10,
+    "seen_pct_round_to_its_left": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 100,
+     "25": 100,
+     "30": 100,
+     "35": 100,
+     "40": 100,
+     "45": 100,
+     "50": 100,
+     "55": 69,
+     "60": 26
+    },
+    "seen_pct_round_to_its_right": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 0,
+     "25": 0,
+     "30": 0,
+     "35": 0,
+     "40": 0,
+     "45": 0,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_from_the_front_by_elevation": {
+     "10": 100,
+     "5": 100,
+     "0": 100,
+     "-5": 100,
+     "-10": 100,
+     "-15": 100,
+     "-20": 0,
+     "-25": 0,
+     "-30": 0,
+     "-35": 0,
+     "-40": 0
+    }
+   },
+   "right": {
+    "round_to_its_left_deg": 30,
+    "round_to_its_right_deg": 45,
+    "from_below_deg": -25,
+    "from_above_deg": 10,
+    "seen_pct_round_to_its_left": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 100,
+     "25": 100,
+     "30": 82,
+     "35": 0,
+     "40": 0,
+     "45": 0,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_round_to_its_right": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 100,
+     "25": 100,
+     "30": 100,
+     "35": 100,
+     "40": 100,
+     "45": 100,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_from_the_front_by_elevation": {
+     "10": 100,
+     "5": 100,
+     "0": 100,
+     "-5": 100,
+     "-10": 100,
+     "-15": 100,
+     "-20": 100,
+     "-25": 85,
+     "-30": 0,
+     "-35": 0,
+     "-40": 0
+    }
+   },
+   "both_in_sight": {
+    "round_to_its_left_deg": 30,
+    "round_to_its_right_deg": 15,
+    "from_below_deg": -15
+   }
+  },
+  "V12": {
+   "left": {
+    "round_to_its_left_deg": 40,
+    "round_to_its_right_deg": 20,
+    "from_below_deg": -20,
+    "from_above_deg": 10,
+    "seen_pct_round_to_its_left": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 100,
+     "25": 100,
+     "30": 100,
+     "35": 100,
+     "40": 100,
+     "45": 12,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_round_to_its_right": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 97,
+     "25": 0,
+     "30": 0,
+     "35": 0,
+     "40": 0,
+     "45": 0,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_from_the_front_by_elevation": {
+     "10": 100,
+     "5": 100,
+     "0": 100,
+     "-5": 100,
+     "-10": 100,
+     "-15": 100,
+     "-20": 100,
+     "-25": 0,
+     "-30": 0,
+     "-35": 0,
+     "-40": 0
+    }
+   },
+   "right": {
+    "round_to_its_left_deg": 15,
+    "round_to_its_right_deg": 40,
+    "from_below_deg": -15,
+    "from_above_deg": 10,
+    "seen_pct_round_to_its_left": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 37,
+     "25": 0,
+     "30": 0,
+     "35": 0,
+     "40": 0,
+     "45": 0,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_round_to_its_right": {
+     "0": 100,
+     "5": 100,
+     "10": 100,
+     "15": 100,
+     "20": 100,
+     "25": 100,
+     "30": 100,
+     "35": 100,
+     "40": 100,
+     "45": 20,
+     "50": 0,
+     "55": 0,
+     "60": 0
+    },
+    "seen_pct_from_the_front_by_elevation": {
+     "10": 100,
+     "5": 100,
+     "0": 100,
+     "-5": 100,
+     "-10": 100,
+     "-15": 100,
+     "-20": 0,
+     "-25": 0,
+     "-30": 0,
+     "-35": 0,
+     "-40": 0
+    }
+   },
+   "both_in_sight": {
+    "round_to_its_left_deg": 15,
+    "round_to_its_right_deg": 20,
+    "from_below_deg": -15
+   }
+  },
+  "note": "Each pupil's facing half (400 points) seen from 3 m past the skull, lower jaw, cheek walls, upper teeth and gum, and torso (V12's file, at rest; V10's are the same).  round_to_its_left/right_deg: the furthest angle round, at 2 degrees above, up to which at least half of it is in sight; from_below_deg / from_above_deg: the same going down (- degrees) or up from the front.  both_in_sight: the range over which both are."
+ },
+ "pupils_in_the_openings": {
+  "front close-up": {
+   "V10": {
+    "right": {
+     "down_pct": 46.7,
+     "dark_over_cm": 3.9,
+     "dark_under_cm": 4.45,
+     "in_pct": 52.1,
+     "dark_outward_cm": 4.57,
+     "dark_inward_cm": 4.21
+    },
+    "left": {
+     "down_pct": 70.8,
+     "dark_over_cm": 5.6,
+     "dark_under_cm": 2.32,
+     "in_pct": 76.4,
+     "dark_outward_cm": 6.49,
+     "dark_inward_cm": 2.01
+    },
+    "left_higher_cm": 2.04,
+    "pair_middle_off_centre_line_cm": -0.89,
+    "alike_pct_points": {
+     "down_pct_apart": 24.1,
+     "in_pct_apart": 24.3
+    },
+    "cm_per_px": 0.072
+   },
+   "V11": {
+    "right": {
+     "down_pct": 19.7,
+     "dark_over_cm": 1.09,
+     "dark_under_cm": 4.45,
+     "in_pct": 54.3,
+     "dark_outward_cm": 4.57,
+     "dark_inward_cm": 3.85
+    },
+    "left": {
+     "down_pct": 30.1,
+     "dark_over_cm": 1.0,
+     "dark_under_cm": 2.32,
+     "in_pct": 77.2,
+     "dark_outward_cm": 6.56,
+     "dark_inward_cm": 1.93
+    },
+    "left_higher_cm": 2.04,
+    "pair_middle_off_centre_line_cm": -0.89,
+    "alike_pct_points": {
+     "down_pct_apart": 10.4,
+     "in_pct_apart": 22.9
+    },
+    "cm_per_px": 0.072
+   },
+   "V12": {
+    "right": {
+     "down_pct": 56.3,
+     "dark_over_cm": 4.66,
+     "dark_under_cm": 3.62,
+     "in_pct": 65.3,
+     "dark_outward_cm": 5.88,
+     "dark_inward_cm": 3.12
+    },
+    "left": {
+     "down_pct": 55.8,
+     "dark_over_cm": 4.22,
+     "dark_under_cm": 3.34,
+     "in_pct": 65.4,
+     "dark_outward_cm": 5.36,
+     "dark_inward_cm": 2.84
+    },
+    "left_higher_cm": 3.75,
+    "pair_middle_off_centre_line_cm": -0.03,
+    "alike_pct_points": {
+     "down_pct_apart": 0.5,
+     "in_pct_apart": 0.1
+    },
+    "cm_per_px": 0.072
+   }
+  },
+  "eyes from the front": {
+   "V10": {
+    "right": {
+     "down_pct": 45.9,
+     "dark_over_cm": 3.81,
+     "dark_under_cm": 4.49,
+     "in_pct": 52.0,
+     "dark_outward_cm": 4.53,
+     "dark_inward_cm": 4.17
+    },
+    "left": {
+     "down_pct": 69.7,
+     "dark_over_cm": 5.5,
+     "dark_under_cm": 2.39,
+     "in_pct": 75.9,
+     "dark_outward_cm": 6.46,
+     "dark_inward_cm": 2.04
+    },
+    "left_higher_cm": 2.02,
+    "pair_middle_off_centre_line_cm": -0.88,
+    "alike_pct_points": {
+     "down_pct_apart": 23.8,
+     "in_pct_apart": 23.9
+    },
+    "cm_per_px": 0.034
+   },
+   "V11": {
+    "right": {
+     "down_pct": 18.5,
+     "dark_over_cm": 1.02,
+     "dark_under_cm": 4.49,
+     "in_pct": 56.7,
+     "dark_outward_cm": 4.53,
+     "dark_inward_cm": 3.46
+    },
+    "left": {
+     "down_pct": 26.7,
+     "dark_over_cm": 0.87,
+     "dark_under_cm": 2.39,
+     "in_pct": 77.7,
+     "dark_outward_cm": 6.52,
+     "dark_inward_cm": 1.87
+    },
+    "left_higher_cm": 2.02,
+    "pair_middle_off_centre_line_cm": -0.88,
+    "alike_pct_points": {
+     "down_pct_apart": 8.2,
+     "in_pct_apart": 21.0
+    },
+    "cm_per_px": 0.034
+   },
+   "V12": {
+    "right": {
+     "down_pct": 55.1,
+     "dark_over_cm": 4.52,
+     "dark_under_cm": 3.68,
+     "in_pct": 65.0,
+     "dark_outward_cm": 5.83,
+     "dark_inward_cm": 3.14
+    },
+    "left": {
+     "down_pct": 54.9,
+     "dark_over_cm": 4.1,
+     "dark_under_cm": 3.38,
+     "in_pct": 65.7,
+     "dark_outward_cm": 5.32,
+     "dark_inward_cm": 2.77
+    },
+    "left_higher_cm": 3.71,
+    "pair_middle_off_centre_line_cm": -0.03,
+    "alike_pct_points": {
+     "down_pct_apart": 0.2,
+     "in_pct_apart": 0.7
+    },
+    "cm_per_px": 0.034
+   }
+  },
+  "eyes 14 deg round": {
+   "V10": {
+    "right": {
+     "down_pct": 45.4,
+     "dark_over_cm": 3.45,
+     "dark_under_cm": 4.14,
+     "in_pct": 70.1,
+     "dark_outward_cm": 5.36,
+     "dark_inward_cm": 2.29
+    },
+    "left": {
+     "down_pct": 67.4,
+     "dark_over_cm": 4.95,
+     "dark_under_cm": 2.39,
+     "in_pct": 61.8,
+     "dark_outward_cm": 5.69,
+     "dark_inward_cm": 3.52
+    },
+    "left_higher_cm": 1.93,
+    "pair_middle_off_centre_line_cm": -0.83,
+    "alike_pct_points": {
+     "down_pct_apart": 22.0,
+     "in_pct_apart": 8.3
+    },
+    "cm_per_px": 0.034
+   },
+   "V11": {
+    "right": {
+     "down_pct": -4.9,
+     "dark_over_cm": -0.19,
+     "dark_under_cm": 4.14,
+     "in_pct": 81.3,
+     "dark_outward_cm": 5.36,
+     "dark_inward_cm": 1.23
+    },
+    "left": {
+     "down_pct": 33.9,
+     "dark_over_cm": 1.24,
+     "dark_under_cm": 2.43,
+     "in_pct": 60.5,
+     "dark_outward_cm": 5.49,
+     "dark_inward_cm": 3.59
+    },
+    "left_higher_cm": 1.93,
+    "pair_middle_off_centre_line_cm": -0.83,
+    "alike_pct_points": {
+     "down_pct_apart": 38.8,
+     "in_pct_apart": 20.8
+    },
+    "cm_per_px": 0.034
+   },
+   "V12": {
+    "right": {
+     "down_pct": 74.5,
+     "dark_over_cm": 4.43,
+     "dark_under_cm": 1.52,
+     "in_pct": 89.4,
+     "dark_outward_cm": 7.02,
+     "dark_inward_cm": 0.84
+    },
+    "left": {
+     "down_pct": 49.2,
+     "dark_over_cm": 3.63,
+     "dark_under_cm": 3.75,
+     "in_pct": 46.6,
+     "dark_outward_cm": 3.88,
+     "dark_inward_cm": 4.45
+    },
+    "left_higher_cm": 3.62,
+    "pair_middle_off_centre_line_cm": -0.01,
+    "alike_pct_points": {
+     "down_pct_apart": 25.3,
+     "in_pct_apart": 42.8
+    },
+    "cm_per_px": 0.034
+   }
+  },
+  "the player's view": {
+   "V10": {
+    "right": {
+     "down_pct": 62.5,
+     "dark_over_cm": 4.6,
+     "dark_under_cm": 2.76,
+     "in_pct": 51.9,
+     "dark_outward_cm": 4.28,
+     "dark_inward_cm": 3.96
+    },
+    "left": {
+     "down_pct": 86.5,
+     "dark_over_cm": 6.09,
+     "dark_under_cm": 0.95,
+     "in_pct": 74.8,
+     "dark_outward_cm": 5.32,
+     "dark_inward_cm": 1.8
+    },
+    "left_higher_cm": 1.95,
+    "pair_middle_off_centre_line_cm": -0.88,
+    "alike_pct_points": {
+     "down_pct_apart": 24.0,
+     "in_pct_apart": 22.9
+    },
+    "cm_per_px": 0.08
+   },
+   "V11": {
+    "right": {
+     "down_pct": 46.9,
+     "dark_over_cm": 2.44,
+     "dark_under_cm": 2.76,
+     "in_pct": 51.9,
+     "dark_outward_cm": 4.28,
+     "dark_inward_cm": 3.96
+    },
+    "left": {
+     "down_pct": 70.4,
+     "dark_over_cm": 2.25,
+     "dark_under_cm": 0.95,
+     "in_pct": 73.9,
+     "dark_outward_cm": 5.32,
+     "dark_inward_cm": 1.88
+    },
+    "left_higher_cm": 1.95,
+    "pair_middle_off_centre_line_cm": -0.88,
+    "alike_pct_points": {
+     "down_pct_apart": 23.5,
+     "in_pct_apart": 22.0
+    },
+    "cm_per_px": 0.08
+   },
+   "V12": {
+    "right": {
+     "down_pct": 78.3,
+     "dark_over_cm": 5.7,
+     "dark_under_cm": 1.58,
+     "in_pct": 72.0,
+     "dark_outward_cm": 5.47,
+     "dark_inward_cm": 2.13
+    },
+    "left": {
+     "down_pct": 74.8,
+     "dark_over_cm": 5.03,
+     "dark_under_cm": 1.69,
+     "in_pct": 68.6,
+     "dark_outward_cm": 5.71,
+     "dark_inward_cm": 2.61
+    },
+    "left_higher_cm": 3.63,
+    "pair_middle_off_centre_line_cm": -0.04,
+    "alike_pct_points": {
+     "down_pct_apart": 3.5,
+     "in_pct_apart": 3.4
+    },
+    "cm_per_px": 0.08
+   }
+  },
+  "note": "right = the creature's right (the picture's left).  down_pct: the share of the way down the dark at the pupil's column; in_pct: the share of the way in from the opening's outer edge toward the nose at its row.  pair_middle_off_centre_line_cm: + = toward the creature's left (the picture's right) - the centre line where the pupils' depth and height cross it.  alike: how far apart the two pupils' places are (percentage points)."
+ }
+}
