@@ -1,0 +1,1128 @@
+{
+ "about": "    bvenv/bin/python green_stalker_v10/src/gs10_eye_check.py [openings,light,skull]\n        (after gs10_build.py, and gs10_render.py face and v9 for the first two)\n\n1. The openings and the pupils, in the close-ups at rest - V10's (renders/face/V10_*.png) and V9's\n   (green_stalker_v9/renders/closeups/V9_Neutral_front.png and renders/v9/V9_face_off_front.png: the\n   same cameras, lighting and settings) - on gs10_concept's frame (one head width; from the middle\n   across, from the top of the crown down):\n   - from the front (CLOSE['front']), against the concept-front;\n   - from 14 degrees round (CLOSE['off_front']), against the concept's head detail, which shows the head\n     about that far round (gs10_head.TURN), each laid on the other by the pupils (gs10_concept.pupil_frame).\n   Each opening is the dark round its pupil (gs10_concept.measure): its extent, area and solidity (its area\n   over its convex hull's: 1 for a convex, rounded outline, lower the more broken and angular), and\n   against the concept's: their overlap (intersection over union), how far apart their middles are and\n   the ratio of their areas.  And where each pupil sits in its dark (gs10_concept.pupil_place): at its\n   column, the share of the dark above it (0: at the top edge, 1: at the bottom); at its row, the share\n   of the dark between the outer edge and it (1: at the edge toward the bridge); how much dark is round it.\n   From the front, also the bone between the openings (its middle across, from the face's centre line,\n   and its width) and how far apart in height the pupils are.\n2. The light round the openings, from 14 degrees round against the head detail (the concept-front is too\n   soft for it): the median luminance in bands out from each opening's dark (BANDS: 0-2, 2-4, 4-7, 7-10\n   and 10-15 % of a head width out), above its middle and below it, within 16 % of a head width either\n   side of it, each divided by the band over the opening 2-4 % out (the lit bone just above it) - how\n   dark the bone round the opening is beside the bone over it.  The renders are blurred first to the head\n   detail's sharpness (a Gaussian of BLUR_HW head widths), so their crisp edges are not counted as lighter\n   than the picture's soft ones.\n3. The skull against V9's: how far each vertex of V10's Skull_HD lies from V9's surface (rest pose), by\n   region (REGIONS; heights from the eye line, z = 0 in gs10_head's frame; depths behind the face's\n   front): the face round the eyes, where V10 works (from 7.5 cm under the eye line to 8.5 cm over it, in\n   the head's front 13 cm), the forehead and the crown over it, the upper jaw and the mouth's roof under\n   it, inside the head, the back of the skull and the temples' rear.  The decimation alone moves a\n   vertex up to about a millimetre (V7's README).  Also analysis/skull_change_map.png: V10's skull from\n   the front and the side, each point coloured by its distance to V9's.\nWrites analysis/eye_check.json.",
+ "skull_V10_vs_V9_by_region": {
+  "the face round the eyes, from 7.5 cm under the eye line to 8.5 cm over it, in the head's front 13 cm (V10's)": {
+   "vertices": 45603,
+   "moved_over_1mm": 0.3432,
+   "moved_over_3mm": 0.2182,
+   "max_mm": 25.74
+  },
+  "the forehead and the crown over that, in the head's front 13 cm": {
+   "vertices": 6729,
+   "moved_over_1mm": 0.0291,
+   "moved_over_3mm": 0.0003,
+   "max_mm": 3.02
+  },
+  "the upper jaw, the mouth's roof and the bone over the teeth (more than 7.5 cm under the eye line)": {
+   "vertices": 40523,
+   "moved_over_1mm": 0.0041,
+   "moved_over_3mm": 0.0007,
+   "max_mm": 5.74
+  },
+  "inside the head, 13-25 cm behind the face (over 7.5 cm under the eye line)": {
+   "vertices": 58872,
+   "moved_over_1mm": 0.0006,
+   "moved_over_3mm": 0.0002,
+   "max_mm": 4.12
+  },
+  "the back of the skull (over 25 cm behind the face)": {
+   "vertices": 53249,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.38
+  },
+  "the temples' rear": {
+   "vertices": 26329,
+   "moved_over_1mm": 0.0,
+   "moved_over_3mm": 0.0,
+   "max_mm": 0.38
+  },
+  "where the skull moved over 3 mm (head frame, m)": {
+   "z": [
+    -0.081,
+    0.094
+   ],
+   "x": [
+    -0.148,
+    0.131
+   ],
+   "depth_behind_the_face": [
+    0.001,
+    0.137
+   ]
+  }
+ },
+ "light_round_the_openings": {
+  "view": "from 14 degrees round (CLOSE['off_front']), each laid on the concept by the pupils",
+  "concept head detail": {
+   "right": {
+    "above": [
+     0.59,
+     1.0,
+     1.17,
+     1.23,
+     1.35
+    ],
+    "below": [
+     0.39,
+     0.66,
+     0.58,
+     0.36,
+     0.29
+    ],
+    "lit_bone_over_it": 0.252
+   },
+   "left": {
+    "above": [
+     0.66,
+     1.0,
+     0.79,
+     0.77,
+     0.7
+    ],
+    "below": [
+     0.33,
+     0.52,
+     0.68,
+     0.69,
+     0.43
+    ],
+    "lit_bone_over_it": 0.268
+   }
+  },
+  "V10": {
+   "right": {
+    "above": [
+     0.61,
+     1.0,
+     0.97,
+     1.03,
+     1.11
+    ],
+    "below": [
+     0.38,
+     0.47,
+     0.44,
+     0.38,
+     0.23
+    ],
+    "lit_bone_over_it": 0.215
+   },
+   "left": {
+    "above": [
+     0.62,
+     1.0,
+     1.02,
+     0.93,
+     0.94
+    ],
+    "below": [
+     0.32,
+     0.41,
+     0.34,
+     0.4,
+     0.36
+    ],
+    "lit_bone_over_it": 0.212
+   }
+  },
+  "V9": {
+   "right": {
+    "above": [
+     0.53,
+     1.0,
+     1.06,
+     1.34,
+     1.41
+    ],
+    "below": [
+     0.45,
+     0.61,
+     0.52,
+     0.44,
+     0.29
+    ],
+    "lit_bone_over_it": 0.166
+   },
+   "left": {
+    "above": [
+     0.58,
+     1.0,
+     1.07,
+     1.13,
+     1.17
+    ],
+    "below": [
+     0.4,
+     0.54,
+     0.51,
+     0.46,
+     0.35
+    ],
+    "lit_bone_over_it": 0.175
+   }
+  },
+  "bands_head_widths": [
+   0.0,
+   0.02,
+   0.04,
+   0.07,
+   0.1,
+   0.15
+  ]
+ },
+ "openings_and_pupils": {
+  "summary": {
+   "right": {
+    "from_the_front_against_the_concept_front": {
+     "V9": {
+      "overlap": 0.885,
+      "middles_apart": 0.01,
+      "area_ratio": 1.005
+     },
+     "V10": {
+      "overlap": 0.756,
+      "middles_apart": 0.022,
+      "area_ratio": 0.846
+     }
+    },
+    "from_14_degrees_round_against_the_head_detail": {
+     "V9": {
+      "overlap": 0.723,
+      "middles_apart": 0.013,
+      "area_ratio": 1.235
+     },
+     "V10": {
+      "overlap": 0.835,
+      "middles_apart": 0.005,
+      "area_ratio": 0.991
+     }
+    },
+    "solidity": {
+     "V9": 0.898,
+     "V10": 0.858,
+     "concept_front": 0.882,
+     "V9_14_degrees_round": 0.923,
+     "V10_14_degrees_round": 0.877,
+     "concept_head_detail": 0.822
+    },
+    "pupil_from_the_front": {
+     "V9": {
+      "down": 0.465,
+      "toward_bridge": 0.537,
+      "dark_above": 0.113,
+      "dark_below": 0.13
+     },
+     "V10": {
+      "down": 0.467,
+      "toward_bridge": 0.521,
+      "dark_above": 0.099,
+      "dark_below": 0.113
+     },
+     "concept_front": {
+      "down": 0.482,
+      "toward_bridge": 0.59,
+      "dark_above": 0.116,
+      "dark_below": 0.125
+     }
+    },
+    "pupil_from_14_degrees_round": {
+     "V9": {
+      "down": 0.488,
+      "toward_bridge": 0.729,
+      "dark_above": 0.107,
+      "dark_below": 0.112
+     },
+     "V10": {
+      "down": 0.451,
+      "toward_bridge": 0.703,
+      "dark_above": 0.09,
+      "dark_below": 0.109
+     },
+     "concept_head_detail": {
+      "down": 0.427,
+      "toward_bridge": 0.753,
+      "dark_above": 0.088,
+      "dark_below": 0.118
+     }
+    }
+   },
+   "left": {
+    "from_the_front_against_the_concept_front": {
+     "V9": {
+      "overlap": 0.86,
+      "middles_apart": 0.009,
+      "area_ratio": 1.073
+     },
+     "V10": {
+      "overlap": 0.679,
+      "middles_apart": 0.027,
+      "area_ratio": 0.87
+     }
+    },
+    "from_14_degrees_round_against_the_head_detail": {
+     "V9": {
+      "overlap": 0.679,
+      "middles_apart": 0.012,
+      "area_ratio": 1.319
+     },
+     "V10": {
+      "overlap": 0.8,
+      "middles_apart": 0.008,
+      "area_ratio": 1.019
+     }
+    },
+    "solidity": {
+     "V9": 0.925,
+     "V10": 0.873,
+     "concept_front": 0.921,
+     "V9_14_degrees_round": 0.927,
+     "V10_14_degrees_round": 0.882,
+     "concept_head_detail": 0.812
+    },
+    "pupil_from_the_front": {
+     "V9": {
+      "down": 0.625,
+      "toward_bridge": 0.673,
+      "dark_above": 0.143,
+      "dark_below": 0.086
+     },
+     "V10": {
+      "down": 0.708,
+      "toward_bridge": 0.764,
+      "dark_above": 0.142,
+      "dark_below": 0.059
+     },
+     "concept_front": {
+      "down": 0.531,
+      "toward_bridge": 0.72,
+      "dark_above": 0.112,
+      "dark_below": 0.099
+     }
+    },
+    "pupil_from_14_degrees_round": {
+     "V9": {
+      "down": 0.635,
+      "toward_bridge": 0.521,
+      "dark_above": 0.155,
+      "dark_below": 0.089
+     },
+     "V10": {
+      "down": 0.669,
+      "toward_bridge": 0.606,
+      "dark_above": 0.131,
+      "dark_below": 0.065
+     },
+     "concept_head_detail": {
+      "down": 0.628,
+      "toward_bridge": 0.647,
+      "dark_above": 0.105,
+      "dark_below": 0.062
+     }
+    }
+   },
+   "bone_between_the_openings_from_the_front": {
+    "V9": {
+     "middle_cm": 0.0,
+     "width_cm": 5.37
+    },
+    "V10": {
+     "middle_cm": -0.1,
+     "width_cm": 6.19
+    },
+    "concept_front": {
+     "middle_cm": 0.18,
+     "width_cm": 5.33
+    },
+    "note": "middle_cm: from the face's centre line (+ = toward the creature's left)"
+   },
+   "pupils_height_apart_cm": {
+    "V9": 0.99,
+    "V10": 2.04,
+    "concept": 2.04
+   }
+  },
+  "detail": {
+   "front": {
+    "V9": {
+     "right": {
+      "render": {
+       "across": [
+        -0.337,
+        -0.068
+       ],
+       "down": [
+        0.417,
+        0.672
+       ],
+       "middle": [
+        -0.207,
+        0.555
+       ],
+       "area": 0.0458,
+       "solidity": 0.898
+      },
+      "concept_front": {
+       "across": [
+        -0.345,
+        -0.063
+       ],
+       "down": [
+        0.418,
+        0.681
+       ],
+       "middle": [
+        -0.21,
+        0.564
+       ],
+       "area": 0.0455,
+       "solidity": 0.882
+      },
+      "concept_head_detail": {
+       "across": [
+        -0.352,
+        -0.122
+       ],
+       "down": [
+        0.412,
+        0.661
+       ],
+       "middle": [
+        -0.235,
+        0.557
+       ],
+       "area": 0.0356,
+       "solidity": 0.822
+      },
+      "against_concept_front": {
+       "overlap": 0.885,
+       "middles_apart": 0.01,
+       "area_ratio": 1.005
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.65,
+       "middles_apart": 0.028,
+       "area_ratio": 1.284
+      },
+      "pupil": {
+       "down": 0.465,
+       "dark_above": 0.113,
+       "dark_below": 0.13,
+       "toward_bridge": 0.537,
+       "dark_outside": 0.111,
+       "dark_inside": 0.095,
+       "at": [
+        -0.1867,
+        0.5307
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.482,
+       "dark_above": 0.116,
+       "dark_below": 0.125,
+       "toward_bridge": 0.59,
+       "dark_outside": 0.127,
+       "dark_inside": 0.088,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.427,
+       "dark_above": 0.088,
+       "dark_below": 0.118,
+       "toward_bridge": 0.753,
+       "dark_outside": 0.144,
+       "dark_inside": 0.047,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      }
+     },
+     "left": {
+      "render": {
+       "across": [
+        0.068,
+        0.291
+       ],
+       "down": [
+        0.357,
+        0.59
+       ],
+       "middle": [
+        0.17,
+        0.485
+       ],
+       "area": 0.0381,
+       "solidity": 0.925
+      },
+      "concept_front": {
+       "across": [
+        0.072,
+        0.298
+       ],
+       "down": [
+        0.371,
+        0.592
+       ],
+       "middle": [
+        0.175,
+        0.493
+       ],
+       "area": 0.0355,
+       "solidity": 0.921
+      },
+      "concept_head_detail": {
+       "across": [
+        0.02,
+        0.291
+       ],
+       "down": [
+        0.36,
+        0.565
+       ],
+       "middle": [
+        0.142,
+        0.474
+       ],
+       "area": 0.0335,
+       "solidity": 0.812
+      },
+      "against_concept_front": {
+       "overlap": 0.86,
+       "middles_apart": 0.009,
+       "area_ratio": 1.073
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.609,
+       "middles_apart": 0.03,
+       "area_ratio": 1.14
+      },
+      "pupil": {
+       "down": 0.625,
+       "dark_above": 0.143,
+       "dark_below": 0.086,
+       "toward_bridge": 0.673,
+       "dark_outside": 0.15,
+       "dark_inside": 0.073,
+       "at": [
+        0.1421,
+        0.5057
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.531,
+       "dark_above": 0.112,
+       "dark_below": 0.099,
+       "toward_bridge": 0.72,
+       "dark_outside": 0.155,
+       "dark_inside": 0.06,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.628,
+       "dark_above": 0.105,
+       "dark_below": 0.062,
+       "toward_bridge": 0.647,
+       "dark_outside": 0.142,
+       "dark_inside": 0.077,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      }
+     }
+    },
+    "V10": {
+     "right": {
+      "render": {
+       "across": [
+        -0.313,
+        -0.081
+       ],
+       "down": [
+        0.411,
+        0.665
+       ],
+       "middle": [
+        -0.192,
+        0.551
+       ],
+       "area": 0.0385,
+       "solidity": 0.858
+      },
+      "concept_front": {
+       "across": [
+        -0.345,
+        -0.063
+       ],
+       "down": [
+        0.418,
+        0.681
+       ],
+       "middle": [
+        -0.21,
+        0.564
+       ],
+       "area": 0.0455,
+       "solidity": 0.882
+      },
+      "concept_head_detail": {
+       "across": [
+        -0.352,
+        -0.122
+       ],
+       "down": [
+        0.412,
+        0.661
+       ],
+       "middle": [
+        -0.235,
+        0.557
+       ],
+       "area": 0.0356,
+       "solidity": 0.822
+      },
+      "against_concept_front": {
+       "overlap": 0.756,
+       "middles_apart": 0.022,
+       "area_ratio": 0.846
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.583,
+       "middles_apart": 0.043,
+       "area_ratio": 1.081
+      },
+      "pupil": {
+       "down": 0.467,
+       "dark_above": 0.099,
+       "dark_below": 0.113,
+       "toward_bridge": 0.521,
+       "dark_outside": 0.116,
+       "dark_inside": 0.107,
+       "at": [
+        -0.187,
+        0.544
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.482,
+       "dark_above": 0.116,
+       "dark_below": 0.125,
+       "toward_bridge": 0.59,
+       "dark_outside": 0.127,
+       "dark_inside": 0.088,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.427,
+       "dark_above": 0.088,
+       "dark_below": 0.118,
+       "toward_bridge": 0.753,
+       "dark_outside": 0.144,
+       "dark_inside": 0.047,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      }
+     },
+     "left": {
+      "render": {
+       "across": [
+        0.076,
+        0.306
+       ],
+       "down": [
+        0.349,
+        0.567
+       ],
+       "middle": [
+        0.18,
+        0.466
+       ],
+       "area": 0.0309,
+       "solidity": 0.873
+      },
+      "concept_front": {
+       "across": [
+        0.072,
+        0.298
+       ],
+       "down": [
+        0.371,
+        0.592
+       ],
+       "middle": [
+        0.175,
+        0.493
+       ],
+       "area": 0.0355,
+       "solidity": 0.921
+      },
+      "concept_head_detail": {
+       "across": [
+        0.02,
+        0.291
+       ],
+       "down": [
+        0.36,
+        0.565
+       ],
+       "middle": [
+        0.142,
+        0.474
+       ],
+       "area": 0.0335,
+       "solidity": 0.812
+      },
+      "against_concept_front": {
+       "overlap": 0.679,
+       "middles_apart": 0.027,
+       "area_ratio": 0.87
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.578,
+       "middles_apart": 0.039,
+       "area_ratio": 0.924
+      },
+      "pupil": {
+       "down": 0.708,
+       "dark_above": 0.142,
+       "dark_below": 0.059,
+       "toward_bridge": 0.764,
+       "dark_outside": 0.165,
+       "dark_inside": 0.051,
+       "at": [
+        0.1421,
+        0.4924
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.531,
+       "dark_above": 0.112,
+       "dark_below": 0.099,
+       "toward_bridge": 0.72,
+       "dark_outside": 0.155,
+       "dark_inside": 0.06,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.628,
+       "dark_above": 0.105,
+       "dark_below": 0.062,
+       "toward_bridge": 0.647,
+       "dark_outside": 0.142,
+       "dark_inside": 0.077,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      }
+     }
+    }
+   },
+   "14_degrees_round": {
+    "V9": {
+     "right": {
+      "render": {
+       "across": [
+        -0.374,
+        -0.11
+       ],
+       "down": [
+        0.412,
+        0.681
+       ],
+       "middle": [
+        -0.248,
+        0.558
+       ],
+       "area": 0.044,
+       "solidity": 0.923
+      },
+      "concept_front": {
+       "across": [
+        -0.345,
+        -0.063
+       ],
+       "down": [
+        0.418,
+        0.681
+       ],
+       "middle": [
+        -0.21,
+        0.564
+       ],
+       "area": 0.0455,
+       "solidity": 0.882
+      },
+      "concept_head_detail": {
+       "across": [
+        -0.352,
+        -0.122
+       ],
+       "down": [
+        0.412,
+        0.661
+       ],
+       "middle": [
+        -0.235,
+        0.557
+       ],
+       "area": 0.0356,
+       "solidity": 0.822
+      },
+      "against_concept_front": {
+       "overlap": 0.635,
+       "middles_apart": 0.038,
+       "area_ratio": 0.966
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.723,
+       "middles_apart": 0.013,
+       "area_ratio": 1.235
+      },
+      "pupil": {
+       "down": 0.488,
+       "dark_above": 0.107,
+       "dark_below": 0.112,
+       "toward_bridge": 0.729,
+       "dark_outside": 0.141,
+       "dark_inside": 0.053,
+       "at": [
+        -0.1893,
+        0.5299
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.482,
+       "dark_above": 0.116,
+       "dark_below": 0.125,
+       "toward_bridge": 0.59,
+       "dark_outside": 0.127,
+       "dark_inside": 0.088,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.427,
+       "dark_above": 0.088,
+       "dark_below": 0.118,
+       "toward_bridge": 0.753,
+       "dark_outside": 0.144,
+       "dark_inside": 0.047,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      }
+     },
+     "left": {
+      "render": {
+       "across": [
+        0.024,
+        0.274
+       ],
+       "down": [
+        0.351,
+        0.599
+       ],
+       "middle": [
+        0.139,
+        0.486
+       ],
+       "area": 0.0441,
+       "solidity": 0.927
+      },
+      "concept_front": {
+       "across": [
+        0.072,
+        0.298
+       ],
+       "down": [
+        0.371,
+        0.592
+       ],
+       "middle": [
+        0.175,
+        0.493
+       ],
+       "area": 0.0355,
+       "solidity": 0.921
+      },
+      "concept_head_detail": {
+       "across": [
+        0.02,
+        0.291
+       ],
+       "down": [
+        0.36,
+        0.565
+       ],
+       "middle": [
+        0.142,
+        0.474
+       ],
+       "area": 0.0335,
+       "solidity": 0.812
+      },
+      "against_concept_front": {
+       "overlap": 0.64,
+       "middles_apart": 0.036,
+       "area_ratio": 1.242
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.679,
+       "middles_apart": 0.012,
+       "area_ratio": 1.319
+      },
+      "pupil": {
+       "down": 0.635,
+       "dark_above": 0.155,
+       "dark_below": 0.089,
+       "toward_bridge": 0.521,
+       "dark_outside": 0.125,
+       "dark_inside": 0.115,
+       "at": [
+        0.1442,
+        0.5067
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.531,
+       "dark_above": 0.112,
+       "dark_below": 0.099,
+       "toward_bridge": 0.72,
+       "dark_outside": 0.155,
+       "dark_inside": 0.06,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.628,
+       "dark_above": 0.105,
+       "dark_below": 0.062,
+       "toward_bridge": 0.647,
+       "dark_outside": 0.142,
+       "dark_inside": 0.077,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      }
+     }
+    },
+    "V10": {
+     "right": {
+      "render": {
+       "across": [
+        -0.345,
+        -0.128
+       ],
+       "down": [
+        0.435,
+        0.668
+       ],
+       "middle": [
+        -0.23,
+        0.554
+       ],
+       "area": 0.0353,
+       "solidity": 0.877
+      },
+      "concept_front": {
+       "across": [
+        -0.345,
+        -0.063
+       ],
+       "down": [
+        0.418,
+        0.681
+       ],
+       "middle": [
+        -0.21,
+        0.564
+       ],
+       "area": 0.0455,
+       "solidity": 0.882
+      },
+      "concept_head_detail": {
+       "across": [
+        -0.352,
+        -0.122
+       ],
+       "down": [
+        0.412,
+        0.661
+       ],
+       "middle": [
+        -0.235,
+        0.557
+       ],
+       "area": 0.0356,
+       "solidity": 0.822
+      },
+      "against_concept_front": {
+       "overlap": 0.664,
+       "middles_apart": 0.023,
+       "area_ratio": 0.775
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.835,
+       "middles_apart": 0.005,
+       "area_ratio": 0.991
+      },
+      "pupil": {
+       "down": 0.451,
+       "dark_above": 0.09,
+       "dark_below": 0.109,
+       "toward_bridge": 0.703,
+       "dark_outside": 0.142,
+       "dark_inside": 0.06,
+       "at": [
+        -0.1872,
+        0.5434
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.482,
+       "dark_above": 0.116,
+       "dark_below": 0.125,
+       "toward_bridge": 0.59,
+       "dark_outside": 0.127,
+       "dark_inside": 0.088,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.427,
+       "dark_above": 0.088,
+       "dark_below": 0.118,
+       "toward_bridge": 0.753,
+       "dark_outside": 0.144,
+       "dark_inside": 0.047,
+       "at": [
+        -0.1871,
+        0.5441
+       ]
+      }
+     },
+     "left": {
+      "render": {
+       "across": [
+        0.038,
+        0.283
+       ],
+       "down": [
+        0.347,
+        0.566
+       ],
+       "middle": [
+        0.146,
+        0.467
+       ],
+       "area": 0.0341,
+       "solidity": 0.882
+      },
+      "concept_front": {
+       "across": [
+        0.072,
+        0.298
+       ],
+       "down": [
+        0.371,
+        0.592
+       ],
+       "middle": [
+        0.175,
+        0.493
+       ],
+       "area": 0.0355,
+       "solidity": 0.921
+      },
+      "concept_head_detail": {
+       "across": [
+        0.02,
+        0.291
+       ],
+       "down": [
+        0.36,
+        0.565
+       ],
+       "middle": [
+        0.142,
+        0.474
+       ],
+       "area": 0.0335,
+       "solidity": 0.812
+      },
+      "against_concept_front": {
+       "overlap": 0.608,
+       "middles_apart": 0.038,
+       "area_ratio": 0.96
+      },
+      "against_concept_head_detail": {
+       "overlap": 0.8,
+       "middles_apart": 0.008,
+       "area_ratio": 1.019
+      },
+      "pupil": {
+       "down": 0.669,
+       "dark_above": 0.131,
+       "dark_below": 0.065,
+       "toward_bridge": 0.606,
+       "dark_outside": 0.142,
+       "dark_inside": 0.092,
+       "at": [
+        0.142,
+        0.4932
+       ]
+      },
+      "concept_front_pupil": {
+       "down": 0.531,
+       "dark_above": 0.112,
+       "dark_below": 0.099,
+       "toward_bridge": 0.72,
+       "dark_outside": 0.155,
+       "dark_inside": 0.06,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      },
+      "concept_head_detail_pupil": {
+       "down": 0.628,
+       "dark_above": 0.105,
+       "dark_below": 0.062,
+       "toward_bridge": 0.647,
+       "dark_outside": 0.142,
+       "dark_inside": 0.077,
+       "at": [
+        0.1419,
+        0.4925
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
