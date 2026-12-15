@@ -40,3 +40,7 @@ green_stalker_v10/model/work/
 green_stalker_v10/model/build.log
 green_stalker_v10/renders/render.log
 green_stalker_v10/renders/render_v9.log
+green_stalker_v11/model/work/
+green_stalker_v11/model/build.log
+green_stalker_v11/renders/render.log
+green_stalker_v11/analysis/*.log
