@@ -48,3 +48,6 @@ green_stalker_v12/model/work/
 green_stalker_v12/model/build.log
 green_stalker_v12/renders/render.log
 green_stalker_v12/analysis/*.log
+
+green_stalker_v14/model/explorations/
+green_stalker_v14/model/work/

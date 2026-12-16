@@ -1,0 +1,1063 @@
+{
+ "about": "    bvenv/bin/python green_stalker_v14/src/gs14_eye_check.py [openings,profile,game,skull]\n        (after gs14_build.py for each exploration and gs14_render.py render; env GS14_MEASURE=preview measures\n        gs14_render's 500 px previews instead, for the iterations, and prints only)\n\n1. openings: V10's renders and each exploration's - the same cameras, lighting and settings, the jaw at rest\n   - from the eyes' front camera, 14 degrees round, from a player's eye height (8 degrees under the eyes)\n   and the head's front close-up.  Each opening is the dark round its pupil (luminance under 0.025, flooded\n   out from the pupil: gs12_concept.openings, as V11's to V13's checks), measured in centimetres at the face\n   (each camera's width over its pixels), V11's measures:\n   - its width and height (its extent), their ratio (aspect: wide over tall) and its area;\n   - at the pupil's column, the dark over the pupil and under it;\n   - its top edge: a straight line fitted to the dark's top edge across the middle 80 % of its width - its\n     slope in degrees, + = falling toward the nose - and the edge's height over the pupil a quarter of the\n     width in from the inner end and from the outer.\n2. profile: the head from the side (V4's side camera): at each height from the crown to under the eyes, how\n   far the exploration's front stands forward of V10's - the plating over the eyes, in silhouette.\n3. game: at 3 m and 4 m (and 3 m, 14 degrees round), as a 1080p screen shows the head: each eye's dark (the\n   same threshold) joined to its pupil within 6 cm of it, in screen pixels, and in the pupil's column how many\n   rows of dark there are over the pupil and under it.  At these sizes the openings' check (dark eroded by 2 px\n   before it is flooded, to keep it from leaking through cracks) cuts a band of dark 5 px tall off from its\n   pupil, so the dark is taken as it is here, the pupil's own few pixels counted in with it.\n4. skull: how far each vertex of the exploration's skull lies from V10's surface, by region (heights from the\n   eye line, z = 0 in gs14_head's frame; depths behind the face's front) - the decimation alone moves a\n   vertex up to about a millimetre; analysis/skull_change_<X>.png: the skull from the front and the side,\n   each point coloured by that distance; and how near the skull comes to each eyeball (V13's check), V10's\n   and each exploration's.\nWrites analysis/eye_check.json (and lines for the sheets).",
+ "openings": {
+  "the eyes from the front": {
+   "V10": {
+    "right": {
+     "width_cm": 9.18,
+     "height_cm": 10.4,
+     "aspect": 0.88,
+     "area_cm2": 59.71,
+     "dark_over_pupil_cm": 3.81,
+     "dark_under_pupil_cm": 4.49,
+     "top_edge_slope_deg": -12.6,
+     "top_over_pupil_inner_quarter_cm": 3.5,
+     "top_over_pupil_outer_quarter_cm": 2.24
+    },
+    "left": {
+     "width_cm": 9.15,
+     "height_cm": 8.64,
+     "aspect": 1.06,
+     "area_cm2": 47.69,
+     "dark_over_pupil_cm": 5.5,
+     "dark_under_pupil_cm": 2.39,
+     "top_edge_slope_deg": -26.7,
+     "top_over_pupil_inner_quarter_cm": 5.6,
+     "top_over_pupil_outer_quarter_cm": 2.06
+    }
+   },
+   "A": {
+    "right": {
+     "width_cm": 9.59,
+     "height_cm": 8.47,
+     "aspect": 1.13,
+     "area_cm2": 50.89,
+     "dark_over_pupil_cm": 2.21,
+     "dark_under_pupil_cm": 4.49,
+     "top_edge_slope_deg": -4.5,
+     "top_over_pupil_inner_quarter_cm": 2.07,
+     "top_over_pupil_outer_quarter_cm": 2.24,
+     "area_share_of_V10": 0.85,
+     "dark_over_pupil_vs_V10_cm": -1.6
+    },
+    "left": {
+     "width_cm": 9.11,
+     "height_cm": 5.81,
+     "aspect": 1.57,
+     "area_cm2": 37.1,
+     "dark_over_pupil_cm": 2.27,
+     "dark_under_pupil_cm": 2.36,
+     "top_edge_slope_deg": -1.4,
+     "top_over_pupil_inner_quarter_cm": 2.3,
+     "top_over_pupil_outer_quarter_cm": 2.23,
+     "area_share_of_V10": 0.78,
+     "dark_over_pupil_vs_V10_cm": -3.23
+    }
+   },
+   "B": {
+    "right": {
+     "width_cm": 9.38,
+     "height_cm": 8.53,
+     "aspect": 1.1,
+     "area_cm2": 47.91,
+     "dark_over_pupil_cm": 1.67,
+     "dark_under_pupil_cm": 4.49,
+     "top_edge_slope_deg": -1.8,
+     "top_over_pupil_inner_quarter_cm": 1.63,
+     "top_over_pupil_outer_quarter_cm": 1.97,
+     "area_share_of_V10": 0.8,
+     "dark_over_pupil_vs_V10_cm": -2.14
+    },
+    "left": {
+     "width_cm": 8.74,
+     "height_cm": 5.95,
+     "aspect": 1.47,
+     "area_cm2": 33.95,
+     "dark_over_pupil_cm": 1.76,
+     "dark_under_pupil_cm": 2.36,
+     "top_edge_slope_deg": 3.9,
+     "top_over_pupil_inner_quarter_cm": 1.76,
+     "top_over_pupil_outer_quarter_cm": 2.06,
+     "area_share_of_V10": 0.71,
+     "dark_over_pupil_vs_V10_cm": -3.74
+    }
+   },
+   "C": {
+    "right": {
+     "width_cm": 9.38,
+     "height_cm": 8.53,
+     "aspect": 1.1,
+     "area_cm2": 48.29,
+     "dark_over_pupil_cm": 1.94,
+     "dark_under_pupil_cm": 4.49,
+     "top_edge_slope_deg": 1.5,
+     "top_over_pupil_inner_quarter_cm": 1.53,
+     "top_over_pupil_outer_quarter_cm": 2.24,
+     "area_share_of_V10": 0.81,
+     "dark_over_pupil_vs_V10_cm": -1.87
+    },
+    "left": {
+     "width_cm": 8.7,
+     "height_cm": 5.95,
+     "aspect": 1.46,
+     "area_cm2": 35.54,
+     "dark_over_pupil_cm": 1.86,
+     "dark_under_pupil_cm": 2.36,
+     "top_edge_slope_deg": 5.3,
+     "top_over_pupil_inner_quarter_cm": 1.86,
+     "top_over_pupil_outer_quarter_cm": 2.23,
+     "area_share_of_V10": 0.75,
+     "dark_over_pupil_vs_V10_cm": -3.64
+    }
+   },
+   "D": {
+    "right": {
+     "width_cm": 9.38,
+     "height_cm": 9.69,
+     "aspect": 0.97,
+     "area_cm2": 48.1,
+     "dark_over_pupil_cm": 1.77,
+     "dark_under_pupil_cm": 4.49,
+     "top_edge_slope_deg": -0.0,
+     "top_over_pupil_inner_quarter_cm": 1.53,
+     "top_over_pupil_outer_quarter_cm": 2.04,
+     "area_share_of_V10": 0.81,
+     "dark_over_pupil_vs_V10_cm": -2.04
+    },
+    "left": {
+     "width_cm": 8.77,
+     "height_cm": 5.51,
+     "aspect": 1.59,
+     "area_cm2": 33.73,
+     "dark_over_pupil_cm": 1.72,
+     "dark_under_pupil_cm": 2.36,
+     "top_edge_slope_deg": 3.8,
+     "top_over_pupil_inner_quarter_cm": 1.72,
+     "top_over_pupil_outer_quarter_cm": 2.03,
+     "area_share_of_V10": 0.71,
+     "dark_over_pupil_vs_V10_cm": -3.78
+    }
+   }
+  },
+  "the eyes 14 deg round": {
+   "V10": {
+    "right": {
+     "width_cm": 8.57,
+     "height_cm": 10.3,
+     "aspect": 0.83,
+     "area_cm2": 51.86,
+     "dark_over_pupil_cm": 3.45,
+     "dark_under_pupil_cm": 4.14,
+     "top_edge_slope_deg": -21.3,
+     "top_over_pupil_inner_quarter_cm": 3.34,
+     "top_over_pupil_outer_quarter_cm": 1.64
+    },
+    "left": {
+     "width_cm": 9.79,
+     "height_cm": 8.64,
+     "aspect": 1.13,
+     "area_cm2": 49.81,
+     "dark_over_pupil_cm": 4.95,
+     "dark_under_pupil_cm": 2.39,
+     "top_edge_slope_deg": -26.7,
+     "top_over_pupil_inner_quarter_cm": 5.49,
+     "top_over_pupil_outer_quarter_cm": 2.06
+    }
+   },
+   "A": {
+    "right": {
+     "width_cm": 8.91,
+     "height_cm": 7.99,
+     "aspect": 1.11,
+     "area_cm2": 43.57,
+     "dark_over_pupil_cm": 2.05,
+     "dark_under_pupil_cm": 4.1,
+     "top_edge_slope_deg": -7.7,
+     "top_over_pupil_inner_quarter_cm": 1.98,
+     "top_over_pupil_outer_quarter_cm": 1.58,
+     "area_share_of_V10": 0.84,
+     "dark_over_pupil_vs_V10_cm": -1.4
+    },
+    "left": {
+     "width_cm": 10.23,
+     "height_cm": 6.09,
+     "aspect": 1.68,
+     "area_cm2": 38.55,
+     "dark_over_pupil_cm": 2.71,
+     "dark_under_pupil_cm": 2.43,
+     "top_edge_slope_deg": -5.9,
+     "top_over_pupil_inner_quarter_cm": 2.26,
+     "top_over_pupil_outer_quarter_cm": 2.3,
+     "area_share_of_V10": 0.77,
+     "dark_over_pupil_vs_V10_cm": -2.24
+    }
+   },
+   "B": {
+    "right": {
+     "width_cm": 8.64,
+     "height_cm": 7.0,
+     "aspect": 1.23,
+     "area_cm2": 40.68,
+     "dark_over_pupil_cm": 1.64,
+     "dark_under_pupil_cm": 4.1,
+     "top_edge_slope_deg": -5.5,
+     "top_over_pupil_inner_quarter_cm": 1.61,
+     "top_over_pupil_outer_quarter_cm": 1.34,
+     "area_share_of_V10": 0.78,
+     "dark_over_pupil_vs_V10_cm": -1.81
+    },
+    "left": {
+     "width_cm": 9.35,
+     "height_cm": 5.95,
+     "aspect": 1.57,
+     "area_cm2": 34.94,
+     "dark_over_pupil_cm": 1.79,
+     "dark_under_pupil_cm": 2.43,
+     "top_edge_slope_deg": 1.9,
+     "top_over_pupil_inner_quarter_cm": 1.72,
+     "top_over_pupil_outer_quarter_cm": 2.16,
+     "area_share_of_V10": 0.7,
+     "dark_over_pupil_vs_V10_cm": -3.16
+    }
+   },
+   "C": {
+    "right": {
+     "width_cm": 8.64,
+     "height_cm": 8.53,
+     "aspect": 1.01,
+     "area_cm2": 41.43,
+     "dark_over_pupil_cm": 1.58,
+     "dark_under_pupil_cm": 4.1,
+     "top_edge_slope_deg": -2.6,
+     "top_over_pupil_inner_quarter_cm": 1.51,
+     "top_over_pupil_outer_quarter_cm": 1.37,
+     "area_share_of_V10": 0.8,
+     "dark_over_pupil_vs_V10_cm": -1.87
+    },
+    "left": {
+     "width_cm": 9.38,
+     "height_cm": 5.95,
+     "aspect": 1.58,
+     "area_cm2": 36.4,
+     "dark_over_pupil_cm": 2.06,
+     "dark_under_pupil_cm": 2.43,
+     "top_edge_slope_deg": 2.8,
+     "top_over_pupil_inner_quarter_cm": 1.86,
+     "top_over_pupil_outer_quarter_cm": 2.43,
+     "area_share_of_V10": 0.73,
+     "dark_over_pupil_vs_V10_cm": -2.89
+    }
+   },
+   "D": {
+    "right": {
+     "width_cm": 8.64,
+     "height_cm": 7.11,
+     "aspect": 1.22,
+     "area_cm2": 40.49,
+     "dark_over_pupil_cm": 1.54,
+     "dark_under_pupil_cm": 4.1,
+     "top_edge_slope_deg": -3.3,
+     "top_over_pupil_inner_quarter_cm": 1.51,
+     "top_over_pupil_outer_quarter_cm": 1.41,
+     "area_share_of_V10": 0.78,
+     "dark_over_pupil_vs_V10_cm": -1.91
+    },
+    "left": {
+     "width_cm": 9.83,
+     "height_cm": 5.44,
+     "aspect": 1.81,
+     "area_cm2": 34.95,
+     "dark_over_pupil_cm": 1.96,
+     "dark_under_pupil_cm": 2.43,
+     "top_edge_slope_deg": 1.4,
+     "top_over_pupil_inner_quarter_cm": 1.72,
+     "top_over_pupil_outer_quarter_cm": 2.23,
+     "area_share_of_V10": 0.7,
+     "dark_over_pupil_vs_V10_cm": -2.99
+    }
+   }
+  },
+  "the eyes from a player's eye height (8 deg under them)": {
+   "V10": {
+    "right": {
+     "width_cm": 9.28,
+     "height_cm": 9.49,
+     "aspect": 0.98,
+     "area_cm2": 54.1,
+     "dark_over_pupil_cm": 4.48,
+     "dark_under_pupil_cm": 3.0,
+     "top_edge_slope_deg": -14.2,
+     "top_over_pupil_inner_quarter_cm": 4.24,
+     "top_over_pupil_outer_quarter_cm": 3.02
+    },
+    "left": {
+     "width_cm": 9.15,
+     "height_cm": 7.99,
+     "aspect": 1.14,
+     "area_cm2": 43.75,
+     "dark_over_pupil_cm": 5.92,
+     "dark_under_pupil_cm": 1.18,
+     "top_edge_slope_deg": -25.4,
+     "top_over_pupil_inner_quarter_cm": 6.06,
+     "top_over_pupil_outer_quarter_cm": 3.0
+    }
+   },
+   "A": {
+    "right": {
+     "width_cm": 9.49,
+     "height_cm": 7.82,
+     "aspect": 1.21,
+     "area_cm2": 48.18,
+     "dark_over_pupil_cm": 3.32,
+     "dark_under_pupil_cm": 3.0,
+     "top_edge_slope_deg": -10.6,
+     "top_over_pupil_inner_quarter_cm": 3.36,
+     "top_over_pupil_outer_quarter_cm": 3.19,
+     "area_share_of_V10": 0.89,
+     "dark_over_pupil_vs_V10_cm": -1.16
+    },
+    "left": {
+     "width_cm": 10.06,
+     "height_cm": 5.61,
+     "aspect": 1.79,
+     "area_cm2": 36.92,
+     "dark_over_pupil_cm": 3.14,
+     "dark_under_pupil_cm": 1.18,
+     "top_edge_slope_deg": -3.0,
+     "top_over_pupil_inner_quarter_cm": 3.14,
+     "top_over_pupil_outer_quarter_cm": 3.34,
+     "area_share_of_V10": 0.84,
+     "dark_over_pupil_vs_V10_cm": -2.78
+    }
+   },
+   "B": {
+    "right": {
+     "width_cm": 9.42,
+     "height_cm": 7.72,
+     "aspect": 1.22,
+     "area_cm2": 44.21,
+     "dark_over_pupil_cm": 2.64,
+     "dark_under_pupil_cm": 3.0,
+     "top_edge_slope_deg": -7.1,
+     "top_over_pupil_inner_quarter_cm": 2.78,
+     "top_over_pupil_outer_quarter_cm": 2.71,
+     "area_share_of_V10": 0.82,
+     "dark_over_pupil_vs_V10_cm": -1.84
+    },
+    "left": {
+     "width_cm": 9.59,
+     "height_cm": 5.64,
+     "aspect": 1.7,
+     "area_cm2": 31.9,
+     "dark_over_pupil_cm": 2.49,
+     "dark_under_pupil_cm": 1.18,
+     "top_edge_slope_deg": 0.4,
+     "top_over_pupil_inner_quarter_cm": 2.49,
+     "top_over_pupil_outer_quarter_cm": 3.1,
+     "area_share_of_V10": 0.73,
+     "dark_over_pupil_vs_V10_cm": -3.43
+    }
+   },
+   "C": {
+    "right": {
+     "width_cm": 9.38,
+     "height_cm": 7.72,
+     "aspect": 1.22,
+     "area_cm2": 44.64,
+     "dark_over_pupil_cm": 2.88,
+     "dark_under_pupil_cm": 3.0,
+     "top_edge_slope_deg": -4.3,
+     "top_over_pupil_inner_quarter_cm": 2.64,
+     "top_over_pupil_outer_quarter_cm": 3.02,
+     "area_share_of_V10": 0.83,
+     "dark_over_pupil_vs_V10_cm": -1.6
+    },
+    "left": {
+     "width_cm": 9.52,
+     "height_cm": 5.64,
+     "aspect": 1.69,
+     "area_cm2": 33.59,
+     "dark_over_pupil_cm": 2.63,
+     "dark_under_pupil_cm": 1.18,
+     "top_edge_slope_deg": 2.1,
+     "top_over_pupil_inner_quarter_cm": 2.63,
+     "top_over_pupil_outer_quarter_cm": 3.37,
+     "area_share_of_V10": 0.77,
+     "dark_over_pupil_vs_V10_cm": -3.29
+    }
+   },
+   "D": {
+    "right": {
+     "width_cm": 9.45,
+     "height_cm": 8.67,
+     "aspect": 1.09,
+     "area_cm2": 45.21,
+     "dark_over_pupil_cm": 2.88,
+     "dark_under_pupil_cm": 3.0,
+     "top_edge_slope_deg": -6.2,
+     "top_over_pupil_inner_quarter_cm": 2.78,
+     "top_over_pupil_outer_quarter_cm": 2.92,
+     "area_share_of_V10": 0.84,
+     "dark_over_pupil_vs_V10_cm": -1.6
+    },
+    "left": {
+     "width_cm": 9.89,
+     "height_cm": 5.34,
+     "aspect": 1.85,
+     "area_cm2": 32.67,
+     "dark_over_pupil_cm": 2.56,
+     "dark_under_pupil_cm": 1.18,
+     "top_edge_slope_deg": 2.6,
+     "top_over_pupil_inner_quarter_cm": 2.56,
+     "top_over_pupil_outer_quarter_cm": 3.1,
+     "area_share_of_V10": 0.75,
+     "dark_over_pupil_vs_V10_cm": -3.36
+    }
+   }
+  },
+  "the head from the front": {
+   "V10": {
+    "right": {
+     "width_cm": 9.22,
+     "height_cm": 10.08,
+     "aspect": 0.91,
+     "area_cm2": 59.96,
+     "dark_over_pupil_cm": 3.9,
+     "dark_under_pupil_cm": 4.45,
+     "top_edge_slope_deg": -12.9,
+     "top_over_pupil_inner_quarter_cm": 3.61,
+     "top_over_pupil_outer_quarter_cm": 2.31
+    },
+    "left": {
+     "width_cm": 9.14,
+     "height_cm": 8.64,
+     "aspect": 1.06,
+     "area_cm2": 48.13,
+     "dark_over_pupil_cm": 5.6,
+     "dark_under_pupil_cm": 2.32,
+     "top_edge_slope_deg": -27.4,
+     "top_over_pupil_inner_quarter_cm": 5.68,
+     "top_over_pupil_outer_quarter_cm": 2.15
+    }
+   },
+   "A": {
+    "right": {
+     "width_cm": 9.36,
+     "height_cm": 7.63,
+     "aspect": 1.23,
+     "area_cm2": 50.88,
+     "dark_over_pupil_cm": 2.17,
+     "dark_under_pupil_cm": 4.45,
+     "top_edge_slope_deg": -5.0,
+     "top_over_pupil_inner_quarter_cm": 2.17,
+     "top_over_pupil_outer_quarter_cm": 2.31,
+     "area_share_of_V10": 0.85,
+     "dark_over_pupil_vs_V10_cm": -1.73
+    },
+    "left": {
+     "width_cm": 9.14,
+     "height_cm": 5.83,
+     "aspect": 1.57,
+     "area_cm2": 37.56,
+     "dark_over_pupil_cm": 2.36,
+     "dark_under_pupil_cm": 2.32,
+     "top_edge_slope_deg": -1.7,
+     "top_over_pupil_inner_quarter_cm": 2.36,
+     "top_over_pupil_outer_quarter_cm": 2.36,
+     "area_share_of_V10": 0.78,
+     "dark_over_pupil_vs_V10_cm": -3.24
+    }
+   },
+   "B": {
+    "right": {
+     "width_cm": 9.36,
+     "height_cm": 7.13,
+     "aspect": 1.31,
+     "area_cm2": 47.6,
+     "dark_over_pupil_cm": 1.74,
+     "dark_under_pupil_cm": 4.45,
+     "top_edge_slope_deg": -2.0,
+     "top_over_pupil_inner_quarter_cm": 1.74,
+     "top_over_pupil_outer_quarter_cm": 2.03,
+     "area_share_of_V10": 0.79,
+     "dark_over_pupil_vs_V10_cm": -2.16
+    },
+    "left": {
+     "width_cm": 8.64,
+     "height_cm": 5.54,
+     "aspect": 1.56,
+     "area_cm2": 33.62,
+     "dark_over_pupil_cm": 1.79,
+     "dark_under_pupil_cm": 2.32,
+     "top_edge_slope_deg": 4.2,
+     "top_over_pupil_inner_quarter_cm": 1.79,
+     "top_over_pupil_outer_quarter_cm": 2.15,
+     "area_share_of_V10": 0.7,
+     "dark_over_pupil_vs_V10_cm": -3.81
+    }
+   },
+   "C": {
+    "right": {
+     "width_cm": 9.36,
+     "height_cm": 7.56,
+     "aspect": 1.24,
+     "area_cm2": 48.21,
+     "dark_over_pupil_cm": 1.95,
+     "dark_under_pupil_cm": 4.45,
+     "top_edge_slope_deg": 1.4,
+     "top_over_pupil_inner_quarter_cm": 1.59,
+     "top_over_pupil_outer_quarter_cm": 2.31,
+     "area_share_of_V10": 0.8,
+     "dark_over_pupil_vs_V10_cm": -1.95
+    },
+    "left": {
+     "width_cm": 8.64,
+     "height_cm": 5.69,
+     "aspect": 1.52,
+     "area_cm2": 35.03,
+     "dark_over_pupil_cm": 1.93,
+     "dark_under_pupil_cm": 2.32,
+     "top_edge_slope_deg": 5.5,
+     "top_over_pupil_inner_quarter_cm": 1.93,
+     "top_over_pupil_outer_quarter_cm": 2.29,
+     "area_share_of_V10": 0.73,
+     "dark_over_pupil_vs_V10_cm": -3.67
+    }
+   },
+   "D": {
+    "right": {
+     "width_cm": 9.36,
+     "height_cm": 7.42,
+     "aspect": 1.26,
+     "area_cm2": 47.74,
+     "dark_over_pupil_cm": 1.74,
+     "dark_under_pupil_cm": 4.45,
+     "top_edge_slope_deg": -0.2,
+     "top_over_pupil_inner_quarter_cm": 1.67,
+     "top_over_pupil_outer_quarter_cm": 2.1,
+     "area_share_of_V10": 0.8,
+     "dark_over_pupil_vs_V10_cm": -2.16
+    },
+    "left": {
+     "width_cm": 8.71,
+     "height_cm": 5.4,
+     "aspect": 1.61,
+     "area_cm2": 34.0,
+     "dark_over_pupil_cm": 1.79,
+     "dark_under_pupil_cm": 2.32,
+     "top_edge_slope_deg": 3.9,
+     "top_over_pupil_inner_quarter_cm": 1.79,
+     "top_over_pupil_outer_quarter_cm": 2.15,
+     "area_share_of_V10": 0.71,
+     "dark_over_pupil_vs_V10_cm": -3.81
+    }
+   }
+  },
+  "note": "right = the creature's right (the picture's left).  aspect: width over height.  top_edge_slope_deg: + = the top edge falls toward the nose (its inner end lower).  dark_over_pupil_cm: at the pupil's column, from the pupil up to the top of the dark.  top_over_pupil_*_quarter_cm: the top edge's height over the pupil a quarter of the opening's width in from its inner end (toward the nose) and from its outer end."
+ },
+ "profile": {
+  "A": {
+   "forward_mm": {
+    "max": 18.9,
+    "rows": 59,
+    "heights_m": [
+     2.16,
+     2.211
+    ]
+   },
+   "back_mm": {
+    "max": 0.8,
+    "rows": 0,
+    "heights_m": null
+   }
+  },
+  "B": {
+   "forward_mm": {
+    "max": 11.5,
+    "rows": 50,
+    "heights_m": [
+     2.155,
+     2.216
+    ]
+   },
+   "back_mm": {
+    "max": -0.0,
+    "rows": 0,
+    "heights_m": null
+   }
+  },
+  "C": {
+   "forward_mm": {
+    "max": 12.3,
+    "rows": 54,
+    "heights_m": [
+     2.152,
+     2.216
+    ]
+   },
+   "back_mm": {
+    "max": -0.0,
+    "rows": 0,
+    "heights_m": null
+   }
+  },
+  "D": {
+   "forward_mm": {
+    "max": 15.6,
+    "rows": 71,
+    "heights_m": [
+     2.152,
+     2.216
+    ]
+   },
+   "back_mm": {
+    "max": 0.8,
+    "rows": 0,
+    "heights_m": null
+   }
+  },
+  "note": "rows of V4's side close-up (1000 px, 0.82 mm a pixel) from the crown to the upper jaw; heights in world metres (the pupils are at 2.14 m, the right, and 2.16 m, the left)"
+ },
+ "game": {
+  "game_3m": {
+   "V10": {
+    "right": {
+     "dark_px": 335,
+     "rows_over_pupil": 12,
+     "rows_under_pupil": 6
+    },
+    "left": {
+     "dark_px": 268,
+     "rows_over_pupil": 15,
+     "rows_under_pupil": 1
+    }
+   },
+   "A": {
+    "right": {
+     "dark_px": 301,
+     "rows_over_pupil": 9,
+     "rows_under_pupil": 6
+    },
+    "left": {
+     "dark_px": 216,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 1
+    }
+   },
+   "B": {
+    "right": {
+     "dark_px": 271,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 6
+    },
+    "left": {
+     "dark_px": 191,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 1
+    }
+   },
+   "C": {
+    "right": {
+     "dark_px": 277,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 6
+    },
+    "left": {
+     "dark_px": 195,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 1
+    }
+   },
+   "D": {
+    "right": {
+     "dark_px": 279,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 6
+    },
+    "left": {
+     "dark_px": 190,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 1
+    }
+   }
+  },
+  "game_4m": {
+   "V10": {
+    "right": {
+     "dark_px": 189,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 4
+    },
+    "left": {
+     "dark_px": 150,
+     "rows_over_pupil": 10,
+     "rows_under_pupil": 2
+    }
+   },
+   "A": {
+    "right": {
+     "dark_px": 166,
+     "rows_over_pupil": 5,
+     "rows_under_pupil": 5
+    },
+    "left": {
+     "dark_px": 121,
+     "rows_over_pupil": 5,
+     "rows_under_pupil": 2
+    }
+   },
+   "B": {
+    "right": {
+     "dark_px": 151,
+     "rows_over_pupil": 4,
+     "rows_under_pupil": 5
+    },
+    "left": {
+     "dark_px": 105,
+     "rows_over_pupil": 4,
+     "rows_under_pupil": 2
+    }
+   },
+   "C": {
+    "right": {
+     "dark_px": 157,
+     "rows_over_pupil": 5,
+     "rows_under_pupil": 5
+    },
+    "left": {
+     "dark_px": 110,
+     "rows_over_pupil": 4,
+     "rows_under_pupil": 2
+    }
+   },
+   "D": {
+    "right": {
+     "dark_px": 153,
+     "rows_over_pupil": 4,
+     "rows_under_pupil": 5
+    },
+    "left": {
+     "dark_px": 106,
+     "rows_over_pupil": 4,
+     "rows_under_pupil": 2
+    }
+   }
+  },
+  "game_3m_14": {
+   "V10": {
+    "right": {
+     "dark_px": 278,
+     "rows_over_pupil": 11,
+     "rows_under_pupil": 2
+    },
+    "left": {
+     "dark_px": 286,
+     "rows_over_pupil": 13,
+     "rows_under_pupil": 2
+    }
+   },
+   "A": {
+    "right": {
+     "dark_px": 247,
+     "rows_over_pupil": 9,
+     "rows_under_pupil": 2
+    },
+    "left": {
+     "dark_px": 235,
+     "rows_over_pupil": 9,
+     "rows_under_pupil": 2
+    }
+   },
+   "B": {
+    "right": {
+     "dark_px": 221,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 2
+    },
+    "left": {
+     "dark_px": 203,
+     "rows_over_pupil": 6,
+     "rows_under_pupil": 2
+    }
+   },
+   "C": {
+    "right": {
+     "dark_px": 223,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 2
+    },
+    "left": {
+     "dark_px": 213,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 2
+    }
+   },
+   "D": {
+    "right": {
+     "dark_px": 226,
+     "rows_over_pupil": 8,
+     "rows_under_pupil": 2
+    },
+    "left": {
+     "dark_px": 212,
+     "rows_over_pupil": 7,
+     "rows_under_pupil": 2
+    }
+   }
+  },
+  "note": "per eye (the creature's right / left): its dark (luminance under 0.025) joined to the pupil within 6 cm of it, in screen pixels; and in the pupil's column, the rows of dark over the pupil and under it"
+ },
+ "skull": {
+  "A": {
+   "the face round the eyes, in the head's front 7.5 cm (the openings' tops, the plates over them, the bone round them)": {
+    "vertices": 28744,
+    "moved_over_1mm": 0.1277,
+    "moved_over_3mm": 0.0915,
+    "max_mm": 28.41
+   },
+   "the sockets' far ends and the bone round them, 7.5-13 cm behind the face's front": {
+    "vertices": 18370,
+    "moved_over_1mm": 0.0195,
+    "moved_over_3mm": 0.0134,
+    "max_mm": 15.86
+   },
+   "the forehead and the crown over that, in the head's front 13 cm": {
+    "vertices": 6725,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.06
+   },
+   "the upper jaw, the mouth's roof and the bone over the teeth (more than 7.5 cm under the eye line)": {
+    "vertices": 40489,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.15
+   },
+   "inside the head, 13-25 cm behind the face (over 7.5 cm under the eye line)": {
+    "vertices": 58833,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.2
+   },
+   "the back of the skull (over 25 cm behind the face)": {
+    "vertices": 53208,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.21
+   },
+   "where the skull moved over 3 mm (head frame, m)": {
+    "z": [
+     -0.042,
+     0.058
+    ],
+    "x": [
+     -0.115,
+     0.117
+    ],
+    "depth_behind_the_face": [
+     -0.006,
+     0.089
+    ]
+   }
+  },
+  "B": {
+   "the face round the eyes, in the head's front 7.5 cm (the openings' tops, the plates over them, the bone round them)": {
+    "vertices": 29051,
+    "moved_over_1mm": 0.1318,
+    "moved_over_3mm": 0.1017,
+    "max_mm": 28.24
+   },
+   "the sockets' far ends and the bone round them, 7.5-13 cm behind the face's front": {
+    "vertices": 18444,
+    "moved_over_1mm": 0.0291,
+    "moved_over_3mm": 0.022,
+    "max_mm": 19.5
+   },
+   "the forehead and the crown over that, in the head's front 13 cm": {
+    "vertices": 6711,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.15
+   },
+   "the upper jaw, the mouth's roof and the bone over the teeth (more than 7.5 cm under the eye line)": {
+    "vertices": 40386,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.24
+   },
+   "inside the head, 13-25 cm behind the face (over 7.5 cm under the eye line)": {
+    "vertices": 58692,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.22
+   },
+   "the back of the skull (over 25 cm behind the face)": {
+    "vertices": 53075,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.24
+   },
+   "where the skull moved over 3 mm (head frame, m)": {
+    "z": [
+     -0.042,
+     0.058
+    ],
+    "x": [
+     -0.115,
+     0.114
+    ],
+    "depth_behind_the_face": [
+     0.004,
+     0.09
+    ]
+   }
+  },
+  "C": {
+   "the face round the eyes, in the head's front 7.5 cm (the openings' tops, the plates over them, the bone round them)": {
+    "vertices": 28651,
+    "moved_over_1mm": 0.1153,
+    "moved_over_3mm": 0.0882,
+    "max_mm": 27.2
+   },
+   "the sockets' far ends and the bone round them, 7.5-13 cm behind the face's front": {
+    "vertices": 18362,
+    "moved_over_1mm": 0.0236,
+    "moved_over_3mm": 0.0165,
+    "max_mm": 17.29
+   },
+   "the forehead and the crown over that, in the head's front 13 cm": {
+    "vertices": 6711,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.15
+   },
+   "the upper jaw, the mouth's roof and the bone over the teeth (more than 7.5 cm under the eye line)": {
+    "vertices": 40389,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.24
+   },
+   "inside the head, 13-25 cm behind the face (over 7.5 cm under the eye line)": {
+    "vertices": 58693,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.22
+   },
+   "the back of the skull (over 25 cm behind the face)": {
+    "vertices": 53077,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.24
+   },
+   "where the skull moved over 3 mm (head frame, m)": {
+    "z": [
+     -0.042,
+     0.058
+    ],
+    "x": [
+     -0.115,
+     0.111
+    ],
+    "depth_behind_the_face": [
+     0.004,
+     0.091
+    ]
+   }
+  },
+  "D": {
+   "the face round the eyes, in the head's front 7.5 cm (the openings' tops, the plates over them, the bone round them)": {
+    "vertices": 28891,
+    "moved_over_1mm": 0.139,
+    "moved_over_3mm": 0.1017,
+    "max_mm": 28.98
+   },
+   "the sockets' far ends and the bone round them, 7.5-13 cm behind the face's front": {
+    "vertices": 18409,
+    "moved_over_1mm": 0.0255,
+    "moved_over_3mm": 0.0181,
+    "max_mm": 18.1
+   },
+   "the forehead and the crown over that, in the head's front 13 cm": {
+    "vertices": 6720,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.11
+   },
+   "the upper jaw, the mouth's roof and the bone over the teeth (more than 7.5 cm under the eye line)": {
+    "vertices": 40448,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.2
+   },
+   "inside the head, 13-25 cm behind the face (over 7.5 cm under the eye line)": {
+    "vertices": 58767,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.22
+   },
+   "the back of the skull (over 25 cm behind the face)": {
+    "vertices": 53161,
+    "moved_over_1mm": 0.0,
+    "moved_over_3mm": 0.0,
+    "max_mm": 0.21
+   },
+   "where the skull moved over 3 mm (head frame, m)": {
+    "z": [
+     -0.042,
+     0.058
+    ],
+    "x": [
+     -0.115,
+     0.116
+    ],
+    "depth_behind_the_face": [
+     -0.003,
+     0.09
+    ]
+   }
+  },
+  "eyeball_clearance_mm": {
+   "V10": {
+    "right": 5.82,
+    "left": 1.71
+   },
+   "A": {
+    "right": 5.82,
+    "left": 1.71
+   },
+   "B": {
+    "right": 5.82,
+    "left": 1.71
+   },
+   "C": {
+    "right": 5.82,
+    "left": 1.71
+   },
+   "D": {
+    "right": 5.82,
+    "left": 1.71
+   }
+  },
+  "eyeball_clearance_note": "the skull's vertices nearest each eyeball's surface (mm), the creature's right and left eye: the new plating and the trimmed pocket must come no nearer the eyes than V10's bone"
+ },
+ "lines": {
+  "eyes": [
+   "Measured from the front (the creature's right eye / left eye; slope + = the top edge falls toward the nose): V10: dark over the pupils 3.81 / 5.5 cm, top edge -13 / -27 deg;  A: dark over the pupils 2.21 / 2.27 cm, top edge -4 / -1 deg;  B: dark over the pupils 1.67 / 1.76 cm, top edge -2 / +4 deg;  C: dark over the pupils 1.94 / 1.86 cm, top edge +2 / +5 deg;  D: dark over the pupils 1.77 / 1.72 cm, top edge 0 / +4 deg."
+  ],
+  "A": [
+   "Measured from the front (the creature's right eye / left eye): V10: dark over the pupils 3.81 / 5.5 cm, top edge -13 / -27 deg;  A: dark over the pupils 2.21 / 2.27 cm, top edge -4 / -1 deg."
+  ],
+  "B": [
+   "Measured from the front (the creature's right eye / left eye): V10: dark over the pupils 3.81 / 5.5 cm, top edge -13 / -27 deg;  B: dark over the pupils 1.67 / 1.76 cm, top edge -2 / +4 deg."
+  ],
+  "C": [
+   "Measured from the front (the creature's right eye / left eye): V10: dark over the pupils 3.81 / 5.5 cm, top edge -13 / -27 deg;  C: dark over the pupils 1.94 / 1.86 cm, top edge +2 / +5 deg."
+  ],
+  "D": [
+   "Measured from the front (the creature's right eye / left eye): V10: dark over the pupils 3.81 / 5.5 cm, top edge -13 / -27 deg;  D: dark over the pupils 1.77 / 1.72 cm, top edge 0 / +4 deg."
+  ],
+  "game": [
+   "Each eye's dark at 3 m, straight on (screen pixels, the creature's right / left eye; rows over the pupil): V10 335 / 268 px (12 / 15 rows);  A 301 / 216 px (9 / 8 rows);  B 271 / 191 px (7 / 7 rows);  C 277 / 195 px (8 / 7 rows);  D 279 / 190 px (8 / 7 rows)."
+  ]
+ }
+}
