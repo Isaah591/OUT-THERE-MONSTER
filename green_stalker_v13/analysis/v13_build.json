@@ -1,0 +1,224 @@
+{
+ "from_v10": "green_stalker_v10/model/green_stalker_v10_highdetail.blend",
+ "changed_object": "Skull_HD",
+ "parameters": {
+  "RIM_KEEP": 0.004,
+  "SPLIT": 0.0016,
+  "ERODE": {
+   "ramp": [
+    0.004,
+    0.016
+   ],
+   "big": [
+    34.0,
+    0.0034,
+    0.012,
+    0.035,
+    0.0009,
+    0.0028
+   ],
+   "small": [
+    85.0,
+    0.0012,
+    0.006,
+    0.025,
+    0.0004,
+    0.0012
+   ],
+   "sheets": [
+    0.0055,
+    0.0016
+   ],
+   "streaks": 0.0012,
+   "pits": [
+    150.0,
+    0.0004
+   ],
+   "most": 0.006,
+   "thick": 0.4,
+   "raised": 0.0006,
+   "dark": 0.97,
+   "seed": 1301
+  },
+  "DARK": {
+   "rim": 0.25,
+   "s": [
+    0.003,
+    0.016
+   ],
+   "core": [
+    0.022,
+    0.04
+   ],
+   "deep": [
+    0.06,
+    0.14,
+    0.5
+   ],
+   "w0": 0.01,
+   "jitter": [
+    0.005,
+    0.0015
+   ],
+   "pits": 0.3,
+   "floor": 0.012,
+   "seed": 1341
+  },
+  "TONE": {
+   "wall": 1.0,
+   "lip": [
+    0.002,
+    0.008
+   ],
+   "depth": [
+    0.005,
+    0.024
+   ],
+   "over": [
+    0.0,
+    0.014
+   ],
+   "near": [
+    0.025,
+    0.05
+   ],
+   "erosion": 1.0
+  },
+  "WALL": {
+   "name": "GS13_socket_bone",
+   "ao": 0.01
+  }
+ },
+ "sockets": {
+  "verts_v10": 204976,
+  "faces_v10": 414780,
+  "cavity_verts_v10": 14733,
+  "eroded_verts_v10": 10618,
+  "erosion_mm": {
+   "max": 6.0,
+   "mean_in": 2.13,
+   "most_raised": 0.6,
+   "held_by_thickness": 11386
+  },
+  "faces": {
+   "lining_to_bone": 216357,
+   "dark_to_bone": 563,
+   "dark_to_lining": 25,
+   "walls_in_GS13_socket_bone": 222023
+  },
+  "verts_v13": 313005,
+  "faces_v13": 639224
+ },
+ "checks": {
+  "objects_but_the_skull_identical_to_v10": {
+   "Torso_HD": true,
+   "LeftArm_HD": true,
+   "LeftLeg_HD": true,
+   "RightArm_HD": true,
+   "RightLeg_HD": true,
+   "GumUpper_HD": true,
+   "TeethUpper_HD": true,
+   "Mandible_HD": true,
+   "GumLower_HD": true,
+   "TeethLower_HD": true,
+   "Tongue_HD": true,
+   "CheekWalls_HD": true,
+   "Eyeballs_HD": true,
+   "Pupils_HD": true
+  },
+  "materials_identical_to_v10": {
+   "GS3_crust": true,
+   "GS3_dark": true,
+   "GS3_eye": true,
+   "GS3_gum": true,
+   "GS3_tendon": true,
+   "GS3_tooth": true,
+   "GS5_eyeball": true,
+   "GS5_pupil": true,
+   "GS7_skull_crust": true,
+   "GS7_socket": true,
+   "GS9_gum": true,
+   "GS9_mouth": true,
+   "GS9_sinew": true,
+   "GS9_tooth": true
+  },
+  "jaw_actions_identical_to_v10": {
+   "Jaw_FullyOpen": true,
+   "Jaw_Neutral": true,
+   "Jaw_PartlyOpen": true,
+   "Jaw_Positions": true
+  },
+  "bones_identical_to_v10": {
+   "Neck": true,
+   "Head": true,
+   "Jaw": true,
+   "LeftEye": true,
+   "RightEye": true
+  },
+  "wall_material": {
+   "name": "GS13_socket_bone",
+   "ao_reach_m": 0.009999999776482582,
+   "otherwise_GS7_skull_crust": true
+  },
+  "skull": {
+   "v10_vertices": 204976,
+   "v13_vertices": 313005,
+   "new_vertices": 108029,
+   "v10_faces": 414780,
+   "v13_faces": 639224,
+   "vertices_moved": 10615,
+   "vertices_moved_outside_the_eroded_walls": 0,
+   "most_moved_mm": 6.0,
+   "v10_faces_away_from_the_erosion": 391564,
+   "of_them_missing": 0,
+   "slot_changes_outside_the_cavities": 0,
+   "slot_changes_inside_the_cavities (kept faces)": {
+    "0->8": 359,
+    "6->8": 2291
+   },
+   "'shade' changed outside the cavities": 0,
+   "'depth' changed outside the cavities": 0,
+   "'wall' changed outside the cavities": 0,
+   "groups": [
+    "Head"
+   ],
+   "head_weight_min_max": [
+    1.0,
+    1.0
+   ],
+   "ok": true
+  },
+  "eyeball_clearance_mm": {
+   "v10": {
+    "left": 1.71,
+    "right": 5.82
+   },
+   "v13": {
+    "left": 1.71,
+    "right": 5.82
+   }
+  },
+  "skull_in_each_jaw_position_max_error_m": {
+   "Jaw_Neutral": 2.384185791015625e-07,
+   "Jaw_PartlyOpen": 2.384185791015625e-07,
+   "Jaw_FullyOpen": 2.384185791015625e-07,
+   "Jaw_Positions frame 1 (Neutral)": 2.384185791015625e-07,
+   "Jaw_Positions frame 30 (PartlyOpen)": 2.384185791015625e-07,
+   "Jaw_Positions frame 60 (FullyOpen)": 2.384185791015625e-07
+  }
+ },
+ "skull_materials": [
+  "GS7_skull_crust",
+  "GS3_tendon",
+  "GS3_gum",
+  "GS3_dark",
+  "GS3_tooth",
+  "GS3_eye",
+  "GS7_socket",
+  "GS9_mouth",
+  "GS13_socket_bone"
+ ],
+ "triangles_total": 3147322,
+ "file_mb": 93.3,
+ "seconds": 20
+}
