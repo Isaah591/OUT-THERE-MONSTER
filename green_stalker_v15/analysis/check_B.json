@@ -1,0 +1,142 @@
+{
+ "exploration": "B",
+ "name": "B - mouth and jaw",
+ "changes": [
+  "cheek_front",
+  "chin",
+  "gum",
+  "loa",
+  "lower_edge",
+  "mand_round",
+  "maxilla_up",
+  "mouth_shade",
+  "rest_open",
+  "teeth",
+  "upa",
+  "upper_edge"
+ ],
+ "rest_open_degrees": 1.5,
+ "teeth": {
+  "upper": 22,
+  "lower": 21,
+  "upper_lengths_cm": [
+   3.9,
+   4.0,
+   4.1,
+   4.2,
+   4.2,
+   4.4,
+   4.4,
+   4.8,
+   5.1,
+   5.2,
+   5.2,
+   5.4,
+   5.8,
+   5.9,
+   6.2,
+   6.2,
+   6.3,
+   6.5,
+   7.5,
+   7.6,
+   7.9,
+   9.3
+  ],
+  "lower_lengths_cm": [
+   3.2,
+   3.2,
+   3.3,
+   3.5,
+   3.5,
+   3.5,
+   3.5,
+   3.8,
+   3.9,
+   4.0,
+   4.0,
+   4.3,
+   4.6,
+   4.6,
+   4.8,
+   4.9,
+   5.1,
+   5.2,
+   5.6,
+   5.7,
+   6.0
+  ],
+  "crossing_pairs_at_rest": 0,
+  "rows_least_gap_mm": 15.4,
+  "tips_into_other_jaw_mm": {
+   "upper_into_mandible": 25.5,
+   "upper_into_lower_gum": 24.6,
+   "lower_into_skull": 53.3,
+   "lower_into_upper_gum": 36.9,
+   "upper_into_own_plating": -15.8,
+   "lower_into_own_plating": -5.3,
+   "upper_through_hanging_plate": {
+    "vertices_inside": 1,
+    "of": 7004,
+    "deepest_mm": -0.8
+   },
+   "lower_through_rising_plate": {
+    "vertices_inside": 24,
+    "of": 5986,
+    "deepest_mm": -1.7
+   }
+  }
+ },
+ "eyes": {
+  "left": {
+   "centre": [
+    0.0525,
+    -0.1517,
+    0.004
+   ],
+   "radius": 0.014,
+   "depth_behind_face": 0.096,
+   "least_clearance_mm": 2.4,
+   "pupil": [
+    0.0525,
+    -0.1652,
+    0.0026
+   ],
+   "pupil_in_opening_rho": 0.59,
+   "pupil_height_in_opening": -0.156
+  },
+  "right": {
+   "centre": [
+    -0.0691,
+    -0.1552,
+    -0.0158
+   ],
+   "radius": 0.014,
+   "depth_behind_face": 0.096,
+   "least_clearance_mm": 6.3,
+   "pupil": [
+    -0.0691,
+    -0.1688,
+    -0.0172
+   ],
+   "pupil_in_opening_rho": 0.132,
+   "pupil_height_in_opening": 0.01
+  }
+ },
+ "head_triangles_per_piece": {
+  "Skull_HD": 426462,
+  "GumUpper_HD": 39498,
+  "TeethUpper_HD": 23936,
+  "Eyeballs_HD": 2432,
+  "Pupils_HD": 1440,
+  "Mandible_HD": 63602,
+  "GumLower_HD": 29596,
+  "TeethLower_HD": 22848,
+  "Tongue_HD": 14444,
+  "CheekWalls_HD": 115334
+ },
+ "head_triangles": 739592,
+ "new_materials": [],
+ "eye_bones_moved": false,
+ "seconds": 12
+}

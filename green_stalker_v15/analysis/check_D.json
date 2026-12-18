@@ -1,0 +1,151 @@
+{
+ "exploration": "D",
+ "name": "D - the broken face",
+ "changes": [
+  "cheek_front",
+  "chin",
+  "eye_at",
+  "eye_depth",
+  "eye_material",
+  "eye_r",
+  "fissures",
+  "gum",
+  "loa",
+  "lower_edge",
+  "mand_round",
+  "maxilla_up",
+  "mouth_shade",
+  "rest_open",
+  "socket_axis",
+  "teeth",
+  "upa",
+  "upper_edge"
+ ],
+ "rest_open_degrees": 2.0,
+ "teeth": {
+  "upper": 21,
+  "lower": 23,
+  "upper_lengths_cm": [
+   3.5,
+   3.9,
+   3.9,
+   4.0,
+   4.0,
+   4.1,
+   4.2,
+   4.2,
+   4.3,
+   4.4,
+   4.5,
+   4.5,
+   4.6,
+   4.8,
+   4.8,
+   4.9,
+   5.4,
+   5.9,
+   6.3,
+   6.8,
+   7.0
+  ],
+  "lower_lengths_cm": [
+   2.6,
+   2.8,
+   2.8,
+   2.9,
+   2.9,
+   3.2,
+   3.2,
+   3.3,
+   3.5,
+   3.6,
+   3.6,
+   3.7,
+   4.5,
+   4.5,
+   4.5,
+   4.7,
+   4.8,
+   5.0,
+   5.1,
+   5.6,
+   5.7,
+   5.7,
+   5.8
+  ],
+  "crossing_pairs_at_rest": 0,
+  "rows_least_gap_mm": 13.8,
+  "tips_into_other_jaw_mm": {
+   "upper_into_mandible": 24.6,
+   "upper_into_lower_gum": 42.1,
+   "lower_into_skull": 51.6,
+   "lower_into_upper_gum": 38.6,
+   "upper_into_own_plating": -8.3,
+   "lower_into_own_plating": -7.3,
+   "upper_through_hanging_plate": {
+    "vertices_inside": 0,
+    "of": 6352,
+    "deepest_mm": 0.0
+   },
+   "lower_through_rising_plate": {
+    "vertices_inside": 35,
+    "of": 6420,
+    "deepest_mm": -2.2
+   }
+  }
+ },
+ "eyes": {
+  "left": {
+   "centre": [
+    0.0525,
+    -0.183,
+    0.015
+   ],
+   "radius": 0.017,
+   "depth_behind_face": 0.06,
+   "least_clearance_mm": 15.4,
+   "pupil": [
+    0.0525,
+    -0.1995,
+    0.0133
+   ],
+   "pupil_in_opening_rho": 0.58,
+   "pupil_height_in_opening": 0.108
+  },
+  "right": {
+   "centre": [
+    -0.0691,
+    -0.1552,
+    -0.0158
+   ],
+   "radius": 0.014,
+   "depth_behind_face": 0.096,
+   "least_clearance_mm": 6.3,
+   "pupil": [
+    -0.0691,
+    -0.1688,
+    -0.0172
+   ],
+   "pupil_in_opening_rho": 0.132,
+   "pupil_height_in_opening": 0.01
+  }
+ },
+ "head_triangles_per_piece": {
+  "Skull_HD": 426558,
+  "GumUpper_HD": 38642,
+  "TeethUpper_HD": 7208,
+  "Eyeballs_HD": 2432,
+  "Pupils_HD": 1440,
+  "Mandible_HD": 66312,
+  "GumLower_HD": 29944,
+  "TeethLower_HD": 7616,
+  "Tongue_HD": 14416,
+  "CheekWalls_HD": 115941
+ },
+ "head_triangles": 710509,
+ "new_materials": [
+  "GS15_eyeball_wet"
+ ],
+ "eye_bones_moved": true,
+ "seconds": 7
+}
