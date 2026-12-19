@@ -1,6 +1,10 @@
 # Green Stalker V17 variations: the left eye
 
-These are four variations of the Green Stalker's left eye, shown beside their starting point, V16's R4, for review. **None of them is V17 yet.** V17 will be built from the variation you choose, and nothing has been committed to a final model.
+These are variations of the Green Stalker's left eye, shown beside their starting point, V16's R4, for review.
+- **Round 1:** four variations, L1 to L4.
+- **Round 2:** L4 set directly against L1 + L3 (L1's lowered top with L3's bar), the two directions you asked to compare (see Round 2).
+
+**None of them is V17 yet.** V17 will be built from the direction you choose, and nothing has been committed to a final model.
 
 **Which eye this is about**
 - **"The left eye"** is the eye on the left as you look at the creature. It is the creature's own right eye (the rig's `RightEye` bone).
@@ -17,6 +21,123 @@ These are four variations of the Green Stalker's left eye, shown beside their st
 - **No brow or lid is added over the eye,** and no new teeth or cracks anywhere else.
 
 **V10 and V16 are untouched.** `green_stalker_v10/` and `green_stalker_v16/` are not changed. V10's model file is byte-for-byte the same, and V16 R4's model file is only read. V10's and all four of V16's variations stay in `green_stalker_v16/renders/` for comparison, and `renders/GreenStalkerV17_lineage.png` sets them beside V17's.
+
+## Round 2: L4 against L1 + L3
+
+You asked to see two directions side by side before V17 is chosen: **L4** (the tilted pair) and **L1 + L3** (L1's lowered top with L3's bar), each beside V16 R4.
+
+![L4 and L1 + L3 straight on, beside V16 R4](renders/GreenStalkerV17_pair_front.png)
+
+**What is compared**
+- **V16 R4,** the starting point, unchanged.
+- **L4, exactly as in round 1:** the same model file and the same renders.
+- **L1 + L3, built for this round:** L1's top and the two plates over it, with L3's bar down the outer side, each exactly as in round 1.
+  - It was built once, with no further changes.
+  - The right eye is V16 R4's. The mouth, jaw, teeth, head, body and materials are V10's (see the checks below).
+- **The same cameras, light and settings for all three.**
+  - V16 R4's and L4's renders are round 1's.
+  - L1 + L3 was rendered by the same script with the same settings.
+  - One of L4's views was rendered again through the same script, and it matched round 1's render pixel for pixel.
+
+**The sheets**
+
+| Sheet | What it shows |
+|---|---|
+| `renders/GreenStalkerV17_pair_front.png` | Straight on: the head, the face, both eyes close |
+| `renders/GreenStalkerV17_pair_angles.png` | 14° round and three-quarter (35°), with the left eye nearer; from a player's eye height (8° below); 14° round the other way |
+| `renders/GreenStalkerV17_pair_closeups.png` | The left eye close, from the front and three-quarter; both eyes close, plain and with three overlays: each opening's top and lower edge as measured (yellow, orange), the right eye's opening mirrored onto the left eye (magenta), and V16 R4's left opening (cyan) |
+| `renders/GreenStalkerV17_pair_player_distance.png` | 3 m straight on, 3 m at 14° round and 6 m, as a 1080p screen shows the head, then the eyes alone with each screen pixel enlarged |
+| `renders/GreenStalkerV17_L1L3.png` | V16 R4 beside L1 + L3 in every view (L4's is `GreenStalkerV17_L4.png`) |
+
+**How each one reads**
+- **L4 reads as a sly, sidelong pair.**
+  - Both lower edges rise toward their outer corners, and both openings narrow there, so the two eyes share a slant, each keeping its own shape and size.
+  - Turned toward the left eye (three-quarter), the left opening ends in a point beside the red point.
+  - But the red point still sits in the middle of the left eye's dark (3.9 cm of dark over it, 4.2 cm under). So the left eye still reads partly as the hole you described.
+- **L1 + L3 reads as a cold stare from under the bone.**
+  - The red point sits close under a heavy, nearly level top: 2.4 cm of dark over it, 4.5 cm under.
+  - The bar shows as a ridge of bone along the outer side, most clearly turned.
+  - The eyes keep different attitudes: a low, heavy left eye against the narrow wedge of the right one. They do not share a slant. The left opening's long axis runs down toward its outer side, while the right one rises toward its outer corner.
+
+**Angry, squinting, too symmetrical** (straight on, the eyes close; `analysis/eye_check.json`, "expression")
+
+| | V16 R4 | L4 | L1 + L3 |
+|---|---|---|---|
+| **Angry? The tops** (left eye / right eye) | rise 13° / 2° toward the nose | rise 7° / 2° toward the nose | rise 8° / 2° toward the nose |
+| **Squinting? The lower edges** (left / right) | level (falls 1°) / rises 18° toward the outer corner | rises 6° / 18° toward the outer corners | level (falls 1°) / rises 18° |
+| Squinting? The left opening's outer third, as tall as this share of its middle third (the right eye's: 0.46) | 0.57 | **0.45** | **0.65** |
+| Squinting? Height over width (left / right) | 1.13 / 0.83 | 0.91 / 0.83 | 0.92 / 0.83 |
+| **Too alike? The right opening mirrored onto the left one, in common** (matched at the pupils / at the centres) | 54% / 66% | **59%** / 78% | **52%** / 76% |
+| Too alike? The left opening's area over the right one's | 1.33 | 1.14 | 1.16 |
+| The right pupil over the left one / the right top over the left top | 1.0 / 0.2 cm | 1.0 / 0.2 cm | 1.0 / **1.6** cm |
+| The red point: dark over / under it (left eye) | 3.8 / 4.5 cm | 3.9 / 4.2 cm | **2.4** / 4.5 cm |
+
+From a player's eye height (8° below), the left eye in V16 R4 / L4 / L1 + L3:
+- **The tops** rise 15° / 10° / 11° toward the nose (the right eye's 3°).
+- **The lower edges** fall 5° / rise 1° / fall 5° toward the outer corner (the right eye's rises 14°).
+- **The outer third** is 0.58 / 0.48 / 0.67 as tall as the middle (the right eye's 0.49).
+- **Height over width** is 0.99 / 0.77 / 0.78 (the right eye's 0.72).
+- **The mirrored overlap** at the pupils is 53% / 58% / 52%.
+
+What this says:
+- **Angry: neither.** An angry look comes from the tops falling toward the nose, in a V.
+  - In both, the left eye's top rises a little toward the nose: less than V16 R4's, but still the other way from a V.
+  - The right eye's top is level. So neither pair has a V, from the front or from a player's eye height (the yellow lines in the close-ups sheet show it).
+- **Squinting: L4 has a mild form of it; L1 + L3 has none on the left eye.** A squint closes the eye from below: the lower edge rises toward the outer corner and the opening narrows there.
+  - The right eye already does this: its lower edge rises 18°, and its outer third is less than half the height of its middle.
+  - L4 gives the left eye the same, more mildly (6°; 0.45), so both outer corners now narrow. That is most of the shared slant you liked. From a player's eye height its lower edge is level, but its outer corner still narrows (0.48).
+  - L1 + L3 leaves the left eye's lower edge level and its outer side open (0.65).
+  - Neither opening is a slit: both left openings are about nine tenths as tall as they are wide, taller in proportion than the right one.
+- **Too symmetrical: neither, but L4 makes the eyes the most alike of the three.**
+  - Mirrored onto the left eye, the right eye's opening has 59% in common with L4's left opening and 52% with L1 + L3's (V16 R4: 54%; a mirror image would be 100%).
+  - Matched at their centres, both bring the left opening's proportions closer to the right one's (78% and 76%, against 66%).
+  - What L1 + L3 adds is height: its left top sits 1.6 cm under the right one's (0.2 cm in V16 R4 and L4), so the two eyes stand at visibly different heights.
+
+**At a player's distance** (a 1080p screen)
+
+| | V16 R4 | L4 | L1 + L3 |
+|---|---|---|---|
+| 3 m: rows of dark over / under the left pupil | 12 / 6 | 11 / 5 | **9** / 6 |
+| 3 m: screen pixels that differ from V16 R4 (the left eye's half / the right eye's half) | - | 290 / 2 | 195 / 0 |
+| 3 m, 14° round: rows over / under | 12 / 8 | 10 / 4 | 9 / 8 |
+| 3 m, 14° round: pixels that differ | - | 304 / 24 | 200 / 8 |
+| 6 m: rows over / under | 5 / 4 | 4 / 3 | 3 / 4 |
+| 6 m: pixels that differ | - | 64 / 1 | 45 / 0 |
+
+- Both changes show at 3 m.
+- L4 changes more of the picture, since it redraws the whole outline. L1 + L3 brings the top down over the point: 9 rows of dark over it instead of 12.
+- At 6 m, L1 + L3's point sits in the upper part of its dark (3 rows over it, 4 under), and L4's in the middle (4 / 3).
+- The right eye is the same in all three. The few pixels that change on its half lie on the bridge between the eyes, as in round 1.
+
+**Checks on L1 + L3** (`analysis/build_L1L3.json`, `analysis/eye_check.json`)
+- **Built like round 1's variations**, from V10's and V16 R4's files.
+  - Every piece but the skull and the eyes is V10's own object, with V10's materials, jaw actions and bones.
+  - The right eye and its bone are V16 R4's, vertex for vertex.
+  - The left eyeball and pupil are V10's, unmoved.
+  - The rig's jaw positions move every piece as V10's do (largest difference 0.0004 mm).
+- **The two parts combine cleanly.**
+  - Its skull differs from L1's only round the bar: 675 vertices move more than 1 mm, up to 15.3 mm, as L3's bar does.
+  - It differs from L3's only over the eye: 2,394 vertices, up to 17.9 mm, as L1's top does.
+  - Everywhere else it is within 0.7 mm of each, the remeshing's own scatter.
+- **Against V16 R4:** round the left eye, 13.5% of the skull's vertices move more than 1 mm (up to 17.9 mm). Round the right eye, over the mouth and in the rest of the head, no vertex moves more than 0.7 mm.
+- **The bone's nearest approach to the left eyeball** is 5.8 mm, as in V16 R4, L1 and L3 (L4: 3.7 mm).
+- **Round 1's measurements and sheets are unchanged:** re-measured and remade, they came out the same.
+
+**Evaluation**
+- **L1 + L3 is the stronger answer to "sinister, without angry, squinting or too symmetrical",** and the safer one.
+  - It is the one that turns the left eye from a hole into an eye looking out from under the bone.
+  - It adds no squint, it has no V, and it keeps the two eyes the least alike.
+  - What it does not give is the shared slant: the eyes stay a mismatched pair, which is the Green Stalker's asymmetry at its strongest.
+- **L4 gives what you said you liked:** the two eyes share a slant, and each keeps its own shape and size. It has no V, and it stays clearly asymmetrical. The costs:
+  - **The shared slant is the squint's:** both lower edges rise and both outer corners narrow. It is mild, but now on both eyes.
+  - **The left eye's red point still floats** in the middle of its dark, so the left eye changes in shape more than in what it says.
+- **A third possibility, not built:** L4's turn applied to L1 + L3's lowered top.
+  - This could keep the shared slant and put the red point under an edge.
+  - It would need building and checking like these. A lowered top over rising lower edges could tip the left eye into the squint, so it would need watching for exactly that.
+
+## Round 1: the four variations
+
+Round 1's sections follow: why the left eye reads as a hole, the four variations, how they compare, the evaluation and the checks.
 
 ![The variations straight on](renders/GreenStalkerV17_front.png)
 
@@ -213,7 +334,7 @@ How these were measured:
 - **L2 (with L3's bar, or without it)** if you want the left eye to have a clearly designed, sinister shape of its own. It fixes the most, but it departs furthest from V10, and its top is closest to the plating you turned down in V11. Check it at 6 m, where it becomes a triangle.
 - **L4** if the two eyes should read as a matched pair. It does the least for the hole itself, and it doubles V16 R4's squint risk.
 - **Not L3 alone.** It is a frame, not a fix.
-- **L1 with L3** has not been built together yet. The two change different parts of the bone (the top, and the outer side), so they should combine cleanly; the combination would be built and checked like the others, and can be shown beside V16 R4 before V17 is made.
+- **L1 with L3** was built in round 2 and set against L4 (see Round 2). The two parts combined cleanly.
 
 ## Checks
 
@@ -274,12 +395,14 @@ What the table shows:
 | `renders/GreenStalkerV17_player_distance.png` | **At a player's distance**: 3 m straight on, 3 m 14° round and 6 m, as a 1080p screen shows the head (actual pixels, enlarged), then the eyes alone with each screen pixel as a block |
 | `renders/GreenStalkerV17_lineage.png` | **The lineage**: V10, V16's four right-eye variations and V17's four left-eye variations, straight on, so every earlier version stays in view |
 | `renders/GreenStalkerV17_L1.png` … `_L4.png` | **V16 R4 beside one variation, every view** |
-| `renders/<X>/<X>_<view>.png` | Each model's renders (`V16_R4`, `L1` … `L4`), 720 × 720 px; the player-distance ones at screen size |
-| `analysis/eye_check.json` | The measurements (see How they compare and Checks) |
+| `renders/GreenStalkerV17_pair_front.png`, `_pair_angles.png`, `_pair_closeups.png`, `_pair_player_distance.png`, `GreenStalkerV17_L1L3.png` | **Round 2:** L4 against L1 + L3, beside V16 R4 (see Round 2) |
+| `renders/<X>/<X>_<view>.png` | Each model's renders (`V16_R4`, `L1` … `L4`, and round 2's `L1L3`), 720 × 720 px; the player-distance ones at screen size |
+| `analysis/eye_check.json` | The measurements (see How they compare, Checks and Round 2; round 2's are under "expression" and "skull" / "combinations") |
 | `analysis/skull_change_<X>.png` | Where each variation's skull differs from V16 R4's, from the front and the side |
 | `analysis/build_<X>.json` | Build reports: what changed, the pieces rebuilt, the checks on everything carried over, the rig's jaw positions. `build_R4check.json` is V16 R4 built through V17's pipeline |
 | `analysis/outline_V16_R4_<view>.npy` | V16 R4's left opening as found in each close render (for the cyan outline) |
-| `src/` | `gs17_variants.py` (the four variations, drawn as seen from the front about the left eye, with V10's values beside them), `gs17_head.py` (V16's head generator with the V17 changes; `GS17_VARIANT=V16_R4` gives V16 R4's head exactly and `GS17_VARIANT=V10` V10's), `gs17_build.py` (builds a variation from V10's and V16 R4's files and checks it), `gs17_meshjob.py` (meshes the rebuilt pieces), `gs17_render.py` (the renders and sheets), `gs17_check.py` (the measurements and the skull comparison) |
+| `analysis/eyes_<X>_eyes_front.npz` | Round 2: both openings as found straight on, and the lines fitted to their edges (V16 R4, L4, L1 + L3; for the overlays) |
+| `src/` | `gs17_variants.py` (the four variations and round 2's L1 + L3, drawn as seen from the front about the left eye, with V10's values beside them), `gs17_head.py` (V16's head generator with the V17 changes; `GS17_VARIANT=V16_R4` gives V16 R4's head exactly and `GS17_VARIANT=V10` V10's), `gs17_build.py` (builds a variation from V10's and V16 R4's files and checks it), `gs17_meshjob.py` (meshes the rebuilt pieces), `gs17_render.py` (the renders and sheets; `pair` makes round 2's alone), `gs17_check.py` (the measurements, the skull comparison, and round 2's expression measures and combination check) |
 
 **About the renders**
 - Every model is rendered with the same cameras, the same light and the same settings: 720 × 720 px, 40 samples, the jaw at rest through the rig.
@@ -313,6 +436,8 @@ bvenv/bin/python green_stalker_v17/src/gs17_render.py sheets
 
 `GS17_VARIANT=V16_R4` builds V16 R4 through the same pipeline, as a check that it reproduces V16 R4.
 
+Round 2's L1 + L3 is `GS17_VARIANT=L1L3`, rendered with `gs17_render.py render L1L3`. `gs17_check.py` measures every model, and `gs17_render.py sheets` makes both rounds' sheets.
+
 ## How the variations were developed
 
 Each variation was previewed beside V16 R4 in the same views and light, and changed until it read as intended and added nothing V16 R4 does not have. L1 did not change after round 1.
@@ -343,6 +468,6 @@ Each variation was previewed beside V16 R4 in the same views and light, and chan
 
 ## Not done yet
 
-- **No V17 model.** V17 will be built from the variation you choose, or a mix (for example L3's bar beside L1's lowered top), and then checked and committed with its own files, as V10 was.
+- **No V17 model.** V17 will be built from the direction you choose (L4, L1 + L3, or another mix, such as L4's turn applied to L1 + L3's lowered top), and then checked and committed with its own files, as V10 was.
 - **No Roblox export, game mesh or texture bake.** The variations keep V10's pieces, bones and kinds of material, so V10's export and bake would apply unchanged.
 - **The variations' model files are not committed.** They rebuild from the scripts.

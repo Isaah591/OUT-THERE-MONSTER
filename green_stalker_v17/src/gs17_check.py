@@ -2,7 +2,7 @@
 (where each sits and how its dark lies round its pupil), at a player's distance, and where each variation's skull
 differs from V16 R4's.
 
-    bvenv/bin/python green_stalker_v17/src/gs17_check.py [outline,openings,game,skull]
+    bvenv/bin/python green_stalker_v17/src/gs17_check.py [outline,openings,game,skull,expression]
         (after gs17_build.py for each variation and gs17_render.py render; GS17_MEASURE=preview measures
         gs17_render's 500 px previews instead, for the iterations, and prints only)
 
@@ -26,7 +26,13 @@ right eye" (on the right as one looks at it: the creature's own left) is V16 R4'
 4. skull: how far each vertex of the variation's skull lies from V16 R4's surface, by region - round the left eye,
    round the right eye, the mouth and the bone over the teeth, and the rest of the head (the clean-up decimation
    alone moves a vertex up to about a millimetre, anywhere); analysis/skull_change_<X>.png: the skull from the front
-   and from the side, each point coloured by that distance; and how near the skull comes to each eyeball.
+   and from the side, each point coloured by that distance; and how near the skull comes to each eyeball.  For a
+   combination (gs17_variants.PARTS: round 2's L1 + L3), where its skull differs from each part's - it should differ
+   from each only where the other part changes the bone.
+5. expression (round 2): straight on and from a player's eye height, what makes a pair of eyes read as angry (both
+   tops falling toward the nose, a V), as squinting (the lower edges rising toward the outer corners, the openings
+   closing there) or as too alike (the right opening mirrored onto the left one, matched at the pupils or the centres);
+   analysis/eyes_<X>_eyes_front.npz (V16 R4, L4, L1 + L3: both openings and their fitted edges, for the overlays).
 Writes analysis/eye_check.json (and lines for the sheets), analysis/outline_V16_R4_<view>.npy (V16 R4's left
 opening in each close view, for the sheets' outline).
 """
@@ -50,7 +56,9 @@ OUT = os.path.join(ROOT, "analysis", "eye_check.json")
 PREVIEW = os.environ.get("GS17_PREVIEW", os.path.join(ROOT, "model", "work", "preview"))
 MEASURE = os.environ.get("GS17_MEASURE", "renders")
 BASE = X.START
-XS = (BASE,) + X.ORDER
+XS = (BASE,) + X.ORDER + tuple(x for x in X.PAIR if x not in X.ORDER)       # (round 2's combination, L1L3, last)
+ROUND1 = (BASE,) + X.ORDER
+PAIR_XS = (BASE,) + X.PAIR
 EYE_VIEWS = {   # name: (view, camera) - gs17_render's
     "both eyes close, straight on": ("eyes_front", (0, 2, (0.0, -0.46, 2.12), 6.0, 0.32)),
     "the face, straight on": ("face_front", (0, 2, (0.0, -0.48, 2.07), 6.0, 0.46)),
@@ -283,7 +291,7 @@ def change_map(V, d, path, title):
     log("wrote", os.path.relpath(path, REPO))
 
 
-def skull_section(xs=X.ORDER):
+def skull_section(xs=XS[1:]):
     import bpy
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
@@ -372,6 +380,46 @@ def skull_section(xs=X.ORDER):
         out[x] = res
         log(f"skull {x}: " + "; ".join(f"{k.split(' (')[0]}: over 1 mm {v['moved_over_1mm']:.2%}, max {v['max_mm']} mm"
                                         for k, v in res.items() if isinstance(v, dict) and "max_mm" in v))
+    # a combination (X.PARTS: L1 + L3): where its skull differs from each part's.  It should differ from each one only
+    # where the other part changes the bone - from L1 round L3's bar, from L3 over the eye, where L1 changes it.
+    combos = {}
+    for x, parts in X.PARTS.items():
+        px_ = os.path.join(MODELS, f"green_stalker_v17_{x}.blend")
+        pq = {q: os.path.join(MODELS, f"green_stalker_v17_{q}.blend") for q in parts}
+        if x not in xs or not os.path.exists(px_) or not all(os.path.exists(v) for v in pq.values()):
+            continue
+        Vx, _ = rest(px_)
+        Q = to_head(Vx)
+        hx, hy, hz = Q[:, 0], Q[:, 1], Q[:, 2]
+        w = hy - H10.face_y(hz, hx)                      # (face_y is the same in every variation)
+        P = X.params(x)
+        A = np.array(P["l_bar"]["pts"], float)
+        d_bar = np.full(len(Q), np.inf)
+        for a0, a1 in zip(A[:-1], A[1:]):                 # from the bar's axis, as seen from the front
+            e = a1 - a0
+            t = np.clip(((hx - a0[0]) * e[0] + (hz - a0[1]) * e[1]) / float(e @ e), 0.0, 1.0)
+            d_bar = np.minimum(d_bar, np.hypot(hx - (a0[0] + t * e[0]), hz - (a0[1] + t * e[1])))
+        ez = P["l_eye"][1]
+        cl = tuple(float(v) for v in head_of(x).OPEN_C[-1])
+        zones = {"round the bar (within 3.5 cm of its axis, seen from the front, in the head's front 14 cm)": (d_bar < 0.035) & (w < 0.14),
+                 "over the eye (over 0.5 cm above its centre, within 9 cm of the opening's centre, in the head's front 14 cm)":
+                     (hz > ez + 0.005) & (np.hypot(hx - cl[0], hz - cl[1]) < 0.090) & (w < 0.14)}
+        res = {}
+        for q, pth in pq.items():
+            Vq, Fq = rest(pth)
+            tq = BVHTree.FromPolygons([tuple(v) for v in Vq], Fq.tolist())
+            dq = np.array([tq.find_nearest(Vector(tuple(v)))[3] for v in Vx])
+            zn = list(zones)[0] if X.params(q)["l_bar"] is None else list(zones)[1]
+            z, moved = zones[zn], dq > 0.001
+            res[f"against {q}"] = dict(expected_where=zn, vertices=int(len(Vx)), moved_over_1mm=int(moved.sum()), max_mm=round(float(dq.max()) * 1000, 2),
+                                       moved_there=int((moved & z).sum()), moved_elsewhere=int((moved & ~z).sum()),
+                                       max_elsewhere_mm=round(float(dq[~z].max()) * 1000, 2))
+            log(f"combination {x} against {q}: {int(moved.sum())} vertices over 1 mm (max {dq.max() * 1000:.1f} mm), {int((moved & z).sum())} "
+                f"of them {zn.split(' (')[0]}, {int((moved & ~z).sum())} elsewhere (the largest elsewhere {dq[~z].max() * 1000:.2f} mm)")
+        combos[x] = res
+    out["combinations"] = combos
+    out["combinations_note"] = ("a combination's skull against each of its parts' (each vertex's distance to that part's skull): it "
+                                "should differ from each only where the other part changes the bone")
     out["eyeball_clearance_mm"] = clear
     out["eyeball_clearance_note"] = ("the skull's vertices nearest each eyeball's surface (mm): right = the eye on the right as one looks "
                                      "at the creature, left = the eye on the left (the creature's own right)")
@@ -379,10 +427,113 @@ def skull_section(xs=X.ORDER):
     return out
 
 
+# ----------------------------------------------------------------------------- 5. the expression (round 2)
+
+EXPR_VIEWS = ("both eyes close, straight on", "the face from a player's eye height (8 deg below)")
+
+
+def edge_line(reg, which):
+    """A line fitted to an opening's top ('top') or lower ('bottom') edge across the middle 80 % of its width:
+    (b, a, first column, last column), row = a + b * column (rows grow downward)."""
+    cols = np.nonzero(reg.any(0))[0]
+    c0, c1 = cols.min(), cols.max() + 1
+    m = int(round(0.1 * (c1 - c0)))
+    cs = np.arange(c0 + m, c1 - m)
+    cs = cs[reg[:, cs].any(0)]
+    rows = np.array([(np.nonzero(reg[:, c])[0].min() if which == "top" else np.nonzero(reg[:, c])[0].max() + 1) for c in cs], float)
+    b, a = np.polyfit(cs, rows, 1)
+    return float(b), float(a), int(cs.min()), int(cs.max())
+
+
+def attitude(reg, side):
+    """An opening's attitude - each slant in degrees, + = its outer end higher (its inner end, toward the nose, lower) -
+    and how open it is."""
+    inward = 1.0 if side == "left" else -1.0               # the picture's x toward the nose
+    out_up = lambda b: round(math.degrees(math.atan(b * inward)), 1)
+    top, bot = edge_line(reg, "top"), edge_line(reg, "bottom")
+    ys, xs = np.nonzero(reg)
+    lam, vec = np.linalg.eigh(np.cov(np.vstack([xs, ys]).astype(float)))
+    ax = vec[:, 1]                                          # the long axis
+    cols = np.nonzero(reg.any(0))[0]
+    c0, c1 = int(cols.min()), int(cols.max()) + 1
+    h = np.array([reg[:, c].sum() for c in range(c0, c1)], float)          # the dark's height in each column
+    u = (np.arange(c0, c1) - c0 + 0.5) / (c1 - c0)
+    o = 1.0 - u if side == "left" else u                   # 0 at the inner end, 1 at the outer end
+    return dict(top_outer_end_up_deg=out_up(top[0]), lower_edge_outer_end_up_deg=out_up(bot[0]),
+                long_axis_outer_end_up_deg=out_up(ax[1] / ax[0]) if abs(ax[0]) > 1e-9 else 90.0,
+                long_over_short_axis=round(float(math.sqrt(lam[1] / max(lam[0], 1e-9))), 2),
+                height_over_width=round(float((ys.max() + 1 - ys.min()) / (xs.max() + 1 - xs.min())), 2),
+                outer_third_height_share=round(float(h[o > 2.0 / 3.0].mean() / h[(o >= 1.0 / 3.0) & (o <= 2.0 / 3.0)].mean()), 2),
+                _top=top, _bottom=bot)
+
+
+def mirrored_overlap(regL, regR, at_l, at_r):
+    """The right opening mirrored (left for right) and moved so that its point at_r lies on the left one's at_l: the
+    share of the two that coincide (intersection over union)."""
+    ys, xs = np.nonzero(regR)
+    col = np.floor(at_r[0] + at_l[0] - (xs + 0.5)).astype(int)
+    row = np.floor(ys + 0.5 + at_l[1] - at_r[1]).astype(int)
+    ok = (col >= 0) & (col < regL.shape[1]) & (row >= 0) & (row < regL.shape[0])
+    M = np.zeros_like(regL, bool)
+    M[row[ok], col[ok]] = True
+    return round(float((M & regL).sum() / (M | regL).sum()), 3)
+
+
+def expression_section(xs=XS):
+    """Round 2: what makes a pair of eyes read as angry (both tops falling toward the nose - a V), as squinting (the
+    openings closing, the lower edges rising toward the outer corners) or as too alike (the right opening, mirrored,
+    matching the left one) - from the renders straight on and from a player's eye height."""
+    out = {}
+    for name in EXPR_VIEWS:
+        view, cam = EYE_VIEWS[name]
+        row = {}
+        for x in xs:
+            p = render_path(x, view)
+            if not os.path.exists(p):
+                continue
+            im = Image.open(p).convert("RGB")
+            pp = pupils(x, cam, im.width)
+            regs = K.openings(im, pp, K.THR["render"])
+            r = {side: attitude(reg, side) for side, reg in zip(SIDES, regs)}
+            cen = [((np.nonzero(g)[1].mean() + 0.5), (np.nonzero(g)[0].mean() + 0.5)) for g in regs]
+            tl, tr = r["left"]["top_outer_end_up_deg"], r["right"]["top_outer_end_up_deg"]
+            tops = ("a V - both inner ends lower" if tl > 3 and tr > 3 else "half a V - one inner end lower" if max(tl, tr) > 3
+                    else "no V - neither inner end lower")
+            r["both"] = dict(tops=tops, overlap_mirrored_at_pupils=mirrored_overlap(regs[0], regs[1], pp[0], pp[1]),
+                             overlap_mirrored_at_centres=mirrored_overlap(regs[0], regs[1], cen[0], cen[1]),
+                             long_axes_differ_deg=round(abs(r["left"]["long_axis_outer_end_up_deg"] - r["right"]["long_axis_outer_end_up_deg"]), 1),
+                             area_left_over_right=round(float(regs[0].sum() / regs[1].sum()), 2))
+            if view == "eyes_front" and x in PAIR_XS and MEASURE != "preview":      # for the sheets' overlays
+                np.savez_compressed(os.path.join(ROOT, "analysis", f"eyes_{x}_{view}.npz"), left=regs[0], right=regs[1], pupils=np.array(pp),
+                                    lines=np.array([r[s][k] for s in SIDES for k in ("_top", "_bottom")], float))
+            for s in SIDES:
+                for k in [k for k in r[s] if k.startswith("_")]:
+                    del r[s][k]
+            row[x] = r
+            L, R, b = r["left"], r["right"], r["both"]
+            log(f"{view} {x}: tops (+ = inner end lower) {L['top_outer_end_up_deg']} / {R['top_outer_end_up_deg']} ({b['tops']}); lower edges "
+                f"rising outward {L['lower_edge_outer_end_up_deg']} / {R['lower_edge_outer_end_up_deg']}; long axes {L['long_axis_outer_end_up_deg']} / "
+                f"{R['long_axis_outer_end_up_deg']} (long/short {L['long_over_short_axis']} / {R['long_over_short_axis']}); height/width "
+                f"{L['height_over_width']} / {R['height_over_width']}; outer third's height {L['outer_third_height_share']} / {R['outer_third_height_share']} "
+                f"of the middle's; mirrored overlap at the pupils {b['overlap_mirrored_at_pupils']}, at the centres {b['overlap_mirrored_at_centres']}")
+        out[name] = row
+    out["note"] = ("left = the eye on the left as one looks at the creature (its own right), right = the eye on the right.  Every slant in "
+                   "degrees, + = the outer end higher, the inner end (toward the nose) lower: top_outer_end_up_deg (a line fitted to the "
+                   "top edge across the middle 80 % of the opening's width; both + = a V, the angry direction; both - = the inner ends "
+                   "raised, the questioning direction), lower_edge_outer_end_up_deg (the same for the lower edge; + = rising toward the "
+                   "outer corner, as a squint's lower lid does), long_axis_outer_end_up_deg (the dark's principal axis; it means little "
+                   "where long_over_short_axis is near 1).  height_over_width: the dark's bounding box.  outer_third_height_share: the "
+                   "dark's mean height across the outer third of its width over its mean height across the middle third (small = closing "
+                   "toward the outer corner).  overlap_mirrored_*: the right opening mirrored and laid on the left one, matched at the "
+                   "pupils or at the centres of area - the share of the two that coincide (1 = the same shape).")
+    return out
+
+
 # ----------------------------------------------------------------------------- the sheets' lines
 
 def lines(res):
-    """Lines for the sheets: 'sheets' (every model) and 'per' (one line per model, for the R4-beside-X sheets)."""
+    """Lines for the sheets: 'sheets' (round 1's models), 'per' (one line per model, for the R4-beside-X sheets) and
+    'pair' (round 2: V16 R4, L4 and L1 + L3)."""
     out = {}
     op = res.get("openings", {}).get("both eyes close, straight on", {})
     g = res.get("game", {}).get("game_3m", {})
@@ -404,21 +555,38 @@ def lines(res):
         head = ("Measured straight on (the right eye, V16 R4's in all: dark over / under its pupil %.1f / %.1f cm, its top climbing %.0f deg toward "
                 "the nose; a minus sign means it falls toward the nose): " % (op[BASE]["right"]["dark_over_pupil_cm"], op[BASE]["right"]["dark_under_pupil_cm"],
                                                                  -op[BASE]["right"]["top_edge_slope_deg"]))
-        sheet.append(head + ";  ".join(one(x) for x in XS if x in op) + ".")
+        sheet.append(head + ";  ".join(one(x) for x in ROUND1 if x in op) + ".")
         for x in XS:
             if x in op:
                 per[x] = ["Measured straight on: " + one(x) + "."]
     if BASE in g:
-        sheet.append("At 3 m on a 1080p screen: " + ";  ".join(game(x) for x in XS if x in g) + ".")
+        sheet.append("At 3 m on a 1080p screen: " + ";  ".join(game(x) for x in ROUND1 if x in g) + ".")
         for x in XS:
             if x in g:
                 per.setdefault(x, []).append("At 3 m (1080p): " + game(x) + ".")
     out["sheets"] = sheet
     out["per"] = per
+    ex = res.get("expression", {}).get("both eyes close, straight on", {})
+
+    def expr(x):
+        L, R, b = ex[x]["left"], ex[x]["right"], ex[x]["both"]
+        return (f"{X.NAMES[x].split(' - ')[0].replace(' (start)', '')}: tops {L['top_outer_end_up_deg']:+.0f} / {R['top_outer_end_up_deg']:+.0f} deg "
+                f"({b['tops']}), lower edges {L['lower_edge_outer_end_up_deg']:+.0f} / {R['lower_edge_outer_end_up_deg']:+.0f} deg, height / width "
+                f"{L['height_over_width']:.2f} / {R['height_over_width']:.2f}; the right eye mirrored onto the left: {b['overlap_mirrored_at_pupils']:.0%} "
+                f"in common matched at the pupils, {b['overlap_mirrored_at_centres']:.0%} at the centres")
+    pair = []
+    if BASE in op:
+        pair.append(head + ";  ".join(one(x) for x in PAIR_XS if x in op) + ".")
+    if BASE in ex:
+        pair.append("The pair straight on, left eye / right eye (slants: + = the outer end higher, the inner end lower; a V of both tops "
+                    "is the angry direction, a lower edge rising outward a squint's): " + ";  ".join(expr(x) for x in PAIR_XS if x in ex) + ".")
+    if BASE in g:
+        pair.append("At 3 m on a 1080p screen: " + ";  ".join(game(x) for x in PAIR_XS if x in g) + ".")
+    out["pair"] = pair
     return out
 
 
-SECTIONS = ("outline", "openings", "game", "skull")
+SECTIONS = ("outline", "openings", "game", "skull", "expression")
 
 
 def main(parts=SECTIONS):
@@ -433,7 +601,8 @@ def main(parts=SECTIONS):
     if os.path.exists(OUT):
         old = json.load(open(OUT))
         res.update({k: v for k, v in old.items() if k in SECTIONS})
-    for k, fn in (("outline", outline_section), ("openings", openings_section), ("game", game_section), ("skull", skull_section)):
+    for k, fn in (("outline", outline_section), ("openings", openings_section), ("game", game_section), ("skull", skull_section),
+                  ("expression", expression_section)):
         if k in parts:
             res[k] = fn()
     res["lines"] = lines(res)

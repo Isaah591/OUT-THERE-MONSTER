@@ -31,6 +31,10 @@ sheets   renders/GreenStalkerV17_front.png     - straight on: the head, the face
          renders/GreenStalkerV17_lineage.png   - V10, V16's four variations and V17's four, both eyes and the face
                                                  straight on (V10's and V16's from V16's renders: the same cameras)
          renders/GreenStalkerV17_<X>.png       - V16 R4 beside variation X, every view
+         and round 2's (also alone: WHAT = pair): L4 (as in round 1) against L1 + L3, beside V16 R4 -
+         renders/GreenStalkerV17_pair_front.png, _pair_angles.png, _pair_closeups.png (with each opening's top and
+         lower edge as measured, and the right eye's opening mirrored onto the left), _pair_player_distance.png, and
+         renders/GreenStalkerV17_L1L3.png (V16 R4 beside L1 + L3, every view)
 """
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -236,12 +240,14 @@ def lines():
     return [f"{X.NAMES[x]}: {X.SUMMARY[x]}" for x in X.ORDER]
 
 
-def measured_lines(x=None):
-    """gs17_check's lines: every model's (x None), or V16 R4's and x's."""
+def measured_lines(x=None, pair=False):
+    """gs17_check's lines: round 1's models' (x None), V16 R4's and x's, or round 2's (pair)."""
     p = os.path.join(ROOT, "analysis", "eye_check.json")
     if not os.path.exists(p):
         return []
     ls = json.load(open(p)).get("lines", {})
+    if pair:
+        return ls.get("pair", [])
     if x is None:
         return ls.get("sheets", [])
     per = ls.get("per", {})
@@ -321,6 +327,102 @@ def lineage():
          + [f"V16 {r}: {X.X16.SUMMARY[r]}" for r in ("R1", "R2", "R3", "R4")] + lines())
 
 
+# ----------------------------------------------------------------------------- round 2: L4 against L1 + L3, beside V16 R4
+
+PAIR_ALL = (X.START,) + X.PAIR
+
+
+def pair_lines():
+    return [f"{X.NAMES[x]}: {X.SUMMARY[x]}" for x in X.PAIR]
+
+
+def eyes_npz(x, view):
+    p = os.path.join(ROOT, "analysis", f"eyes_{x}_{view}.npz")
+    return np.load(p) if os.path.exists(p) else None
+
+
+def edge_of(m):
+    e = m & ~(np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1))
+    return e | np.roll(e, 1, 0) | np.roll(e, 1, 1)
+
+
+def edges(x, view, size):
+    """x's render with each opening's top (yellow) and lower edge (orange) drawn as gs17_check fitted them."""
+    im = ld(path_of(x, view), size)
+    d = eyes_npz(x, view)
+    if d is None:
+        return im
+    k = size[0] / d["left"].shape[1]
+    dr = ImageDraw.Draw(im)
+    for (b, a, c0, c1), colour in zip(d["lines"], ((255, 222, 0), (255, 130, 20), (255, 222, 0), (255, 130, 20))):
+        dr.line([(c0 * k, (a + b * c0) * k), ((c1 + 1) * k, (a + b * (c1 + 1)) * k)], fill=colour, width=4)
+    return im
+
+
+def mirrored(x, view, size):
+    """x's render with the right eye's opening mirrored onto the left eye, matched at the pupils, outlined in magenta
+    (gs17_check's mirrored overlap)."""
+    im = ld(path_of(x, view), size)
+    d = eyes_npz(x, view)
+    if d is None:
+        return im
+    L, R, pp = d["left"], d["right"], d["pupils"]
+    ys, xs = np.nonzero(R)
+    col = np.floor(pp[1][0] + pp[0][0] - (xs + 0.5)).astype(int)
+    row = np.floor(ys + 0.5 + pp[0][1] - pp[1][1]).astype(int)
+    ok = (col >= 0) & (col < L.shape[1]) & (row >= 0) & (row < L.shape[0])
+    M = np.zeros_like(L, bool)
+    M[row[ok], col[ok]] = True
+    M = np.asarray(Image.fromarray(M.astype(np.uint8) * 255).resize(size, Image.NEAREST)) > 127
+    a = np.asarray(im).copy()
+    a[edge_of(M)] = (255, 60, 230)
+    return Image.fromarray(a)
+
+
+def pair_sheets():
+    """Round 2: L4 (as in round 1) and L1 + L3 side by side, beside V16 R4 - the same renders, cameras and light."""
+    sz = (480, 480)
+    nm = lambda x: X.NAMES[x]
+    notes = [LEFT, SAME] + pair_lines() + measured_lines(pair=True)
+    title = "Green Stalker V17 - L4 against L1 + L3, beside V16 R4"
+    rows = [(VNAME[v], [(nm(x), ld(path_of(x, v), sz)) for x in PAIR_ALL], sz) for v in ("front", "face_front", "eyes_front")]
+    grid(rows, title + ": straight on", os.path.join(OUT, "GreenStalkerV17_pair_front.png"), notes)
+    rows = [(VNAME[v], [(nm(x), ld(path_of(x, v), sz)) for x in PAIR_ALL], sz)
+            for v in ("off_left", "face_off_left", "three_quarter_left", "face_three_quarter_left", "face_below", "face_off_front")]
+    grid(rows, title + ": off-centre, three-quarter and from below", os.path.join(OUT, "GreenStalkerV17_pair_angles.png"), notes)
+    rows = [(VNAME[v], [(nm(x), ld(path_of(x, v), sz)) for x in PAIR_ALL], sz) for v in ("leye_front", "leye_three_quarter", "eyes_front")]
+    rows.append(("both eyes close - each opening's top (yellow) and lower edge (orange) as measured", [(nm(x), edges(x, "eyes_front", sz)) for x in PAIR_ALL], sz))
+    rows.append(("both eyes close - the right eye's opening mirrored onto the left eye, matched at the pupils (magenta)",
+                 [(nm(x), mirrored(x, "eyes_front", sz)) for x in PAIR_ALL], sz))
+    rows.append(("both eyes close - V16 R4's left opening outlined in cyan over each", [(nm(x), outlined(x, "eyes_front", sz)) for x in PAIR_ALL], sz))
+    grid(rows, title + ": the eyes close", os.path.join(OUT, "GreenStalkerV17_pair_closeups.png"),
+         notes + ["Yellow and orange: lines fitted to each opening's top and lower edge across the middle 80 % of its width.  Both tops falling "
+                  "toward the nose (a V) is the angry direction; a lower edge rising toward its outer corner is a squint's.  Magenta: the right "
+                  "eye's opening turned over, left for right, and laid on the left eye with the two pupils matched - where it follows the left "
+                  "eye's own edge, the two eyes are alike."])
+    szp = ((EYE_BOXES[0][1][2] - EYE_BOXES[0][1][0]) * EYE_BOXES[0][2] * 3 // 2,) * 2          # (as wide as the eyes' rows)
+    rows = [(VNAME[v] + " (actual pixels, enlarged)", [(nm(x), ld(path_of(x, v), szp)) for x in PAIR_ALL], szp) for v in GAME]
+    for v, box, k in EYE_BOXES:
+        k2 = k * 3 // 2
+        csz = ((box[2] - box[0]) * k2, (box[3] - box[1]) * k2)
+        rows.append((f"the eyes alone, {VNAME[v].split(',')[0]}{', 14 deg round' if v.endswith('left') else ''} - each screen pixel x{k2}",
+                     [(nm(x), crop_px(path_of(x, v), box, k2)) for x in PAIR_ALL], csz))
+    grid(rows, title + ": at a player's distance", os.path.join(OUT, "GreenStalkerV17_pair_player_distance.png"), notes)
+    for x in X.PAIR:
+        if x in X.ORDER:
+            continue                                     # (round 1's sheet of it stands)
+        s2 = (400, 400)
+        vs = list(HEAD) + list(CLOSE) + list(GAME)
+        rows = []
+        for i in range(0, len(vs), 2):
+            cols = []
+            for v in vs[i:i + 2]:
+                cols += [(f"V16 R4 - {SHORT[v]}", ld(path_of(X.START, v), s2)), (f"{x} - {SHORT[v]}", ld(path_of(x, v), s2))]
+            rows.append(("", cols, s2))
+        grid(rows, f"Green Stalker V17 - V16 R4 beside {X.NAMES[x]}", os.path.join(OUT, f"GreenStalkerV17_{x}.png"),
+             [LEFT, SAME, f"{X.NAMES[x]}: {X.SUMMARY[x]}"] + measured_lines(x))
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
     xs = sys.argv[2].split(",") if len(sys.argv) > 2 else list(ALL)
@@ -332,3 +434,6 @@ if __name__ == "__main__":
         preview(xs, views)
     elif what == "sheets":
         sheets()
+        pair_sheets()
+    elif what == "pair":
+        pair_sheets()

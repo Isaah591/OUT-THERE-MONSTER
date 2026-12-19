@@ -36,10 +36,12 @@ if V16SRC not in sys.path:
     sys.path.insert(0, V16SRC)
 import gs16_variants as X16                 # V16's right-eye variations: R4 is V17's starting point (read only)
 
-ORDER = ("L1", "L2", "L3", "L4")
+ORDER = ("L1", "L2", "L3", "L4")      # round 1: the four directions
+PAIR = ("L4", "L1L3")                 # round 2: the two directions compared side by side, beside V16 R4
 START = "V16_R4"
 NAMES = {"V10": "V10", "V16_R4": "V16 R4 (start)", "L1": "L1 - hooded", "L2": "L2 - shield",
-         "L3": "L3 - framed", "L4": "L4 - tilted pair"}
+         "L3": "L3 - framed", "L4": "L4 - tilted pair", "L1L3": "L1 + L3 - hooded and framed"}
+PARTS = {"L1L3": ("L1", "L3")}        # a combination: the variations it is made of, each unchanged
 
 V10_EYE = X16.V10_EYE                 # the right eye's V10 place (EYE['at'][1]), for gs17_head's pits (V16's)
 # V10's values (gs10_head) for everything a variation may change on the left eye
@@ -171,6 +173,12 @@ AS_SEEN["L4"] = dict(eye=(0.0, 0.0), c=squash_turn([V10_C_SEEN], L4_K, L4_TURN)[
                                         round(max(v for _, v in squash_turn(p["poly"], L4_K, L4_TURN)) - L4_K * (p["rise"][0] - p["rise"][1]), 2)))
                              for p in V10_PLATES_SEEN])
 
+# L1 + L3 - hooded and framed (round 2): L1 exactly - V10's outline, its top the lowered broken edges of the two plates
+# over it, the crack running on up between them - with L3's bar exactly, down the opening's outer side into the
+# cheekbone.  The two change different parts of the bone round the opening: L1 its top and the plates over it, L3
+# its outer side.  The eye is V10's, as in both.
+AS_SEEN["L1L3"] = dict(copy.deepcopy(AS_SEEN["L1"]), bar=copy.deepcopy(AS_SEEN["L3"]["bar"]))
+
 
 def _model(name):
     d = AS_SEEN[name]
@@ -214,4 +222,5 @@ SUMMARY = {
     "L2": "a new outline: a level, chipped top (one plate, about 1.5 cm lower) between pointed corners, the dark narrowing under it to a blunt broken point; the pupil 4 mm in and 3 mm up.",
     "L3": "V10's outline, framed: a bar of bone down its outer side into the cheekbone, the counterpart of the right eye's bar along its upper outer edge.",
     "L4": "V10's outline, plates and crack brought to 86 % of their height and turned 12 degrees, outer side up - R4's turn: its lower edge rises outward, its top peaks at the crack over the eye and climbs about half as steeply.",
+    "L1L3": "L1 and L3 together, each unchanged: L1's top (the two plates' broken edges brought down over the pupil, less steep, the crack running on up between them) and L3's bar of bone down the outer side into the cheekbone.",
 }
