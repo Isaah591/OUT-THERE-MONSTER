@@ -2,7 +2,7 @@
 (where each sits and how its dark lies round its pupil), at a player's distance, and where each variation's skull
 differs from V16 R4's.
 
-    bvenv/bin/python green_stalker_v17/src/gs17_check.py [outline,openings,game,skull,expression]
+    bvenv/bin/python green_stalker_v17/src/gs17_check.py [outline,openings,game,skull,expression,hood]
         (after gs17_build.py for each variation and gs17_render.py render; GS17_MEASURE=preview measures
         gs17_render's 500 px previews instead, for the iterations, and prints only)
 
@@ -32,7 +32,14 @@ right eye" (on the right as one looks at it: the creature's own left) is V16 R4'
 5. expression (round 2): straight on and from a player's eye height, what makes a pair of eyes read as angry (both
    tops falling toward the nose, a V), as squinting (the lower edges rising toward the outer corners, the openings
    closing there) or as too alike (the right opening mirrored onto the left one, matched at the pupils or the centres);
-   analysis/eyes_<X>_eyes_front.npz (V16 R4, L4, L1 + L3: both openings and their fitted edges, for the overlays).
+   analysis/eyes_<X>_eyes_front.npz (V16 R4, L4, L1 + L3 and round 3's L4 + L1: both openings and their fitted
+   edges, for the overlays).
+Round 3 (A: L1 + L3, B: L4, C: L4 + L1, beside V16 R4) adds C (L4L1) to every section; A and B are measured from
+the same renders and models as in round 2.
+6. hood (round 3): how far the dark reaches over and under each pupil, not only in the pupil's own column (section 2's
+   dark_over_pupil, which runs up any crack that rises straight over the pupil, as C's and L4's do) but as the median
+   over the columns within 1 cm either side of it, so that a thin crack over the pupil does not count; and how far
+   the crack reaches over that.
 Writes analysis/eye_check.json (and lines for the sheets), analysis/outline_V16_R4_<view>.npy (V16 R4's left
 opening in each close view, for the sheets' outline).
 """
@@ -56,9 +63,10 @@ OUT = os.path.join(ROOT, "analysis", "eye_check.json")
 PREVIEW = os.environ.get("GS17_PREVIEW", os.path.join(ROOT, "model", "work", "preview"))
 MEASURE = os.environ.get("GS17_MEASURE", "renders")
 BASE = X.START
-XS = (BASE,) + X.ORDER + tuple(x for x in X.PAIR if x not in X.ORDER)       # (round 2's combination, L1L3, last)
+XS = (BASE,) + X.ORDER + tuple(dict.fromkeys(x for x in X.PAIR + X.TRIO if x not in X.ORDER))   # (L1L3, then L4L1, last)
 ROUND1 = (BASE,) + X.ORDER
 PAIR_XS = (BASE,) + X.PAIR
+TRIO_XS = (BASE,) + X.TRIO                 # round 3: V16 R4, A (L1L3), B (L4), C (L4L1)
 EYE_VIEWS = {   # name: (view, camera) - gs17_render's
     "both eyes close, straight on": ("eyes_front", (0, 2, (0.0, -0.46, 2.12), 6.0, 0.32)),
     "the face, straight on": ("face_front", (0, 2, (0.0, -0.48, 2.07), 6.0, 0.46)),
@@ -503,7 +511,7 @@ def expression_section(xs=XS):
                              overlap_mirrored_at_centres=mirrored_overlap(regs[0], regs[1], cen[0], cen[1]),
                              long_axes_differ_deg=round(abs(r["left"]["long_axis_outer_end_up_deg"] - r["right"]["long_axis_outer_end_up_deg"]), 1),
                              area_left_over_right=round(float(regs[0].sum() / regs[1].sum()), 2))
-            if view == "eyes_front" and x in PAIR_XS and MEASURE != "preview":      # for the sheets' overlays
+            if view == "eyes_front" and (x in PAIR_XS or x in TRIO_XS) and MEASURE != "preview":      # for the sheets' overlays
                 np.savez_compressed(os.path.join(ROOT, "analysis", f"eyes_{x}_{view}.npz"), left=regs[0], right=regs[1], pupils=np.array(pp),
                                     lines=np.array([r[s][k] for s in SIDES for k in ("_top", "_bottom")], float))
             for s in SIDES:
@@ -529,11 +537,56 @@ def expression_section(xs=XS):
     return out
 
 
+# ----------------------------------------------------------------------------- 6. the hood over the pupil (round 3)
+
+def hood_section(xs=XS, reach_cm=1.0):
+    """Round 3: the dark over and under each pupil - in the pupil's own column (as section 2) and as the median over
+    the columns within reach_cm either side of it, so that a thin crack rising straight over the pupil does not count."""
+    out = {}
+    for name, (view, cam) in EYE_VIEWS.items():
+        row = {}
+        for x in xs:
+            p = render_path(x, view)
+            if not os.path.exists(p):
+                continue
+            im = Image.open(p).convert("RGB")
+            pp = pupils(x, cam, im.width)
+            cm_px = cam[4] / im.width * 100.0
+            regs = K.openings(im, pp, K.THR["render"])
+            r = {}
+            for side, reg, (px, py) in zip(SIDES, regs, pp):
+                c = int(round(px))
+                col = np.nonzero(reg[:, max(c - 1, 0):c + 2].any(1))[0]
+                k = int(round(reach_cm / cm_px))
+                cs = [cc for cc in range(c - k, c + k + 1) if 0 <= cc < reg.shape[1] and reg[:, cc].any()]
+                over = np.array([py - np.nonzero(reg[:, cc])[0].min() for cc in cs]) * cm_px
+                under = np.array([np.nonzero(reg[:, cc])[0].max() + 1 - py for cc in cs]) * cm_px
+                r[side] = dict(dark_over_pupil_at_its_column_cm=round(float(py - col.min()) * cm_px, 2),
+                               dark_over_pupil_median_cm=round(float(np.median(over)), 2),
+                               dark_over_pupil_lowest_cm=round(float(over.min()), 2),
+                               dark_under_pupil_median_cm=round(float(np.median(under)), 2),
+                               pupil_from_top_share=round(float(np.median(over) / (np.median(over) + np.median(under))), 2))
+                r[side]["crack_over_the_top_cm"] = round(r[side]["dark_over_pupil_at_its_column_cm"] - r[side]["dark_over_pupil_median_cm"], 2)
+            row[x] = r
+            L = r["left"]
+            log(f"hood {view} {x}: left eye: dark over its pupil {L['dark_over_pupil_at_its_column_cm']} at its column, {L['dark_over_pupil_median_cm']} "
+                f"beside it (median within {reach_cm:.0f} cm; lowest {L['dark_over_pupil_lowest_cm']}), under {L['dark_under_pupil_median_cm']}; the pupil "
+                f"{L['pupil_from_top_share']:.0%} of the way down; right eye {r['right']['dark_over_pupil_median_cm']} / {r['right']['dark_under_pupil_median_cm']}")
+        out[name] = row
+    out["note"] = ("left = the eye on the left as one looks at the creature, right = the eye on the right.  dark_over_pupil_at_its_column_cm: as "
+                   "section 2 (openings) measures it, in the pupil's own column - it runs up any crack rising over the pupil; "
+                   "dark_over_pupil_median_cm / dark_under_pupil_median_cm: the median over the columns within %.0f cm either side of the pupil "
+                   "(a thin crack does not count); dark_over_pupil_lowest_cm: the lowest top there; pupil_from_top_share: how far down the dark "
+                   "the pupil sits (median over / (over + under)); crack_over_the_top_cm: how far the dark in the pupil's column reaches over "
+                   "the median top (a crack straight over the pupil)" % reach_cm)
+    return out
+
+
 # ----------------------------------------------------------------------------- the sheets' lines
 
 def lines(res):
-    """Lines for the sheets: 'sheets' (round 1's models), 'per' (one line per model, for the R4-beside-X sheets) and
-    'pair' (round 2: V16 R4, L4 and L1 + L3)."""
+    """Lines for the sheets: 'sheets' (round 1's models), 'per' (one line per model, for the R4-beside-X sheets),
+    'pair' (round 2: V16 R4, L4 and L1 + L3) and 'trio' (round 3: V16 R4, A, B and C)."""
     out = {}
     op = res.get("openings", {}).get("both eyes close, straight on", {})
     g = res.get("game", {}).get("game_3m", {})
@@ -583,10 +636,35 @@ def lines(res):
     if BASE in g:
         pair.append("At 3 m on a 1080p screen: " + ";  ".join(game(x) for x in PAIR_XS if x in g) + ".")
     out["pair"] = pair
+    # round 3: the same lines, each model under its letter (A = L1 + L3, B = L4, C = L4 + L1), the dark over the
+    # pupil as the hood measures it (beside any crack over the pupil)
+    tag = lambda x: X.TRIO_NAMES.get(x, X.NAMES[x].split(' - ')[0].replace(' (start)', ''))
+    lab = lambda s, x: tag(x) + s[len(X.NAMES[x].split(' - ')[0].replace(' (start)', '')):]
+    hd = res.get("hood", {}).get("both eyes close, straight on", {})
+
+    def one3(x):
+        r, h = op[x], hd[x]["left"]
+        o = r["left"]
+        return (f"{tag(x)}: the left eye's dark {o['width_cm']:.1f} x {o['height_cm']:.1f} cm, {o['area_cm2']:.0f} cm2; over its pupil "
+                f"{h['dark_over_pupil_median_cm']:.1f} cm beside it (the median within 1 cm either side; {h['dark_over_pupil_at_its_column_cm']:.1f} "
+                f"in its own column{', up the crack' if h['crack_over_the_top_cm'] >= 0.5 else ''}), under it {h['dark_under_pupil_median_cm']:.1f} cm; "
+                f"its top climbing {-o['top_edge_slope_deg']:.0f} deg toward the nose")
+    trio = []
+    if BASE in op and BASE in hd:
+        h = hd[BASE]["right"]
+        trio.append("Measured straight on (the right eye, V16 R4's in all: dark over / under its pupil %.1f / %.1f cm beside it, its top climbing "
+                    "%.0f deg toward the nose): " % (h["dark_over_pupil_median_cm"], h["dark_under_pupil_median_cm"], -op[BASE]["right"]["top_edge_slope_deg"])
+                    + ";  ".join(one3(x) for x in TRIO_XS if x in op and x in hd) + ".")
+    if BASE in ex:
+        trio.append("The pair straight on, left eye / right eye (slants: + = the outer end higher, the inner end lower; a V of both tops "
+                    "is the angry direction, a lower edge rising outward a squint's): " + ";  ".join(lab(expr(x), x) for x in TRIO_XS if x in ex) + ".")
+    if BASE in g:
+        trio.append("At 3 m on a 1080p screen: " + ";  ".join(lab(game(x), x) for x in TRIO_XS if x in g) + ".")
+    out["trio"] = trio
     return out
 
 
-SECTIONS = ("outline", "openings", "game", "skull", "expression")
+SECTIONS = ("outline", "openings", "game", "skull", "expression", "hood")
 
 
 def main(parts=SECTIONS):
@@ -602,7 +680,7 @@ def main(parts=SECTIONS):
         old = json.load(open(OUT))
         res.update({k: v for k, v in old.items() if k in SECTIONS})
     for k, fn in (("outline", outline_section), ("openings", openings_section), ("game", game_section), ("skull", skull_section),
-                  ("expression", expression_section)):
+                  ("expression", expression_section), ("hood", hood_section)):
         if k in parts:
             res[k] = fn()
     res["lines"] = lines(res)

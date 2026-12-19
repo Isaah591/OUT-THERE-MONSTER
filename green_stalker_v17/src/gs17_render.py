@@ -35,6 +35,10 @@ sheets   renders/GreenStalkerV17_front.png     - straight on: the head, the face
          renders/GreenStalkerV17_pair_front.png, _pair_angles.png, _pair_closeups.png (with each opening's top and
          lower edge as measured, and the right eye's opening mirrored onto the left), _pair_player_distance.png, and
          renders/GreenStalkerV17_L1L3.png (V16 R4 beside L1 + L3, every view)
+         and round 3's (also alone: WHAT = trio): A (L1 + L3), B (L4) and C (L4 + L1) side by side, beside V16 R4 -
+         renders/GreenStalkerV17_trio_overview.png (one row of each kind), _trio_front.png, _trio_off_centre.png,
+         _trio_three_quarter.png, _trio_eyes.png (both eyes close, with the overlays), _trio_3m.png (at a player's
+         distance), and renders/GreenStalkerV17_L4L1.png (V16 R4 beside L4 + L1, every view)
 """
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -240,14 +244,16 @@ def lines():
     return [f"{X.NAMES[x]}: {X.SUMMARY[x]}" for x in X.ORDER]
 
 
-def measured_lines(x=None, pair=False):
-    """gs17_check's lines: round 1's models' (x None), V16 R4's and x's, or round 2's (pair)."""
+def measured_lines(x=None, pair=False, trio=False):
+    """gs17_check's lines: round 1's models' (x None), V16 R4's and x's, round 2's (pair) or round 3's (trio)."""
     p = os.path.join(ROOT, "analysis", "eye_check.json")
     if not os.path.exists(p):
         return []
     ls = json.load(open(p)).get("lines", {})
     if pair:
         return ls.get("pair", [])
+    if trio:
+        return ls.get("trio", [])
     if x is None:
         return ls.get("sheets", [])
     per = ls.get("per", {})
@@ -423,6 +429,76 @@ def pair_sheets():
              [LEFT, SAME, f"{X.NAMES[x]}: {X.SUMMARY[x]}"] + measured_lines(x))
 
 
+# ----------------------------------------------------------------------------- round 3: A, B and C, beside V16 R4
+
+TRIO_ALL = (X.START,) + X.TRIO
+OVERLAYS = ("Yellow and orange: lines fitted to each opening's top and lower edge across the middle 80 % of its width.  Both tops falling "
+            "toward the nose (a V) is the angry direction; a lower edge rising toward its outer corner is a squint's.  Magenta: the right "
+            "eye's opening turned over, left for right, and laid on the left eye with the two pupils matched - where it follows the left "
+            "eye's own edge, the two eyes are alike.  Cyan: V16 R4's left opening, where the left eye's dark was before.")
+
+
+def trio_name(x):
+    return "V16 R4 - unchanged baseline" if x == X.START else X.TRIO_NAMES[x]
+
+
+def trio_lines():
+    return [f"{X.TRIO_NAMES[x]} ({X.NAMES[x].split(' - ')[1]}): {X.SUMMARY[x]}" for x in X.TRIO]
+
+
+def trio_sheets():
+    """Round 3: A (L1 + L3) and B (L4), as in round 2, and C (L4 + L1), side by side beside V16 R4 - the same
+    renders, cameras and light."""
+    sz = (480, 480)
+    notes = [LEFT, SAME] + trio_lines() + measured_lines(trio=True)
+    title = "Green Stalker V17 round 3 - A, B and C beside V16 R4"
+
+    def row(v, size=sz, label=None, draw=None):
+        draw = draw or (lambda x: ld(path_of(x, v), size))
+        return (label or VNAME[v], [(trio_name(x), draw(x)) for x in TRIO_ALL], size)
+
+    def eyes_alone(i):
+        v, box, k = EYE_BOXES[i]
+        k2 = k * 3 // 2
+        csz = ((box[2] - box[0]) * k2, (box[3] - box[1]) * k2)
+        return row(v, size=csz, label=f"the eyes alone, {VNAME[v].split(',')[0]}{', 14 deg round' if v.endswith('left') else ''} (1080p) - "
+                                        f"each screen pixel x{k2}", draw=lambda x: crop_px(path_of(x, v), box, k2))
+
+    szp = ((EYE_BOXES[0][1][2] - EYE_BOXES[0][1][0]) * EYE_BOXES[0][2] * 3 // 2,) * 2          # (as wide as the eyes' rows)
+    grid([row(v, size=szp) for v in ("face_front", "face_off_left", "face_three_quarter_left", "eyes_front")] + [eyes_alone(0)],
+         title + ": at a glance", os.path.join(OUT, "GreenStalkerV17_trio_overview.png"), notes)
+    grid([row(v) for v in ("front", "face_front", "face_below")], title + ": front views",
+         os.path.join(OUT, "GreenStalkerV17_trio_front.png"), notes)
+    grid([row(v) for v in ("off_left", "face_off_left", "face_off_front")], title + ": slightly off-centre views (14 deg round)",
+         os.path.join(OUT, "GreenStalkerV17_trio_off_centre.png"), notes)
+    grid([row(v) for v in ("three_quarter_left", "face_three_quarter_left", "leye_three_quarter")], title + ": three-quarter views (35 deg round)",
+         os.path.join(OUT, "GreenStalkerV17_trio_three_quarter.png"), notes)
+    rows = [row("eyes_front"), row("leye_front"),
+            row("eyes_front", label="both eyes close - each opening's top (yellow) and lower edge (orange) as measured",
+                draw=lambda x: edges(x, "eyes_front", sz)),
+            row("eyes_front", label="both eyes close - the right eye's opening mirrored onto the left eye, matched at the pupils (magenta)",
+                draw=lambda x: mirrored(x, "eyes_front", sz)),
+            row("eyes_front", label="both eyes close - V16 R4's left opening outlined in cyan over each", draw=lambda x: outlined(x, "eyes_front", sz))]
+    grid(rows, title + ": close-ups of both eyes", os.path.join(OUT, "GreenStalkerV17_trio_eyes.png"), notes + [OVERLAYS])
+    rows = []
+    for i, v in enumerate(GAME):
+        rows += [row(v, size=szp, label=VNAME[v] + " (actual pixels, enlarged)"), eyes_alone(i)]
+    grid(rows, title + ": at a player's distance (3 m, and 6 m)", os.path.join(OUT, "GreenStalkerV17_trio_3m.png"), notes)
+    for x in X.TRIO:
+        if x in X.ORDER or x in X.PAIR:
+            continue                                     # (round 1's or round 2's sheet of it stands)
+        s2 = (400, 400)
+        vs = list(HEAD) + list(CLOSE) + list(GAME)
+        rows = []
+        for i in range(0, len(vs), 2):
+            cols = []
+            for v in vs[i:i + 2]:
+                cols += [(f"V16 R4 - {SHORT[v]}", ld(path_of(X.START, v), s2)), (f"{x} - {SHORT[v]}", ld(path_of(x, v), s2))]
+            rows.append(("", cols, s2))
+        grid(rows, f"Green Stalker V17 - V16 R4 beside {X.NAMES[x]}", os.path.join(OUT, f"GreenStalkerV17_{x}.png"),
+             [LEFT, SAME, f"{X.NAMES[x]}: {X.SUMMARY[x]}"] + measured_lines(x))
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
     xs = sys.argv[2].split(",") if len(sys.argv) > 2 else list(ALL)
@@ -435,5 +511,8 @@ if __name__ == "__main__":
     elif what == "sheets":
         sheets()
         pair_sheets()
+        trio_sheets()
     elif what == "pair":
         pair_sheets()
+    elif what == "trio":
+        trio_sheets()

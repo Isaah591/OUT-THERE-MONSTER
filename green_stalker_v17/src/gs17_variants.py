@@ -38,9 +38,12 @@ import gs16_variants as X16                 # V16's right-eye variations: R4 is 
 
 ORDER = ("L1", "L2", "L3", "L4")      # round 1: the four directions
 PAIR = ("L4", "L1L3")                 # round 2: the two directions compared side by side, beside V16 R4
+TRIO = ("L1L3", "L4", "L4L1")         # round 3: A, B and C compared side by side, beside V16 R4
 START = "V16_R4"
 NAMES = {"V10": "V10", "V16_R4": "V16 R4 (start)", "L1": "L1 - hooded", "L2": "L2 - shield",
-         "L3": "L3 - framed", "L4": "L4 - tilted pair", "L1L3": "L1 + L3 - hooded and framed"}
+         "L3": "L3 - framed", "L4": "L4 - tilted pair", "L1L3": "L1 + L3 - hooded and framed",
+         "L4L1": "L4 + L1 - tilted and hooded"}
+TRIO_NAMES = {"L1L3": "A - L1 + L3", "L4": "B - L4", "L4L1": "C - L4 + L1"}      # round 3's letters
 PARTS = {"L1L3": ("L1", "L3")}        # a combination: the variations it is made of, each unchanged
 
 V10_EYE = X16.V10_EYE                 # the right eye's V10 place (EYE['at'][1]), for gs17_head's pits (V16's)
@@ -180,6 +183,28 @@ AS_SEEN["L4"] = dict(eye=(0.0, 0.0), c=squash_turn([V10_C_SEEN], L4_K, L4_TURN)[
 AS_SEEN["L1L3"] = dict(copy.deepcopy(AS_SEEN["L1"]), bar=copy.deepcopy(AS_SEEN["L3"]["bar"]))
 
 
+def turned(d, k, deg):
+    """A variation drawn as seen, its outline, cavity, plates and centre brought to k of their height about the eye and
+    turned deg so that the outer side rises - L4's operation (each plate's lift fading out from its top, as L4's)."""
+    st = lambda pts: squash_turn(pts, k, deg)
+    return dict(eye=d["eye"], c=st([d["c"]])[0], open=st(d["open"]), cav=st(d["cav"]),
+                plates=[dict(poly=st(p["poly"]), lift=p["lift"],
+                             rise=(round(max(v for _, v in st(p["poly"])), 2),
+                                   round(max(v for _, v in st(p["poly"])) - k * (p["rise"][0] - p["rise"][1]), 2)))
+                        for p in d["plates"]])
+
+
+# L4 + L1 - tilted and hooded (round 3): L1 exactly - V10's sides and lower edge, its top the lowered, level, broken
+# edges of the two plates over it, the crack running on up between them - turned 12 degrees about the eye so that its
+# outer side rises and its inner corner sinks: L4's turn, which is R4's (V16's R4 is R2, a lowered level top, turned
+# 12 degrees the same way), so the two openings slant alike.  L4 first brought V10's outline to 86 % of its height, to
+# make it wider than tall and give it a long axis to turn; L1's lowered top has done that already, so L4 + L1 takes
+# the turn alone (with the 86 % as well it would be about 7.3 cm tall and 0.79 as tall as wide, nearer a slit).  The
+# eye is V10's.
+L4L1_K = 1.0
+AS_SEEN["L4L1"] = turned(AS_SEEN["L1"], L4L1_K, L4_TURN)
+
+
 def _model(name):
     d = AS_SEEN[name]
     du, dv = d["eye"]
@@ -223,4 +248,5 @@ SUMMARY = {
     "L3": "V10's outline, framed: a bar of bone down its outer side into the cheekbone, the counterpart of the right eye's bar along its upper outer edge.",
     "L4": "V10's outline, plates and crack brought to 86 % of their height and turned 12 degrees, outer side up - R4's turn: its lower edge rises outward, its top peaks at the crack over the eye and climbs about half as steeply.",
     "L1L3": "L1 and L3 together, each unchanged: L1's top (the two plates' broken edges brought down over the pupil, less steep, the crack running on up between them) and L3's bar of bone down the outer side into the cheekbone.",
+    "L4L1": "L1 turned 12 degrees about the eye, outer side up - L4's turn: L1's lowered top (the two plates' broken edges) and its crack, with V10's sides and lower edge, the lower edge rising outward and the inner corner sinking; not first brought to 86 % as L4 is (L1's lowered top already makes it wider than tall).",
 }
