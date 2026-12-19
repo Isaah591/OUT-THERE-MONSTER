@@ -57,3 +57,7 @@ green_stalker_v15/model/work/
 # V16: rebuilt by green_stalker_v16/src/gs16_build.py (not kept)
 green_stalker_v16/model/variants/
 green_stalker_v16/model/work/
+
+# V17: rebuilt by green_stalker_v17/src/gs17_build.py (not kept)
+green_stalker_v17/model/variants/
+green_stalker_v17/model/work/

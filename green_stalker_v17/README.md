@@ -1,0 +1,348 @@
+# Green Stalker V17 variations: the left eye
+
+These are four variations of the Green Stalker's left eye, shown beside their starting point, V16's R4, for review. **None of them is V17 yet.** V17 will be built from the variation you choose, and nothing has been committed to a final model.
+
+**Which eye this is about**
+- **"The left eye"** is the eye on the left as you look at the creature. It is the creature's own right eye (the rig's `RightEye` bone).
+- It is the lower and the larger of the two: the large, jagged hole with a tiny red point that you described.
+- **"The right eye"** (on the right as you look at the creature, its own left eye) is the eye V16 refined. It is V16 R4's in every variation, vertex for vertex.
+
+**The starting point is V16 R4,** the strongest of V16's variations (the right eye lowered, levelled and tilted). Every variation here is V16 R4 with only the left eye and the bone immediately round it changed.
+
+**What stays exactly as V16 R4** (each is checked when a variation is built; see Checks)
+- **The right eye:** its opening, its plate and bar, its eyeball and pupil, and its bone.
+- **The mouth and jaw, the teeth and the mouth opening.** These are V10's own objects, carried over unchanged, as in V16.
+- **The head's shape and silhouette, the materials and textures, the body and the rig.** The only bone that can move is the left eye's, with the eye, and only L2 moves it.
+- **The skull** is rebuilt from V16's own generator with only the left eye's settings changed. Away from the left eye it matches V16 R4's skull to within the remeshing's own scatter (see Checks).
+- **No brow or lid is added over the eye,** and no new teeth or cracks anywhere else.
+
+**V10 and V16 are untouched.** `green_stalker_v10/` and `green_stalker_v16/` are not changed. V10's model file is byte-for-byte the same, and V16 R4's model file is only read. V10's and all four of V16's variations stay in `green_stalker_v16/renders/` for comparison, and `renders/GreenStalkerV17_lineage.png` sets them beside V17's.
+
+![The variations straight on](renders/GreenStalkerV17_front.png)
+
+## Why the left eye reads as a hole
+
+Measured on V16 R4's renders straight on (`renders/V16_R4/V16_R4_eyes_front.png` and `V16_R4_leye_front.png`), the same way as V16's checks (see How they compare).
+
+**Its outline has no direction**
+- It is nearly round: 9.1 cm wide and 10.3 cm tall.
+- Its edge is broken into bites and points of much the same size all the way round.
+- So it has no level edge, no corner and no point that leads anywhere. Nothing in its shape says which way the eye looks, and it reads as a hole broken through the bone.
+
+**The red point has no edge near it**
+- The dark round it is large: 59 cm², against the right eye's 44 cm².
+- The point sits in the middle of it: 3.8 cm of dark over it, 4.5 cm under it and about as much to either side. The dark's centre is within 0.4 cm of the point.
+- So every edge is about as far from it as every other, and the point floats in the dark.
+- The right eye's dark is long and low (9.3 × 7.7 cm), with a level top 3.0 cm over its pupil. Its point sits in a band of dark between two edges, and that band gives it a direction: it looks out.
+- Turned 14° (the left eye nearer), the left eye's point slides to the outer side of its dark, 1.3 cm off its centre, and the dark spreads in toward the nose.
+
+**Its top climbs toward the nose**
+- It climbs 13°, up to the crack at its highest point.
+- That is the raised inner corner V16 took out of the right eye (28° there), in a milder form: the shape of a lifted inner brow, which reads as surprised or questioning, not sinister.
+- The right eye's top now climbs only 2°.
+
+**Nothing frames it**
+- The bone round it is worn back to the face, and the stain round the opening darkens it for about a centimetre. No edge of bone stands up round any part of it, so the dark simply starts where the bone ends.
+- The right eye has its plate over it and its bar of bone along its upper outer edge.
+
+**What should stay**
+- **The asymmetry:** the left eye is the lower of the two (the right pupil stands 1.0 cm over it), and the larger and the rounder, against the right eye's long, low wedge.
+- **Its own outline:** V10's bites and points, and the crack.
+- **Its size:** making it smaller was not the aim. No variation makes it narrower. L1, L2 and L4 make it a little shorter, by bringing its top down or tilting it (see How they compare), and L3 keeps it exactly.
+- So no variation copies the right eye's wedge, lines the pupils up or makes the left eye the smaller one.
+
+**The four variations take these on in different ways:**
+- **L1** brings the top down close over the point and makes it less steep, with the plating that is already there.
+- **L2** gives the opening a shape with a direction, and moves the point up under its top.
+- **L3** frames the opening.
+- **L4** gives it the right eye's slant, which gives it a direction and halves its top's climb.
+
+## The four variations
+
+Each takes one of the directions you asked to investigate, so the four can be compared and combined:
+- **L1 against V16 R4** shows the surrounding plating doing the work: the same opening, its top brought down by the plates over it.
+- **L2** shows a new shape for the opening, with the pupil moved within it.
+- **L3 against V16 R4** shows framing alone: the opening unchanged, a bar of bone beside it.
+- **L4 against V16 R4** shows the left eye answering the right one: V10's opening given R4's slant.
+
+**In all four**
+- **The pupil keeps V10's look:** the same tiny red point, the same size and material, as deep behind the face (9.6 cm to the eyeball's centre).
+- **The eye stays where V10 has it,** except in L2, where it moves 4 mm in and 3 mm up and its bone (`RightEye`) moves with it.
+- **The right pupil stays higher than the left one:** 1.0 cm higher, as in V16 R4 (0.7 cm in L2).
+- **The left opening stays the larger and the rounder-bottomed of the two,** with its own broken outline, bites and points; nowhere does it copy the right eye's wedge.
+- **Nothing comes down over the eye as a brow or a lid,** and the opening is never narrowed to a slit: the shortest of the four (L2) is still 7.8 cm tall straight on (7.3 cm as drawn), as tall as the right eye's.
+
+### L1, hooded (`renders/GreenStalkerV17_L1.png`)
+
+V10's own outline with only its top changed.
+- **The two broken plates over the eye reach about 1 cm further down** (their lower edges 0.7 and 1.1 cm lower), and their broken edges become the top of the opening, closer over the eye and less steep: 2.4 cm of dark over the pupil against 3.8 cm, the top climbing 8° toward the nose against 13°.
+- **The crack between them runs on up** as a thin dark line.
+- **Everything below the top is V10's:** the lower edge with its bites and points, the inner and outer sides, and the eye.
+
+This is the variation that works through the existing plating.
+
+### L2, shield (`renders/GreenStalkerV17_L2.png`)
+
+A new outline.
+- **The top is level:** one broken plate of the forehead's bone, about 1.5 cm lower than V16 R4's top, chipped and notched along its edge, between a pointed inner corner and a pointed outer corner.
+- **Under it the dark narrows down to a blunt, broken point** a little outward of the eye. Its sides are bitten as V10's lower edge is.
+- **There is no crack.**
+- **The pupil moves 4 mm in and 3 mm up,** so it sits close under the top, toward the inner corner. The right pupil then stands 0.7 cm over it (1.0 cm in V16 R4).
+
+This is the variation with the clearest shape of its own: a heavy level top with the dark draining down from under it.
+
+### L3, framed (`renders/GreenStalkerV17_L3.png`)
+
+V10's outline, plates, crack and eye, unchanged. A bar of bone runs down the opening's outer side, about 1.5 cm out from its edge, from beside the outer shoulder down into the cheekbone under the outer lower corner.
+- **It is the counterpart of the bar along the right eye's upper outer edge.** The right eye is framed from above and outside; the left eye from outside and below.
+- **It stands about 1 cm proud of the bone,** worn and pitted like the bone round it.
+- **Nothing is added under the eye.** There V10 keeps the face from standing out, so that no shelf catches the light under the opening.
+
+This is the variation that changes the eye least and its surroundings most.
+
+### L4, tilted pair (`renders/GreenStalkerV17_L4.png`)
+
+V10's outline, its plates and its crack, brought to 86 % of their height about the eye, then turned 12° so that the outer side rises. This is R4's turn (V16's R2 turned 12°), applied to the left eye.
+- **The lower edge rises toward the outer corner,** as the right eye's does in R4.
+- **The crack comes to stand over the eye, and the top peaks there.** Measured, the top still climbs 7° toward the nose (13° in V16 R4): the turn halves the climb but does not take it out.
+- **The two openings then slant the same way,** each its own shape and size. The left one keeps V10's crack, bites and plates, and stays the larger and the lower.
+
+This is the variation that makes the two eyes most clearly a pair.
+
+## How they compare
+
+**Straight on** (both eyes close, as in `GreenStalkerV17_front.png`)
+
+| | V16 R4 | L1 | L2 | L3 | L4 | The right eye (V16 R4's, in all five) |
+|---|---|---|---|---|---|---|
+| **Dark over / under the left pupil** | **3.8 / 4.5 cm** | **2.4 / 4.5 cm** | **2.0 / 4.7 cm** | **3.8 / 4.5 cm** | **3.9 / 4.2 cm** | 3.0 / 3.8 cm |
+| **How far its top climbs toward the nose** | **13°** | **8°** | **-3° (level)** | **13°** | **7°** | 2° |
+| Width × height | 9.1 × 10.3 cm | 9.1 × 8.4 cm | 9.6 × 7.8 cm | 9.1 × 10.3 cm | 10.0 × 9.1 cm | 9.3 × 7.7 cm |
+| Area | 59 cm² | 51 cm² | 54 cm² | 59 cm² | 51 cm² | 44 cm² |
+| The dark's centre from the left pupil | 0.2 cm out, 0.4 cm down | 0.3 cm out, 0.9 cm down | 1.0 cm out, 1.2 cm down | 0.2 cm out, 0.4 cm down | 0.2 cm out, 0.4 cm down | - |
+| Right pupil over the left one | +1.0 cm | +1.0 cm | +0.7 cm | +1.0 cm | +1.0 cm | - |
+| Middle of the right eye's dark over the left one's | +1.7 cm | +2.2 cm | +2.2 cm | +1.7 cm | +1.7 cm | - |
+| The right eye's top over the left one's (each over its pupil) | +0.2 cm | +1.6 cm | +1.7 cm | +0.2 cm | +0.2 cm | - |
+
+**From the other views** (the left eye)
+
+| | V16 R4 | L1 | L2 | L3 | L4 | The right eye |
+|---|---|---|---|---|---|---|
+| 14° round: dark over / under the pupil | 5.0 / 4.8 cm | 2.8 / 4.8 cm | 1.8 / 5.2 cm | 5.0 / 4.8 cm | 3.5 / 3.4 cm | 2.8 / 2.4 cm |
+| 14° round: how far its top climbs toward the nose | 8° | 6° | -2° | 8° | 3° | 3° |
+| 14° round: the dark's centre, inward of the pupil | 1.2 cm | 1.2 cm | 0.5 cm | 1.2 cm | 1.2 cm | - |
+| From a player's eye height (8° below): dark over / under the pupil | 4.5 / 2.9 cm | 3.2 / 2.9 cm | 3.0 / 3.2 cm | 4.5 / 2.9 cm | 4.4 / 2.6 cm | 3.9 / 2.4 cm |
+| From a player's eye height: how far its top climbs toward the nose | 15° | 11° | 1° | 15° | 10° | 3° |
+| From a player's eye height: area | 52 cm² | 46 cm² | 49 cm² | 52 cm² | 45 cm² | 40 cm² |
+
+**At a player's distance** (a 1080p screen; `GreenStalkerV17_player_distance.png`)
+
+| | V16 R4 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| 3 m: the left eye's dark (screen pixels) | 329 | 289 | 316 | 332 | 286 |
+| **3 m: rows of dark over / under the left pupil** | **12 / 6** | **9 / 6** | **7 / 7** | **12 / 6** | **11 / 5** |
+| 3 m: the right pupil over the left one (rows) | 3 | 3 | 2 | 3 | 3 |
+| 3 m: screen pixels that differ from V16 R4's picture (the left eye's half / the right eye's half) | - | 138 / 0 | 306 / 15 | 61 / 0 | 290 / 2 |
+| 3 m, 14° round: rows of dark over / under the left pupil | 12 / 8 | 9 / 8 | 6 / 9 | 12 / 8 | 10 / 4 |
+| 3 m, 14° round: pixels that differ (left half / right half) | - | 140 / 8 | 332 / 46 | 68 / 0 | 304 / 24 |
+| 6 m: the left eye's dark (screen pixels) | 81 | 69 | 75 | 81 | 65 |
+| 6 m: rows of dark over / under the left pupil | 5 / 4 | 3 / 4 | 3 / 4 | 5 / 4 | 4 / 3 |
+| 6 m: pixels that differ (left half / right half) | - | 34 / 0 | 73 / 2 | 12 / 0 | 64 / 1 |
+
+- **The right eye is the same in all five:** at 3 m its dark covers 252 screen pixels, with 10 rows over its pupil and 3 under; at 6 m, 60 pixels.
+- **The few pixels that change on the right half** (at most 46) all lie within 7 screen pixels of the halfway line, on the bridge between the eyes, where the bone round the left opening's inner side reaches past it.
+
+**As drawn** (the outline itself, seen from the front, before any wear or light: `analysis/eye_check.json`, "outline")
+
+| | V16 R4 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| Top over the eye's centre | 4.0 cm | 2.7 cm | 2.3 cm | 4.0 cm | 3.7 cm |
+| Bottom under it | 3.6 cm | 3.6 cm | 4.1 cm | 3.6 cm | 3.4 cm |
+| Width × height | 8.7 × 9.6 cm | 8.7 × 8.1 cm | 8.9 × 7.3 cm | 8.7 × 9.6 cm | 9.5 × 8.6 cm |
+| Area | 52 cm² | 45 cm² | 48 cm² | 52 cm² | 45 cm² |
+
+The right eye as drawn: its top 3.2 cm over its eye, its bottom 2.4 cm under it, 39 cm².
+
+How these were measured:
+- **The dark** is everything darker than 0.025 in luminance joined to the pupil (the method of V11's to V16's checks).
+- **Over / under the pupil** is measured in the pupil's own column.
+- **The climb** is a line fitted across the middle 80 % of the top edge. A minus sign means the top falls toward the nose; within about 3° either way it reads as level.
+- **The dark's centre** is its centre of area.
+- **Pixels that differ** are screen pixels whose brightness differs from V16 R4's picture by more than 0.04, counted on the picture's left half (the left eye's side) and its right half, split halfway between the pupils. They show whether a change is visible at that distance at all.
+
+## Evaluation
+
+**L1, hooded: the quiet fix**
+- **The point now has an edge over it.** The plates' broken edges come down to 2.4 cm over the pupil (3.8 cm in V16 R4), so the red point sits in the upper part of its dark, under the plating, instead of floating in the middle.
+- **The opening becomes wider than it is tall** (9.1 × 8.4 cm), so it reads more as an eye looking out from under the bone and less as a round hole.
+- **Its top's climb drops from 13° to 8°.** That is less, not gone: a mild lift is left at the inner side.
+- **It keeps the most of the left eye's character.** Everything below the top is V16 R4's, with V10's bites, points and crack, and the change comes from the plating already there.
+- **What it does not do:** the lower half is still V10's evenly broken bowl, and nothing frames the opening.
+- At 3 m it shows (9 rows of dark over the pupil against 12), but it is the subtler change: 138 screen pixels.
+
+**L2, shield: the strongest shape**
+- **It answers the most:** a level top (3° the other way, level within the measure), the pupil close under it (2.0 cm), and a shape with a direction: the dark narrows downward to a blunt, broken point.
+- **Of the four, it reads most clearly as a deliberate, sinister eye:** a heavy, level edge of bone with the red point just under it, looking out.
+- **It shows the most at a distance:** 306 screen pixels change at 3 m, with 7 rows of dark over the pupil and 7 under, and at 6 m it is still a shape of its own.
+- **Its risks:**
+  - It is the furthest from V10's left eye: a new outline, with no crack.
+  - At 6 m its outline comes down to a downward-pointing triangle, a more graphic shape than the rest of the face.
+  - Its top is a plate brought down over the eye, as V11's plating was. Here the top is level, not slanted down toward the nose, and the opening stays 7.8 cm tall, so it is not a slit. Whether its top reads as a brow is for you to judge in the sheets.
+  - The pupils come a little closer in height (0.7 cm against 1.0), though the tops move further apart (1.7 cm against 0.2).
+
+**L3, framed: the frame alone**
+- **The opening is V16 R4's exactly.** Straight on, every measure is the same, so the hole is still a hole: the bar changes neither the shape, nor the pupil's place, nor the climb.
+- **The bar shows best turned** (14° round and three-quarter): a worn column of bone down the outer side, so that the opening sits in bone instead of breaking straight out of the face. Straight on it is slight, and at 3 m it changes only 61 screen pixels.
+- **It answers the right eye's bar** without making the eyes alike: one is framed from above and outside, the other from outside and below.
+- On its own it is not a fix. It is meant to go with another variation.
+
+**L4, tilted pair: pairs the eyes, keeps the hole**
+- **The two openings slant the same way,** their lower edges rising toward their outer corners, so the eyes read as a matched pair.
+- **From three-quarter, the left eye's outer corner becomes a point** with the red point just inside it: a sidelong look.
+- **Straight on it does the least about the hole.** The pupil still sits in the middle of its dark (3.9 cm over, 4.2 cm under), the top still climbs 7° (it now peaks at the crack, over the eye), and the outline is still evenly broken: a broken diamond instead of a round break.
+- **V16 R4's one risk applies here twice:** both lower edges rise toward the outer corners. Measured, neither opening is narrow (the left one is 9.1 cm tall), but whether the pair reads as narrowed or squinting at the outer corners is for you to judge. V11 was turned down for a squint.
+
+**The asymmetry**
+- **In every variation the left eye stays the lower, the larger and the rounder-bottomed one,** with its own broken outline, against the right eye's wedge.
+- **L1 and L2 make the difference in height clearer:** the left top drops to 1.6–1.7 cm under the right one's (0.2 cm in V16 R4), and the middle of the left dark to 2.2 cm under the right one's (1.7 cm).
+- **L2 alone brings the pupils closer** (0.7 cm against 1.0).
+- **L4 gives the two eyes the same slant,** which makes them more alike in attitude, though not in shape or size.
+
+**Recommendation**
+- **L1 with L3's bar** for V17, if the left eye should stay V10's broken eye, made deliberate. The top comes down over the point and is less steep, and the outer side is framed. It keeps the most of the left eye's character and its asymmetry with the right eye, and it is the most naturally part of the face, since both changes come from the bone already there. This is my recommendation.
+- **L2 (with L3's bar, or without it)** if you want the left eye to have a clearly designed, sinister shape of its own. It fixes the most, but it departs furthest from V10, and its top is closest to the plating you turned down in V11. Check it at 6 m, where it becomes a triangle.
+- **L4** if the two eyes should read as a matched pair. It does the least for the hole itself, and it doubles V16 R4's squint risk.
+- **Not L3 alone.** It is a frame, not a fix.
+- **L1 with L3** has not been built together yet. The two change different parts of the bone (the top, and the outer side), so they should combine cleanly; the combination would be built and checked like the others, and can be shown beside V16 R4 before V17 is made.
+
+## Checks
+
+**What is carried over** (`analysis/build_<X>.json`, checked on the saved file, reopened)
+- **Every piece but the skull and the eyes is V10's own object,** as in V16: the gums, teeth, lower jaw, tongue, cheek walls and the body. Each one's geometry, materials, skinning and modifiers match V10's exactly, in every variation.
+- **The materials and the jaw's actions are V10's.** No material is added.
+- **The right eye is V16 R4's in every variation:** its eyeball and pupil vertex for vertex, and its bone (`LeftEye`).
+- **The left eye's eyeball and pupil are V16 R4's vertex for vertex** in L1, L3 and L4 (V16 R4's left eye is V10's). In L2 they move 4 mm in and 3 mm up, with their bone (`RightEye`).
+- **Every other bone is V10's:** `Neck`, `Head` and `Jaw`.
+- **The rig's jaw positions** (rest, open, snap) move every piece as V10's do (largest difference 0.0004 mm).
+- **V16 R4 built through the same pipeline** (`GS17_VARIANT=V16_R4`) gives V16 R4's skull, eyeballs and pupils exactly (`build_R4check.json`). So the pipeline changes nothing but the left eye.
+- **V10's own model file is unchanged,** byte for byte (md5 `a375b92b12ecca0362f2c4c99f6f61b4`). V16 R4's model file is only read.
+
+**Where the skull differs from V16 R4's** (`analysis/eye_check.json`, `analysis/skull_change_<X>.png`)
+
+Each variation's skull vertices were measured against V16 R4's skull surface, by region. The skull is remeshed for every build, which alone moves vertices by a fraction of a millimetre.
+
+Share of the skull's vertices more than 1 mm from V16 R4's surface (the largest distance in brackets):
+
+| Region | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|
+| Round the left eye | 10.8% (17.9 mm) | 34.8% (23.5 mm) | 3.1% (15.2 mm) | 32.6% (13.0 mm) |
+| Round the right eye | 0.0% (0.2 mm) | 0.0% (0.2 mm) | 0.0% (0.1 mm) | 0.0% (0.1 mm) |
+| The mouth, the upper jaw and the bone over the teeth | 0.0% (0.2 mm) | 0.0% (0.2 mm) | 0.0% (0.1 mm) | 0.0% (0.2 mm) |
+| The rest of the head | 0.0% (0.7 mm) | 0.07% (23.3 mm) | 0.0% (0.2 mm) | 0.07% (5.7 mm) |
+
+The regions:
+- **round the left eye:** within 9 cm of its opening's centre (V16 R4's or the variation's), in the head's front 14 cm;
+- **round the right eye:** within 7.5 cm of its opening's centre, in the head's front 14 cm;
+- **the mouth:** everything more than 7.5 cm under the eye line.
+
+What the table shows:
+- **Round the left eye the bone changes, as intended,** up to 2.3 cm, where the opening, its plates, the bone round it and the socket behind it moved or were redrawn. L3 changes it least: its opening is V16 R4's, and only the bar is added.
+- **Round the right eye and over the mouth no vertex moves more than 0.2 mm** in any variation. That is the remeshing's own scatter, so the right eye, the mouth and the bone over the teeth are V16 R4's.
+- **The rest of the head:** in L1 and L3 no vertex moves more than 0.7 mm. In L2 and L4 a few vertices move more than 1 mm (84 and 91, under 0.1 % of it). All of them belong to the left eye and lie just outside the region counted as round it:
+  - **On the side of the face, 9.0 to 9.4 cm from the opening's centre** (16 vertices in L2, up to 8 mm; 60 in L4, up to 6 mm). The bone round each opening is sunk and given relief out to about 1.75 times the opening's radius in each direction (V5's to V7's rim). L2's pointed outer corner and L4's longer outer side reach further out than V16 R4's outline, so the rim reaches a little further out there too.
+  - **Deep in the head, 14 to 16 cm behind the face** (68 vertices in L2, up to 23 mm; 31 in L4, up to 4 mm). This is the floor of V10's large forehead hole over the left eye, which runs down into the head toward the left socket. The hole is eaten to set depths below the nearest surface, and down there the nearest surface is the left socket's wall. L2's and L4's sockets follow their new outlines, so the hole's floor shifts with them. It lies deep inside the hole, which is shaded dark.
+- `analysis/skull_change_<X>.png` shows where, from the front and the side.
+
+**The eyes** (the bone's nearest approach to each eyeball's surface)
+
+| | V16 R4 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| The right eye | 4.5 mm | 4.5 mm | 4.5 mm | 4.5 mm | 4.5 mm |
+| The left eye | 5.8 mm | 5.8 mm | 6.6 mm | 5.8 mm | 3.7 mm |
+
+- The right eye's is V16 R4's (4.5 mm) in all five.
+- The left eyeball has the most room in L2 (6.6 mm), where it moves up and in, and the least in L4 (3.7 mm, at the socket's lower inner side): bringing the outline to 86 % of its height brings the socket's wall in under the eye.
+- No eyeball touches the bone.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `renders/GreenStalkerV17_front.png` | **Straight on**: V16 R4 and the four variations side by side: the head, the face, and both eyes close |
+| `renders/GreenStalkerV17_angles.png` | **Slightly off-centre (14° round) and three-quarter (35° round), with the left eye nearer**, the head and the face; the face from a player's eye height (8° below); and the face 14° round the other way (the right eye nearer) |
+| `renders/GreenStalkerV17_closeups.png` | **The left eye close**, from the front and three-quarter, and both eyes close with **V16 R4's left opening outlined in cyan** over each variation |
+| `renders/GreenStalkerV17_player_distance.png` | **At a player's distance**: 3 m straight on, 3 m 14° round and 6 m, as a 1080p screen shows the head (actual pixels, enlarged), then the eyes alone with each screen pixel as a block |
+| `renders/GreenStalkerV17_lineage.png` | **The lineage**: V10, V16's four right-eye variations and V17's four left-eye variations, straight on, so every earlier version stays in view |
+| `renders/GreenStalkerV17_L1.png` … `_L4.png` | **V16 R4 beside one variation, every view** |
+| `renders/<X>/<X>_<view>.png` | Each model's renders (`V16_R4`, `L1` … `L4`), 720 × 720 px; the player-distance ones at screen size |
+| `analysis/eye_check.json` | The measurements (see How they compare and Checks) |
+| `analysis/skull_change_<X>.png` | Where each variation's skull differs from V16 R4's, from the front and the side |
+| `analysis/build_<X>.json` | Build reports: what changed, the pieces rebuilt, the checks on everything carried over, the rig's jaw positions. `build_R4check.json` is V16 R4 built through V17's pipeline |
+| `analysis/outline_V16_R4_<view>.npy` | V16 R4's left opening as found in each close render (for the cyan outline) |
+| `src/` | `gs17_variants.py` (the four variations, drawn as seen from the front about the left eye, with V10's values beside them), `gs17_head.py` (V16's head generator with the V17 changes; `GS17_VARIANT=V16_R4` gives V16 R4's head exactly and `GS17_VARIANT=V10` V10's), `gs17_build.py` (builds a variation from V10's and V16 R4's files and checks it), `gs17_meshjob.py` (meshes the rebuilt pieces), `gs17_render.py` (the renders and sheets), `gs17_check.py` (the measurements and the skull comparison) |
+
+**About the renders**
+- Every model is rendered with the same cameras, the same light and the same settings: 720 × 720 px, 40 samples, the jaw at rest through the rig.
+- The light is V15's and V16's clear studio light, so the shapes of the eyes and the plating round them can be seen.
+- The off-centre and three-quarter cameras are V16's, turned the other way round, so that the left eye is the nearer one.
+- V16 R4 is rendered here from its own saved file, which is opened and never saved.
+
+**The variations' .blend files** (about 85 MB each) are not committed. They rebuild from the scripts (see Rebuilding). Once a variation is chosen, V17's own model will be built and committed as V10's was.
+
+## Rebuilding
+
+Each variation is built from V10's file, with V16 R4's right eye. Only the skull and the eyes are rebuilt; every other piece is V10's own object, carried over. It needs V16 R4's file, which rebuilds with `GS16_VARIANT=R4 bvenv/bin/python green_stalker_v16/src/gs16_build.py`.
+
+```bash
+GS17_VARIANT=L2 bvenv/bin/python green_stalker_v17/src/gs17_build.py
+```
+
+That writes `model/variants/green_stalker_v17_L2.blend` and `analysis/build_L2.json`. A rebuild takes 3 to 4 minutes. Then:
+
+```bash
+bvenv/bin/python green_stalker_v17/src/gs17_render.py render V16_R4,L1,L2,L3,L4
+```
+
+```bash
+bvenv/bin/python green_stalker_v17/src/gs17_check.py
+```
+
+```bash
+bvenv/bin/python green_stalker_v17/src/gs17_render.py sheets
+```
+
+`GS17_VARIANT=V16_R4` builds V16 R4 through the same pipeline, as a check that it reproduces V16 R4.
+
+## How the variations were developed
+
+Each variation was previewed beside V16 R4 in the same views and light, and changed until it read as intended and added nothing V16 R4 does not have. L1 did not change after round 1.
+
+**Round 1**
+- **L1, hooded,** read as intended: the same broken opening, its top brought down by the plates over it and made less steep.
+- **L2 was first a smooth half-moon:** a level top over a clean, round bowl. It read as too smooth and cartoonish, like a drawn eyelid.
+- **L3 was first a third broken plate lifted off the cheek along the lower edge.** It barely showed: the stain round the opening darkens the rim, and the plate was shallow.
+- **L4 was first a box-like opening:** a level top, a squared outer shoulder and a deep torn outer corner. It rendered as a large black box with a bright lump of bone at its lower corner.
+
+**Round 2**
+- **L2 was given bites and points of bone round its bowl,** as V10's lower edge has. They made it a sharp inverted triangle, too graphic: the look of a carved lantern's eye.
+- **L3's plate was replaced by a bar of bone along the lower outer edge,** made as the right eye's bar is. It did not show at all (see round 4).
+- **L4 became V10's own outline turned 12°,** R4's turn for the left eye. It barely changed: V10's opening is nearly round, so turning it turns nothing that can be seen.
+
+**Round 3**
+- **L2 became a shield,** halfway between the half-moon and the triangle: the dark narrows under the level top to a blunt, broken point. Its top was chipped and notched so that it reads as a broken plate, not a drawn line.
+- **L4 was first brought to 86 % of its height, then turned.** With a long axis, the turn reads, and the opening pairs with R4's.
+- **L3's bar still did not show.** The skull's form is cut back after the bar is added: first to the face's front, which leans back, then, under the openings, by the rule that nothing stands out there (V5 and V10 keep the bone under the eyes from making a shelf that catches the light).
+
+**Round 4**
+- **L3's bar was moved to the outer side** of the opening, down into the cheekbone, clear of the region under the eye. It is joined to the skull's form after every cut, set from the bone's depth before it is worn so that it stands about 1 cm proud, and then worn like the bone round it.
+- The bar now frames the opening's outer side. No shelf appears under the eye, and no ring goes round it (V4's rolled rims read as goggles).
+
+**In every round**
+- **The pits round the left eye stay where V10 has them.** V10 has a pattern of small pits round its openings, fixed on the face. Where the opening's edge moves (L1, L2 and L4), the pits stay exactly where V10 has them: none opens on bone that now fills part of V10's opening, and each stops short of V10's socket behind it, as in V10. This is how V16 kept the pits round the right eye.
+- **The right eye was checked in every build:** its eyeball, pupil and bone are V16 R4's exactly.
+
+## Not done yet
+
+- **No V17 model.** V17 will be built from the variation you choose, or a mix (for example L3's bar beside L1's lowered top), and then checked and committed with its own files, as V10 was.
+- **No Roblox export, game mesh or texture bake.** The variations keep V10's pieces, bones and kinds of material, so V10's export and bake would apply unchanged.
+- **The variations' model files are not committed.** They rebuild from the scripts.
