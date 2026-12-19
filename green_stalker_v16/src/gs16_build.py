@@ -12,19 +12,20 @@ rebuilt from gs16_head (gs16_variants).  No game export, and no final V16: these
 of the two in V10.  It opens V10's saved model (green_stalker_v10/model/green_stalker_v10_highdetail.blend,
 which it does not change) and replaces three objects with new ones made from gs16_head: the skull (the right
 eye's opening, the plates over it and the bone round it are in it), the eyeballs and the pupils (both eyes are
-one object each in V10; the other eye's sphere is made again exactly where it was).  The right eye's bone
+one object each in V10; the left eye's sphere is made again exactly where it was).  The right eye's bone
 (the rig's LeftEye, named for the creature's own side) moves onto its pupil.  Everything else is carried over
 from V10's file exactly as it is - the body, the mouth, the jaw, the teeth, the gums, the tongue, the cheek
 walls, every other bone of the rig, the jaw actions and every material - and each rebuilt piece is set up as
 V10's was: the same object, the same bone, the same material slots.  The rig and the collection are renamed for
 the variation (GreenStalkerV16<X>_HeadRig, GreenStalkerV16<X>_HighDetail).  The models go to model/variants/
-(not kept in the repository: each is rebuilt by this script in about six minutes).
+(not kept in the repository: each is rebuilt by this script in 5 to 11 minutes).
 
 Checks, written to analysis/build_<X>.json (V15's, for the right eye):
   * every object carried over from V10 is identical to V10's (vertex positions, faces, material slots, vertex
     groups and weights, attributes, transform, parent, modifiers), and so are V10's materials and jaw actions;
   * every bone is V10's except the right eye's (LeftEye), which sits on its new pupil;
-  * the other eye (the creature's right, sx = -1): its eyeball's and pupil's vertices are V10's exactly;
+  * the left eye (on the left as one looks at it: the creature's right, sx = -1): its eyeball's and pupil's
+    vertices are V10's exactly;
   * the eyes are where gs16_head has them, the eye bones on the pupils;
   * in each jaw position, posed through the rig's actions, every head piece is where gs16_head puts it;
   * with GS16_VARIANT=V10, the rebuilt skull, eyeballs and pupils are identical to V10's.
@@ -206,7 +207,7 @@ def eye_bones():
 
 def move_eye_bone(ao):
     """The right eye's bone (LeftEye) onto its moved pupil: head on the pupil, tail 5 cm straight forward, as V4's
-    to V10's; its parent, roll and deform setting kept.  The other eye's bone is not touched."""
+    to V10's; its parent, roll and deform setting kept.  The left eye's bone (RightEye) is not touched."""
     bpy.context.view_layer.objects.active = ao
     bpy.ops.object.mode_set(mode="EDIT")
     for name, head, tail in eye_bones():
@@ -323,8 +324,8 @@ def check_eyes(ao):
     return out
 
 
-def other_eye(obname):
-    """The other eye's (sx -1, x <= 0) vertices of an eye object, world metres, in order."""
+def left_eye(obname):
+    """The left eye's (on the left as one looks at it: sx -1, x <= 0) vertices of an eye object, world metres, in order."""
     co = world_coords(bpy.data.objects[obname])
     return co[co[:, 0] <= 0.0]
 
@@ -429,7 +430,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=V10_HD)
     v10 = fingerprint(RIG_V10)
     v10_rebuilt = {k: object_hash(bpy.data.objects[PIECES[k][0] + "_HD"]) for k in REBUILT}
-    v10_other = {n: other_eye(n) for n in ("Eyeballs_HD", "Pupils_HD")}
+    v10_left = {n: left_eye(n) for n in ("Eyeballs_HD", "Pupils_HD")}
     for k in REBUILT:
         ob = bpy.data.objects[PIECES[k][0] + "_HD"]
         me = ob.data
@@ -483,15 +484,15 @@ def main():
     same_a = {n: v16["actions"].get(n) == a for n, a in v10["actions"].items()}
     same_b = {n: v16["bones"].get(n) == b for n, b in v10["bones"].items() if n not in moved}
     eyes = check_eyes(bpy.data.objects[RIG])
-    other = {}
-    for n, co10 in v10_other.items():
-        co = other_eye(n)
-        other[n] = dict(vertices=len(co), same_count=len(co) == len(co10),
+    left = {}
+    for n, co10 in v10_left.items():
+        co = left_eye(n)
+        left[n] = dict(vertices=len(co), same_count=len(co) == len(co10),
                         max_difference_mm=round(float(np.abs(co - co10).max()) * 1000.0, 6) if len(co) == len(co10) else None)
-    other_ok = all(v["same_count"] and v["max_difference_mm"] == 0.0 for v in other.values())
+    left_ok = all(v["same_count"] and v["max_difference_mm"] == 0.0 for v in left.values())
     stats["checks"]["eyes"] = eyes
-    stats["checks"]["other_eye_identical_to_v10"] = dict(ok=other_ok, note=SIDE_NAME["right"] + ": its eyeball's and pupil's "
-                                                         "vertices, world metres, against V10's", **other)
+    stats["checks"]["left_eye_identical_to_v10"] = dict(ok=left_ok, note=SIDE_NAME["right"] + ": its eyeball's and pupil's "
+                                                        "vertices, world metres, against V10's", **left)
     stats["checks"]["objects_identical_to_v10"] = same_o
     stats["checks"]["materials_identical_to_v10"] = same_m
     stats["checks"]["jaw_actions_identical_to_v10"] = same_a
@@ -504,13 +505,13 @@ def main():
     stats["seconds"] = round(time.time() - t0)
     os.makedirs(os.path.dirname(STATS), exist_ok=True)
     json.dump(stats, open(STATS, "w"), indent=1, default=str)
-    ok = all(same_o.values()) and all(same_m.values()) and all(same_a.values()) and all(same_b.values()) and eyes["ok"] and other_ok
+    ok = all(same_o.values()) and all(same_m.values()) and all(same_a.values()) and all(same_b.values()) and eyes["ok"] and left_ok
     if VAR == "V10":
         ok = ok and all(rebuilt_same.values())
         log(f"V10's skull, eyeballs and pupils rebuilt through this pipeline, identical to V10's: {rebuilt_same}")
     log(f"carried over from V10 unchanged: objects {all(same_o.values())}, materials {all(same_m.values())}, "
         f"jaw actions {all(same_a.values())}, bones {all(same_b.values())}{' (the right eye bone moved with the eye)' if moved else ''}; "
-        f"the other eye V10's exactly {other_ok}; the eyes where gs16_head has them {eyes['ok']}")
+        f"the left eye V10's exactly {left_ok}; the eyes where gs16_head has them {eyes['ok']}")
     log(f"saved {OUT} ({stats['file_mb']} MB, {stats['triangles_total']:,} triangles, head {stats['head_triangles']:,}; {stats['seconds']} s)")
     if not ok:
         raise SystemExit(f"[gs16_build {NAME}] something carried over from V10 changed, or the eyes are off - see " + STATS)

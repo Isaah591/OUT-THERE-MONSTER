@@ -1,8 +1,8 @@
 """Green Stalker V16 - the right eye's variations: what each one changes from V10, as data for gs16_head.
 
 "The right eye" here is the eye on the right as one looks at the creature: its own LEFT eye, sx = +1 in the
-head frame (+x is the creature's left).  It is the higher of the two in V10.  The other eye (the creature's
-right, on the left as one looks at it, sx = -1) is V10's in every variation, and so is everything else - the
+head frame (+x is the creature's left).  It is the higher of the two in V10.  "The left eye" (on the left as one
+looks at it: the creature's right, sx = -1) is V10's in every variation, and so is everything else - the
 mouth, the jaw, the teeth, the head's shape, the materials, the body.  V10 is the baseline and stays as it is:
 with GS16_VARIANT=V10, gs16_head is gs10_head exactly (gs16_build checks it).
 
@@ -29,7 +29,7 @@ ORDER = ("R1", "R2", "R3", "R4")
 NAMES = {"V10": "V10", "R1": "R1 - lowered", "R2": "R2 - level top", "R3": "R3 - plated corner", "R4": "R4 - tilted"}
 
 # V10's values (gs10_head) for everything a variation may change
-V10_EYE = (0.0525, 0.0040)          # EYE['at'][1]; the other eye's is (-0.0691, -0.0158), and stays so
+V10_EYE = (0.0525, 0.0040)          # EYE['at'][1]; the left eye's is (-0.0691, -0.0158), and stays so
 V10_OPEN_C = (0.0756, 0.0089)       # OPEN_C[1] (OPEN[1]['c'] moved by TURN)
 TURN_A = 0.908                      # TURN[1][0]: the right opening's drawn u times this is its u as seen
 V10 = dict(r_eye=V10_EYE, r_move=(0.0, 0.0), r_open=None, r_plates=None, r_bar=None, r_hole=None)
@@ -68,12 +68,12 @@ def seen(eye, centre, open_, cav, plates):
 # ----------------------------------------------------------------------------- the variations
 
 # R1, the control: V10's eye exactly - its outline, plate, bar and pupil - moved straight down 1.3 cm, half the
-# 2.66 cm its opening's centre stands over the other's.  It shows what lowering alone does.
+# 2.66 cm its opening's centre stands over the left one's.  It shows what lowering alone does.
 DROP_R1 = 0.013
 
-# R2 to R4: the eye lowered 1 cm (its pupil then 1 cm over the other's, not 2) and the opening reshaped round it,
-# each in its own way, so that the pupil sits in the upper part of its dark, as the other eye's does.  (V10's
-# right pupil has 5.5 cm of dark over it and 2.4 cm under it, the other's 3.8 and 4.5: the right opening reads
+# R2 to R4: the eye lowered 1 cm (its pupil then 1 cm over the left one's, not 2) and the opening reshaped round it,
+# each in its own way, so that the pupil sits in the upper part of its dark, as the left eye's does.  (V10's
+# right pupil has 5.5 cm of dark over it and 2.4 cm under it, the left one's 3.8 and 4.5: the right opening reads
 # as raised over its eye, like a lifted brow.)
 DROP = 0.010
 EYE_LOW = (V10_EYE[0], V10_EYE[1] - DROP)
@@ -83,7 +83,7 @@ EYE_LOW = (V10_EYE[0], V10_EYE[1] - DROP)
 # the top runs level, in small broken steps, over the pupil to the inner corner; and the inner half of its lower
 # edge (its bites and points of bone included) sits 1 cm lower, fading back to V10's toward the outer point.  The
 # outer point, the plate over the outer part of the top, the inner side and the bone round it are V10's.  (Round 1
-# redrew the whole outline level-topped round the pupil: the opening went round and as large as the other eye's -
+# redrew the whole outline level-topped round the pupil: the opening went round and as large as the left eye's -
 # two dark ovals, V9's goggles again - so R2 keeps V10's.)  V10's terms (mm about the opening's centre, as drawn):
 R2_TOP = [(3.5, 30.5), (-2.0, 29.5), (-7.5, 28.0), (-13.0, 29.0), (-18.5, 27.5), (-24.0, 29.0), (-30.0, 27.0),
           (-35.5, 28.5), (-41.0, 27.0), (-46.0, 27.5)]          # in place of V10's 7 to 14

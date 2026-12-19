@@ -5,24 +5,24 @@ its dark lies round its pupil), at a player's distance, and where each variation
         (after gs16_build.py for each variation and gs16_render.py render; GS16_MEASURE=preview measures
         gs16_render's 500 px previews instead, for the iterations, and prints only)
 
-"The right eye" is the eye on the right as one looks at the creature: its own left (sx = +1).  "The other eye" (in
-the report: other) is the left one as one looks at it, the creature's own right, V10's in every variation.
+"The right eye" is the eye on the right as one looks at the creature: its own left (sx = +1).  "The left eye" (in
+the report: left) is the eye on the left as one looks at it, the creature's own right, V10's in every variation.
 
 1. outline: each right opening as drawn (gs16_head's outline, seen from the front): its centre of area, its top
-   and bottom over and under the eye, its highest and lowest points - each against the other eye's.
+   and bottom over and under the eye, its highest and lowest points - each against the left eye's.
 2. openings: from the renders (V10's and each variation's: the same cameras, the jaw at rest) - straight on (the
    eyes close and the face), 14 degrees round and from a player's eye height.  Each opening is the dark round its
    pupil (luminance under 0.025, flooded out from the pupil: gs12_concept.openings, as V11's to V15's checks):
    its width, height and area (cm at the face); at the pupil's column, the dark over the pupil and under it; its
    top edge's slope (a line fitted across the middle 80 % of its width; + = falling toward the nose); its centre
    of area; and between the two eyes: how far the right pupil, the right dark's centre and its top (at each
-   pupil's column) stand over the other eye's.
+   pupil's column) stand over the left eye's.
 3. game: at 3 m straight on and 14 degrees round, and at 6 m, as a 1080p screen shows the head (V13's scale): each
    eye's dark joined to its pupil (pixels), the rows of dark over and under the pupil, the right pupil's height
-   over the other's in screen rows, and how many of the screen's pixels differ from V10's picture (luminance
+   over the left one's in screen rows, and how many of the screen's pixels differ from V10's picture (luminance
    by more than 0.04) - whether the change shows at a player's distance at all.
 4. skull: how far each vertex of the variation's skull lies from V10's surface, by region - round the right eye,
-   round the other eye, the mouth and the bone over the teeth, and the rest of the head (the clean-up decimation
+   round the left eye, the mouth and the bone over the teeth, and the rest of the head (the clean-up decimation
    alone moves a vertex up to about a millimetre, anywhere); analysis/skull_change_<X>.png: the skull from the
    front and from the side, each point coloured by that distance; and how near the skull comes to each eyeball.
 Writes analysis/eye_check.json (and lines for the sheets), analysis/outline_V10_<view>.npy (V10's right opening in
@@ -56,7 +56,7 @@ EYE_VIEWS = {   # name: (view, camera) - gs16_render's
 }
 GAME = {"game_3m": (0, -8, (0.0, -0.45, 2.02), 3.0, 0.8), "game_3m_off": (14, -8, (0.0, -0.45, 2.02), 3.0, 0.8),
         "game_6m": (0, -4, (0.0, -0.45, 2.02), 6.0, 0.8)}          # gs16_render.GAME
-SIDES = ("other", "right")        # the picture's left (the creature's right: the other eye), the picture's right
+SIDES = ("left", "right")         # the picture's left (the creature's right: the left eye), the picture's right
 
 
 def log(*a):
@@ -80,7 +80,7 @@ _PUP = {}
 
 
 def pupils(x, cam, res):
-    """The pupils' centres (px at res): the picture's left one (the other eye) first."""
+    """The pupils' centres (px at res): the picture's left one (the left eye) first."""
     if x not in _PUP:
         H = head_of(x)
         _PUP[x] = np.array(H.pupil_centres())
@@ -96,7 +96,7 @@ def outline_section():
     for x in XS:
         H = head_of(x)
         r = {}
-        for sx, nm in ((1, "right"), (-1, "other")):
+        for sx, nm in ((1, "right"), (-1, "left")):
             cx, cz = H.OPEN_C[sx]
             R = H.outline_r(sx, th)
             px, pz = cx + sx * R * np.cos(th), cz + R * np.sin(th)
@@ -111,17 +111,17 @@ def outline_section():
                          bottom_under_eye_cm=round(float(ez - pz[near & (pz < ez)].max()) * 100, 2),
                          highest_m=round(float(pz.max()), 4), lowest_m=round(float(pz.min()), 4),
                          width_cm=round(float(px.max() - px.min()) * 100, 2), height_cm=round(float(pz.max() - pz.min()) * 100, 2))
-        o, g = r["other"], r["right"]
-        r["right_over_other_cm"] = dict(eye=round((g["eye_m"][1] - o["eye_m"][1]) * 100, 2),
+        o, g = r["left"], r["right"]
+        r["right_over_left_cm"] = dict(eye=round((g["eye_m"][1] - o["eye_m"][1]) * 100, 2),
                                         centre_of_area=round((g["centre_of_area_m"][1] - o["centre_of_area_m"][1]) * 100, 2),
                                         highest_point=round((g["highest_m"] - o["highest_m"]) * 100, 2),
                                         lowest_point=round((g["lowest_m"] - o["lowest_m"]) * 100, 2))
         out[x] = r
-        log(f"outline {x}: right eye {r['right_over_other_cm']['eye']:+.2f} cm over the other, its opening's centre "
-            f"{r['right_over_other_cm']['centre_of_area']:+.2f}, top {g['top_over_eye_cm']} over the eye / bottom {g['bottom_under_eye_cm']} under "
-            f"(other {o['top_over_eye_cm']} / {o['bottom_under_eye_cm']}), area {g['area_cm2']} cm2 (other {o['area_cm2']})")
+        log(f"outline {x}: right eye {r['right_over_left_cm']['eye']:+.2f} cm over the left one, its opening's centre "
+            f"{r['right_over_left_cm']['centre_of_area']:+.2f}, top {g['top_over_eye_cm']} over the eye / bottom {g['bottom_under_eye_cm']} under "
+            f"(left {o['top_over_eye_cm']} / {o['bottom_under_eye_cm']}), area {g['area_cm2']} cm2 (left {o['area_cm2']})")
     out["note"] = ("the openings as drawn (gs16_head.outline_r round OPEN_C), seen from the front, head frame (m); top_over_eye / "
-                   "bottom_under_eye: at the eye's own column, from its centre; right_over_other_cm: + = the right eye's higher")
+                   "bottom_under_eye: at the eye's own column, from its centre; right_over_left_cm: + = the right eye's higher")
     return out
 
 
@@ -137,10 +137,10 @@ def top_edge(reg):
 
 
 def opening(reg, pupil, cm_px, side):
-    """One opening's numbers (cm); side 'other' (the picture's left: its nose to the picture's right) or 'right'."""
+    """One opening's numbers (cm); side 'left' (the picture's left: its nose to the picture's right) or 'right'."""
     ys, xs = np.nonzero(reg)
     px, py = pupil
-    inward = 1.0 if side == "other" else -1.0               # the picture's x toward the nose
+    inward = 1.0 if side == "left" else -1.0               # the picture's x toward the nose
     c = int(round(px))
     col = np.nonzero(reg[:, max(c - 1, 0):c + 2].any(1))[0]
     cs, top = top_edge(reg)
@@ -171,25 +171,25 @@ def openings_section(xs=XS, save_outline=True):
             if x == "V10" and save_outline and MEASURE != "preview":
                 np.save(os.path.join(ROOT, "analysis", f"outline_V10_{view}.npy"), regs[1])
             r = {side: opening(reg, q, cm_px, side) for side, reg, q in zip(SIDES, regs, pp)}
-            o, g = r["other"], r["right"]
-            # how far the right eye stands over the other (cm at the face; rows grow downward)
-            r["right_over_other_cm"] = dict(pupil=round((o["_pupil_row"] - g["_pupil_row"]) * cm_px, 2),
+            o, g = r["left"], r["right"]
+            # how far the right eye stands over the left one (cm at the face; rows grow downward)
+            r["right_over_left_cm"] = dict(pupil=round((o["_pupil_row"] - g["_pupil_row"]) * cm_px, 2),
                                             dark_centre=round((o["_centre_row"] - g["_centre_row"]) * cm_px, 2),
                                             top_at_pupil=round((o["_top_row"] - g["_top_row"]) * cm_px, 2))
             for s in SIDES:
                 for k in [k for k in r[s] if k.startswith("_")]:
                     del r[s][k]
             row[x] = r
-            log(f"{view} {x}: right eye {r['right_over_other_cm']['pupil']:+.2f} cm over the other (dark's centre "
-                f"{r['right_over_other_cm']['dark_centre']:+.2f}, top {r['right_over_other_cm']['top_at_pupil']:+.2f}); dark over its pupil "
-                f"{g['dark_over_pupil_cm']} / under {g['dark_under_pupil_cm']} (other {o['dark_over_pupil_cm']} / {o['dark_under_pupil_cm']}); "
-                f"top's slope {g['top_edge_slope_deg']} deg (other {o['top_edge_slope_deg']}); {g['width_cm']} x {g['height_cm']} cm, "
-                f"{g['area_cm2']} cm2 (other {o['area_cm2']})")
+            log(f"{view} {x}: right eye {r['right_over_left_cm']['pupil']:+.2f} cm over the left one (dark's centre "
+                f"{r['right_over_left_cm']['dark_centre']:+.2f}, top {r['right_over_left_cm']['top_at_pupil']:+.2f}); dark over its pupil "
+                f"{g['dark_over_pupil_cm']} / under {g['dark_under_pupil_cm']} (left {o['dark_over_pupil_cm']} / {o['dark_under_pupil_cm']}); "
+                f"top's slope {g['top_edge_slope_deg']} deg (left {o['top_edge_slope_deg']}); {g['width_cm']} x {g['height_cm']} cm, "
+                f"{g['area_cm2']} cm2 (left {o['area_cm2']})")
         out[name] = row
-    out["note"] = ("right = the eye on the right as one looks at the creature (its own left), other = the creature's right eye.  "
+    out["note"] = ("right = the eye on the right as one looks at the creature (its own left), left = the eye on the left (its own right).  "
                    "dark_over_pupil_cm / dark_under_pupil_cm: at the pupil's column, from the pupil to the top / bottom of the dark.  "
-                   "top_edge_slope_deg: + = the top edge falls toward the nose.  right_over_other_cm: how far the right pupil, the "
-                   "right dark's centre of area and its top (at its pupil's column) stand over the other eye's (cm at the face).")
+                   "top_edge_slope_deg: + = the top edge falls toward the nose.  right_over_left_cm: how far the right pupil, the "
+                   "right dark's centre of area and its top (at its pupil's column) stand over the left eye's (cm at the face).")
     return out
 
 
@@ -227,17 +227,17 @@ def game_section(xs=XS, reach_cm=6.0):
                 while r + 1 + down < n and m[r + 1 + down, c]:
                     down += 1
                 row[x][side] = dict(dark_px=int(reg.sum()), rows_over_pupil=int(up), rows_under_pupil=int(down))
-            row[x]["right_pupil_over_other_rows"] = round(pp[0][1] - pp[1][1], 1)
+            row[x]["right_pupil_over_left_rows"] = round(pp[0][1] - pp[1][1], 1)
             if L10 is not None and x != "V10":
                 row[x]["pixels_differing_from_V10"] = int((np.abs(L - L10) > 0.04).sum())
         out[nm] = row
         log(f"{nm}: " + "; ".join(f"{x} right {r['right']['dark_px']} px ({r['right']['rows_over_pupil']} over / {r['right']['rows_under_pupil']} under the pupil), "
-                                  f"other {r['other']['dark_px']} px, right pupil {r['right_pupil_over_other_rows']} rows higher"
+                                  f"left {r['left']['dark_px']} px, right pupil {r['right_pupil_over_left_rows']} rows higher"
                                   + (f", {r['pixels_differing_from_V10']} px differ from V10" if "pixels_differing_from_V10" in r else "")
                                   for x, r in row.items()))
-    out["note"] = ("per eye (right = the eye on the right as one looks at the creature; other = the creature's right): its dark "
+    out["note"] = ("per eye (right = the eye on the right as one looks at the creature; left = the eye on the left): its dark "
                    "(luminance under %.3f) joined to the pupil within %.0f cm of it, in screen pixels; in the pupil's column, the rows of "
-                   "dark over and under it; right_pupil_over_other_rows: screen rows; pixels_differing_from_V10: screen pixels whose "
+                   "dark over and under it; right_pupil_over_left_rows: screen rows; pixels_differing_from_V10: screen pixels whose "
                    "luminance differs from V10's picture by more than 0.04" % (thr, reach_cm))
     return out
 
@@ -300,7 +300,7 @@ def skull_section(xs=X.ORDER):
         """How close the skull's vertices come to each eyeball's surface (mm; V13's check), in the file open."""
         co, eco = world(bpy.data.objects["Skull_HD"]), world(bpy.data.objects["Eyeballs_HD"])
         res = {}
-        for side, m in (("right", eco[:, 0] > 0.0), ("other", eco[:, 0] <= 0.0)):
+        for side, m in (("right", eco[:, 0] > 0.0), ("left", eco[:, 0] <= 0.0)):
             c = eco[m].mean(0)
             r = float(np.linalg.norm(eco[m] - c, axis=1).mean())
             near = co[np.linalg.norm(co - c, axis=1) < r + 0.05]
@@ -332,12 +332,12 @@ def skull_section(xs=X.ORDER):
         for c in (H10.OPEN_C[1], Hx.OPEN_C[1]):              # round the right opening, V10's or the variation's
             near_right |= (np.hypot(hx - c[0], hz - c[1]) < 0.075) & (w < 0.14)
         c = H10.OPEN_C[-1]
-        near_other = (np.hypot(hx - c[0], hz - c[1]) < 0.075) & (w < 0.14) & ~near_right
-        mouth = (hz <= -0.075) & ~near_right & ~near_other
+        near_left = (np.hypot(hx - c[0], hz - c[1]) < 0.075) & (w < 0.14) & ~near_right
+        mouth = (hz <= -0.075) & ~near_right & ~near_left
         regions = {"round the right eye (within 7.5 cm of its opening's centre, V10's or the variation's, in the head's front 14 cm)": near_right,
-                   "round the other eye (within 7.5 cm of its opening's centre, in the head's front 14 cm)": near_other,
+                   "round the left eye (within 7.5 cm of its opening's centre, in the head's front 14 cm)": near_left,
                    "the mouth, the upper jaw and the bone over the teeth (over 7.5 cm under the eye line)": mouth,
-                   "the rest of the head": ~near_right & ~near_other & ~mouth}
+                   "the rest of the head": ~near_right & ~near_left & ~mouth}
         res = {}
         for name, m in regions.items():
             d = dist[m]
@@ -355,8 +355,8 @@ def skull_section(xs=X.ORDER):
                                         for k, v in res.items() if isinstance(v, dict) and "max_mm" in v))
     out["eyeball_clearance_mm"] = clear
     out["eyeball_clearance_note"] = ("the skull's vertices nearest each eyeball's surface (mm): right = the eye on the right as one looks "
-                                     "at the creature, other = the creature's right eye")
-    log("the bone's clearance from the eyeballs (mm, right / other): " + "; ".join(f"{k} {v['right']} / {v['other']}" for k, v in clear.items()))
+                                     "at the creature, left = the eye on the left (the creature's own right)")
+    log("the bone's clearance from the eyeballs (mm, right / left): " + "; ".join(f"{k} {v['right']} / {v['left']}" for k, v in clear.items()))
     return out
 
 
@@ -371,18 +371,18 @@ def lines(res):
 
     def one(x):
         r = op[x]
-        return (f"{x}: right pupil {r['right_over_other_cm']['pupil']:+.1f} cm over the left one, its dark's centre "
-                f"{r['right_over_other_cm']['dark_centre']:+.1f} cm; dark over / under the right pupil {r['right']['dark_over_pupil_cm']:.1f} / "
+        return (f"{x}: right pupil {r['right_over_left_cm']['pupil']:+.1f} cm over the left one, its dark's centre "
+                f"{r['right_over_left_cm']['dark_centre']:+.1f} cm; dark over / under the right pupil {r['right']['dark_over_pupil_cm']:.1f} / "
                 f"{r['right']['dark_under_pupil_cm']:.1f} cm; its top's slope {r['right']['top_edge_slope_deg']:+.0f} deg")
 
     def game(x):
         return (f"{x} right eye's dark {g[x]['right']['dark_px']} px ({g[x]['right']['rows_over_pupil']} rows over its pupil, "
-                f"{g[x]['right']['rows_under_pupil']} under), its pupil {g[x]['right_pupil_over_other_rows']:.0f} rows over the left one"
+                f"{g[x]['right']['rows_under_pupil']} under), its pupil {g[x]['right_pupil_over_left_rows']:.0f} rows over the left one"
                 + (f", {g[x]['pixels_differing_from_V10']} px differ from V10" if "pixels_differing_from_V10" in g[x] else ""))
     if "V10" in op:
         head = ("Measured straight on (the left eye: dark over / under its pupil %.1f / %.1f cm, its top's slope %+.0f deg; "
-                "slope + = the top falls toward the nose): " % (op["V10"]["other"]["dark_over_pupil_cm"], op["V10"]["other"]["dark_under_pupil_cm"],
-                                                                 op["V10"]["other"]["top_edge_slope_deg"]))
+                "slope + = the top falls toward the nose): " % (op["V10"]["left"]["dark_over_pupil_cm"], op["V10"]["left"]["dark_under_pupil_cm"],
+                                                                 op["V10"]["left"]["top_edge_slope_deg"]))
         sheet.append(head + ";  ".join(one(x) for x in XS if x in op) + ".")
         for x in XS:
             if x in op:

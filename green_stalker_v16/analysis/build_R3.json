@@ -1,0 +1,899 @@
+{
+ "variant": "R3",
+ "name": "R3 - plated corner",
+ "changes": {
+  "r_eye": [
+   0.0525,
+   -0.006
+  ],
+  "r_move": [
+   0.0,
+   -0.01
+  ],
+  "r_open": {
+   "open": [
+    [
+     38.3,
+     3.4
+    ],
+    [
+     39.1,
+     6.9
+    ],
+    [
+     34.1,
+     9.1
+    ],
+    [
+     31.5,
+     12.5
+    ],
+    [
+     24.0,
+     17.5
+    ],
+    [
+     14.5,
+     20.0
+    ],
+    [
+     7.0,
+     27.0
+    ],
+    [
+     3.5,
+     30.5
+    ],
+    [
+     -1.0,
+     28.5
+    ],
+    [
+     -6.5,
+     27.5
+    ],
+    [
+     -12.0,
+     25.5
+    ],
+    [
+     -17.5,
+     27.0
+    ],
+    [
+     -23.0,
+     25.0
+    ],
+    [
+     -28.5,
+     26.5
+    ],
+    [
+     -34.0,
+     24.5
+    ],
+    [
+     -39.5,
+     26.0
+    ],
+    [
+     -46.0,
+     25.0
+    ],
+    [
+     -49.9,
+     23.2
+    ],
+    [
+     -50.3,
+     18.3
+    ],
+    [
+     -46.1,
+     12.4
+    ],
+    [
+     -46.0,
+     12.0
+    ],
+    [
+     -44.0,
+     -4.0
+    ],
+    [
+     -46.0,
+     -17.5
+    ],
+    [
+     -41.0,
+     -27.5
+    ],
+    [
+     -39.2,
+     -29.1
+    ],
+    [
+     -31.3,
+     -28.1
+    ],
+    [
+     -34.7,
+     -33.4
+    ],
+    [
+     -33.0,
+     -35.0
+    ],
+    [
+     -22.5,
+     -33.0
+    ],
+    [
+     -22.3,
+     -33.1
+    ],
+    [
+     -20.9,
+     -36.8
+    ],
+    [
+     -16.0,
+     -35.7
+    ],
+    [
+     -14.0,
+     -36.5
+    ],
+    [
+     -6.0,
+     -29.24
+    ],
+    [
+     -0.4,
+     -28.49
+    ],
+    [
+     2.3,
+     -31.99
+    ],
+    [
+     4.4,
+     -27.68
+    ],
+    [
+     10.0,
+     -26.03
+    ],
+    [
+     8.4,
+     -19.9
+    ],
+    [
+     14.1,
+     -24.82
+    ],
+    [
+     17.0,
+     -23.97
+    ],
+    [
+     23.0,
+     -20.0
+    ],
+    [
+     29.3,
+     -20.5
+    ],
+    [
+     28.4,
+     -15.7
+    ],
+    [
+     30.0,
+     -13.4
+    ],
+    [
+     26.3,
+     -9.6
+    ],
+    [
+     38.1,
+     -10.9
+    ],
+    [
+     43.0,
+     -6.0
+    ]
+   ],
+   "cav": [
+    [
+     41.2,
+     3.6
+    ],
+    [
+     43.5,
+     7.7
+    ],
+    [
+     39.7,
+     10.6
+    ],
+    [
+     34.0,
+     22.0
+    ],
+    [
+     26.0,
+     28.0
+    ],
+    [
+     15.5,
+     31.0
+    ],
+    [
+     8.0,
+     35.0
+    ],
+    [
+     4.0,
+     38.0
+    ],
+    [
+     -3.0,
+     38.5
+    ],
+    [
+     -12.0,
+     40.0
+    ],
+    [
+     -20.0,
+     46.0
+    ],
+    [
+     -29.0,
+     50.5
+    ],
+    [
+     -38.0,
+     47.5
+    ],
+    [
+     -43.0,
+     37.0
+    ],
+    [
+     -46.0,
+     30.0
+    ],
+    [
+     -49.9,
+     23.2
+    ],
+    [
+     -50.3,
+     18.3
+    ],
+    [
+     -46.1,
+     12.4
+    ],
+    [
+     -46.0,
+     12.0
+    ],
+    [
+     -44.0,
+     -4.0
+    ],
+    [
+     -46.0,
+     -17.5
+    ],
+    [
+     -41.0,
+     -27.5
+    ],
+    [
+     -39.2,
+     -29.1
+    ],
+    [
+     -31.3,
+     -28.1
+    ],
+    [
+     -34.7,
+     -33.4
+    ],
+    [
+     -33.0,
+     -35.0
+    ],
+    [
+     -22.5,
+     -33.0
+    ],
+    [
+     -22.3,
+     -33.1
+    ],
+    [
+     -20.9,
+     -36.8
+    ],
+    [
+     -16.0,
+     -35.7
+    ],
+    [
+     -14.0,
+     -36.5
+    ],
+    [
+     -6.0,
+     -29.24
+    ],
+    [
+     -0.4,
+     -28.49
+    ],
+    [
+     2.3,
+     -31.99
+    ],
+    [
+     4.4,
+     -27.68
+    ],
+    [
+     10.0,
+     -26.03
+    ],
+    [
+     8.4,
+     -19.9
+    ],
+    [
+     14.1,
+     -24.82
+    ],
+    [
+     17.0,
+     -23.97
+    ],
+    [
+     23.0,
+     -20.0
+    ],
+    [
+     29.3,
+     -20.5
+    ],
+    [
+     28.4,
+     -15.7
+    ],
+    [
+     30.0,
+     -13.4
+    ],
+    [
+     26.3,
+     -9.6
+    ],
+    [
+     38.1,
+     -10.9
+    ],
+    [
+     43.0,
+     -6.0
+    ]
+   ]
+  },
+  "r_plates": [
+   {
+    "poly": [
+     [
+      2.0,
+      29.0
+     ],
+     [
+      6.0,
+      23.0
+     ],
+     [
+      14.5,
+      16.0
+     ],
+     [
+      24.0,
+      13.5
+     ],
+     [
+      31.5,
+      8.5
+     ],
+     [
+      37.0,
+      0.0
+     ],
+     [
+      41.5,
+      -1.0
+     ],
+     [
+      46.0,
+      8.0
+     ],
+     [
+      46.5,
+      22.0
+     ],
+     [
+      41.0,
+      33.0
+     ],
+     [
+      33.0,
+      41.0
+     ],
+     [
+      22.0,
+      46.0
+     ],
+     [
+      12.0,
+      46.5
+     ],
+     [
+      4.0,
+      43.0
+     ],
+     [
+      1.0,
+      36.0
+     ]
+    ],
+    "lift": 0.009,
+    "rise": [
+     47.0,
+     30.0
+    ]
+   },
+   {
+    "poly": [
+     [
+      6.0,
+      26.5
+     ],
+     [
+      -1.0,
+      25.5
+     ],
+     [
+      -6.5,
+      24.5
+     ],
+     [
+      -12.0,
+      22.5
+     ],
+     [
+      -17.5,
+      24.0
+     ],
+     [
+      -23.0,
+      22.0
+     ],
+     [
+      -28.5,
+      23.5
+     ],
+     [
+      -34.0,
+      21.5
+     ],
+     [
+      -39.5,
+      23.0
+     ],
+     [
+      -47.5,
+      22.0
+     ],
+     [
+      -51.5,
+      31.0
+     ],
+     [
+      -48.0,
+      44.0
+     ],
+     [
+      -39.0,
+      55.0
+     ],
+     [
+      -27.0,
+      58.5
+     ],
+     [
+      -15.0,
+      54.5
+     ],
+     [
+      -6.0,
+      49.0
+     ],
+     [
+      2.0,
+      44.0
+     ],
+     [
+      6.5,
+      36.0
+     ]
+    ],
+    "lift": 0.0065,
+    "rise": [
+     58.5,
+     33.0
+    ]
+   }
+  ]
+ },
+ "right_eye": "the eye on the right as one looks at the creature: its own left eye (sx = +1, the rig's LeftEye bone)",
+ "opening_centre_m": [
+  0.0756,
+  -0.0011
+ ],
+ "eye_centre_m": [
+  0.0525,
+  -0.006
+ ],
+ "head_voxel_m": 0.0014,
+ "keep": 0.24,
+ "from_v10": "green_stalker_v10/model/green_stalker_v10_highdetail.blend",
+ "rebuilt": {
+  "Skull_HD": {
+   "piece": "skull",
+   "bone": "Head",
+   "group": "Head",
+   "marching_cubes_triangles": 1739316,
+   "triangles": 417434,
+   "materials": [
+    "GS7_skull_crust",
+    "GS3_tendon",
+    "GS3_gum",
+    "GS3_dark",
+    "GS3_tooth",
+    "GS3_eye",
+    "GS7_socket",
+    "GS9_mouth"
+   ],
+   "socket_faces": 142480,
+   "mouth_faces": 28032
+  },
+  "Eyeballs_HD": {
+   "piece": "eyes",
+   "bone": "LeftEye/RightEye",
+   "group": "Eyes",
+   "marching_cubes_triangles": 2432,
+   "triangles": 2432,
+   "materials": [
+    "GS5_eyeball"
+   ],
+   "socket_faces": null,
+   "mouth_faces": null
+  },
+  "Pupils_HD": {
+   "piece": "pupils",
+   "bone": "LeftEye/RightEye",
+   "group": "Eyes",
+   "marching_cubes_triangles": 1440,
+   "triangles": 1440,
+   "materials": [
+    "GS5_pupil"
+   ],
+   "socket_faces": null,
+   "mouth_faces": null
+  }
+ },
+ "carried_from_v10": [
+  "GumUpper_HD",
+  "TeethUpper_HD",
+  "Mandible_HD",
+  "GumLower_HD",
+  "TeethLower_HD",
+  "Tongue_HD",
+  "CheekWalls_HD"
+ ],
+ "right_eye_bone_moved": true,
+ "new_materials": [],
+ "checks": {
+  "jaw_positions": {
+   "action Jaw_Neutral": {
+    "degrees": 0.0,
+    "jaw_bone_rotation_x": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 2.384185791015625e-07,
+     "GumLower_HD": 1.1920928955078125e-07,
+     "TeethLower_HD": 1.1920928955078125e-07,
+     "Tongue_HD": 1.1920928955078125e-07,
+     "CheekWalls_HD": 2.384185791015625e-07
+    }
+   },
+   "action Jaw_PartlyOpen": {
+    "degrees": 18.0,
+    "jaw_bone_rotation_x": 18.0,
+    "max_vertex_error_m": 3.568293585054505e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 2.633335474122589e-07,
+     "GumLower_HD": 2.559759924025684e-07,
+     "TeethLower_HD": 2.531762466340126e-07,
+     "Tongue_HD": 2.458657459847302e-07,
+     "CheekWalls_HD": 3.568293585054505e-07
+    }
+   },
+   "action Jaw_FullyOpen": {
+    "degrees": 40.0,
+    "jaw_bone_rotation_x": 40.0,
+    "max_vertex_error_m": 3.6485253263052186e-07,
+    "per_object": {
+     "Skull_HD": 2.384185791015625e-07,
+     "GumUpper_HD": 2.384185791015625e-07,
+     "TeethUpper_HD": 2.384185791015625e-07,
+     "Eyeballs_HD": 2.384185791015625e-07,
+     "Pupils_HD": 2.384185791015625e-07,
+     "Mandible_HD": 3.6485253263052186e-07,
+     "GumLower_HD": 3.5864076930458566e-07,
+     "TeethLower_HD": 3.521129990913252e-07,
+     "Tongue_HD": 3.3840360552650495e-07,
+     "CheekWalls_HD": 3.6082976501150554e-07
+    }
+   },
+   "action Jaw_Positions frame 1 (Neutral)": {
+    "degrees": 0.0,
+    "max_vertex_error_m": 2.384185791015625e-07
+   },
+   "action Jaw_Positions frame 30 (PartlyOpen)": {
+    "degrees": 18.0,
+    "max_vertex_error_m": 3.568293585054505e-07
+   },
+   "action Jaw_Positions frame 60 (FullyOpen)": {
+    "degrees": 40.0,
+    "max_vertex_error_m": 3.6485253263052186e-07
+   }
+  },
+  "eyes": {
+   "Eyeballs_HD": {
+    "sx +1 (the creature's left: the RIGHT eye as one looks at it - the one varied)": {
+     "centre_head_frame_m": [
+      0.0525,
+      -0.15593,
+      -0.006
+     ],
+     "radius_mm": 14.186,
+     "off_gs16_head_mm": 0.0
+    },
+    "sx -1 (the creature's right: the LEFT eye as one looks at it - V10's)": {
+     "centre_head_frame_m": [
+      -0.0691,
+      -0.15525,
+      -0.0158
+     ],
+     "radius_mm": 14.186,
+     "off_gs16_head_mm": 0.0
+    },
+    "materials": [
+     "GS5_eyeball"
+    ]
+   },
+   "Pupils_HD": {
+    "sx +1 (the creature's left: the RIGHT eye as one looks at it - the one varied)": {
+     "centre_head_frame_m": [
+      0.0525,
+      -0.16946,
+      -0.00742
+     ],
+     "radius_mm": 1.723,
+     "off_gs16_head_mm": 0.0
+    },
+    "sx -1 (the creature's right: the LEFT eye as one looks at it - V10's)": {
+     "centre_head_frame_m": [
+      -0.0691,
+      -0.16877,
+      -0.01722
+     ],
+     "radius_mm": 1.723,
+     "off_gs16_head_mm": 0.0
+    },
+    "materials": [
+     "GS5_pupil"
+    ]
+   },
+   "eye_bones": {
+    "LeftEye": {
+     "head_off_pupil_mm": 0.0,
+     "tail_off_mm": 0.0,
+     "parent": "Head"
+    },
+    "RightEye": {
+     "head_off_pupil_mm": 0.0,
+     "tail_off_mm": 0.0,
+     "parent": "Head"
+    }
+   },
+   "ok": true
+  },
+  "left_eye_identical_to_v10": {
+   "ok": true,
+   "note": "sx -1 (the creature's right: the LEFT eye as one looks at it - V10's): its eyeball's and pupil's vertices, world metres, against V10's",
+   "Eyeballs_HD": {
+    "vertices": 610,
+    "same_count": true,
+    "max_difference_mm": 0.0
+   },
+   "Pupils_HD": {
+    "vertices": 362,
+    "same_count": true,
+    "max_difference_mm": 0.0
+   }
+  },
+  "objects_identical_to_v10": {
+   "Torso_HD": true,
+   "LeftArm_HD": true,
+   "RightArm_HD": true,
+   "LeftLeg_HD": true,
+   "RightLeg_HD": true,
+   "GumUpper_HD": true,
+   "TeethUpper_HD": true,
+   "Mandible_HD": true,
+   "GumLower_HD": true,
+   "TeethLower_HD": true,
+   "Tongue_HD": true,
+   "CheekWalls_HD": true
+  },
+  "materials_identical_to_v10": {
+   "GS3_crust": true,
+   "GS3_dark": true,
+   "GS3_eye": true,
+   "GS3_gum": true,
+   "GS3_tendon": true,
+   "GS3_tooth": true,
+   "GS5_eyeball": true,
+   "GS5_pupil": true,
+   "GS7_skull_crust": true,
+   "GS7_socket": true,
+   "GS9_gum": true,
+   "GS9_mouth": true,
+   "GS9_sinew": true,
+   "GS9_tooth": true
+  },
+  "jaw_actions_identical_to_v10": {
+   "Jaw_FullyOpen": true,
+   "Jaw_Neutral": true,
+   "Jaw_PartlyOpen": true,
+   "Jaw_Positions": true
+  },
+  "bones_identical_to_v10": {
+   "Neck": true,
+   "Head": true,
+   "Jaw": true,
+   "RightEye": true
+  },
+  "bones_moved": {
+   "LeftEye": {
+    "v10": {
+     "head": [
+      0.055125,
+      -0.49499,
+      2.161047
+     ],
+     "tail": [
+      0.055125,
+      -0.544868,
+      2.15756
+     ],
+     "parent": "Head",
+     "deform": true,
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.055125,
+      -0.0,
+      -0.997564,
+      0.069757,
+      -0.49499,
+      0.0,
+      -0.069757,
+      -0.997564,
+      2.161047,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "now": {
+     "head": [
+      0.055125,
+      -0.498527,
+      2.150776
+     ],
+     "tail": [
+      0.055125,
+      -0.548405,
+      2.147288
+     ],
+     "parent": "Head",
+     "deform": true,
+     "matrix": [
+      1.0,
+      0.0,
+      0.0,
+      0.055125,
+      -0.0,
+      -0.997564,
+      0.069756,
+      -0.498527,
+      0.0,
+      -0.069756,
+      -0.997564,
+      2.150776,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "rebuilt_identical_to_v10": {
+   "Skull_HD": false,
+   "Eyeballs_HD": false,
+   "Pupils_HD": false
+  }
+ },
+ "triangles_total": 2925532,
+ "head_triangles": 719422,
+ "head_triangles_per_piece": {
+  "Skull_HD": 417434,
+  "GumUpper_HD": 39284,
+  "TeethUpper_HD": 14144,
+  "Eyeballs_HD": 2432,
+  "Pupils_HD": 1440,
+  "Mandible_HD": 58134,
+  "GumLower_HD": 28076,
+  "TeethLower_HD": 10880,
+  "Tongue_HD": 14438,
+  "CheekWalls_HD": 133160
+ },
+ "skull_materials": [
+  "GS7_skull_crust",
+  "GS3_tendon",
+  "GS3_gum",
+  "GS3_dark",
+  "GS3_tooth",
+  "GS3_eye",
+  "GS7_socket",
+  "GS9_mouth"
+ ],
+ "file_mb": 85.4,
+ "seconds": 538
+}

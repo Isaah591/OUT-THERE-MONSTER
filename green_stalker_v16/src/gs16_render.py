@@ -69,6 +69,11 @@ VNAME = {"front": "the head, straight on", "off_front": "the head, slightly off-
          "reye_front": "the right eye close, straight on", "reye_three_quarter": "the right eye close, three-quarter (35 deg)",
          "game_3m": "3 m away, straight on, as a 1080p screen shows it", "game_3m_off": "3 m away, 14 deg round (1080p)",
          "game_6m": "6 m away, straight on (1080p)"}
+SHORT = {"front": "the head, straight on", "off_front": "the head, 14 deg round", "three_quarter": "the head, three-quarter",
+         "face_front": "the face, straight on", "face_off_front": "the face, 14 deg round", "face_three_quarter": "the face, three-quarter",
+         "face_below": "the face from 8 deg below", "eyes_front": "both eyes close", "reye_front": "the right eye close",
+         "reye_three_quarter": "the right eye close, three-quarter", "game_3m": "3 m away (1080p)", "game_3m_off": "3 m, 14 deg round (1080p)",
+         "game_6m": "6 m away (1080p)"}       # VNAME, short enough for the V10-beside-X sheets' half-width labels
 BG = (13, 14, 15)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -270,7 +275,7 @@ def sheets():
             pair = vs[i:i + 2]
             cols = []
             for v in pair:
-                cols += [(f"V10 - {VNAME[v]}"[:52], ld(path_of("V10", v), s2)), (f"{x} - {VNAME[v]}"[:52], ld(path_of(x, v), s2))]
+                cols += [(f"V10 - {SHORT[v]}", ld(path_of("V10", v), s2)), (f"{x} - {SHORT[v]}", ld(path_of(x, v), s2))]
             rows.append(("", cols, s2))
         grid(rows, f"Green Stalker V16 - V10 beside {X.NAMES[x]}", os.path.join(OUT, f"GreenStalkerV16_{x}.png"),
              [RIGHT, SAME, f"{X.NAMES[x]}: {X.SUMMARY[x]}"] + measured_lines(x))

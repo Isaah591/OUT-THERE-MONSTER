@@ -3,7 +3,8 @@
 V16 changes one thing: the eye on the right as one looks at the creature - its own left eye, sx = +1 - set
 lower, its opening redrawn round it in some variations, the plates over its top, the bar of bone along its
 upper outer edge and the bone round it (which all go by its opening) following it.  Everything else is
-V10's: the other eye, the mouth, the jaw, the teeth, the head's shape and every other measurement.  With
+V10's: the left eye (on the left as one looks at it), the mouth, the jaw, the teeth, the head's shape and every
+other measurement.  With
 GS16_VARIANT=V10 (the default) this module is gs10_head exactly; the V16 lines are marked "V16".
 
 V10's own description follows.
