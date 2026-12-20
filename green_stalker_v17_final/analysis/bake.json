@@ -1,0 +1,172 @@
+{
+ "res": 2048,
+ "game_res": 1024,
+ "ao_mix": 0.15,
+ "ao_distance_m": 0.1,
+ "cage": {
+  "TeethUpper": [
+   0.003,
+   0.012
+  ],
+  "TeethLower": [
+   0.003,
+   0.012
+  ],
+  "LeftEyeball": [
+   0.004,
+   0.012
+  ],
+  "RightEyeball": [
+   0.004,
+   0.012
+  ],
+  "Tongue": [
+   0.008,
+   0.025
+  ],
+  "CheekWalls": [
+   0.008,
+   0.025
+  ],
+  "GumUpper": [
+   0.01,
+   0.03
+  ],
+  "GumLower": [
+   0.01,
+   0.03
+  ]
+ },
+ "cage_default": [
+  0.022,
+  0.06
+ ],
+ "hidden_ao": 0.85,
+ "meshparts": {
+  "Head": {
+   "pieces": {
+    "Skull": 120.7,
+    "GumUpper": 15.6,
+    "TeethUpper": 14.3,
+    "Eyeballs": 9.6
+   },
+   "outer_texels": 1442143,
+   "seconds": 167.8
+  },
+  "Jaw": {
+   "pieces": {
+    "Mandible": 61.9,
+    "GumLower": 20.3,
+    "TeethLower": 16.6,
+    "Tongue": 16.5,
+    "CheekWalls": 77.1
+   },
+   "outer_texels": 1639657,
+   "seconds": 201.5
+  },
+  "Torso": {
+   "pieces": {
+    "Torso": 200.7
+   },
+   "outer_texels": 1670000,
+   "seconds": 209.4
+  },
+  "LeftArm": {
+   "pieces": {
+    "LeftArm": 170.4
+   },
+   "outer_texels": 1211567,
+   "hidden_texels": 167072,
+   "hidden_source_distance_cm": {
+    "median": 2.74,
+    "p95": 7.87,
+    "max": 12.6
+   },
+   "seconds": 181.8
+  },
+  "RightArm": {
+   "pieces": {
+    "RightArm": 167.2
+   },
+   "outer_texels": 1326536,
+   "hidden_texels": 156664,
+   "hidden_source_distance_cm": {
+    "median": 2.24,
+    "p95": 7.04,
+    "max": 12.07
+   },
+   "seconds": 179.3
+  },
+  "LeftLeg": {
+   "pieces": {
+    "LeftLeg": 146.5
+   },
+   "outer_texels": 1206803,
+   "hidden_texels": 195252,
+   "hidden_source_distance_cm": {
+    "median": 3.37,
+    "p95": 8.92,
+    "max": 14.47
+   },
+   "seconds": 159.3
+  },
+  "RightLeg": {
+   "pieces": {
+    "RightLeg": 132.5
+   },
+   "outer_texels": 1188260,
+   "hidden_texels": 160272,
+   "hidden_source_distance_cm": {
+    "median": 3.22,
+    "p95": 8.5,
+    "max": 11.56
+   },
+   "seconds": 144.3
+  }
+ },
+ "files": {
+  "Head": {
+   "Color": "textures/GreenStalkerV17_Head_Color.png",
+   "Normal": "textures/GreenStalkerV17_Head_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_Head_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_Head_Metalness.png"
+  },
+  "Jaw": {
+   "Color": "textures/GreenStalkerV17_Jaw_Color.png",
+   "Normal": "textures/GreenStalkerV17_Jaw_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_Jaw_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_Jaw_Metalness.png"
+  },
+  "Torso": {
+   "Color": "textures/GreenStalkerV17_Torso_Color.png",
+   "Normal": "textures/GreenStalkerV17_Torso_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_Torso_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_Torso_Metalness.png"
+  },
+  "LeftArm": {
+   "Color": "textures/GreenStalkerV17_LeftArm_Color.png",
+   "Normal": "textures/GreenStalkerV17_LeftArm_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_LeftArm_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_LeftArm_Metalness.png"
+  },
+  "RightArm": {
+   "Color": "textures/GreenStalkerV17_RightArm_Color.png",
+   "Normal": "textures/GreenStalkerV17_RightArm_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_RightArm_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_RightArm_Metalness.png"
+  },
+  "LeftLeg": {
+   "Color": "textures/GreenStalkerV17_LeftLeg_Color.png",
+   "Normal": "textures/GreenStalkerV17_LeftLeg_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_LeftLeg_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_LeftLeg_Metalness.png"
+  },
+  "RightLeg": {
+   "Color": "textures/GreenStalkerV17_RightLeg_Color.png",
+   "Normal": "textures/GreenStalkerV17_RightLeg_Normal.png",
+   "Roughness": "textures/GreenStalkerV17_RightLeg_Roughness.png",
+   "Metalness": "textures/GreenStalkerV17_RightLeg_Metalness.png"
+  }
+ },
+ "complete": true
+}

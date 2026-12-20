@@ -1,0 +1,784 @@
+{
+ "meshparts": {
+  "GreenStalkerV17_Head": {
+   "triangles": 18892,
+   "vertices": 9454,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "Skull",
+    "GumUpper",
+    "TeethUpper",
+    "LeftEyeball",
+    "RightEyeball"
+   ],
+   "uv": {
+    "coverage": 0.327,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_Jaw": {
+   "triangles": 15896,
+   "vertices": 7964,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "Mandible",
+    "GumLower",
+    "TeethLower",
+    "Tongue",
+    "CheekWalls"
+   ],
+   "uv": {
+    "coverage": 0.378,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_Eyes": {
+   "triangles": 192,
+   "vertices": 100,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "LeftPupil",
+    "RightPupil"
+   ],
+   "uv": {
+    "coverage": 0.39,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_Torso": {
+   "triangles": 9598,
+   "vertices": 4717,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "Torso"
+   ],
+   "uv": {
+    "coverage": 0.385,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_LeftArm": {
+   "triangles": 16864,
+   "vertices": 8388,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand"
+   ],
+   "uv": {
+    "coverage": 0.319,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_RightArm": {
+   "triangles": 14792,
+   "vertices": 7382,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand"
+   ],
+   "uv": {
+    "coverage": 0.343,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_LeftLeg": {
+   "triangles": 17270,
+   "vertices": 8633,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot"
+   ],
+   "uv": {
+    "coverage": 0.326,
+    "outside_0_1": 0
+   }
+  },
+  "GreenStalkerV17_RightLeg": {
+   "triangles": 16632,
+   "vertices": 8292,
+   "open_edges": 0,
+   "doubled_edges": 0,
+   "pieces": [
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot"
+   ],
+   "uv": {
+    "coverage": 0.312,
+    "outside_0_1": 0
+   }
+  }
+ },
+ "pieces": {
+  "Skull": {
+   "hd_triangles": 414950,
+   "voxel_remesh_mm": 3.0,
+   "triangles": 14978,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 22,
+   "bone": "Head"
+  },
+  "GumUpper": {
+   "hd_triangles": 39284,
+   "voxel_remesh_mm": 2.5,
+   "triangles": 1394,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 6,
+   "bone": "Head"
+  },
+  "TeethUpper": {
+   "hd_triangles": 14144,
+   "voxel_remesh_mm": null,
+   "triangles": 2080,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 320,
+   "bone": "Head"
+  },
+  "LeftEyeball": {
+   "hd_triangles": 1216,
+   "voxel_remesh_mm": null,
+   "triangles": 220,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "LeftEye"
+  },
+  "RightEyeball": {
+   "hd_triangles": 1216,
+   "voxel_remesh_mm": null,
+   "triangles": 220,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "RightEye"
+  },
+  "Mandible": {
+   "hd_triangles": 58134,
+   "voxel_remesh_mm": 2.0,
+   "triangles": 6486,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 14,
+   "bone": "Jaw"
+  },
+  "GumLower": {
+   "hd_triangles": 28076,
+   "voxel_remesh_mm": 2.5,
+   "triangles": 1100,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "Jaw"
+  },
+  "TeethLower": {
+   "hd_triangles": 10880,
+   "voxel_remesh_mm": null,
+   "triangles": 1612,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 288,
+   "bone": "Jaw"
+  },
+  "Tongue": {
+   "hd_triangles": 14438,
+   "voxel_remesh_mm": null,
+   "triangles": 700,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "Jaw"
+  },
+  "CheekWalls": {
+   "cheek_weight_transfer_max_distance_mm": 6.25,
+   "hd_triangles": 133160,
+   "voxel_remesh_mm": 2.0,
+   "triangles": 5998,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 2,
+   "bone": "Cheek"
+  },
+  "LeftPupil": {
+   "hd_triangles": 720,
+   "voxel_remesh_mm": null,
+   "triangles": 96,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "LeftEye"
+  },
+  "RightPupil": {
+   "hd_triangles": 720,
+   "voxel_remesh_mm": null,
+   "triangles": 96,
+   "open_edges_before": 0,
+   "open_edges": 0,
+   "degenerate_removed": 0,
+   "bone": "RightEye"
+  },
+  "Torso_v3": {
+   "triangles": 9598,
+   "open_edges": 0,
+   "doubled_edges": 0
+  },
+  "LeftArm_v3": {
+   "triangles": 7400,
+   "open_edges": 0,
+   "doubled_edges": 0
+  },
+  "RightArm_v3": {
+   "triangles": 7400,
+   "open_edges": 0,
+   "doubled_edges": 0
+  },
+  "LeftLeg_v3": {
+   "triangles": 6996,
+   "open_edges": 0,
+   "doubled_edges": 0
+  },
+  "RightLeg_v3": {
+   "triangles": 7000,
+   "open_edges": 0,
+   "doubled_edges": 0
+  },
+  "LeftArm": {
+   "cuts": [
+    {
+     "name": "elbow",
+     "point": [
+      0.53,
+      0.015,
+      1.32
+     ],
+     "normal": [
+      0.1692,
+      -0.1815,
+      -0.9687
+     ],
+     "edges_on_cut": 171
+    },
+    {
+     "name": "wrist",
+     "point": [
+      0.566,
+      -0.08,
+      0.975
+     ],
+     "normal": [
+      0.0887,
+      -0.2551,
+      -0.9628
+     ],
+     "edges_on_cut": 167
+    }
+   ],
+   "LeftUpperArm": {
+    "triangles": 5414,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "elbow",
+      "kind": "knuckle",
+      "base_vertices": 171,
+      "area_cm2": 981.1,
+      "reach_cm": 17.2,
+      "smallest_radial_factor": 0.654,
+      "vertices_pulled_in": 144,
+      "triangle_check": {
+       "passes": 19,
+       "triangles_moved": 1058,
+       "left_outside": 1,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 1.0
+     }
+    ]
+   },
+   "LeftLowerArm": {
+    "triangles": 7028,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "wrist",
+      "kind": "knuckle",
+      "base_vertices": 167,
+      "area_cm2": 969.9,
+      "reach_cm": 17.4,
+      "smallest_radial_factor": 0.663,
+      "vertices_pulled_in": 138,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 537,
+       "left_outside": 4,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.3
+     },
+     {
+      "cut": "elbow",
+      "kind": "knuckle",
+      "base_vertices": 171,
+      "area_cm2": 981.1,
+      "reach_cm": 17.2,
+      "smallest_radial_factor": 0.706,
+      "vertices_pulled_in": 113,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 535,
+       "left_outside": 9,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 1.0
+     }
+    ]
+   },
+   "LeftHand": {
+    "triangles": 4422,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "wrist",
+      "kind": "knuckle",
+      "base_vertices": 167,
+      "area_cm2": 969.9,
+      "reach_cm": 17.4,
+      "smallest_radial_factor": 0.658,
+      "vertices_pulled_in": 134,
+      "triangle_check": {
+       "passes": 18,
+       "triangles_moved": 549,
+       "left_outside": 1,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.3
+     }
+    ]
+   }
+  },
+  "RightArm": {
+   "cuts": [
+    {
+     "name": "elbow",
+     "point": [
+      -0.53,
+      0.015,
+      1.32
+     ],
+     "normal": [
+      -0.1692,
+      -0.1815,
+      -0.9687
+     ],
+     "edges_on_cut": 116
+    },
+    {
+     "name": "wrist",
+     "point": [
+      -0.566,
+      -0.08,
+      0.975
+     ],
+     "normal": [
+      -0.0887,
+      -0.2551,
+      -0.9628
+     ],
+     "edges_on_cut": 148
+    }
+   ],
+   "RightUpperArm": {
+    "triangles": 5384,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "elbow",
+      "kind": "knuckle",
+      "base_vertices": 116,
+      "area_cm2": 1034.1,
+      "reach_cm": 18.7,
+      "smallest_radial_factor": 0.758,
+      "vertices_pulled_in": 26,
+      "triangle_check": {
+       "passes": 7,
+       "triangles_moved": 96,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.464,
+       "smallest_axial": 0.647
+      },
+      "joint_offset_from_centre_cm": 2.0
+     }
+    ]
+   },
+   "RightLowerArm": {
+    "triangles": 5624,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "elbow",
+      "kind": "knuckle",
+      "base_vertices": 116,
+      "area_cm2": 1034.1,
+      "reach_cm": 18.7,
+      "smallest_radial_factor": 0.627,
+      "vertices_pulled_in": 155,
+      "triangle_check": {
+       "passes": 7,
+       "triangles_moved": 312,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.464,
+       "smallest_axial": 0.647
+      },
+      "joint_offset_from_centre_cm": 2.0
+     },
+     {
+      "cut": "wrist",
+      "kind": "knuckle",
+      "base_vertices": 148,
+      "area_cm2": 1042.9,
+      "reach_cm": 18.2,
+      "smallest_radial_factor": 0.69,
+      "vertices_pulled_in": 131,
+      "triangle_check": {
+       "passes": 10,
+       "triangles_moved": 328,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.316,
+       "smallest_axial": 0.52
+      },
+      "joint_offset_from_centre_cm": 0.4
+     }
+    ]
+   },
+   "RightHand": {
+    "triangles": 3784,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "wrist",
+      "kind": "knuckle",
+      "base_vertices": 148,
+      "area_cm2": 1042.9,
+      "reach_cm": 18.2,
+      "smallest_radial_factor": 0.647,
+      "vertices_pulled_in": 139,
+      "triangle_check": {
+       "passes": 5,
+       "triangles_moved": 316,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.6,
+       "smallest_axial": 0.748
+      },
+      "joint_offset_from_centre_cm": 0.4
+     }
+    ]
+   }
+  },
+  "LeftLeg": {
+   "cuts": [
+    {
+     "name": "knee",
+     "point": [
+      0.235,
+      0.012,
+      0.62
+     ],
+     "normal": [
+      0.1115,
+      0.0138,
+      -0.9937
+     ],
+     "edges_on_cut": 157
+    },
+    {
+     "name": "ankle",
+     "point": [
+      0.2667,
+      0.0373,
+      0.24
+     ],
+     "normal": [
+      0.0829,
+      0.0663,
+      -0.9944
+     ],
+     "edges_on_cut": 210
+    }
+   ],
+   "LeftUpperLeg": {
+    "triangles": 4942,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "knee",
+      "kind": "knuckle",
+      "base_vertices": 157,
+      "area_cm2": 1116.2,
+      "reach_cm": 19.0,
+      "smallest_radial_factor": 0.791,
+      "vertices_pulled_in": 56,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 319,
+       "left_outside": 6,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.9
+     }
+    ]
+   },
+   "LeftLowerLeg": {
+    "triangles": 7256,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "knee",
+      "kind": "knuckle",
+      "base_vertices": 157,
+      "area_cm2": 1116.2,
+      "reach_cm": 19.0,
+      "smallest_radial_factor": 0.714,
+      "vertices_pulled_in": 128,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 461,
+       "left_outside": 3,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.9
+     },
+     {
+      "cut": "ankle",
+      "kind": "knuckle",
+      "base_vertices": 210,
+      "area_cm2": 1286.2,
+      "reach_cm": 21.1,
+      "smallest_radial_factor": 0.782,
+      "vertices_pulled_in": 42,
+      "triangle_check": {
+       "passes": 11,
+       "triangles_moved": 551,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.279,
+       "smallest_axial": 0.484
+      },
+      "joint_offset_from_centre_cm": 0.4
+     }
+    ]
+   },
+   "LeftFoot": {
+    "triangles": 5072,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "ankle",
+      "kind": "knuckle",
+      "base_vertices": 210,
+      "area_cm2": 1286.2,
+      "reach_cm": 21.1,
+      "smallest_radial_factor": 0.726,
+      "vertices_pulled_in": 134,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 583,
+       "left_outside": 5,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.4
+     }
+    ]
+   }
+  },
+  "RightLeg": {
+   "cuts": [
+    {
+     "name": "knee",
+     "point": [
+      -0.235,
+      0.012,
+      0.62
+     ],
+     "normal": [
+      -0.1115,
+      0.0138,
+      -0.9937
+     ],
+     "edges_on_cut": 153
+    },
+    {
+     "name": "ankle",
+     "point": [
+      -0.2667,
+      0.0373,
+      0.24
+     ],
+     "normal": [
+      -0.0829,
+      0.0663,
+      -0.9944
+     ],
+     "edges_on_cut": 191
+    }
+   ],
+   "RightUpperLeg": {
+    "triangles": 4928,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "knee",
+      "kind": "knuckle",
+      "base_vertices": 153,
+      "area_cm2": 1180.7,
+      "reach_cm": 19.4,
+      "smallest_radial_factor": 0.646,
+      "vertices_pulled_in": 143,
+      "triangle_check": {
+       "passes": 7,
+       "triangles_moved": 358,
+       "left_outside": 0,
+       "left_outside_bands": [],
+       "smallest_radial": 0.464,
+       "smallest_axial": 0.647
+      },
+      "joint_offset_from_centre_cm": 0.8
+     }
+    ]
+   },
+   "RightLowerLeg": {
+    "triangles": 7390,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "ankle",
+      "kind": "knuckle",
+      "base_vertices": 191,
+      "area_cm2": 1108.6,
+      "reach_cm": 18.7,
+      "smallest_radial_factor": 1.0,
+      "vertices_pulled_in": 0,
+      "triangle_check": {
+       "passes": 21,
+       "triangles_moved": 250,
+       "left_outside": 1,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 2.8
+     },
+     {
+      "cut": "knee",
+      "kind": "knuckle",
+      "base_vertices": 153,
+      "area_cm2": 1180.7,
+      "reach_cm": 19.4,
+      "smallest_radial_factor": 0.742,
+      "vertices_pulled_in": 161,
+      "triangle_check": {
+       "passes": 16,
+       "triangles_moved": 412,
+       "left_outside": 1,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 0.8
+     }
+    ]
+   },
+   "RightFoot": {
+    "triangles": 4314,
+    "non_manifold_edges": 0,
+    "closures": [
+     {
+      "cut": "ankle",
+      "kind": "knuckle",
+      "base_vertices": 191,
+      "area_cm2": 1108.6,
+      "reach_cm": 18.7,
+      "smallest_radial_factor": 0.707,
+      "vertices_pulled_in": 154,
+      "triangle_check": {
+       "passes": 20,
+       "triangles_moved": 967,
+       "left_outside": 1,
+       "left_outside_bands": [
+        0
+       ],
+       "smallest_radial": 0.25,
+       "smallest_axial": 0.35
+      },
+      "joint_offset_from_centre_cm": 2.8
+     }
+    ]
+   }
+  }
+ },
+ "triangles_total": 110136,
+ "largest_meshpart": 18892,
+ "knuckle": {
+  "phi": [
+   18.0,
+   36.0,
+   54.0,
+   70.0,
+   80.0,
+   87.0
+  ],
+  "depth": 1.0,
+  "lateral": 0.94,
+  "margin_m": 0.006
+ }
+}
