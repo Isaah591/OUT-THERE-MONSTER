@@ -38,11 +38,12 @@ Green Stalker V3 exports, which were checked in the same way).
    | Rig General > **Rig Type** | **Custom** | it is not an R15 rig: it has its own 20 bones (named like R15's parts where they match) |
    | File Geometry > **Scale Unit** | **Stud** | the file is authored in studs |
    | File Transform > **World Forward** / **World Up** | **Front** / **Top** | the file is Z Forward / Y Up |
-   | **Keep Zero Influence Bones** | **on** | Root carries no weight (Roblox's rule) and must stay - the clips address it |
-   | **Merge Meshes** | **off** | keep the eight MeshParts separate (each has its own 1024 px maps); they share the skeleton |
+   | **Keep Zero Influence Bones** | **on** (Studio's default is off) | Root carries no weight (Roblox's rule) and must stay - the clips address it |
+   | **Merge Meshes** | **off** (the default) | keep the eight MeshParts separate (each has its own 1024 px maps); they share the skeleton |
 
    Expect a Model with eight MeshParts and the bones inside, about **8.4 studs** tall (8.406 studs, 2.354 m),
-   facing the front, feet on the ground.
+   facing the front, feet on the ground.  The importer may hang the bones from a part it adds (often `RootPart`)
+   and add an `AnimationController` and an `InitialPoses` folder; leave `InitialPoses` in place.
 2. **Textures** are embedded.  If a MeshPart arrives without its SurfaceAppearance, add one and set ColorMap,
    NormalMap, RoughnessMap and MetalnessMap to the matching `GreenStalkerV17_<MeshPart>_*` files in `textures/`.
 3. **Eyes**: select `GreenStalkerV17_Eyes` (the two red pupils), set Material **Neon** and Color about (255, 3, 1).
@@ -53,13 +54,22 @@ Green Stalker V3 exports, which were checked in the same way).
    rig plays animations through them, and the Animation Editor needs one).
 5. **Clips**: Animation Editor > select the model > ... > Import > From FBX Animation, one file at a time; set
    Looping (`Idle`) and Priority (`Idle`: Idle; `PoseTest`: Action; `JawOpen`, `HeadTrack`: Action2 or higher, so they
-   layer over the rest); publish.
+   layer over the rest); save, then publish.  If the editor asks for a rig type, choose Custom.  If it offers
+   **Imported Rig** or **Zeroed Rotations**, start with Imported Rig.  Zeroed Rotations clears every bone's
+   rotation before it reads the rest pose: use it if a clip's rotations come in wrong.
+   `docs/STUDIO_VERIFICATION.md` step 7 checks each saved clip against the exported one frame by frame, and says
+   which option to use.  A saved clip can be played in Studio before it is published, through a temporary ID
+   (`studio/GreenStalkerV17_Studio.rbxmx`'s `GS17ClipTest` does this); only a published ID works in the game.
 6. **Posing**: the Animation Editor poses the bones themselves - with the Animation Editor open, click a joint (or pick
    the `Bone` in the Explorer) and rotate it.  Each bone turns about its own joint; `docs/RIG_HIERARCHY.md` lists every
    bone, what it carries and which way each axis turns it, and `docs/RIG_AUDIT.md` how far each joint can go cleanly
    (the "Suggested" column is the range to animate in).
    For live head tracking, a script can set the `Neck` and `Head` bones' `Transform` toward the player each frame.
 7. To resize the creature, scale the whole Model (`Model:ScaleTo`) so the bones scale with the meshes.
+8. **Collisions**: a skinned MeshPart collides with its rest shape, not the posed one.  Give the creature a simple
+   invisible hitbox part and turn CanCollide off on the eight MeshParts.
+9. **Detail at a distance**: RenderFidelity Automatic keeps full detail within about 250 studs and lowers it beyond;
+   Precise always draws full detail (at a cost).  Automatic suits a creature met at gameplay distances.
 
 ## What to look at once it is in Studio
 
@@ -91,3 +101,5 @@ Green Stalker V3 exports, which were checked in the same way).
   model in the same frame: `PoseTest` 0.0 mm, `JawOpen` 0.08 mm, `HeadTrack` 0.48 mm, `Idle` 0.0 mm at most.
 
 Roblox Studio does not run in the container this was built in, so the files have not been opened in Studio itself.
+`docs/STUDIO_VERIFICATION.md` is the step-by-step check inside Studio, with the kit in `studio/` that measures the
+import against the model's own numbers.

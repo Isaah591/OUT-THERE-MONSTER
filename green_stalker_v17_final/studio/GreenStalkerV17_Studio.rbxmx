@@ -1,0 +1,3496 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Item class="Folder" referent="RBX0">
+		<Properties>
+			<string name="Name">GreenStalkerV17_Studio</string>
+		</Properties>
+		<Item class="ModuleScript" referent="RBX1">
+			<Properties>
+				<string name="Name">GS17Check</string>
+				<ProtectedString name="Source"><![CDATA[-- GS17Check - checks the Green Stalker V17 import inside Roblox Studio.
+--
+-- Part of green_stalker_v17_final/studio; the steps that use it are in docs/STUDIO_VERIFICATION.md.
+-- Run it from the Command Bar (View > Command Bar), one line at a time, for example
+--
+--     require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).report()
+--
+--   report()          what the import made: the 20 bones and their joints, scale, facing, the eight MeshParts,
+--                     their textures and materials, the AnimationController; and, where Studio lets a script
+--                     read the uploaded meshes, their triangle counts and skin weights
+--   setup()           the Studio-side settings of ROBLOX_IMPORT.md steps 3 and 4 (red Neon pupils, an eye glow
+--                     light on each eye bone, AnimationController + Animator, PrimaryPart, parts anchored for
+--                     testing) - undo with Ctrl+Z
+--   poses(seconds)    every test pose in turn, framed like the render sheets and held `seconds` (default 4),
+--                     each one's mesh deformation compared with the model's; back to rest at the end
+--   pose(name)        one test pose, e.g. pose("LeftKneeBend"); pose() or rest() returns to rest
+--   clips()           the four clips as saved by the Animation Editor, compared with the exported ones
+--   views(seconds)    the camera at normal gameplay distances, 6 to 250 studs, `seconds` each (default 4)
+--   help()            this list
+--
+-- Nothing here changes the meshes, the skeleton's rest pose (Bone.CFrame) or the skin weights.  pose() and
+-- poses() set the bones' Transform only - what the Animator sets while a clip plays - and rest() clears it; the
+-- camera is put back after poses() and views().  Each run's output is also kept in the ModuleScript GS17_Results
+-- beside this one, to copy and send back.
+
+local GS17 = {}
+
+local KIT = script.Parent
+local D = require(KIT:FindFirstChild("GS17Data"))
+
+local BONES, ORDER, PARTS, POSES, CLIPS = {}, {}, {}, {}, {}
+for i, b in D.bones do
+	BONES[b.name] = b
+	ORDER[i] = b.name
+end
+for _, p in D.parts do
+	PARTS[p.name] = p
+end
+for i, p in D.poses do
+	POSES[p.name] = p
+	p.index = i
+end
+for _, c in D.clips do
+	CLIPS[c.name] = c
+end
+local PART_ORDER = {}
+for i, p in D.parts do
+	PART_ORDER[i] = p.name
+end
+local RANK = { Core = 0, Idle = 1, Movement = 2, Action = 3, Action2 = 4, Action3 = 5, Action4 = 6 }
+local M = 1 / 0.28 -- studs per metre
+local EDGE_MIN = 0.002 -- studs: shorter edges (slivers) are left out of the stretch measures, as in gs17f_studio.py
+
+-- ------------------------------------------------------------------------------------------- small helpers
+
+local function v3(t)
+	return Vector3.new(t[1], t[2], t[3])
+end
+
+local function fmt(x, n)
+	return string.format("%." .. tostring(n or 3) .. "f", x)
+end
+
+local function commas(n)
+	local s = tostring(math.floor(n + 0.5))
+	local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	return (out:gsub("^,", ""))
+end
+
+local function vec(v, n)
+	return "(" .. fmt(v.X, n or 2) .. ", " .. fmt(v.Y, n or 2) .. ", " .. fmt(v.Z, n or 2) .. ")"
+end
+
+local function rotAngle(cf) -- degrees, 0..180
+	local _, a = cf:ToAxisAngle()
+	a = math.abs(a) % (2 * math.pi)
+	if a > math.pi then
+		a = 2 * math.pi - a
+	end
+	return math.deg(a)
+end
+
+local function vmin(a, b)
+	return Vector3.new(math.min(a.X, b.X), math.min(a.Y, b.Y), math.min(a.Z, b.Z))
+end
+
+local function vmax(a, b)
+	return Vector3.new(math.max(a.X, b.X), math.max(a.Y, b.Y), math.max(a.Z, b.Z))
+end
+
+local function service(name)
+	local ok, s = pcall(function()
+		return game:GetService(name)
+	end)
+	if ok then
+		return s
+	end
+	return nil
+end
+
+local function get(inst, prop) -- a property that may not exist in this Studio version
+	local ok, v = pcall(function()
+		return inst[prop]
+	end)
+	if ok then
+		return v
+	end
+	return nil
+end
+
+local function contentUri(inst, idProp, contentProp) -- an asset as a string id, or as the newer Content value
+	local id = get(inst, idProp)
+	if typeof(id) == "string" and id ~= "" then
+		return id
+	end
+	local c = get(inst, contentProp)
+	local uri = c and get(c, "Uri")
+	if typeof(uri) == "string" and uri ~= "" then
+		return uri
+	end
+	return ""
+end
+
+local function list(t, max)
+	max = max or 8
+	local out = {}
+	for i, x in t do
+		if i > max then
+			table.insert(out, "... " .. tostring(#t - max) .. " more")
+			break
+		end
+		table.insert(out, tostring(x))
+	end
+	return table.concat(out, ", ")
+end
+
+-- ------------------------------------------------------------------------------------------- output
+
+local run = nil
+
+local function keep(text)
+	pcall(function()
+		local res = KIT:FindFirstChild("GS17_Results")
+		if not res then
+			res = Instance.new("ModuleScript")
+			res.Name = "GS17_Results"
+			res.Parent = KIT
+		end
+		local old = string.match(res.Source, "^%-%-%[==%[\n(.-)\n%]==%]") or ""
+		local all = (old ~= "" and (old .. "\n\n") or "") .. text
+		if #all > 190000 then
+			all = string.sub(all, #all - 190000)
+		end
+		res.Source = "--[==[\n" .. all .. "\n]==]\nreturn nil\n"
+	end)
+end
+
+local function say(s)
+	s = "[GS17] " .. s
+	if run then
+		table.insert(run.lines, s)
+	end
+	print(s)
+end
+
+local function emit(kind, topic, msg)
+	local s = string.format("[GS17] %-4s %-9s %s", kind, topic, msg)
+	if run then
+		table.insert(run.lines, s)
+		run.n[kind] = (run.n[kind] or 0) + 1
+	end
+	if kind == "WARN" or kind == "FAIL" then
+		warn(s)
+	else
+		print(s)
+	end
+end
+
+local function begin(title)
+	run = { title = title, lines = {}, n = { PASS = 0, WARN = 0, FAIL = 0, INFO = 0 } }
+	say("===== " .. title .. " - Green Stalker V17 final (" .. D.files.fbx.path .. ", md5 " .. D.files.fbx.md5 .. ") =====")
+end
+
+local function finish()
+	local n = run.n
+	local s = string.format("===== %s: %d passed, %d warnings, %d failed =====", run.title, n.PASS, n.WARN, n.FAIL)
+	if n.FAIL > 0 or n.WARN > 0 then
+		table.insert(run.lines, "[GS17] " .. s)
+		warn("[GS17] " .. s)
+	else
+		say(s)
+	end
+	keep(table.concat(run.lines, "\n"))
+	run = nil
+	return { passed = n.PASS, warnings = n.WARN, failed = n.FAIL }
+end
+
+local function guarded(title, body)
+	begin(title)
+	local ok, err = pcall(body)
+	if not ok then
+		emit("FAIL", "error", "the check stopped with an error - please send this line back: " .. tostring(err))
+	end
+	return finish()
+end
+
+-- ------------------------------------------------------------------------------------------- the model
+
+local function isRigModel(m)
+	if not (m:IsA("Model") and not m:IsA("WorldRoot")) then
+		return false
+	end
+	local b = m:FindFirstChild("LowerTorso", true)
+	return b ~= nil and b:IsA("Bone")
+end
+
+local function climb(inst)
+	local m = inst
+	while m and not isRigModel(m) do
+		m = m.Parent
+	end
+	return m
+end
+
+local function findModel(given)
+	if typeof(given) == "Instance" then
+		local m = climb(given)
+		if m then
+			return m
+		end
+		return nil, "the instance given is not inside a model holding the Green Stalker's bones"
+	end
+	local sel = service("Selection")
+	if sel then
+		local ok, picked = pcall(function()
+			return sel:Get()
+		end)
+		if ok and picked then
+			for _, inst in picked do
+				local m = climb(inst)
+				if m then
+					return m
+				end
+			end
+		end
+	end
+	local named = workspace:FindFirstChild(D.model_name, true)
+	if named and isRigModel(named) then
+		return named
+	end
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("Bone") and d.Name == "LowerTorso" then
+			local m = climb(d)
+			if m then
+				return m
+			end
+		end
+	end
+	return nil,
+		"no model holding the Green Stalker's bones in the Workspace - import export/GreenStalkerV17.fbx first "
+			.. "(ROBLOX_IMPORT.md step 1), or select it in the Explorer"
+end
+
+local function build(model)
+	local ctx = { model = model, bones = {}, dupes = {}, extras = {}, parts = {}, others = {}, restW = {}, restPos = {} }
+	for _, d in model:GetDescendants() do
+		if d:IsA("Bone") then
+			if BONES[d.Name] then
+				if ctx.bones[d.Name] then
+					table.insert(ctx.dupes, d)
+				else
+					ctx.bones[d.Name] = d
+				end
+			else
+				table.insert(ctx.extras, d)
+			end
+		elseif d:IsA("BasePart") then
+			if PARTS[d.Name] and d:IsA("MeshPart") and not ctx.parts[d.Name] then
+				ctx.parts[d.Name] = d
+			else
+				table.insert(ctx.others, d)
+			end
+		end
+	end
+	-- each bone's rest-pose world CFrame from the chain of Bone.CFrame (Transform ignored)
+	local cache = {}
+	local restOf
+	local function parentRest(inst)
+		if inst == nil then
+			return nil
+		end
+		if inst:IsA("Bone") then
+			return restOf(inst)
+		end
+		if inst:IsA("BasePart") then
+			return inst.CFrame
+		end
+		return nil
+	end
+	restOf = function(b)
+		local c = cache[b]
+		if c then
+			return c
+		end
+		local pw = parentRest(b.Parent)
+		if not pw then
+			return nil
+		end
+		c = pw * b.CFrame
+		cache[b] = c
+		return c
+	end
+	ctx.parentRest = parentRest
+	for name, b in ctx.bones do
+		local w = restOf(b)
+		if w then
+			ctx.restW[name] = w
+			ctx.restPos[name] = w.Position
+		end
+	end
+	-- where the rig frame (the FBX file's axes) sits in the place: from the shoulders and the Root-to-Head line
+	-- (LowerTorso stands in for Root if the import dropped it)
+	local P = ctx.restPos
+	local anchor = (P.Root and "Root") or (P.LowerTorso and "LowerTorso") or nil
+	ctx.anchor = anchor
+	if anchor and P.Head and P.LeftUpperArm and P.RightUpperArm then
+		local eL = v3(BONES.LeftUpperArm.head) - v3(BONES.RightUpperArm.head)
+		local eV = v3(BONES.Head.head) - v3(BONES[anchor].head)
+		local aL = P.LeftUpperArm - P.RightUpperArm
+		local aV = P.Head - P[anchor]
+		if aL.Magnitude > 1e-6 and aV.Magnitude > 1e-6 and aV:Cross(aL).Magnitude > 1e-6 then
+			local function frame(L, V)
+				local u1 = L.Unit
+				local u2 = (V - u1 * V:Dot(u1)).Unit
+				return CFrame.fromMatrix(Vector3.zero, u1, u2, u1:Cross(u2))
+			end
+			local R = frame(aL, aV) * frame(eL, eV):Inverse()
+			local s = aL.Magnitude / eL.Magnitude
+			local RF = CFrame.new(P[anchor] - R * (v3(BONES[anchor].head) * s)) * R
+			local RFi = RF:Inverse()
+			ctx.s, ctx.R, ctx.RF, ctx.RFi = s, R, RF, RFi
+			ctx.toWorld = function(p)
+				return RF:PointToWorldSpace(p * s)
+			end
+			ctx.toRig = function(w)
+				return RF:PointToObjectSpace(w) / s
+			end
+			ctx.dirWorld = function(d)
+				return RF:VectorToWorldSpace(d)
+			end
+			ctx.deltaWorld = function(t)
+				return RF * CFrame.new(t[1] * s, t[2] * s, t[3] * s, t[4], t[5], t[6], t[7]) * RFi
+			end
+		end
+	end
+	return ctx
+end
+
+local function context(given, partial)
+	local model, why = findModel(given)
+	if not model then
+		emit("FAIL", "model", why)
+		return nil
+	end
+	local ctx = build(model)
+	if not ctx.RF then
+		if partial then
+			return ctx
+		end
+		emit("FAIL", "model", model:GetFullName() .. ": the bones Head, LeftUpperArm, RightUpperArm and Root (or LowerTorso) "
+			.. "are needed to find the rig - run report() for what is missing")
+		return nil
+	end
+	return ctx
+end
+
+-- ------------------------------------------------------------------------------------------- posing
+
+local function clearPose(ctx)
+	for _, b in ctx.bones do
+		b.Transform = CFrame.identity
+	end
+end
+
+local function applyDeltas(ctx, deltas) -- deltas: {[bone] = {x, y, z, qX, qY, qZ, qW}} in the rig frame
+	local posed, dws = {}, {}
+	for _, name in ORDER do
+		local b, rest = ctx.bones[name], ctx.restW[name]
+		if b and rest then
+			local t = deltas and deltas[name]
+			local dw = t and ctx.deltaWorld(t) or CFrame.identity
+			local want = dw * rest
+			local par = b.Parent
+			local pp
+			if par:IsA("Bone") and ctx.bones[par.Name] == par and posed[par.Name] then
+				pp = posed[par.Name]
+			else
+				pp = ctx.parentRest(par)
+			end
+			b.Transform = (pp * b.CFrame):Inverse() * want
+			posed[name] = want
+			dws[name] = dw
+		end
+	end
+	return posed, dws
+end
+
+-- ------------------------------------------------------------------------------------------- the meshes, read back
+
+local meshCache = {}
+
+local function readMesh(ctx, part)
+	local uri = contentUri(part, "MeshId", "MeshContent")
+	local c = meshCache[part]
+	if c and c.id == uri and c.cf == part.CFrame then
+		return c.data
+	end
+	local AssetService = service("AssetService")
+	if not AssetService then
+		return nil, "AssetService is not available"
+	end
+	local ok, em = pcall(function()
+		local content = Content.fromUri(uri)
+		local okFixed, e1 = pcall(function()
+			return AssetService:CreateEditableMeshAsync(content, { FixedSize = true })
+		end)
+		if okFixed and e1 then
+			return e1
+		end
+		return AssetService:CreateEditableMeshAsync(content)
+	end)
+	if not ok or not em then
+		return nil, tostring(em)
+	end
+	local okRead, data = pcall(function()
+		local vids = em:GetVertices()
+		local index, local_ = {}, {}
+		local boneName = {}
+		local bn, bw = {}, {}
+		local maxInf, wmin, wmax = 0, math.huge, -math.huge
+		local used = {}
+		for i, vid in vids do
+			index[vid] = i
+			local_[i] = em:GetPosition(vid)
+			local ids = em:GetVertexBones(vid) or {}
+			local ws = em:GetVertexBoneWeights(vid) or {}
+			local names, weights, sum = {}, {}, 0
+			for k, bid in ids do
+				local w = ws[k] or 0
+				if w > 0 then
+					local nm = boneName[bid]
+					if not nm then
+						nm = em:GetBoneName(bid)
+						boneName[bid] = nm
+					end
+					table.insert(names, nm)
+					table.insert(weights, w)
+					sum += w
+					used[nm] = true
+				end
+			end
+			maxInf = math.max(maxInf, #names)
+			if #names > 0 then
+				wmin, wmax = math.min(wmin, sum), math.max(wmax, sum)
+				for k = 1, #weights do
+					weights[k] /= sum
+				end
+			end
+			bn[i], bw[i] = names, weights
+		end
+		local faces = em:GetFaces()
+		local fv = {}
+		for i, fid in faces do
+			local v = em:GetFaceVertices(fid)
+			fv[i] = { index[v[1]], index[v[2]], index[v[3]] }
+		end
+		local center = Vector3.zero
+		pcall(function()
+			center = em:GetCenter()
+		end)
+		return { local_ = local_, bn = bn, bw = bw, fv = fv, center = center, vertices = #vids, faces = #faces,
+			maxInf = maxInf, wmin = wmin, wmax = wmax, used = used }
+	end)
+	pcall(function()
+		em:Destroy()
+	end)
+	if not okRead then
+		return nil, tostring(data)
+	end
+	-- place the vertices in the world as the part does: try the mesh's own origin, then its centre
+	local exp = PARTS[part.Name]
+	local meshSize = get(part, "MeshSize") or part.Size
+	local k = Vector3.new(
+		meshSize.X > 0 and part.Size.X / meshSize.X or 1,
+		meshSize.Y > 0 and part.Size.Y / meshSize.Y or 1,
+		meshSize.Z > 0 and part.Size.Z / meshSize.Z or 1
+	)
+	local blo, bhi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+	for _, p in data.local_ do
+		blo, bhi = vmin(blo, p), vmax(bhi, p)
+	end
+	local best, bestErr, bestPos = nil, math.huge, nil
+	for _, offset in { Vector3.zero, data.center, (blo + bhi) / 2 } do
+		local pos = table.create(#data.local_)
+		local lo, hi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+		for i, p in data.local_ do
+			local w = part.CFrame:PointToWorldSpace((p - offset) * k)
+			pos[i] = w
+			local r = ctx.toRig(w)
+			lo, hi = vmin(lo, r), vmax(hi, r)
+		end
+		local err = math.max((lo - v3(exp.lo)).Magnitude, (hi - v3(exp.hi)).Magnitude)
+		if err < bestErr then
+			best, bestErr, bestPos = offset, err, pos
+		end
+	end
+	data.pos = bestPos
+	data.placeErr = bestErr
+	data.local_ = nil
+	-- unique edges and their rest lengths
+	local seen, E, L0 = {}, {}, {}
+	for _, tri in data.fv do
+		for j = 1, 3 do
+			local a, b = tri[j], tri[j % 3 + 1]
+			if a and b and a ~= b then
+				if a > b then
+					a, b = b, a
+				end
+				local key = a * 1048576 + b
+				if not seen[key] then
+					seen[key] = true
+					local l = (data.pos[a] - data.pos[b]).Magnitude
+					if l >= EDGE_MIN * ctx.s then
+						table.insert(E, a)
+						table.insert(E, b)
+						table.insert(L0, l)
+					end
+				end
+			end
+		end
+	end
+	data.E, data.L0, data.fv = E, L0, nil
+	meshCache[part] = { id = uri, cf = part.CFrame, data = data }
+	return data
+end
+
+local function deform(ctx, md, dws) -- linear-blend skinning of the read-back mesh -> measures in the rig frame
+	local pos, bn, bw = md.pos, md.bn, md.bw
+	local n = #pos
+	local P = table.create(n)
+	local lo, hi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+	local move = 0
+	for i = 1, n do
+		local p = pos[i]
+		local names, weights = bn[i], bw[i]
+		local q
+		if #names == 0 then
+			q = p
+		else
+			q = Vector3.zero
+			for k = 1, #names do
+				local dw = dws[names[k]]
+				q += (if dw then dw * p else p) * weights[k]
+			end
+		end
+		P[i] = q
+		local r = ctx.toRig(q)
+		lo, hi = vmin(lo, r), vmax(hi, r)
+		local m = (q - p).Magnitude
+		if m > move then
+			move = m
+		end
+	end
+	local smax, smin = 0, math.huge
+	local E, L0 = md.E, md.L0
+	for e = 1, #L0 do
+		local r = (P[E[2 * e - 1]] - P[E[2 * e]]).Magnitude / L0[e]
+		if r > smax then
+			smax = r
+		end
+		if r < smin then
+			smin = r
+		end
+	end
+	return { lo = lo, hi = hi, move = move / ctx.s, stretch = smax, squash = smin }
+end
+
+local function loadMeshes(ctx, quiet)
+	if ctx.meshes then
+		return ctx.meshes
+	end
+	local out, why = {}, nil
+	for _, name in PART_ORDER do
+		local part = ctx.parts[name]
+		if part then
+			local md, err = readMesh(ctx, part)
+			if md then
+				out[name] = md
+			else
+				why = why or err
+			end
+			task.wait()
+		end
+	end
+	if next(out) == nil then
+		if not quiet then
+			emit("INFO", "skin", "Studio did not let the script read the uploaded meshes (" .. tostring(why) .. "); "
+				.. "the deformation is checked by eye only - see STUDIO_VERIFICATION.md")
+		end
+		ctx.meshes = false
+		return false
+	end
+	ctx.meshes = out
+	return out
+end
+
+local function compareDeformation(ctx, pose, dws, label)
+	local meshes = ctx.meshes
+	if not meshes then
+		return nil
+	end
+	local worst, worstKind, worstPart = 0, "", ""
+	local bad = {}
+	local compared = 0
+	for _, name in PART_ORDER do
+		local md = meshes[name]
+		local want = pose.meshes[name]
+		if md and want and not md.unusable then
+			compared += 1
+			local got = deform(ctx, md, dws)
+			local box = math.max((got.lo - v3(want.lo)).Magnitude, (got.hi - v3(want.hi)).Magnitude)
+			local mv = math.abs(got.move - want.move)
+			local st = math.abs(got.stretch - want.stretch) / math.max(1, want.stretch)
+			local sq = math.abs(got.squash - want.squash)
+			local score = math.max(box / 0.05, mv / 0.05, st / 0.05, sq / 0.05)
+			if score > worst then
+				worst = score
+				worstPart = name
+				worstKind = string.format("box %s studs, movement %s studs, stretch %s against %s, squash %s against %s",
+					fmt(box), fmt(mv), fmt(got.stretch, 2), fmt(want.stretch, 2), fmt(got.squash, 2), fmt(want.squash, 2))
+			end
+			if score > 1 then
+				table.insert(bad, { name = name, score = score, text = string.format(
+					"%s: box off by %s studs, largest movement %s (model %s), edge stretch %s (model %s), squash %s (model %s)",
+					name:gsub("GreenStalkerV17_", ""), fmt(box), fmt(got.move, 2), fmt(want.move, 2),
+					fmt(got.stretch, 2), fmt(want.stretch, 2), fmt(got.squash, 2), fmt(want.squash, 2)) })
+			end
+			task.wait()
+		end
+	end
+	if compared == 0 then
+		return nil
+	end
+	if #bad == 0 then
+		emit("PASS", "skin", label .. ": " .. (compared == #PART_ORDER and "every mesh" or (tostring(compared) .. " meshes"))
+			.. " deform as in the model (closest margin: "
+			.. worstPart:gsub("GreenStalkerV17_", "") .. ", " .. worstKind .. ")")
+	else
+		for _, b in bad do
+			emit(b.score > 4 and "FAIL" or "WARN", "skin", label .. " - " .. b.text)
+		end
+	end
+	return #bad == 0
+end
+
+local function engineCheck(ctx, posed, label)
+	local worst, moved, unchanged = 0, false, true
+	for name, want in posed do
+		local b = ctx.bones[name]
+		local got = get(b, "TransformedWorldCFrame")
+		if got == nil then
+			return nil
+		end
+		local rest = ctx.restW[name]
+		if (want.Position - rest.Position).Magnitude > 0.05 then
+			moved = true
+			if (got.Position - rest.Position).Magnitude > 1e-3 then
+				unchanged = false
+			end
+		end
+		worst = math.max(worst, (got.Position - want.Position).Magnitude / ctx.s)
+	end
+	if moved and unchanged and worst > 0.05 then
+		emit("INFO", "joints", label .. ": Studio had not updated the bones yet, so only the eye can judge this pose")
+		return nil
+	end
+	if worst <= 0.01 then
+		emit("PASS", "joints", label .. ": Studio puts every joint where the pose expects (within " .. fmt(worst, 4) .. " studs)")
+		return true
+	end
+	emit("WARN", "joints", label .. ": Studio puts a joint " .. fmt(worst) .. " studs from where the pose expects")
+	return false
+end
+
+-- ------------------------------------------------------------------------------------------- camera
+
+local function camera()
+	return workspace.CurrentCamera
+end
+
+local function saveCamera()
+	local c = camera()
+	if c then
+		return { cf = c.CFrame, focus = c.Focus, fov = c.FieldOfView }
+	end
+	return nil
+end
+
+local function restoreCamera(s)
+	local c = camera()
+	if c and s then
+		c.CFrame, c.Focus, c.FieldOfView = s.cf, s.focus, s.fov
+	end
+end
+
+local function aim(ctx, target, from, fov)
+	local c = camera()
+	if not c then
+		return
+	end
+	local at, eye = ctx.toWorld(target), ctx.toWorld(from)
+	c.CFrame = CFrame.lookAt(eye, at, ctx.dirWorld(Vector3.yAxis))
+	c.Focus = CFrame.new(at)
+	c.FieldOfView = fov
+end
+
+local function blender(x, y, z) -- Blender metres -> rig frame studs
+	return Vector3.new(-x, z, y) * M
+end
+
+local function orbit(target, az, el, dist) -- az 0 = in front of the creature, + toward its left
+	local a, e = math.rad(az), math.rad(el)
+	return target + Vector3.new(-math.sin(a) * math.cos(e), math.sin(e), -math.cos(a) * math.cos(e)) * dist
+end
+
+local CENTRE = blender(0, 0, 1.12)
+local SHEET_VIEW = { -- the render sheets' own views (src/gs17f_preview.py): target, azimuth, elevation, distance, field of view
+	head = { blender(0, -0.33, 2.08), 0, 3, 2.6 * M, 32 },
+	jaw = { blender(0, -0.42, 1.98), 35, 4, 1.7 * M, 32 },
+	eyes = { blender(0, -0.45, 2.15), 0, 0, 1.2 * M, 25 },
+	["left arm"] = { CENTRE, 40, 6, 6.0 * M, 40 },
+	["right arm"] = { CENTRE, -40, 6, 6.0 * M, 40 },
+	["left leg"] = { CENTRE, 55, 5, 5.2 * M, 40 },
+	["right leg"] = { CENTRE, -55, 5, 5.2 * M, 40 },
+	torso = { CENTRE, 35, 6, 5.2 * M, 40 },
+	combined = { CENTRE, 35, 6, 5.2 * M, 40 },
+}
+
+local function frameGroup(ctx, group)
+	local v = SHEET_VIEW[group] or SHEET_VIEW.combined
+	aim(ctx, v[1], orbit(v[1], v[2], v[3], v[4]), v[5])
+end
+
+-- ------------------------------------------------------------------------------------------- report()
+
+local function checkBones(ctx)
+	local missing, wrongParent = {}, {}
+	for _, name in ORDER do
+		local b = ctx.bones[name]
+		if not b then
+			table.insert(missing, name)
+		else
+			local want = BONES[name].parent
+			local par = b.Parent
+			if want then
+				if not (par and par:IsA("Bone") and par.Name == want) then
+					table.insert(wrongParent, name .. " under " .. (par and par.Name or "nothing") .. " (should be " .. want .. ")")
+				end
+			end
+		end
+	end
+	local found = #ORDER - #missing
+	if #missing == 0 and #wrongParent == 0 then
+		emit("PASS", "bones", "all 20 bones, with the names and parents of docs/RIG_HIERARCHY.md")
+	else
+		if #missing > 0 then
+			local hint = table.find(missing, "Root") and " - Root carries no weight: re-import with Keep Zero Influence Bones on" or ""
+			emit("FAIL", "bones", tostring(found) .. " of 20 bones; missing: " .. list(missing, 20) .. hint)
+		end
+		if #wrongParent > 0 then
+			emit("FAIL", "bones", "wrong parent: " .. list(wrongParent, 20))
+		end
+	end
+	if #ctx.extras > 0 then
+		local names = {}
+		for _, b in ctx.extras do
+			table.insert(names, b.Name .. " (under " .. (b.Parent and b.Parent.Name or "?") .. ")")
+		end
+		emit("WARN", "bones", "bones the file does not have: " .. list(names) .. " - harmless if nothing is weighted to them")
+	end
+	if #ctx.dupes > 0 then
+		local names = {}
+		for _, b in ctx.dupes do
+			table.insert(names, b:GetFullName())
+		end
+		emit("WARN", "bones", "second copies of bones (the first copy is used): " .. list(names))
+	end
+	local root = ctx.bones.Root or ctx.bones.LowerTorso
+	if root then
+		local par = root.Parent
+		if par and par:IsA("BasePart") then
+			emit("INFO", "bones", root.Name .. " hangs from the part " .. par.Name .. " (" .. par.ClassName .. ")")
+		elseif par and par:IsA("Bone") then
+			emit("INFO", "bones", root.Name .. " hangs from the extra bone " .. par.Name .. " (" .. par:GetFullName() .. ")")
+		else
+			emit("FAIL", "bones", root.Name .. " is not under a part, so the skeleton has no place in the world")
+		end
+	end
+end
+
+local function checkJoints(ctx)
+	local s = ctx.s
+	if math.abs(s - 1) <= 0.01 then
+		emit("PASS", "scale", "1 stud per stud of the file (Scale Unit: Stud), " .. fmt(s, 4))
+	elseif math.abs(s - M) <= 0.04 then
+		emit("FAIL", "scale", "3.57 times too big: the file was read as metres - re-import with Scale Unit = Stud")
+	elseif math.abs(s - M / 100) <= 0.002 then
+		emit("FAIL", "scale", "28 times too small: the file was read as centimetres - re-import with Scale Unit = Stud")
+	else
+		local ms = get(ctx.model, "GetScale") and select(2, pcall(function()
+			return ctx.model:GetScale()
+		end))
+		if typeof(ms) == "number" and math.abs(ms - s) <= 0.01 then
+			emit("INFO", "scale", "the Model is scaled by " .. fmt(ms) .. " (Model:ScaleTo) - fine; the checks allow for it")
+		else
+			emit("WARN", "scale", "the skeleton is " .. fmt(s) .. " times the file's size (expected 1)")
+		end
+	end
+	local errs = {}
+	local worst = 0
+	for _, name in ORDER do
+		local p = ctx.restPos[name]
+		if p then
+			local e = (ctx.toWorld(v3(BONES[name].head)) - p).Magnitude / s
+			table.insert(errs, { name = name, e = e })
+			worst = math.max(worst, e)
+		end
+	end
+	table.sort(errs, function(a, b)
+		return a.e > b.e
+	end)
+	if worst <= 0.02 then
+		emit("PASS", "joints", "every joint where the model has it (largest difference " .. fmt(worst, 4) .. " studs)")
+	else
+		local top = {}
+		for i = 1, math.min(3, #errs) do
+			table.insert(top, errs[i].name .. " " .. fmt(errs[i].e) .. " studs")
+		end
+		emit(worst <= 0.1 and "WARN" or "FAIL", "joints", "joints away from the model's: " .. table.concat(top, ", "))
+	end
+	local up = ctx.dirWorld(Vector3.yAxis)
+	local tilt = math.deg(math.acos(math.clamp(up:Dot(Vector3.yAxis), -1, 1)))
+	if tilt <= 1 then
+		emit("PASS", "upright", "stands upright (" .. fmt(tilt, 2) .. " degrees from vertical)")
+	else
+		emit("WARN", "upright", "leans " .. fmt(tilt, 1) .. " degrees from vertical - check World Up = Top on import, or the Model's rotation")
+	end
+	local fwd = ctx.dirWorld(Vector3.new(0, 0, -1))
+	local flat = Vector3.new(fwd.X, 0, fwd.Z)
+	local facing = "straight up or down"
+	if flat.Magnitude > 1e-3 then
+		flat = flat.Unit
+		local names = { { Vector3.new(0, 0, -1), "-Z, Roblox's Front" }, { Vector3.new(0, 0, 1), "+Z, Roblox's Back" },
+			{ Vector3.new(1, 0, 0), "+X, Roblox's Right" }, { Vector3.new(-1, 0, 0), "-X, Roblox's Left" } }
+		local best, bd = nil, -2
+		for _, nm in names do
+			local d = flat:Dot(nm[1])
+			if d > bd then
+				best, bd = nm[2], d
+			end
+		end
+		facing = best .. (bd < 0.999 and (" (" .. fmt(math.deg(math.acos(math.clamp(bd, -1, 1))), 0) .. " degrees off)") or "")
+	end
+	emit("INFO", "facing", "faces " .. facing .. "; turning the whole Model is harmless")
+	local P = ctx.restPos
+	if P.LeftEye and P.RightEye and P.Head then
+		local mid = (P.LeftEye + P.RightEye) / 2
+		local ahead = (mid - P.Head):Dot(fwd)
+		local leftSide = (P.LeftEye - P.RightEye):Dot(ctx.dirWorld(Vector3.new(-1, 0, 0)))
+		if ahead > 0 and leftSide > 0 then
+			emit("PASS", "mirror", "not mirrored: the eyes are in front, LeftEye and LeftUpperArm on the creature's own left")
+		else
+			emit("FAIL", "mirror", "the creature is mirrored (eyes behind the head or swapped sides) - re-import with World Forward = Front, World Up = Top")
+		end
+	end
+	-- how the importer set the bones' own axes (matters for the animation import option)
+	local kept, aligned, n = 0, 0, 0
+	for _, name in ORDER do
+		local w = ctx.restW[name]
+		if w then
+			n += 1
+			local wantY = ctx.dirWorld(v3(BONES[name].y))
+			local wantX = ctx.dirWorld(v3(BONES[name].x))
+			if w.YVector:Dot(wantY) > 0.9995 and w.XVector:Dot(wantX) > 0.9995 then
+				kept += 1
+			end
+			if rotAngle(ctx.R:Inverse() * w.Rotation) < 1 or rotAngle(w.Rotation) < 1 then
+				aligned += 1
+			end
+		end
+	end
+	if kept == n then
+		ctx.axes = "kept"
+		emit("INFO", "axes", "each bone keeps the file's own axes (Y along the bone) - the clips' default import (\"Imported Rig\") should match them")
+	elseif aligned == n then
+		ctx.axes = "zeroed"
+		emit("INFO", "axes", "the bones' rotations were zeroed (every bone lines up with the model) - import the clips with \"Zeroed Rotations\"")
+	else
+		ctx.axes = "mixed"
+		emit("INFO", "axes", tostring(kept) .. " of " .. tostring(n) .. " bones keep the file's axes, " .. tostring(aligned) .. " line up with the model")
+	end
+end
+
+local function boxInRig(ctx, part)
+	local lo, hi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+	local h = part.Size / 2
+	for _, sx in { -1, 1 } do
+		for _, sy in { -1, 1 } do
+			for _, sz in { -1, 1 } do
+				local r = ctx.toRig(part.CFrame * Vector3.new(h.X * sx, h.Y * sy, h.Z * sz))
+				lo, hi = vmin(lo, r), vmax(hi, r)
+			end
+		end
+	end
+	return lo, hi
+end
+
+local function mapsOf(sa)
+	local out = {}
+	for _, m in { "ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap" } do
+		out[m] = contentUri(sa, m, m .. "Content") ~= ""
+	end
+	return out
+end
+
+local function checkParts(ctx)
+	local missing = {}
+	for _, name in PART_ORDER do
+		if not ctx.parts[name] then
+			table.insert(missing, name)
+		end
+	end
+	if #missing == 0 then
+		emit("PASS", "parts", "all eight MeshParts: " .. list((function()
+			local t = {}
+			for _, n in PART_ORDER do
+				table.insert(t, (n:gsub("GreenStalkerV17_", "")))
+			end
+			return t
+		end)(), 8))
+	else
+		emit("FAIL", "parts", tostring(8 - #missing) .. " of 8 MeshParts; missing: " .. list(missing) .. " - was Merge Meshes on?")
+	end
+	if #ctx.others > 0 then
+		local t = {}
+		for _, p in ctx.others do
+			table.insert(t, p.Name .. " (" .. p.ClassName .. ", " .. vec(p.Size, 2) .. ")")
+		end
+		emit("INFO", "parts", "other parts in the model: " .. list(t))
+	end
+	local lo, hi = Vector3.new(math.huge, math.huge, math.huge), Vector3.new(-math.huge, -math.huge, -math.huge)
+	for _, name in PART_ORDER do
+		local part = ctx.parts[name]
+		if part then
+			local exp = PARTS[name]
+			local short = name:gsub("GreenStalkerV17_", "")
+			local plo, phi = boxInRig(ctx, part)
+			lo, hi = vmin(lo, plo), vmax(hi, phi)
+			local err = math.max((plo - v3(exp.lo)).Magnitude, (phi - v3(exp.hi)).Magnitude)
+			local notes = {}
+			local bad = false
+			if contentUri(part, "MeshId", "MeshContent") == "" then
+				table.insert(notes, "no mesh")
+				bad = true
+			end
+			local skinned = get(part, "HasSkinnedMesh")
+			if skinned == false then
+				table.insert(notes, "NOT skinned (was Rig Type set to No Rig?)")
+				bad = true
+			end
+			if err > 0.05 then
+				table.insert(notes, "its box is " .. fmt(err) .. " studs from the model's (offset or wrong size)")
+				bad = true
+			end
+			if part.Transparency > 0 then
+				table.insert(notes, "Transparency " .. fmt(part.Transparency, 2))
+			end
+			local text = short .. ": " .. (skinned and "skinned mesh, " or "") .. "box matches the model to " .. fmt(err) .. " studs"
+			if #notes > 0 then
+				text = short .. ": " .. table.concat(notes, "; ")
+			end
+			emit(bad and "FAIL" or "PASS", "mesh", text)
+		end
+	end
+	ctx.lo, ctx.hi = lo, hi
+	-- textures and materials
+	for _, name in PART_ORDER do
+		local part = ctx.parts[name]
+		local exp = PARTS[name]
+		if part then
+			local short = name:gsub("GreenStalkerV17_", "")
+			if exp.textured then
+				local sa = part:FindFirstChildOfClass("SurfaceAppearance")
+				if sa then
+					local maps = mapsOf(sa)
+					local miss = {}
+					for _, m in { "ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap" } do
+						if not maps[m] then
+							table.insert(miss, m)
+						end
+					end
+					local tint = get(sa, "Color")
+					local tinted = tint and (math.abs(tint.R - 1) + math.abs(tint.G - 1) + math.abs(tint.B - 1)) > 0.02
+					if #miss == 0 then
+						emit(tinted and "WARN" or "PASS", "maps", short .. ": SurfaceAppearance with its colour, normal, roughness and metalness maps"
+							.. (tinted and (" - but tinted " .. vec(Vector3.new(tint.R, tint.G, tint.B), 2) .. ": set its Color to white") or ""))
+					else
+						emit("FAIL", "maps", short .. ": SurfaceAppearance without " .. list(miss) .. " - set them from textures/GreenStalkerV17_" .. short .. "_*.png (ROBLOX_IMPORT.md step 2)")
+					end
+				elseif contentUri(part, "TextureID", "TextureContent") ~= "" then
+					emit("WARN", "maps", short .. ": colour texture only, no SurfaceAppearance - add one with the four maps (ROBLOX_IMPORT.md step 2)")
+				else
+					emit("FAIL", "maps", short .. ": no textures - add a SurfaceAppearance with textures/GreenStalkerV17_" .. short .. "_*.png (ROBLOX_IMPORT.md step 2)")
+				end
+			else
+				local want = Color3.fromRGB(D.eyes.color[1], D.eyes.color[2], D.eyes.color[3])
+				local c = part.Color
+				local close = math.abs(c.R - want.R) + math.abs(c.G - want.G) + math.abs(c.B - want.B) < 0.06
+				if part.Material == Enum.Material.Neon and close then
+					emit("PASS", "eyes", "the pupils are Neon red " .. vec(Vector3.new(c.R * 255, c.G * 255, c.B * 255), 0))
+				else
+					emit("WARN", "eyes", "the pupils are " .. part.Material.Name .. " " .. vec(Vector3.new(c.R * 255, c.G * 255, c.B * 255), 0)
+						.. " - set Material Neon, Color (255, 3, 1) (ROBLOX_IMPORT.md step 3, or setup())")
+				end
+				if part:FindFirstChildOfClass("SurfaceAppearance") then
+					emit("WARN", "eyes", "the pupils carry a SurfaceAppearance, which hides the Neon colour - delete it")
+				end
+			end
+		end
+	end
+	-- overall size
+	if lo.X < math.huge then
+		local height = hi.Y - lo.Y
+		if math.abs(height - D.height) <= 0.05 then
+			emit("PASS", "height", fmt(height) .. " studs tall (the model: " .. fmt(D.height) .. ")")
+		else
+			emit("FAIL", "height", fmt(height) .. " studs tall in the file's units (the model: " .. fmt(D.height) .. ")")
+		end
+		if math.abs(lo.Y) <= 0.02 then
+			emit("PASS", "height", "the feet stand on the Root bone's level (the ground point)")
+		else
+			emit("WARN", "height", "the lowest point is " .. fmt(lo.Y) .. " studs from the Root bone (expected 0)")
+		end
+	end
+end
+
+local function checkAnimator(ctx)
+	local m = ctx.model
+	local ac = m:FindFirstChildOfClass("AnimationController")
+	local hum = m:FindFirstChildOfClass("Humanoid")
+	local holder = ac or hum
+	local animator = holder and holder:FindFirstChildOfClass("Animator")
+	if holder and animator then
+		emit("PASS", "animator", holder.ClassName .. " with an Animator")
+	elseif holder then
+		emit("WARN", "animator", holder.ClassName .. " without an Animator - add one inside it (or run setup())")
+	else
+		emit("WARN", "animator", "no AnimationController - add one with an Animator inside (ROBLOX_IMPORT.md step 4, or setup())")
+	end
+	if ac and hum then
+		emit("WARN", "animator", "both an AnimationController and a Humanoid - keep only the AnimationController")
+	end
+	local ip = m:FindFirstChild("InitialPoses")
+	if ip then
+		emit("INFO", "animator", "InitialPoses folder present (made by the importer) - leave it in place")
+	end
+	local pp = get(m, "PrimaryPart")
+	emit("INFO", "animator", "PrimaryPart: " .. (pp and pp.Name or "not set (setup() sets it to the part holding the bones)"))
+end
+
+local function checkPhysics(ctx)
+	local all, anchored = {}, 0
+	for _, d in ctx.model:GetDescendants() do
+		if d:IsA("BasePart") then
+			table.insert(all, d)
+			if d.Anchored then
+				anchored += 1
+			end
+		end
+	end
+	if #all == 0 then
+		return
+	end
+	if anchored == #all then
+		emit("PASS", "physics", "all " .. tostring(#all) .. " parts anchored (right for testing in Studio)")
+		return
+	end
+	-- unanchored parts: are they joined to an anchored one?
+	local loose = {}
+	for _, p in all do
+		if not p.Anchored then
+			local ok, conn = pcall(function()
+				return p:GetConnectedParts(true)
+			end)
+			local held = false
+			if ok and conn then
+				for _, q in conn do
+					if q.Anchored then
+						held = true
+						break
+					end
+				end
+			end
+			if not held then
+				table.insert(loose, p.Name)
+			end
+		end
+	end
+	if #loose == 0 then
+		emit("PASS", "physics", tostring(anchored) .. " of " .. tostring(#all) .. " parts anchored, the rest joined to them")
+	else
+		emit("WARN", "physics", tostring(#loose) .. " parts neither anchored nor joined to an anchored part (" .. list(loose, 4)
+			.. "): they fall when the game runs - anchor them for testing (setup())")
+	end
+	local collide = 0
+	for _, p in all do
+		if p.CanCollide then
+			collide += 1
+		end
+	end
+	if collide > 0 then
+		emit("INFO", "physics", tostring(collide) .. " parts have CanCollide on; a skinned mesh collides with its rest shape, so the game should use a simple hitbox")
+	end
+end
+
+local function checkRender(ctx)
+	local fid = {}
+	for _, name in PART_ORDER do
+		local part = ctx.parts[name]
+		if part then
+			local r = get(part, "RenderFidelity")
+			local key = r and r.Name or "?"
+			fid[key] = (fid[key] or 0) + 1
+		end
+	end
+	local t = {}
+	for k, n in fid do
+		table.insert(t, tostring(n) .. " " .. k)
+	end
+	emit("INFO", "render", "RenderFidelity: " .. table.concat(t, ", ") .. " (Automatic keeps full detail within about 250 studs; Precise always)")
+end
+
+local function checkSkin(ctx)
+	say("reading the uploaded meshes back (a few seconds)...")
+	local meshes = loadMeshes(ctx, false)
+	if not meshes then
+		return
+	end
+	for _, name in PART_ORDER do
+		local md = meshes[name]
+		local exp = PARTS[name]
+		local short = name:gsub("GreenStalkerV17_", "")
+		if md then
+			local notes, bad = {}, false
+			if md.faces ~= exp.triangles then
+				table.insert(notes, commas(md.faces) .. " triangles (the model: " .. commas(exp.triangles) .. ")")
+				if math.abs(md.faces - exp.triangles) > math.max(2, exp.triangles * 0.002) then
+					bad = true
+				end
+			end
+			if next(md.used) == nil then
+				md.unusable = true
+				emit("INFO", "skin", short .. ": " .. commas(md.faces) .. " triangles read back, but Studio gave no skin weights with them, "
+					.. "so this mesh's deformation is judged by eye (HasSkinnedMesh above says whether it is skinned)")
+				continue
+			end
+			local wantBones = {}
+			for _, b in exp.bones do
+				wantBones[b] = true
+			end
+			local extra, used = {}, {}
+			for b in md.used do
+				table.insert(used, b)
+				if not wantBones[b] then
+					table.insert(extra, b)
+				end
+			end
+			table.sort(used)
+			local lost = {}
+			for _, b in exp.bones do
+				if not md.used[b] then
+					table.insert(lost, b)
+				end
+			end
+			if #extra > 0 then
+				table.insert(notes, "weighted to bones it should not be: " .. list(extra))
+				bad = true
+			end
+			if #lost > 0 then
+				table.insert(notes, "no weight on " .. list(lost))
+				bad = true
+			end
+			if md.maxInf > 4 then
+				table.insert(notes, tostring(md.maxInf) .. " bones on a vertex")
+				bad = true
+			end
+			if md.wmin < 0.98 or md.wmax > 1.02 then
+				table.insert(notes, "weights sum to " .. fmt(md.wmin, 2) .. "-" .. fmt(md.wmax, 2))
+			end
+			if md.placeErr > 0.05 then
+				md.unusable = true
+				table.insert(notes, "the read-back vertices could not be lined up with the part (" .. fmt(md.placeErr)
+					.. " studs off), so its deformation is judged by eye")
+			end
+			if bad then
+				emit("FAIL", "skin", short .. ": " .. table.concat(notes, "; "))
+			else
+				emit("PASS", "skin", short .. ": " .. commas(md.faces) .. " triangles, " .. commas(md.vertices) .. " vertices, weighted to "
+					.. list(used) .. ", at most " .. tostring(md.maxInf) .. " per vertex" .. (#notes > 0 and ("; " .. table.concat(notes, "; ")) or ""))
+			end
+		end
+	end
+	local rest = POSES[D.poses[1].name] and { meshes = {} } or nil
+	if rest then
+		for _, p in D.parts do
+			rest.meshes[p.name] = { lo = p.lo, hi = p.hi, move = 0, stretch = 1, squash = 1 }
+		end
+		compareDeformation(ctx, rest, {}, "rest pose")
+	end
+end
+
+local function findSaved(name)
+	local ss = service("ServerStorage")
+	local saves = ss and ss:FindFirstChild("RBX_ANIMSAVES")
+	if not saves then
+		return nil, {}
+	end
+	local exact, loose = nil, {}
+	for _, d in saves:GetDescendants() do
+		if d:IsA("KeyframeSequence") or d:IsA("CurveAnimation") then
+			local nm = string.lower(d.Name)
+			if nm == string.lower(D.model_name .. "_" .. name) or nm == string.lower(name) then
+				exact = exact or d
+			elseif string.find(nm, string.lower(name), 1, true) then
+				table.insert(loose, d)
+			end
+		end
+	end
+	return exact or loose[1], loose
+end
+
+function GS17.report(model)
+	return guarded("report", function()
+		local ctx = context(model, true)
+		if not ctx then
+			return
+		end
+		emit("INFO", "model", ctx.model:GetFullName())
+		checkBones(ctx)
+		if not ctx.RF then
+			emit("FAIL", "model", "without the bones Head, LeftUpperArm, RightUpperArm and Root (or LowerTorso) the rest of the checks "
+				.. "cannot find the rig - re-import (ROBLOX_IMPORT.md step 1)")
+			return
+		end
+		checkJoints(ctx)
+		checkParts(ctx)
+		checkAnimator(ctx)
+		checkPhysics(ctx)
+		checkRender(ctx)
+		checkSkin(ctx)
+		local saved = {}
+		for _, c in D.clips do
+			local inst = findSaved(c.name)
+			table.insert(saved, c.name .. (inst and " saved" or " not saved yet"))
+		end
+		emit("INFO", "clips", table.concat(saved, ", ") .. " (clips() checks them)")
+	end)
+end
+
+-- ------------------------------------------------------------------------------------------- setup()
+
+function GS17.setup(model, options)
+	options = options or {}
+	return guarded("setup", function()
+		local ctx = context(model)
+		if not ctx then
+			return
+		end
+		local CHS = service("ChangeHistoryService")
+		local rec = nil
+		if CHS then
+			local ok, id = pcall(function()
+				return CHS:TryBeginRecording("GS17 setup", "Green Stalker V17 setup")
+			end)
+			if ok then
+				rec = id
+			end
+		end
+		local m = ctx.model
+		local eyes = ctx.parts[D.eyes.part]
+		if eyes then
+			eyes.Material = Enum.Material.Neon
+			eyes.Color = Color3.fromRGB(D.eyes.color[1], D.eyes.color[2], D.eyes.color[3])
+			emit("PASS", "eyes", "pupils set to Neon (255, 3, 1)")
+			for _, sa in eyes:GetChildren() do
+				if sa:IsA("SurfaceAppearance") then
+					sa:Destroy()
+					emit("PASS", "eyes", "removed the pupils' SurfaceAppearance, which would hide the Neon colour")
+				end
+			end
+		end
+		if options.lights ~= false then
+			for _, e in { "LeftEye", "RightEye" } do
+				local b = ctx.bones[e]
+				if b and not b:FindFirstChild("GS17_EyeGlow") then
+					local l = Instance.new("PointLight")
+					l.Name = "GS17_EyeGlow"
+					l.Color = Color3.fromRGB(255, 30, 20)
+					l.Brightness = 1.5
+					l.Range = 2.5
+					l.Shadows = false
+					l.Parent = b
+					emit("PASS", "eyes", "red PointLight GS17_EyeGlow added to the " .. e .. " bone (Brightness 1.5, Range 2.5)")
+				end
+			end
+		end
+		local ac = m:FindFirstChildOfClass("AnimationController")
+		local hum = m:FindFirstChildOfClass("Humanoid")
+		local holder = ac or hum
+		if not holder then
+			ac = Instance.new("AnimationController")
+			ac.Parent = m
+			holder = ac
+			emit("PASS", "animator", "AnimationController added")
+		end
+		if not holder:FindFirstChildOfClass("Animator") then
+			local a = Instance.new("Animator")
+			a.Parent = holder
+			emit("PASS", "animator", "Animator added inside the " .. holder.ClassName)
+		end
+		if not get(m, "PrimaryPart") then
+			local root = ctx.bones.Root or ctx.bones.LowerTorso
+			local par = root and root.Parent
+			while par and par:IsA("Bone") do
+				par = par.Parent
+			end
+			if par and par:IsA("BasePart") then
+				m.PrimaryPart = par
+				emit("PASS", "animator", "PrimaryPart set to " .. par.Name .. " (the part holding the bones)")
+			end
+		end
+		if options.anchor ~= false then
+			local n = 0
+			for _, d in m:GetDescendants() do
+				if d:IsA("BasePart") and not d.Anchored then
+					d.Anchored = true
+					n += 1
+				end
+			end
+			if n > 0 then
+				emit("PASS", "physics", tostring(n) .. " parts anchored for testing (the game's own controller decides later)")
+			end
+		end
+		if CHS then
+			pcall(function()
+				if rec then
+					CHS:FinishRecording(rec, Enum.FinishRecordingOperation.Commit)
+				else
+					CHS:SetWaypoint("Green Stalker V17 setup")
+				end
+			end)
+		end
+		say("nothing else was changed: the meshes, the skeleton and the weights are as imported")
+	end)
+end
+
+-- ------------------------------------------------------------------------------------------- poses
+
+function GS17.rest(model)
+	local m, why = findModel(model)
+	if not m then
+		warn("[GS17] " .. tostring(why))
+		return
+	end
+	local ctx = build(m)
+	clearPose(ctx)
+	print("[GS17] back to the rest pose")
+end
+
+local function posePrep(given)
+	local ctx = context(given)
+	if not ctx then
+		return nil
+	end
+	return ctx
+end
+
+local function showPose(ctx, p, opts)
+	local posed, dws = applyDeltas(ctx, p.delta)
+	if opts.camera ~= false then
+		frameGroup(ctx, p.group)
+	end
+	say(string.format("pose %d/%d %s: %s - compare renders/%s", p.index, #D.poses, p.name, p.shows, p.sheet))
+	task.wait()
+	engineCheck(ctx, posed, p.name)
+	if opts.measure ~= false then
+		compareDeformation(ctx, p, dws, p.name)
+	end
+end
+
+function GS17.pose(name, opts)
+	opts = opts or {}
+	if name == nil or name == "Rest" or name == "Neutral" then
+		return GS17.rest(opts.model)
+	end
+	local p = POSES[name] or (typeof(name) == "number" and D.poses[name]) or nil
+	if not p then
+		local names = {}
+		for _, q in D.poses do
+			table.insert(names, q.name)
+		end
+		warn("[GS17] no pose called " .. tostring(name) .. "; the poses are: " .. table.concat(names, ", "))
+		return nil
+	end
+	return guarded("pose " .. p.name, function()
+		local ctx = posePrep(opts.model)
+		if not ctx then
+			return
+		end
+		if opts.measure ~= false then
+			loadMeshes(ctx, false)
+		end
+		showPose(ctx, p, opts)
+		say("the pose stays until rest() - require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).rest()")
+	end)
+end
+
+function GS17.poses(seconds, opts)
+	opts = opts or {}
+	seconds = seconds or 4
+	local saved = saveCamera()
+	local result = guarded("poses", function()
+		local ctx = posePrep(opts.model)
+		if not ctx then
+			return
+		end
+		if opts.measure ~= false then
+			loadMeshes(ctx, false)
+		end
+		local ok, err = pcall(function()
+			for _, p in D.poses do
+				if not opts.only or string.find(string.lower(p.group), string.lower(opts.only), 1, true) then
+					showPose(ctx, p, opts)
+					task.wait(seconds)
+				end
+			end
+		end)
+		clearPose(ctx)
+		say("back to the rest pose")
+		if not ok then
+			error(err, 0)
+		end
+	end)
+	restoreCamera(saved)
+	return result
+end
+
+-- ------------------------------------------------------------------------------------------- clips()
+
+local function ksEvaluator(ks)
+	local tracks = {}
+	local kfs = {}
+	for _, k in ks:GetChildren() do
+		if k:IsA("Keyframe") then
+			table.insert(kfs, k)
+		end
+	end
+	table.sort(kfs, function(a, b)
+		return a.Time < b.Time
+	end)
+	local tmax = 0
+	for _, kf in kfs do
+		tmax = math.max(tmax, kf.Time)
+		for _, p in kf:GetDescendants() do
+			if p:IsA("Pose") and p.Weight > 0 then
+				local tr = tracks[p.Name]
+				if not tr then
+					tr = { times = {}, cfs = {} }
+					tracks[p.Name] = tr
+				end
+				table.insert(tr.times, kf.Time)
+				table.insert(tr.cfs, p.CFrame)
+			end
+		end
+	end
+	local function at(tr, t)
+		local times, n = tr.times, #tr.times
+		if t <= times[1] then
+			return tr.cfs[1]
+		end
+		if t >= times[n] then
+			return tr.cfs[n]
+		end
+		local lo, hi = 1, n
+		while hi - lo > 1 do
+			local mid = (lo + hi) // 2
+			if times[mid] <= t then
+				lo = mid
+			else
+				hi = mid
+			end
+		end
+		local a, b = times[lo], times[hi]
+		local u = b > a and (t - a) / (b - a) or 0
+		return tr.cfs[lo]:Lerp(tr.cfs[hi], u)
+	end
+	return {
+		kind = "KeyframeSequence",
+		count = #kfs,
+		length = math.max(tmax, get(ks, "Length") or 0),
+		tracks = tracks,
+		sample = function(t)
+			local out = {}
+			for name, tr in tracks do
+				out[name] = at(tr, t)
+			end
+			return out
+		end,
+	}
+end
+
+local function curveEvaluator(ca)
+	local tracks = {}
+	local tmax = get(ca, "Length") or 0
+	for _, f in ca:GetDescendants() do
+		if f:IsA("Folder") and BONES[f.Name] then
+			local pos, rot = f:FindFirstChild("Position"), f:FindFirstChild("Rotation")
+			if (pos and pos:IsA("Vector3Curve")) or (rot and (rot:IsA("RotationCurve") or rot:IsA("EulerRotationCurve"))) then
+				tracks[f.Name] = { pos = pos, rot = rot }
+				local l = rot and get(rot, "Length")
+				if typeof(l) == "number" then
+					tmax = math.max(tmax, l)
+				end
+			end
+		end
+	end
+	if tmax <= 0 then
+		for _, tr in tracks do
+			for _, curve in { tr.pos, tr.rot } do
+				pcall(function()
+					for _, c in curve:GetDescendants() do
+						if c:IsA("FloatCurve") or c:IsA("RotationCurve") then
+							for _, key in c:GetKeys() do
+								tmax = math.max(tmax, key.Time)
+							end
+						end
+					end
+					if curve:IsA("RotationCurve") then
+						for _, key in curve:GetKeys() do
+							tmax = math.max(tmax, key.Time)
+						end
+					end
+				end)
+			end
+		end
+	end
+	local function at(tr, t)
+		local p = Vector3.zero
+		if tr.pos and tr.pos:IsA("Vector3Curve") then
+			local v = tr.pos:GetValueAtTime(t)
+			if v then
+				p = Vector3.new(v[1] or 0, v[2] or 0, v[3] or 0)
+			end
+		end
+		local r = CFrame.identity
+		if tr.rot then
+			if tr.rot:IsA("RotationCurve") then
+				r = tr.rot:GetValueAtTime(t) or CFrame.identity
+			elseif tr.rot:IsA("EulerRotationCurve") then
+				r = tr.rot:GetRotationAtTime(t)
+			end
+		end
+		return CFrame.new(p) * r
+	end
+	return {
+		kind = "CurveAnimation",
+		count = 0,
+		length = tmax,
+		tracks = tracks,
+		sample = function(t)
+			local out = {}
+			for name, tr in tracks do
+				out[name] = at(tr, t)
+			end
+			return out
+		end,
+	}
+end
+
+local function posedFrom(ctx, T) -- Transforms -> posed world CFrames, through the real hierarchy
+	local posed = {}
+	for _, name in ORDER do
+		local b, rest = ctx.bones[name], ctx.restW[name]
+		if b and rest then
+			local par = b.Parent
+			local pp
+			if par:IsA("Bone") and ctx.bones[par.Name] == par and posed[par.Name] then
+				pp = posed[par.Name]
+			else
+				pp = ctx.parentRest(par)
+			end
+			posed[name] = pp * b.CFrame * (T[name] or CFrame.identity)
+		end
+	end
+	return posed
+end
+
+local function compareSample(ctx, want, T)
+	local posed = posedFrom(ctx, T)
+	local worst, worstRot, where = 0, 0, ""
+	for _, name in ORDER do
+		local rest, got = ctx.restW[name], posed[name]
+		if rest and got then
+			local t = want[name]
+			local dw = t and ctx.deltaWorld(t) or CFrame.identity
+			local da = got * rest:Inverse()
+			local h = rest.Position
+			local tail = ctx.toWorld(v3(BONES[name].tail))
+			local e = math.max((da * h - dw * h).Magnitude, (da * tail - dw * tail).Magnitude) / ctx.s
+			local r = rotAngle(da.Rotation * dw.Rotation:Inverse())
+			if e > worst then
+				worst, where = e, name
+			end
+			worstRot = math.max(worstRot, r)
+		end
+	end
+	return worst, worstRot, where
+end
+
+function GS17.clips(model)
+	return guarded("clips", function()
+		local ctx = context(model)
+		if not ctx then
+			return
+		end
+		local anyFound = false
+		for _, c in D.clips do
+			local inst, loose = findSaved(c.name)
+			if not inst then
+				emit("WARN", c.name, "not found in ServerStorage.RBX_ANIMSAVES - import export/animations/GreenStalkerV17_" .. c.name
+					.. ".fbx in the Animation Editor and Save it as GreenStalkerV17_" .. c.name)
+				continue
+			end
+			anyFound = true
+			if #loose > 1 then
+				emit("INFO", c.name, "several saved clips match; checking " .. inst:GetFullName())
+			end
+			local ev = inst:IsA("KeyframeSequence") and ksEvaluator(inst) or curveEvaluator(inst)
+			local keyed = {}
+			for name in ev.tracks do
+				table.insert(keyed, name)
+			end
+			table.sort(keyed)
+			-- length, looping, priority
+			if math.abs(ev.length - c.seconds) <= 0.05 then
+				emit("PASS", c.name, string.format("%s, %s s long (%s)", inst.Name, fmt(ev.length, 2), ev.kind
+					.. (ev.count > 0 and (", " .. commas(ev.count) .. " keyframes") or "")))
+			else
+				emit("WARN", c.name, string.format("%s s long; the exported clip is %s s", fmt(ev.length, 2), fmt(c.seconds, 2)))
+			end
+			local loop = get(inst, "Loop")
+			if loop == c.loop then
+				emit("PASS", c.name, "Looping " .. (c.loop and "on" or "off"))
+			else
+				emit("WARN", c.name, "Looping is " .. tostring(loop) .. "; set it " .. (c.loop and "on" or "off") .. " in the Animation Editor")
+			end
+			local pri = get(inst, "Priority")
+			local pname = pri and pri.Name or "?"
+			if RANK[pname] and RANK[pname] >= RANK[c.priority] and (c.priority ~= "Idle" or pname == "Idle") then
+				emit("PASS", c.name, "Priority " .. pname)
+			else
+				emit("WARN", c.name, "Priority " .. pname .. "; set " .. c.priority .. (c.priority == "Action2" and " or higher" or "")
+					.. " (... > Set Animation Priority) so it layers as planned")
+			end
+			-- which bones it moves
+			if c.bones == "all" then
+				local missing = {}
+				for _, name in ORDER do
+					if not ev.tracks[name] then
+						table.insert(missing, name)
+					end
+				end
+				if #missing == 0 then
+					emit("PASS", c.name, "keys all 20 bones")
+				else
+					emit("INFO", c.name, "no keys on " .. list(missing) .. " (they stay at rest)")
+				end
+			else
+				local own = {}
+				for _, b in c.bones do
+					own[b] = true
+				end
+				local extra, missing = {}, {}
+				for _, name in keyed do
+					if not own[name] then
+						table.insert(extra, name)
+					end
+				end
+				for _, b in c.bones do
+					if not ev.tracks[b] then
+						table.insert(missing, b)
+					end
+				end
+				if #extra == 0 and #missing == 0 then
+					emit("PASS", c.name, "keys only " .. list(c.bones) .. ", so it layers over Idle without freezing the rest")
+				else
+					if #extra > 0 then
+						emit("WARN", c.name, "also keys " .. list(extra, 20) .. " - played over Idle it would hold those still; "
+							.. "delete their tracks in the Animation Editor")
+					end
+					if #missing > 0 then
+						emit("FAIL", c.name, "no keys on " .. list(missing))
+					end
+				end
+			end
+			-- the movement itself, sample by sample
+			local worst, worstRot, where, when = 0, 0, "", 0
+			for _, s in c.samples do
+				local want = s.pose and POSES[s.pose].delta or s.delta
+				local e, r, w = compareSample(ctx, want, ev.sample(s.time))
+				if e > worst then
+					worst, where, when = e, w, s.time
+				end
+				worstRot = math.max(worstRot, r)
+			end
+			local text = string.format("%d sample frames: bones within %s studs and %s degrees of the exported clip", #c.samples, fmt(worst), fmt(worstRot, 1))
+			if worst <= 0.05 and worstRot <= 1.5 then
+				emit("PASS", c.name, text)
+			elseif worst <= 0.3 and worstRot <= 6 then
+				emit("WARN", c.name, text .. " (largest: " .. where .. " at " .. fmt(when, 2) .. " s) - close, but check it by eye")
+			else
+				emit("FAIL", c.name, text .. " (largest: " .. where .. " at " .. fmt(when, 2) .. " s) - the rotations did not import as exported; "
+					.. "re-import this clip with the other rig option (\"Zeroed Rotations\" / \"Imported Rig\"), save, and run clips() again"
+					.. (ctx.axes and (" (the bones' axes look " .. ctx.axes .. ")") or ""))
+			end
+		end
+		if not anyFound then
+			say("no clips saved yet: STUDIO_VERIFICATION.md step 6 imports and saves them")
+		end
+	end)
+end
+
+-- ------------------------------------------------------------------------------------------- views()
+
+local SHOTS = { -- distance from the creature, camera height, azimuth (0 = in front, + toward its left), what to look at
+	{ 6, 5, 0, "6 studs, a player's eye level in front: the face, the dark sockets, the red pupils and the teeth" },
+	{ 10, 5, 0, "10 studs in front: the crust texture, the jaw line, the glow in the sockets" },
+	{ 15, 9, 35, "15 studs, third-person camera, front-left: shoulders, arms and the knuckled elbows" },
+	{ 15, 9, -35, "15 studs, third-person camera, front-right: the other side - nothing missing or flipped" },
+	{ 25, 8, 90, "25 studs, its left side: the hunched profile, the jaw, the plinth feet" },
+	{ 25, 9, 150, "25 studs, behind: the back and the backs of the legs - no holes" },
+	{ 40, 10, 0, "40 studs in front: the silhouette reads, the eyes still show red" },
+	{ 70, 14, 30, "70 studs: approach distance - still a clear shape, no flicker" },
+	{ 120, 15, 0, "120 studs: far - the silhouette and the dark head should still read" },
+	{ 250, 20, 0, "250 studs: where Roblox may start to use a lower level of detail" },
+}
+
+function GS17.views(seconds, model)
+	seconds = seconds or 4
+	local saved = saveCamera()
+	local result = guarded("views", function()
+		local ctx = context(model)
+		if not ctx then
+			return
+		end
+		for i, s in SHOTS do
+			local d, h, az = s[1], s[2], math.rad(s[3])
+			-- studs in the place: the rig frame is scaled by ctx.s, so divide it out
+			local from = Vector3.new(-math.sin(az) * d, h, -math.cos(az) * d) / ctx.s
+			local look = Vector3.new(0, math.clamp(h * 0.4 + 3.6, 4.2, 6.5), 0) / ctx.s
+			aim(ctx, look, from, 70)
+			say(string.format("view %d/%d: %s", i, #SHOTS, s[4]))
+			task.wait(seconds)
+		end
+		say("views done; the camera is put back. In a play test (Play), walk around it at these distances too")
+	end)
+	restoreCamera(saved)
+	return result
+end
+
+function GS17.help()
+	print([[
+[GS17] Green Stalker V17 checks - run from the Command Bar, one line at a time:
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).report()      what the import made
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).setup()       eyes, lights, Animator, anchoring
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).poses()       every test pose (4 s each)
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).pose("LeftKneeBend")   one pose; .rest() ends it
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).clips()       the four saved clips
+  require(game.ServerStorage.GreenStalkerV17_Studio.GS17Check).views()       gameplay distances
+Output is also kept in ServerStorage.GreenStalkerV17_Studio.GS17_Results.]])
+end
+
+GS17._data = D
+GS17._build = build
+GS17._findModel = findModel
+GS17._findSaved = findSaved
+return GS17
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="ModuleScript" referent="RBX2">
+			<Properties>
+				<string name="Name">GS17Data</string>
+				<ProtectedString name="Source"><![CDATA[-- GS17Data: the reference the Green Stalker V17 Studio checks compare against.
+-- Generated by green_stalker_v17_final/src/gs17f_studio.py from the game model - do not edit by hand.
+-- Rig frame: the FBX file's own axes, in studs: +Y up, the creature faces -Z, its own left is -X,
+-- origin at the Root bone.  delta = {x, y, z, qX, qY, qZ, qW}: a bone's movement from rest as a
+-- world-space CFrame in the rig frame (posed x rest:Inverse()).
+return {
+  about = "Green Stalker V17 final - reference for the Roblox Studio checks; generated by src/gs17f_studio.py from model/green_stalker_v17_final_game.blend.  Rig frame: the FBX file's own axes in studs - +Y up, the creature faces -Z, its left is -X, origin at the Root bone.",
+  model_name = "GreenStalkerV17",
+  height = 8.4062,
+  lo = {-2.6628, 0, -2.1793},
+  hi = {2.6699, 8.4062, 1.1052},
+  triangles = 110136,
+  files = {
+    fbx = {path = "export/GreenStalkerV17.fbx", md5 = "9eb17f2ac30f3d3488091f45b35c220b", bytes = 31479084},
+    clips = {
+      PoseTest = {path = "export/animations/GreenStalkerV17_PoseTest.fbx", md5 = "7c2e5282f5399c5e3595c7ebbcd44f29"},
+      JawOpen = {path = "export/animations/GreenStalkerV17_JawOpen.fbx", md5 = "9d7857a505d1d51875b0523b5d6d5f90"},
+      HeadTrack = {path = "export/animations/GreenStalkerV17_HeadTrack.fbx", md5 = "26a54708c8adf9e85738465605e1f7a1"},
+      Idle = {path = "export/animations/GreenStalkerV17_Idle.fbx", md5 = "5e799829ea35396c64d2c8f059964a15"},
+    },
+  },
+  eyes = {part = "GreenStalkerV17_Eyes", material = "Neon", color = {255, 3, 1}},
+  bones = {
+    {name = "Root", parent = nil, head = {0, 0, 0}, tail = {0, 1.07143, 0}, x = {-1, 0, 0}, y = {0, 1, 0}},
+    {name = "LowerTorso", parent = "Root", head = {0, 4.03571, 0.08929}, tail = {0, 4.75, 0.08929}, x = {-1, 0, 0}, y = {0, 1, 0}},
+    {name = "UpperTorso", parent = "LowerTorso", head = {0, 4.75, 0.08929}, tail = {0, 6.75, -0.28571}, x = {-1, 0, 0}, y = {0, 0.982872, -0.184289}},
+    {name = "Neck", parent = "UpperTorso", head = {0, 6.75, -0.28571}, tail = {0, 7.37409, -0.61526}, x = {-1, 0, 0}, y = {-0, 0.884288, -0.466943}},
+    {name = "Head", parent = "Neck", head = {0, 7.37409, -0.61526}, tail = {0, 8.36065, -1.14967}, x = {-1, 0, 0}, y = {0, 0.879283, -0.476299}},
+    {name = "Jaw", parent = "Head", head = {0, 7.33368, -0.98835}, tail = {0, 6.76041, -2.01873}, x = {-1, 0, -0}, y = {-0, -0.486187, -0.873855}},
+    {
+      name = "LeftEye",
+      parent = "Head",
+      head = {-0.19687, 7.68978, -1.73262},
+      tail = {-0.19687, 7.65877, -1.90848},
+      x = {-1, 1e-06, -0},
+      y = {-0, -0.173649, -0.984807},
+    },
+    {
+      name = "RightEye",
+      parent = "Head",
+      head = {0.25912, 7.65503, -1.72774},
+      tail = {0.25913, 7.62402, -1.9036},
+      x = {-1, 0, -0},
+      y = {0, -0.173646, -0.984808},
+    },
+    {
+      name = "LeftUpperArm",
+      parent = "UpperTorso",
+      head = {-1.5, 6.32143, 0.21429},
+      tail = {-1.89286, 4.71429, 0.05357},
+      x = {-0.97167, 0.235168, 0.023517},
+      y = {-0.236341, -0.966848, -0.096685},
+    },
+    {
+      name = "LeftLowerArm",
+      parent = "LeftUpperArm",
+      head = {-1.89286, 4.71429, 0.05357},
+      tail = {-2.02143, 3.48214, -0.28571},
+      x = {-0.994977, 0.096506, 0.026574},
+      y = {-0.100098, -0.959274, -0.264148},
+    },
+    {
+      name = "LeftHand",
+      parent = "LeftLowerArm",
+      head = {-2.02143, 3.48214, -0.28571},
+      tail = {-2.1, 2.5, -0.53571},
+      x = {-0.997008, 0.074907, 0.019067},
+      y = {-0.077296, -0.966198, -0.245941},
+    },
+    {
+      name = "RightUpperArm",
+      parent = "UpperTorso",
+      head = {1.5, 6.32143, 0.21429},
+      tail = {1.89286, 4.71429, 0.05357},
+      x = {-0.971671, -0.235169, -0.023517},
+      y = {0.236341, -0.966848, -0.096685},
+    },
+    {
+      name = "RightLowerArm",
+      parent = "RightUpperArm",
+      head = {1.89286, 4.71429, 0.05357},
+      tail = {2.02143, 3.48214, -0.28571},
+      x = {-0.994978, -0.096507, -0.026574},
+      y = {0.100098, -0.959274, -0.264148},
+    },
+    {
+      name = "RightHand",
+      parent = "RightLowerArm",
+      head = {2.02143, 3.48214, -0.28571},
+      tail = {2.1, 2.5, -0.53571},
+      x = {-0.997009, -0.074908, -0.019067},
+      y = {0.077296, -0.966198, -0.245941},
+    },
+    {
+      name = "LeftUpperLeg",
+      parent = "LowerTorso",
+      head = {-0.60714, 3.85714, 0.10714},
+      tail = {-0.83929, 2.21429, 0.04286},
+      x = {-0.990185, 0.139704, 0.005466},
+      y = {-0.13981, -0.989421, -0.038716},
+    },
+    {
+      name = "LeftLowerLeg",
+      parent = "LeftUpperLeg",
+      head = {-0.83929, 2.21429, 0.04286},
+      tail = {-0.95238, 0.85714, 0.13333},
+      x = {-0.996567, 0.082681, -0.005512},
+      y = {-0.082863, -0.994354, 0.06629},
+    },
+    {
+      name = "LeftFoot",
+      parent = "LeftLowerLeg",
+      head = {-0.95238, 0.85714, 0.13333},
+      tail = {-0.98214, 0.17857, -0.85714},
+      x = {-0.999699, 0.014009, 0.020446},
+      y = {-0.024781, -0.565008, -0.824714},
+    },
+    {
+      name = "RightUpperLeg",
+      parent = "LowerTorso",
+      head = {0.60714, 3.85714, 0.10714},
+      tail = {0.83929, 2.21429, 0.04286},
+      x = {-0.990185, -0.139704, -0.005466},
+      y = {0.13981, -0.989421, -0.038716},
+    },
+    {
+      name = "RightLowerLeg",
+      parent = "RightUpperLeg",
+      head = {0.83929, 2.21429, 0.04286},
+      tail = {0.95238, 0.85714, 0.13333},
+      x = {-0.996567, -0.082681, 0.005512},
+      y = {0.082863, -0.994354, 0.06629},
+    },
+    {
+      name = "RightFoot",
+      parent = "RightLowerLeg",
+      head = {0.95238, 0.85714, 0.13333},
+      tail = {0.98214, 0.17857, -0.85714},
+      x = {-0.999699, -0.014009, -0.020446},
+      y = {0.024781, -0.565008, -0.824714},
+    },
+  },
+  parts = {
+    {
+      name = "GreenStalkerV17_Head",
+      triangles = 18892,
+      vertices = 9454,
+      edges = 28238,
+      textured = true,
+      bones = {"Head", "LeftEye", "RightEye"},
+      max_influences = 1,
+      lo = {-0.7408, 6.9941, -2.1793},
+      hi = {0.7117, 8.4062, -0.2607},
+    },
+    {
+      name = "GreenStalkerV17_Jaw",
+      triangles = 15896,
+      vertices = 7964,
+      edges = 23738,
+      textured = true,
+      bones = {"Head", "Jaw"},
+      max_influences = 2,
+      lo = {-0.6025, 6.5326, -2.0108},
+      hi = {0.6134, 7.5877, -0.9151},
+    },
+    {
+      name = "GreenStalkerV17_Eyes",
+      triangles = 192,
+      vertices = 100,
+      edges = 288,
+      textured = false,
+      bones = {"LeftEye", "RightEye"},
+      max_influences = 1,
+      lo = {-0.2033, 7.6405, -1.7866},
+      hi = {0.2656, 7.6875, -1.7698},
+    },
+    {
+      name = "GreenStalkerV17_Torso",
+      triangles = 9598,
+      vertices = 4717,
+      edges = 14394,
+      textured = true,
+      bones = {"Head", "Jaw", "LowerTorso", "Neck", "UpperTorso"},
+      max_influences = 4,
+      lo = {-1.2134, 3.6305, -0.9649},
+      hi = {1.1599, 7.4776, 1.1052},
+    },
+    {
+      name = "GreenStalkerV17_LeftArm",
+      triangles = 16864,
+      vertices = 8388,
+      edges = 24693,
+      textured = true,
+      bones = {"LeftHand", "LeftLowerArm", "LeftUpperArm"},
+      max_influences = 1,
+      lo = {-2.6628, 2.3486, -1.1013},
+      hi = {-0.9037, 7.032, 0.8251},
+    },
+    {
+      name = "GreenStalkerV17_RightArm",
+      triangles = 14792,
+      vertices = 7382,
+      edges = 21780,
+      textured = true,
+      bones = {"RightHand", "RightLowerArm", "RightUpperArm"},
+      max_influences = 1,
+      lo = {0.8981, 2.3583, -1.1096},
+      hi = {2.6699, 6.9921, 0.8649},
+    },
+    {
+      name = "GreenStalkerV17_LeftLeg",
+      triangles = 17270,
+      vertices = 8633,
+      edges = 25309,
+      textured = true,
+      bones = {"LeftFoot", "LeftLowerLeg", "LeftUpperLeg"},
+      max_influences = 1,
+      lo = {-1.65, 0, -0.9598},
+      hi = {-0.1057, 4.4113, 1.0922},
+    },
+    {
+      name = "GreenStalkerV17_RightLeg",
+      triangles = 16632,
+      vertices = 8292,
+      edges = 24544,
+      textured = true,
+      bones = {"RightFoot", "RightLowerLeg", "RightUpperLeg"},
+      max_influences = 1,
+      lo = {0.0958, 0, -0.9292},
+      hi = {1.6478, 4.4112, 1.0202},
+    },
+  },
+  poses = {
+    {
+      name = "HeadTurnLeft",
+      shows = "head and neck turned to the creature's left",
+      group = "head",
+      sheet = "gs17f_poses_head.png",
+      time = 0.8,
+      frame = 24,
+      delta = {
+        Neck = {-0.60278, 0.02958, 0.05602, 0, 0.092433, -0.048809, 0.994522},
+        Head = {-1.77318, 0.28125, 0.52629, -0.00024, 0.279511, -0.150177, 0.948325},
+        Jaw = {-1.77318, 0.28125, 0.52629, -0.00024, 0.279511, -0.150177, 0.948325},
+        LeftEye = {-1.77318, 0.28125, 0.52629, -0.00024, 0.279511, -0.150177, 0.948325},
+        RightEye = {-1.77318, 0.28125, 0.52629, -0.00024, 0.279511, -0.150177, 0.948325},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-1.1059, 7.1011, -2.0267}, hi = {0.6138, 8.4073, -0.2202}, move = 0.9346, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-1.0534, 6.6829, -1.8893}, hi = {0.2123, 7.7169, -0.627}, move = 0.9818, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.6939, 7.6512, -1.7607}, hi = {-0.3246, 7.827, -1.5137}, move = 0.5941, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2107, 3.6305, -0.965}, hi = {1.1599, 7.5361, 1.1052}, move = 0.2861, stretch = 1.4165, squash = 0.6906},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "HeadTurnRight",
+      shows = "head and neck turned to the creature's right",
+      group = "head",
+      sheet = "gs17f_poses_head.png",
+      time = 2.4,
+      frame = 72,
+      delta = {
+        Neck = {0.60278, 0.02958, 0.05602, 0, -0.092433, 0.048809, 0.994522},
+        Head = {1.77318, 0.28125, 0.52629, -0.00024, -0.279511, 0.150177, 0.948325},
+        Jaw = {1.77318, 0.28125, 0.52629, -0.00024, -0.279511, 0.150177, 0.948325},
+        LeftEye = {1.77318, 0.28125, 0.52629, -0.00024, -0.279511, 0.150177, 0.948325},
+        RightEye = {1.77318, 0.28125, 0.52629, -0.00024, -0.279511, 0.150177, 0.948325},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.6223, 7.0537, -2.0514}, hi = {1.0816, 8.4106, -0.2004}, move = 0.9346, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.211, 6.6552, -1.9097}, hi = {1.0526, 7.7169, -0.6273}, move = 0.9818, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {0.3668, 7.7025, -1.7347}, hi = {0.7509, 7.8111, -1.4739}, move = 0.5939, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2144, 3.6305, -0.9645}, hi = {1.1599, 7.5202, 1.1052}, move = 0.286, stretch = 1.4292, squash = 0.6839},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "HeadNodDown",
+      shows = "head bowed",
+      group = "head",
+      sheet = "gs17f_poses_head.png",
+      time = 4,
+      frame = 120,
+      delta = {
+        Neck = {0, 0.10545, 0.93664, -0.069756, -0, 0, 0.997564},
+        Head = {0, 0.96408, 3.08667, -0.224951, 0, 0, 0.97437},
+        Jaw = {0, 0.96408, 3.08667, -0.224951, 0, 0, 0.97437},
+        LeftEye = {0, 0.96408, 3.08667, -0.224951, 0, -0, 0.97437},
+        RightEye = {0, 0.96408, 3.08667, -0.224951, -0, 0, 0.97437},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.3487, -2.1514}, hi = {0.7117, 8.1645, -0.428}, move = 0.7437, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.0088, -1.8987}, hi = {0.6134, 7.3195, -0.7875}, move = 0.682, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.0523, -1.8869}, hi = {0.2656, 7.0936, -1.8552}, move = 0.605, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9642}, hi = {1.1599, 7.5785, 1.1052}, move = 0.1816, stretch = 1.4141, squash = 0.7692},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "HeadRaise",
+      shows = "head raised",
+      group = "head",
+      sheet = "gs17f_poses_head.png",
+      time = 5.6,
+      frame = 168,
+      delta = {
+        Neck = {-0, 0.02593, -0.9422, 0.069756, 0, -0, 0.997564},
+        Head = {-0, 0.42706, -2.96244, 0.207912, -0, -0, 0.978148},
+        Jaw = {0, 0.42706, -2.96244, 0.207912, 0, 0, 0.978148},
+        LeftEye = {0, 0.42706, -2.96244, 0.207912, -0, 0, 0.978148},
+        RightEye = {0, 0.42706, -2.96244, 0.207912, -0, -0, 0.978148},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 7.1444, -2.0137}, hi = {0.7117, 8.5133, -0.0707}, move = 0.7145, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 7.1311, -2.0606}, hi = {0.6134, 8.0282, -0.8288}, move = 0.6588, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 8.1287, -1.4805}, hi = {0.2656, 8.1746, -1.4586}, move = 0.5831, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.966}, hi = {1.1599, 7.3719, 1.1052}, move = 0.148, stretch = 1.262, squash = 0.7058},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "HeadTilt",
+      shows = "head tilted toward the creature's right",
+      group = "head",
+      sheet = "gs17f_poses_head.png",
+      time = 7.2,
+      frame = 216,
+      delta = {
+        Neck = {-0.63787, 0.02956, -0.01561, 0, -0.024438, -0.04628, 0.99863},
+        Head = {-2.68593, 0.51318, -0.27496, -8.7e-05, -0.098545, -0.183072, 0.978148},
+        Jaw = {-2.68593, 0.51318, -0.27496, -8.7e-05, -0.098545, -0.183072, 0.978148},
+        LeftEye = {-2.68593, 0.51318, -0.27496, -8.7e-05, -0.098545, -0.183072, 0.978148},
+        RightEye = {-2.68593, 0.51318, -0.27496, -8.7e-05, -0.098545, -0.183072, 0.978148},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.4815, 6.9192, -2.1652}, hi = {0.9941, 8.3605, -0.2386}, move = 0.5532, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.4141, 6.5393, -2.0164}, hi = {0.7341, 7.6813, -0.8332}, move = 0.4003, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {0.2223, 7.4839, -1.789}, hi = {0.6379, 7.6916, -1.6855}, move = 0.428, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2135, 3.6305, -0.9648}, hi = {1.1599, 7.5862, 1.1052}, move = 0.1864, stretch = 1.4383, squash = 0.5646},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "JawPartlyOpen",
+      shows = "jaw at V17 C's partly-open position (18 degrees)",
+      group = "jaw",
+      sheet = "gs17f_poses_head.png",
+      time = 8.8,
+      frame = 264,
+      delta = {Jaw = {-0, 0.66435, 2.21786, -0.156434, 0, -0, 0.987688}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.2954, -1.9015}, hi = {0.6134, 7.5877, -0.8073}, move = 0.3815, stretch = 2.1111, squash = 0.8635},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0.0219, stretch = 1.0459, squash = 0.7816},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "JawFullyOpen",
+      shows = "jaw at V17 C's fully-open position (40 degrees)",
+      group = "jaw",
+      sheet = "gs17f_poses_head.png",
+      time = 10.4,
+      frame = 312,
+      delta = {Jaw = {-0, 2.35106, 4.48277, -0.34202, 0, -0, 0.939693}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.1355, -1.9015}, hi = {0.6134, 7.5877, -0.686}, move = 0.8342, stretch = 3.4311, squash = 0.8027},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0.0478, stretch = 1.1146, squash = 0.5659},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "EyesLook",
+      shows = "both eyes turned to the creature's left and down",
+      group = "eyes",
+      sheet = "gs17f_poses_head.png",
+      time = 12,
+      frame = 360,
+      delta = {
+        LeftEye = {0.52577, 0.3924, 1.16557, -0.086083, 0.155839, -0.013634, 0.98393},
+        RightEye = {0.54659, 0.41554, 1.29861, -0.086083, 0.155839, -0.013634, 0.98393},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0.0187, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.218, 7.6328, -1.782}, hi = {0.2508, 7.6796, -1.765}, move = 0.0195, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftArmForward",
+      shows = "left arm swung forward 60 degrees",
+      group = "left arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 13.6,
+      frame = 408,
+      delta = {
+        LeftUpperArm = {0.59769, 2.96372, -4.94147, 0.485835, -0.117584, -0.011759, 0.866025},
+        LeftLowerArm = {0.59769, 2.96372, -4.94147, 0.485835, -0.117584, -0.011759, 0.866025},
+        LeftHand = {0.59769, 2.96372, -4.94147, 0.485835, -0.117584, -0.011759, 0.866025},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.3888, 4.4395, -3.681}, hi = {-0.9014, 7.0337, 0.896}, move = 4.048, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftArmBack",
+      shows = "left arm swung back 35 degrees",
+      group = "left arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 15.2,
+      frame = 456,
+      delta = {
+        LeftUpperArm = {0.30333, 0.9186, 3.34698, -0.292187, 0.070716, 0.007072, 0.953717},
+        LeftLowerArm = {0.30333, 0.9186, 3.34698, -0.292187, 0.070716, 0.007072, 0.953717},
+        LeftHand = {0.30333, 0.9186, 3.34698, -0.292187, 0.070716, 0.007072, 0.953717},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.5815, 2.5488, -0.4949}, hi = {-0.9178, 7.018, 2.3628}, move = 2.4345, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftArmOut",
+      shows = "left arm raised out to the side 50 degrees",
+      group = "left arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 16.8,
+      frame = 504,
+      delta = {
+        LeftUpperArm = {-5.37062, 1.09995, 0.10999, -0, 0.042052, -0.420521, 0.906308},
+        LeftLowerArm = {-5.37061, 1.09995, 0.10999, -0, 0.042052, -0.420521, 0.906308},
+        LeftHand = {-5.37061, 1.09995, 0.10999, -0, 0.042052, -0.420521, 0.906308},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-5.2041, 3.7821, -0.9402}, hi = {-0.789, 6.968, 0.8727}, move = 3.4222, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftElbowBend",
+      shows = "left elbow bent 90 degrees",
+      group = "left arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 18.4,
+      frame = 552,
+      delta = {
+        LeftLowerArm = {0.31501, 4.49149, -4.51654, 0.703555, -0.06824, -0.018791, 0.707107},
+        LeftHand = {0.31501, 4.49149, -4.51654, 0.703555, -0.06824, -0.018791, 0.707107},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.5411, 4.0446, -2.2943}, hi = {-0.9037, 7.032, 0.8251}, move = 3.3424, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftWristBend",
+      shows = "left hand (the stump) bent 40 degrees at the wrist",
+      group = "left arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 20,
+      frame = 600,
+      delta = {LeftHand = {0.00031, 0.56699, -2.21123, 0.340997, -0.02562, -0.006522, 0.939693}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6551, 2.4241, -1.4297}, hi = {-0.9037, 7.032, 0.8251}, move = 0.7848, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightArmForward",
+      shows = "right arm swung forward 60 degrees",
+      group = "right arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 21.6,
+      frame = 648,
+      delta = {
+        RightUpperArm = {-0.59771, 2.96371, -4.94147, 0.485835, 0.117584, 0.011758, 0.866025},
+        RightLowerArm = {-0.59771, 2.96371, -4.94147, 0.485835, 0.117584, 0.011758, 0.866025},
+        RightHand = {-0.59771, 2.96371, -4.94147, 0.485835, 0.117584, 0.011758, 0.866025},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8964, 4.4501, -3.6983}, hi = {2.3691, 7.013, 0.8959}, move = 4.017, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightArmBack",
+      shows = "right arm swung back 35 degrees",
+      group = "right arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 23.2,
+      frame = 696,
+      delta = {
+        RightUpperArm = {-0.30332, 0.9186, 3.34699, -0.292187, -0.070717, -0.007071, 0.953717},
+        RightLowerArm = {-0.30332, 0.9186, 3.34699, -0.292187, -0.070717, -0.007071, 0.953717},
+        RightHand = {-0.30332, 0.9186, 3.34699, -0.292187, -0.070717, -0.007071, 0.953717},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8975, 2.5313, -0.4607}, hi = {2.6016, 7.0047, 2.3232}, move = 2.4159, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightArmOut",
+      shows = "right arm raised out to the side 50 degrees",
+      group = "right arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 24.8,
+      frame = 744,
+      delta = {
+        RightUpperArm = {5.37062, 1.09995, 0.11, 0, -0.042052, 0.420521, 0.906308},
+        RightLowerArm = {5.37062, 1.09995, 0.11, 0, -0.042052, 0.420521, 0.906308},
+        RightHand = {5.37062, 1.09995, 0.11, 0, -0.042052, 0.420521, 0.906308},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.791, 3.8064, -0.9628}, hi = {5.1827, 6.9439, 0.9295}, move = 3.3976, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightElbowBend",
+      shows = "right elbow bent 90 degrees",
+      group = "right arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 26.4,
+      frame = 792,
+      delta = {
+        RightLowerArm = {-0.31503, 4.49148, -4.51654, 0.703556, 0.06824, 0.01879, 0.707107},
+        RightHand = {-0.31503, 4.49148, -4.51654, 0.703556, 0.06824, 0.01879, 0.707107},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 3.9865, -2.2814}, hi = {2.5477, 6.9921, 0.8649}, move = 3.3694, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightWristBend",
+      shows = "right hand (the stump) bent 40 degrees at the wrist",
+      group = "right arm",
+      sheet = "gs17f_poses_arms.png",
+      time = 28,
+      frame = 840,
+      delta = {RightHand = {-0.00032, 0.56699, -2.21123, 0.340997, 0.02562, 0.006521, 0.939693}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.4495, -1.4441}, hi = {2.6593, 6.9921, 0.8649}, move = 0.8002, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftLegForward",
+      shows = "left leg swung forward 45 degrees",
+      group = "left leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 29.6,
+      frame = 888,
+      delta = {
+        LeftUpperLeg = {0.14865, 1.15573, -2.61109, 0.378925, -0.053462, -0.002091, 0.92388},
+        LeftLowerLeg = {0.14865, 1.15573, -2.61109, 0.378925, -0.053462, -0.002091, 0.92388},
+        LeftFoot = {0.14865, 1.15573, -2.61109, 0.378925, -0.053462, -0.002091, 0.92388},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.5842, 0.5172, -3.3556}, hi = {-0.1103, 4.4512, 0.6988}, move = 3.0977, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftLegBack",
+      shows = "left leg swung back 30 degrees",
+      group = "left leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 31.2,
+      frame = 936,
+      delta = {
+        LeftUpperLeg = {0.07302, 0.44403, 1.88074, -0.256277, 0.036158, 0.001414, 0.965926},
+        LeftLowerLeg = {0.07302, 0.44403, 1.88074, -0.256277, 0.036158, 0.001414, 0.965926},
+        LeftFoot = {0.07302, 0.44403, 1.88074, -0.256277, 0.036158, 0.001414, 0.965926},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.6082, 0.0396, -0.5031}, hi = {-0.0946, 4.4461, 2.806}, move = 2.0951, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftLegOut",
+      shows = "left leg swung out to the side 25 degrees (the left arm lifted 15 degrees to clear the thigh)",
+      group = "left leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 32.8,
+      frame = 984,
+      delta = {
+        LeftUpperArm = {-1.68462, -0.17231, -0.01723, -0, 0.012988, -0.129878, 0.991445},
+        LeftLowerArm = {-1.68462, -0.17231, -0.01723, -0, 0.012988, -0.129878, 0.991445},
+        LeftHand = {-1.68462, -0.17231, -0.01723, -0, 0.012988, -0.129878, 0.991445},
+        LeftUpperLeg = {-1.68752, 0.10484, 0.0041, 0, 0.008463, -0.216274, 0.976296},
+        LeftLowerLeg = {-1.68752, 0.10484, 0.0041, 0, 0.008463, -0.216274, 0.976296},
+        LeftFoot = {-1.68752, 0.10484, 0.0041, 0, 0.008463, -0.216274, 0.976296},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-3.6167, 2.5174, -1.0792}, hi = {-0.8379, 7.0308, 0.8249}, move = 1.057, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-3.1238, 0.2851, -0.9423}, hi = {-0.0296, 4.4468, 1.1099}, move = 1.7268, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftKneeBend",
+      shows = "left knee bent 80 degrees",
+      group = "left leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 34.4,
+      frame = 1032,
+      delta = {
+        LeftLowerLeg = {0.13029, 1.71353, 2.14487, -0.640577, 0.053147, -0.003545, 0.766044},
+        LeftFoot = {0.13029, 1.71353, 2.14487, -0.640577, 0.053147, -0.003545, 0.766044},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.5853, 0.8798, -0.7977}, hi = {-0.1057, 4.4113, 2.3836}, move = 3.1057, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LeftAnkleBend",
+      shows = "left foot (the plinth) tipped toe-down 25 degrees",
+      group = "left leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 36,
+      frame = 1080,
+      delta = {LeftFoot = {0.00794, 0.03094, 0.36713, -0.216373, 0.003032, 0.004425, 0.976296}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0.3308, -0.7977}, hi = {-0.1057, 4.4113, 1.2439}, move = 0.574, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightLegForward",
+      shows = "right leg swung forward 45 degrees",
+      group = "right leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 37.6,
+      frame = 1128,
+      delta = {
+        RightUpperLeg = {-0.14865, 1.15573, -2.61109, 0.378925, 0.053462, 0.002091, 0.92388},
+        RightLowerLeg = {-0.14865, 1.15573, -2.61109, 0.378925, 0.053462, 0.002091, 0.92388},
+        RightFoot = {-0.14865, 1.15573, -2.61109, 0.378925, 0.053462, 0.002091, 0.92388},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0646, 0.5169, -3.3456}, hi = {1.5382, 4.4588, 0.7054}, move = 3.0922, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightLegBack",
+      shows = "right leg swung back 30 degrees",
+      group = "right leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 39.2,
+      frame = 1176,
+      delta = {
+        RightUpperLeg = {-0.07302, 0.44403, 1.88074, -0.256277, -0.036158, -0.001414, 0.965926},
+        RightLowerLeg = {-0.07302, 0.44403, 1.88074, -0.256277, -0.036158, -0.001414, 0.965926},
+        RightFoot = {-0.07302, 0.44403, 1.88074, -0.256277, -0.036158, -0.001414, 0.965926},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0914, 0.0519, -0.511}, hi = {1.6126, 4.4549, 2.8125}, move = 2.0914, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightLegOut",
+      shows = "right leg swung out to the side 25 degrees (the right arm lifted 15 degrees to clear the thigh)",
+      group = "right leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 40.8,
+      frame = 1224,
+      delta = {
+        RightUpperArm = {1.68462, -0.17231, -0.01723, 0, -0.012988, 0.129878, 0.991445},
+        RightLowerArm = {1.68462, -0.17231, -0.01723, 0, -0.012988, 0.129878, 0.991445},
+        RightHand = {1.68462, -0.17231, -0.01723, 0, -0.012988, 0.129878, 0.991445},
+        RightUpperLeg = {1.68752, 0.10484, 0.0041, 0, -0.008463, 0.216274, 0.976296},
+        RightLowerLeg = {1.68752, 0.10484, 0.0041, 0, -0.008463, 0.216274, 0.976296},
+        RightFoot = {1.68752, 0.10484, 0.0041, 0, -0.008463, 0.216274, 0.976296},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8321, 2.5102, -1.0884}, hi = {3.605, 6.9864, 0.8717}, move = 1.0493, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0274, 0.2681, -0.9121}, hi = {3.1214, 4.4405, 1.0348}, move = 1.723, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightKneeBend",
+      shows = "right knee bent 80 degrees",
+      group = "right leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 42.4,
+      frame = 1272,
+      delta = {
+        RightLowerLeg = {-0.13029, 1.71353, 2.14487, -0.640577, -0.053147, 0.003545, 0.766044},
+        RightFoot = {-0.13029, 1.71353, 2.14487, -0.640577, -0.053147, 0.003545, 0.766044},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, 0.8854, -0.7726}, hi = {1.5838, 4.4112, 2.3992}, move = 3.1056, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "RightAnkleBend",
+      shows = "right foot (the plinth) tipped toe-down 25 degrees",
+      group = "right leg",
+      sheet = "gs17f_poses_legs.png",
+      time = 44,
+      frame = 1320,
+      delta = {RightFoot = {-0.00794, 0.03094, 0.36713, -0.216373, -0.003032, -0.004425, 0.976296}},
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 6.9941, -2.1793}, hi = {0.7117, 8.4062, -0.2607}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 6.5326, -2.0108}, hi = {0.6134, 7.5877, -0.9151}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 7.6405, -1.7866}, hi = {0.2656, 7.6875, -1.7698}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.6305, -0.9649}, hi = {1.1599, 7.4776, 1.1052}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3486, -1.1013}, hi = {-0.9037, 7.032, 0.8251}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.3583, -1.1096}, hi = {2.6699, 6.9921, 0.8649}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0.3233, -0.782}, hi = {1.6478, 4.4112, 1.2606}, move = 0.568, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "TorsoBend",
+      shows = "upper and lower torso bent forward",
+      group = "torso",
+      sheet = "gs17f_poses_torso_combined.png",
+      time = 45.6,
+      frame = 1368,
+      delta = {
+        LowerTorso = {0, 0.06963, 0.84102, -0.104528, 0, 0, 0.994522},
+        UpperTorso = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        Neck = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        Head = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        Jaw = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        LeftEye = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        RightEye = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        LeftUpperArm = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        LeftLowerArm = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        LeftHand = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        RightUpperArm = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        RightLowerArm = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        RightHand = {0, 0.65885, 2.38218, -0.275637, 0, 0, 0.961262},
+        LeftUpperLeg = {0, 0.06963, 0.84102, -0.104528, 0, 0, 0.994522},
+        LeftLowerLeg = {-0, 0.06963, 0.84102, -0.104528, 0, 0, 0.994522},
+        LeftFoot = {0, 0.06963, 0.84102, -0.104528, -0, 0, 0.994522},
+        RightUpperLeg = {0, 0.06963, 0.84102, -0.104528, -0, -0, 0.994522},
+        RightLowerLeg = {0, 0.06963, 0.84102, -0.104528, -0, -0, 0.994522},
+        RightFoot = {0, 0.06963, 0.84102, -0.104528, 0, -0, 0.994522},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.7408, 5.4975, -3.4581}, hi = {0.7117, 7.3779, -1.7794}, move = 2.2298, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.6025, 5.1981, -3.1909}, hi = {0.6134, 6.5326, -2.0798}, move = 1.9663, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.2033, 6.1965, -3.2042}, hi = {0.2656, 6.2356, -3.1697}, move = 2.0327, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2134, 3.5953, -2.0629}, hi = {1.1599, 7.04, 0.9426}, move = 1.6538, stretch = 1.4273, squash = 0.6157},
+        GreenStalkerV17_LeftArm = {lo = {-2.6628, 2.3203, -1.4967}, hi = {-0.9037, 6.8299, 1.1327}, move = 1.4085, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8981, 2.306, -1.4721}, hi = {2.6699, 6.8151, 1.12}, move = 1.3872, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0.1042, -0.5473}, hi = {-0.1057, 4.4256, 1.7977}, move = 0.8656, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0.0865, -0.5259}, hi = {1.6478, 4.4369, 1.8165}, move = 0.862, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "TorsoTwist",
+      shows = "upper torso turned to the creature's left at the waist",
+      group = "torso",
+      sheet = "gs17f_poses_torso_combined.png",
+      time = 47.2,
+      frame = 1416,
+      delta = {
+        UpperTorso = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        Neck = {-0.40704, 0.01663, 0.08869, 0, 0.212732, -0.039887, 0.976296},
+        Head = {-0.40704, 0.01663, 0.08869, 0, 0.212732, -0.039887, 0.976296},
+        Jaw = {-0.40704, 0.01663, 0.08869, 0, 0.212732, -0.039887, 0.976296},
+        LeftEye = {-0.40704, 0.01663, 0.08869, 0, 0.212732, -0.039887, 0.976296},
+        RightEye = {-0.40704, 0.01663, 0.08869, 0, 0.212732, -0.039887, 0.976296},
+        LeftUpperArm = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        LeftLowerArm = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        LeftHand = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        RightUpperArm = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        RightLowerArm = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+        RightHand = {-0.40704, 0.01663, 0.08869, -0, 0.212732, -0.039887, 0.976296},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-1.155, 7.0233, -2.0793}, hi = {0.4897, 8.4138, -0.2304}, move = 0.7557, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.9673, 6.5646, -1.9054}, hi = {0.22, 7.6259, -0.6875}, move = 0.7287, stretch = 1, squash = 1},
+        GreenStalkerV17_Eyes = {lo = {-0.733, 7.6428, -1.7698}, hi = {-0.3078, 7.7251, -1.5729}, move = 0.5761, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2037, 3.6305, -1.2159}, hi = {1.439, 7.5034, 1.2846}, move = 0.6664, stretch = 1.4566, squash = 0.6882},
+        GreenStalkerV17_LeftArm = {lo = {-2.9812, 2.4919, -0.2626}, hi = {-0.534, 7.1367, 1.6439}, move = 1.2923, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.7606, 2.2344, -1.9963}, hi = {2.4138, 6.8724, 0.2495}, move = 1.2968, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.65, -0, -0.9598}, hi = {-0.1057, 4.4113, 1.0922}, move = 0, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0958, -0, -0.9292}, hi = {1.6478, 4.4112, 1.0202}, move = 0, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "LungeReach",
+      shows = "combined: lunge, reach, head turn, jaw opening",
+      group = "combined",
+      sheet = "gs17f_poses_torso_combined.png",
+      time = 48.8,
+      frame = 1464,
+      delta = {
+        LowerTorso = {0, -0.40172, 0.56253, -0.069756, 0, 0, 0.997564},
+        UpperTorso = {0.02657, -0.12369, 1.68471, -0.190344, 0.069141, -0.009249, 0.979236},
+        Neck = {-0.80342, -0.43616, 0.71249, -0.106467, 0.130527, -0.075399, 0.982824},
+        Head = {-2.17952, -0.43321, -0.41053, -0.004547, 0.21246, -0.166415, 0.962884},
+        Jaw = {-0.52593, 0.48413, 2.32957, -0.221032, 0.24445, -0.114357, 0.937183},
+        LeftEye = {-2.17952, -0.43321, -0.41053, -0.004547, 0.21246, -0.166415, 0.962884},
+        RightEye = {-2.17952, -0.43321, -0.41053, -0.004547, 0.21246, -0.166415, 0.962884},
+        LeftUpperArm = {0.0506, 1.43955, -4.77423, 0.387654, -0.083172, -0.033645, 0.917429},
+        LeftLowerArm = {0.38018, 3.0799, -5.77985, 0.575811, -0.105379, -0.02831, 0.810269},
+        LeftHand = {0.48761, 3.61908, -5.96993, 0.644018, -0.111771, -0.024151, 0.756415},
+        RightUpperArm = {1.33524, 1.30387, 4.05718, -0.416054, -0.008582, 0.116269, 0.901835},
+        RightLowerArm = {1.04371, -0.05558, -0.92561, 0.167296, 0.115587, 0.090855, 0.974883},
+        RightHand = {1.04371, -0.05558, -0.92561, 0.167296, 0.115587, 0.090855, 0.974883},
+        LeftUpperLeg = {0.17576, 0.55184, -2.38707, 0.34702, -0.058071, 0.001784, 0.936056},
+        LeftLowerLeg = {0.04944, 0.01926, -1.21323, 0.048198, -0.031858, -0.008702, 0.998292},
+        LeftFoot = {0.04543, 0.00378, -1.12794, -0.002753, -0.030711, -0.009239, 0.999482},
+        RightUpperLeg = {-0.02059, -0.36534, -0.52981, 0.075508, 0.020445, -0.000628, 0.996935},
+        RightLowerLeg = {-0.00258, 0.13508, 1.25458, -0.362564, -0.017213, 0.007942, 0.931766},
+        RightFoot = {0.02404, -0.00937, 0.65452, -5.9e-05, -0.005734, 0.018713, 0.999808},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-1.0635, 6.2638, -3.0387}, hi = {0.5937, 7.5944, -1.1993}, move = 1.6252, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.9976, 5.544, -2.8669}, hi = {0.1952, 6.9146, -1.5404}, move = 1.5574, stretch = 2.601, squash = 0.8729},
+        GreenStalkerV17_Eyes = {lo = {-0.6383, 6.8098, -2.7452}, hi = {-0.2453, 7.0023, -2.5541}, move = 1.3742, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2574, 3.1954, -1.773}, hi = {1.2118, 6.7907, 0.9561}, move = 1.4842, stretch = 1.3324, squash = 0.6547},
+        GreenStalkerV17_LeftArm = {lo = {-2.4972, 4.1119, -3.957}, hi = {-0.8656, 6.6147, 0.3978}, move = 4.4779, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.8309, 2.498, -1.4754}, hi = {3.1724, 6.4443, 1.0886}, move = 1.6352, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.6255, 0.0092, -2.1451}, hi = {-0.1116, 4.0244, 0.7232}, move = 1.5532, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0899, 0.0051, -0.9872}, hi = {1.6514, 3.9945, 1.6835}, move = 1.2278, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "CrouchMenace",
+      shows = "combined: deep crouch, arms raised and bent, head tilted, jaw fully open",
+      group = "combined",
+      sheet = "gs17f_poses_torso_combined.png",
+      time = 50.4,
+      frame = 1512,
+      delta = {
+        LowerTorso = {0, -1.0018, 0.84102, -0.104528, 0, 0, 0.994522},
+        UpperTorso = {0, -0.4953, 2.23845, -0.258819, 0, 0, 0.965926},
+        Neck = {0.45493, -1.19168, 0.7344, -0.139041, 0.033334, 0.028134, 0.989326},
+        Head = {2.52349, -1.20464, -1.42477, -0.003103, 0.081574, 0.171377, 0.981818},
+        Jaw = {2.44441, 1.16092, 3.04966, -0.338717, 0.01804, 0.188942, 0.921546},
+        LeftEye = {2.44092, -1.36315, -2.23026, 0.048286, 0.090432, 0.166873, 0.980635},
+        RightEye = {2.4414, -1.36272, -2.22665, 0.048286, 0.090432, 0.166873, 0.980635},
+        LeftUpperArm = {-5.05839, -0.28901, -1.57317, -0.000306, -0.266446, -0.402648, 0.875717},
+        LeftLowerArm = {-1.59003, 0.30856, -4.39262, 0.419506, -0.473322, -0.227771, 0.740339},
+        LeftHand = {-0.82176, 0.68809, -4.54967, 0.511212, -0.505108, -0.17017, 0.674218},
+        RightUpperArm = {5.05838, -0.28901, -1.57317, -0.000306, 0.266446, 0.402647, 0.875718},
+        RightLowerArm = {1.59001, 0.30854, -4.39262, 0.419506, 0.473322, 0.227769, 0.740339},
+        RightHand = {0.82174, 0.68808, -4.54968, 0.511213, 0.505108, 0.170169, 0.674218},
+        LeftUpperLeg = {0.18696, -0.18985, -2.24939, 0.327401, -0.059763, 0.003927, 0.942986},
+        LeftLowerLeg = {0.0164, 0.24702, 0.87508, -0.473805, 0.015786, -0.025203, 0.880127},
+        LeftFoot = {-0.01011, -0.03621, 0.12034, -0.000793, -0.008462, -0.035051, 0.999349},
+        RightUpperLeg = {-0.18696, -0.18985, -2.24939, 0.327401, 0.059763, -0.003927, 0.942986},
+        RightLowerLeg = {-0.0164, 0.24702, 0.87508, -0.473805, -0.015786, 0.025203, 0.880127},
+        RightFoot = {0.01011, -0.03621, 0.12034, -0.000793, 0.008462, 0.035051, 0.999349},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.9789, 5.2273, -3.4302}, hi = {0.4884, 6.7192, -1.5215}, move = 2.2623, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.707, 4.4992, -3.1788}, hi = {0.5235, 6.0205, -1.9007}, move = 2.3869, stretch = 3.4311, squash = 0.8027},
+        GreenStalkerV17_Eyes = {lo = {-0.5393, 5.8972, -3.0578}, hi = {-0.0913, 6.0301, -2.9764}, move = 2.1734, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.2129, 2.5239, -2.0139}, hi = {1.1599, 5.9768, 0.9426}, move = 2.145, stretch = 1.4611, squash = 0.5287},
+        GreenStalkerV17_LeftArm = {lo = {-3.5053, 2.8822, -3.774}, hi = {-0.7676, 5.7278, -0.0645}, move = 3.9313, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.7824, 2.8832, -3.7344}, hi = {3.5366, 5.721, -0.0172}, move = 3.8655, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.6221, 0.0001, -1.6917}, hi = {-0.1106, 3.3854, 1.1954}, move = 1.8531, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0604, -0.0089, -1.6535}, hi = {1.6162, 3.387, 1.1262}, move = 1.8602, stretch = 1, squash = 1},
+      },
+    },
+    {
+      name = "StalkingStride",
+      shows = "combined: mid-stride, arms swinging, shoulders turning",
+      group = "combined",
+      sheet = "gs17f_poses_torso_combined.png",
+      time = 52,
+      frame = 1560,
+      delta = {
+        LowerTorso = {-0.02012, -0.17497, 0.28068, -0.034852, -0.052304, -0.001826, 0.998021},
+        UpperTorso = {-0.15398, -0.12184, 0.77093, -0.085943, 0.033874, -0.019088, 0.995541},
+        Neck = {0.14938, -0.12544, 0.76401, -0.085881, -0.010146, 0.009244, 0.996211},
+        Head = {0.63827, -0.20784, 0.29526, -0.050739, -0.066669, 0.049945, 0.995232},
+        Jaw = {0.52011, 0.006, 1.03029, -0.102756, -0.069191, 0.046388, 0.991212},
+        LeftEye = {0.63827, -0.20784, 0.29526, -0.050739, -0.066669, 0.049945, 0.995232},
+        RightEye = {0.63827, -0.20784, 0.29526, -0.050739, -0.066669, 0.049945, 0.995232},
+        LeftUpperArm = {-0.20784, 0.14294, -2.01892, 0.149351, -0.028747, -0.027259, 0.98799},
+        LeftLowerArm = {-0.03584, 1.38009, -3.99095, 0.398206, -0.058437, -0.029453, 0.914959},
+        LeftHand = {-0.03584, 1.38009, -3.99095, 0.398206, -0.058437, -0.029453, 0.914959},
+        RightUpperArm = {-0.12457, 0.59391, 2.86237, -0.269949, -0.008267, -0.013068, 0.96275},
+        RightLowerArm = {-0.09342, 0.11798, 1.78609, -0.142471, 0.00317, -0.011944, 0.989722},
+        RightHand = {-0.09342, 0.11798, 1.78609, -0.142471, 0.00317, -0.011944, 0.989722},
+        LeftUpperLeg = {-0.03105, -0.16882, 0.38852, -0.049207, -0.050244, -0.00257, 0.997521},
+        LeftLowerLeg = {-0.10316, 0.04705, 1.17202, -0.237901, -0.033146, -0.013903, 0.970624},
+        LeftFoot = {-0.08056, 0.00422, 0.76781, 0.001114, -0.039921, -0.009525, 0.999157},
+        RightUpperLeg = {0.1015, 1.06961, -2.6795, 0.393542, 0.01205, 0.020877, 0.918991},
+        RightLowerLeg = {0.02441, 0.59514, -0.13499, -0.240413, -0.050343, 0.007248, 0.969337},
+        RightFoot = {0.08312, 0.58323, -0.68046, 0.084362, -0.039361, 0.028383, 0.995253},
+      },
+      meshes = {
+        GreenStalkerV17_Head = {lo = {-0.6689, 6.5024, -2.658}, hi = {0.7871, 8.0325, -0.7739}, move = 0.8062, stretch = 1, squash = 1},
+        GreenStalkerV17_Jaw = {lo = {-0.453, 5.9941, -2.4325}, hi = {0.7501, 7.2404, -1.2883}, move = 0.7619, stretch = 1.3671, squash = 0.9334},
+        GreenStalkerV17_Eyes = {lo = {-0.0285, 7.2007, -2.3182}, hi = {0.4364, 7.2272, -2.2394}, move = 0.7351, stretch = 1, squash = 1},
+        GreenStalkerV17_Torso = {lo = {-1.1535, 3.4528, -1.2788}, hi = {1.265, 7.2049, 1.0229}, move = 0.6558, stretch = 1.2394, squash = 0.8189},
+        GreenStalkerV17_LeftArm = {lo = {-2.6263, 3.1568, -2.9533}, hi = {-0.8118, 6.9238, 0.6621}, move = 2.587, stretch = 1, squash = 1},
+        GreenStalkerV17_RightArm = {lo = {0.9632, 2.2811, -0.8886}, hi = {2.6327, 6.7529, 1.2457}, move = 1.1378, stretch = 1, squash = 1},
+        GreenStalkerV17_LeftLeg = {lo = {-1.7619, 0.0136, -0.6995}, hi = {-0.1004, 4.2317, 1.7869}, move = 1.0867, stretch = 1, squash = 1},
+        GreenStalkerV17_RightLeg = {lo = {0.0778, 0.4633, -1.7975}, hi = {1.7286, 4.2838, 0.7828}, move = 1.7201, stretch = 1, squash = 1},
+      },
+    },
+  },
+  clips = {
+    {
+      name = "PoseTest",
+      seconds = 52.8,
+      frames = 1585,
+      fps = 30,
+      loop = false,
+      priority = "Action",
+      bones = "all",
+      samples = {
+        {
+          time = 0.4,
+          frame = 12,
+          delta = {
+            Neck = {-0.54087, 0.02377, 0.04501, 0, 0.08285, -0.043748, 0.995601},
+            Head = {-1.61144, 0.22735, 0.42545, -0.000193, 0.251308, -0.135022, 0.958443},
+            Jaw = {-1.61144, 0.22735, 0.42545, -0.000193, 0.251308, -0.135022, 0.958443},
+            LeftEye = {-1.61144, 0.22735, 0.42545, -0.000193, 0.251308, -0.135022, 0.958443},
+            RightEye = {-1.61144, 0.22735, 0.42545, -0.000193, 0.251308, -0.135022, 0.958443},
+          },
+        },
+        {time = 0.8, frame = 24, pose = "HeadTurnLeft"},
+        {
+          time = 1.33333,
+          frame = 40,
+          delta = {
+            Neck = {-0.33318, 0.00897, 0.01699, -0, 0.050896, -0.026875, 0.998342},
+            Head = {-1.02486, 0.08714, 0.1631, -7.3e-05, 0.155595, -0.083595, 0.984277},
+            Jaw = {-1.02486, 0.08714, 0.1631, -7.3e-05, 0.155595, -0.083595, 0.984277},
+            LeftEye = {-1.02486, 0.08714, 0.1631, -7.3e-05, 0.155595, -0.083595, 0.984277},
+            RightEye = {-1.02486, 0.08714, 0.1631, -7.3e-05, 0.155595, -0.083595, 0.984277},
+          },
+        },
+        {time = 2.4, frame = 72, pose = "HeadTurnRight"},
+        {time = 4, frame = 120, pose = "HeadNodDown"},
+        {time = 5.6, frame = 168, pose = "HeadRaise"},
+        {time = 7.2, frame = 216, pose = "HeadTilt"},
+        {time = 8.8, frame = 264, pose = "JawPartlyOpen"},
+        {time = 10.4, frame = 312, pose = "JawFullyOpen"},
+        {time = 12, frame = 360, pose = "EyesLook"},
+        {time = 13.6, frame = 408, pose = "LeftArmForward"},
+        {time = 15.2, frame = 456, pose = "LeftArmBack"},
+        {time = 16.8, frame = 504, pose = "LeftArmOut"},
+        {time = 18.4, frame = 552, pose = "LeftElbowBend"},
+        {time = 20, frame = 600, pose = "LeftWristBend"},
+        {time = 21.6, frame = 648, pose = "RightArmForward"},
+        {time = 23.2, frame = 696, pose = "RightArmBack"},
+        {time = 24.8, frame = 744, pose = "RightArmOut"},
+        {time = 26.4, frame = 792, pose = "RightElbowBend"},
+        {time = 28, frame = 840, pose = "RightWristBend"},
+        {time = 29.6, frame = 888, pose = "LeftLegForward"},
+        {time = 31.2, frame = 936, pose = "LeftLegBack"},
+        {time = 32.8, frame = 984, pose = "LeftLegOut"},
+        {time = 34.4, frame = 1032, pose = "LeftKneeBend"},
+        {time = 36, frame = 1080, pose = "LeftAnkleBend"},
+        {time = 37.6, frame = 1128, pose = "RightLegForward"},
+        {time = 39.2, frame = 1176, pose = "RightLegBack"},
+        {time = 40.8, frame = 1224, pose = "RightLegOut"},
+        {time = 41.6, frame = 1248, delta = {}},
+        {time = 42.4, frame = 1272, pose = "RightKneeBend"},
+        {time = 44, frame = 1320, pose = "RightAnkleBend"},
+        {time = 45.6, frame = 1368, pose = "TorsoBend"},
+        {time = 47.2, frame = 1416, pose = "TorsoTwist"},
+        {time = 48.8, frame = 1464, pose = "LungeReach"},
+        {time = 50.4, frame = 1512, pose = "CrouchMenace"},
+        {time = 52, frame = 1560, pose = "StalkingStride"},
+        {
+          time = 52.46667,
+          frame = 1574,
+          delta = {
+            LowerTorso = {-0.00926, -0.13149, 0.20837, -0.025834, -0.038762, -0.001002, 0.998914},
+            UpperTorso = {-0.1152, -0.10392, 0.57361, -0.063984, 0.024978, -0.013574, 0.997546},
+            Neck = {0.1096, -0.10571, 0.56991, -0.063949, -0.008087, 0.006692, 0.997898},
+            Head = {0.45844, -0.1609, 0.21352, -0.037986, -0.050956, 0.035487, 0.997347},
+            Jaw = {0.39285, -0.022, 0.76645, -0.07663, -0.052294, 0.033484, 0.995124},
+            LeftEye = {0.45844, -0.1609, 0.21352, -0.037986, -0.050956, 0.035487, 0.997347},
+            RightEye = {0.45844, -0.1609, 0.21352, -0.037986, -0.050956, 0.035487, 0.997347},
+            LeftUpperArm = {-0.15666, 0.05763, -1.50532, 0.110863, -0.020304, -0.019235, 0.993442},
+            LeftLowerArm = {-0.08239, 0.75859, -3.09405, 0.299018, -0.04152, -0.022131, 0.953087},
+            LeftHand = {-0.08239, 0.75859, -3.09405, 0.299018, -0.04152, -0.022131, 0.953087},
+            RightUpperArm = {-0.10918, 0.28166, 2.16981, -0.201253, -0.006868, -0.011189, 0.979451},
+            RightLowerArm = {-0.08433, 0.01652, 1.33826, -0.105876, 0.001755, -0.009836, 0.994329},
+            RightHand = {-0.08433, 0.01652, 1.33827, -0.105876, 0.001755, -0.009836, 0.994329},
+            LeftUpperLeg = {-0.00069, -0.13255, 0.09878, -0.011278, -0.040828, -0.000465, 0.999102},
+            LeftLowerLeg = {-0.06042, 0.03269, 0.9213, -0.206864, -0.023702, -0.009727, 0.978034},
+            LeftFoot = {-0.04803, 0.00666, 0.56897, 0.000717, -0.028927, -0.008145, 0.999548},
+            RightUpperLeg = {0.05811, 0.72652, -2.27871, 0.32419, 0.012576, 0.013233, 0.945816},
+            RightLowerLeg = {0.01564, 0.44736, -0.0165, -0.22768, -0.03904, 0.006366, 0.972932},
+            RightFoot = {0.0583, 0.43201, -0.50602, 0.062597, -0.03026, 0.022186, 0.997333},
+          },
+        },
+      },
+    },
+    {
+      name = "JawOpen",
+      seconds = 4,
+      frames = 121,
+      fps = 30,
+      loop = false,
+      priority = "Action2",
+      bones = {"Jaw"},
+      samples = {
+        {time = 0, frame = 0, delta = {}},
+        {time = 0.6, frame = 18, delta = {Jaw = {-0, 0.2449, 1.13507, -0.078459, 0, -0, 0.996917}}},
+        {time = 1, frame = 30, delta = {Jaw = {-0, 0.66435, 2.21786, -0.156434, 0, -0, 0.987688}}},
+        {time = 1.4, frame = 42, delta = {Jaw = {-0, 0.66435, 2.21786, -0.156434, 0, -0, 0.987688}}},
+        {time = 1.8, frame = 54, delta = {}},
+        {time = 2.4, frame = 72, delta = {Jaw = {-0, 1.16975, 3.10625, -0.224271, 0, -0, 0.974527}}},
+        {time = 2.8, frame = 84, delta = {Jaw = {-0, 2.35106, 4.48277, -0.34202, 0, -0, 0.939693}}},
+        {time = 3.2, frame = 96, delta = {Jaw = {-0, 2.35106, 4.48277, -0.34202, 0, -0, 0.939693}}},
+        {time = 4, frame = 120, delta = {}},
+      },
+    },
+    {
+      name = "HeadTrack",
+      seconds = 7,
+      frames = 211,
+      fps = 30,
+      loop = false,
+      priority = "Action2",
+      bones = {"Neck", "Head", "LeftEye", "RightEye"},
+      samples = {
+        {time = 0, frame = 0, delta = {}},
+        {
+          time = 0.8,
+          frame = 24,
+          delta = {
+            Neck = {-0.16141, 0.0021, 0.00398, 0, 0.024626, -0.013004, 0.999612},
+            Head = {-0.463, 0.01734, 0.03248, -1.5e-05, 0.069455, -0.037288, 0.996888},
+            Jaw = {-0.463, 0.01734, 0.03248, -1.5e-05, 0.069455, -0.037288, 0.996888},
+            LeftEye = {-0.41027, 0.00654, -0.01279, 0.00205, 0.151415, -0.051653, 0.987118},
+            RightEye = {-0.39239, 0.01884, 0.06042, 0.00205, 0.151415, -0.051652, 0.987118},
+          },
+        },
+        {
+          time = 1.66667,
+          frame = 50,
+          delta = {
+            Neck = {-0.6026, 0.02957, 0.05599, 0, 0.092406, -0.048794, 0.994525},
+            Head = {-1.6461, 0.23835, 0.44646, -0.000211, 0.257516, -0.138256, 0.956332},
+            Jaw = {-1.6461, 0.23835, 0.44646, -0.000211, 0.257516, -0.138256, 0.956332},
+            LeftEye = {-1.63596, 0.23222, 0.42792, 0.002184, 0.282102, -0.142565, 0.94873},
+            RightEye = {-1.62271, 0.23436, 0.44768, 0.002184, 0.282102, -0.142565, 0.94873},
+          },
+        },
+        {
+          time = 2.66667,
+          frame = 80,
+          delta = {
+            Neck = {-0.60278, 0.02958, 0.05602, 0, 0.092433, -0.048809, 0.994522},
+            Head = {-1.64654, 0.23849, 0.44672, -0.000212, 0.257591, -0.138296, 0.956306},
+            Jaw = {-1.64654, 0.23849, 0.44672, -0.000212, 0.257591, -0.138296, 0.956306},
+            LeftEye = {-1.63646, 0.2324, 0.42829, 0.00217, 0.282023, -0.142579, 0.948752},
+            RightEye = {-1.62329, 0.23453, 0.44793, 0.00217, 0.282023, -0.142578, 0.948752},
+          },
+        },
+        {
+          time = 3.33333,
+          frame = 100,
+          delta = {
+            Neck = {-0.45491, 0.01677, 0.03176, 0, 0.069591, -0.036747, 0.996899},
+            Head = {-1.2715, 0.1367, 0.25608, -0.00012, 0.195027, -0.104704, 0.975193},
+            Jaw = {-1.2715, 0.1367, 0.25608, -0.00012, 0.195027, -0.104704, 0.975193},
+            LeftEye = {-1.32538, 0.1557, 0.31162, -0.006688, 0.103058, -0.088159, 0.990738},
+            RightEye = {-1.35351, 0.14288, 0.23083, -0.006688, 0.103058, -0.088159, 0.990738},
+          },
+        },
+        {
+          time = 4.46667,
+          frame = 134,
+          delta = {
+            Neck = {0.60249, 0.02955, 0.05597, 0, -0.092388, 0.048785, 0.994527},
+            Head = {1.64583, 0.23826, 0.4463, -0.000211, -0.257468, 0.138231, 0.956348},
+            Jaw = {1.64583, 0.23826, 0.4463, -0.000211, -0.257468, 0.13823, 0.956348},
+            LeftEye = {1.62429, 0.234, 0.44485, 0.002184, -0.282051, 0.142539, 0.948749},
+            RightEye = {1.63743, 0.23183, 0.42502, 0.002184, -0.282051, 0.142539, 0.948749},
+          },
+        },
+        {
+          time = 5.2,
+          frame = 156,
+          delta = {
+            Neck = {0.59989, 0.0293, 0.05548, -0, -0.091986, 0.048573, 0.994575},
+            Head = {1.63531, 0.23491, 0.44005, -0.000209, -0.255663, 0.137257, 0.956973},
+            Jaw = {1.63531, 0.23491, 0.44005, -0.000209, -0.255663, 0.137257, 0.956973},
+            LeftEye = {1.62335, 0.2287, 0.42577, 0.003099, -0.279743, 0.141788, 0.949542},
+            RightEye = {1.63617, 0.22653, 0.40625, 0.003099, -0.279743, 0.141788, 0.949542},
+          },
+        },
+        {
+          time = 5.66667,
+          frame = 170,
+          delta = {
+            Neck = {0.29476, 0.00153, -0.16168, 0.012889, -0.042406, 0.023097, 0.99875},
+            Head = {0.66112, 0.01238, -0.59505, 0.044974, -0.083546, 0.048213, 0.99432},
+            Jaw = {0.66112, 0.01239, -0.59505, 0.044974, -0.083546, 0.048213, 0.99432},
+            LeftEye = {0.81799, -0.04703, -1.4673, 0.100924, -0.080697, 0.052843, 0.990207},
+            RightEye = {0.81732, -0.04709, -1.4634, 0.100924, -0.080697, 0.052843, 0.990207},
+          },
+        },
+        {
+          time = 6,
+          frame = 180,
+          delta = {
+            Neck = {0.00177, -0.00032, -0.56371, 0.041719, -0.000225, 0.000131, 0.999129},
+            Head = {0.00469, 0.16052, -2.0965, 0.145541, -0.000432, 0.000292, 0.989352},
+            Jaw = {0.00469, 0.16052, -2.0965, 0.145541, -0.000432, 0.000292, 0.989352},
+            LeftEye = {0.00506, 0.20067, -2.50981, 0.17155, -0.000424, 0.000304, 0.985175},
+            RightEye = {0.00506, 0.20034, -2.50799, 0.17155, -0.000424, 0.000304, 0.985175},
+          },
+        },
+        {
+          time = 6.46667,
+          frame = 194,
+          delta = {
+            Neck = {0, 0.03603, 0.46707, -0.03467, -0, 0, 0.999399},
+            Head = {0, 0.33973, 1.71194, -0.121071, 0, 0, 0.992644},
+            Jaw = {0, 0.33973, 1.71194, -0.121071, -0, 0, 0.992644},
+            LeftEye = {0, 0.74441, 2.42473, -0.172516, 0, -0, 0.985007},
+            RightEye = {-0, 0.74287, 2.42142, -0.172516, 0, -0, 0.985007},
+          },
+        },
+        {time = 7, frame = 210, delta = {}},
+      },
+    },
+    {
+      name = "Idle",
+      seconds = 6,
+      frames = 181,
+      fps = 30,
+      loop = true,
+      priority = "Idle",
+      bones = "all",
+      samples = {
+        {
+          time = 0,
+          frame = 0,
+          delta = {
+            UpperTorso = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Neck = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Head = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Jaw = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftEye = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            RightEye = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftUpperArm = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftLowerArm = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftHand = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            RightUpperArm = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+            RightLowerArm = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+            RightHand = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+          },
+        },
+        {
+          time = 1,
+          frame = 30,
+          delta = {
+            LowerTorso = {0, -0.00036, 0.0183, -0.002267, 0, 0, 0.999997},
+            UpperTorso = {-0.01085, -0.0008, 0.06856, -0.007557, -0.000211, -0.001144, 0.999971},
+            Neck = {-0.01083, -0.00404, 0.00738, -0.003023, -0.000216, -0.001143, 0.999995},
+            Head = {-0.01082, -0.0079, -0.0372, 0, -0.00022, -0.001142, 0.999999},
+            Jaw = {-0.01082, -0.00262, 0.00119, -0.002618, -0.000217, -0.001143, 0.999996},
+            LeftEye = {-0.01082, -0.0079, -0.03719, 0, -0.00022, -0.001142, 0.999999},
+            RightEye = {-0.01082, -0.0079, -0.0372, 0, -0.00022, -0.001142, 0.999999},
+            LeftUpperArm = {-0.01153, 1e-05, 0.02479, -0.003887, -0.001104, -0.001225, 0.999991},
+            LeftLowerArm = {-0.01251, -0.0001, -0.01609, 0.000625, -0.001548, -0.001339, 0.999998},
+            LeftHand = {-0.01251, -0.0001, -0.01609, 0.000625, -0.001548, -0.001339, 0.999998},
+            RightUpperArm = {-0.01012, 0, 0.0248, -0.003885, 0.000674, -0.001061, 0.999992},
+            RightLowerArm = {-0.00911, -0.00011, -0.01609, 0.000627, 0.001107, -0.000945, 0.999999},
+            RightHand = {-0.00911, -0.00011, -0.01609, 0.000627, 0.001107, -0.000945, 0.999999},
+            LeftUpperLeg = {0, -0.00036, 0.0183, -0.002267, 0, 0, 0.999997},
+            LeftLowerLeg = {-0, -0.00036, 0.0183, -0.002267, 0, 0, 0.999997},
+            LeftFoot = {0, -0.00036, 0.0183, -0.002267, 0, 0, 0.999997},
+            RightUpperLeg = {0, -0.00036, 0.0183, -0.002267, -0, -0, 0.999997},
+            RightLowerLeg = {0, -0.00036, 0.0183, -0.002267, -0, -0, 0.999997},
+            RightFoot = {0, -0.00036, 0.0183, -0.002267, -0, -0, 0.999997},
+          },
+        },
+        {
+          time = 1.53333,
+          frame = 46,
+          delta = {
+            LowerTorso = {0, -0.00041, 0.02112, -0.002616, 0, 0, 0.999997},
+            UpperTorso = {-0.00623, -0.00084, 0.07912, -0.008721, -0.000121, -0.000657, 0.999962},
+            Neck = {-0.00622, -0.00469, 0.00852, -0.003489, -0.000124, -0.000657, 0.999994},
+            Head = {-0.00621, -0.00917, -0.04291, 0, -0.000127, -0.000656, 1},
+            Jaw = {-0.00622, 0.00198, 0.03651, -0.005419, -0.000123, -0.000657, 0.999985},
+            LeftEye = {-0.00621, -0.00917, -0.04291, 0, -0.000127, -0.000656, 1},
+            RightEye = {-0.00621, -0.00917, -0.04291, 0, -0.000127, -0.000656, 1},
+            LeftUpperArm = {-0.00703, 0, 0.02861, -0.004485, -0.00115, -0.00075, 0.999989},
+            LeftLowerArm = {-0.00815, -0.00014, -0.01857, 0.000721, -0.00166, -0.000881, 0.999998},
+            LeftHand = {-0.00815, -0.00014, -0.01857, 0.000721, -0.00166, -0.000881, 0.999998},
+            RightUpperArm = {-0.00542, 0, 0.02861, -0.004484, 0.000903, -0.000563, 0.999989},
+            RightLowerArm = {-0.00427, -0.00015, -0.01857, 0.000723, 0.001405, -0.000431, 0.999999},
+            RightHand = {-0.00427, -0.00015, -0.01857, 0.000723, 0.001405, -0.000431, 0.999999},
+            LeftUpperLeg = {0, -0.00041, 0.02112, -0.002616, -0, 0, 0.999997},
+            LeftLowerLeg = {-0, -0.00041, 0.02112, -0.002616, 0, -0, 0.999997},
+            LeftFoot = {0, -0.00041, 0.02112, -0.002616, -0, -0, 0.999997},
+            RightUpperLeg = {0, -0.00041, 0.02112, -0.002616, 0, -0, 0.999997},
+            RightLowerLeg = {0, -0.00041, 0.02112, -0.002616, -0, 0, 0.999997},
+            RightFoot = {0, -0.00041, 0.02112, -0.002616, 0, 0, 0.999997},
+          },
+        },
+        {
+          time = 3,
+          frame = 90,
+          delta = {
+            UpperTorso = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            Neck = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            Head = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            Jaw = {0.01026, 0.02232, 0.15337, -0.010472, 0.000192, 0.001085, 0.999945},
+            LeftEye = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            RightEye = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            LeftUpperArm = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            LeftLowerArm = {0.01025, 1e-05, -0, 0, 0.000203, 0.001083, 0.999999},
+            LeftHand = {0.01025, 1e-05, -0, -0, 0.000203, 0.001083, 0.999999},
+            RightUpperArm = {0.01025, 1e-05, -0, -0, 0.000203, 0.001083, 0.999999},
+            RightLowerArm = {0.01025, 1e-05, -0, -0, 0.000203, 0.001083, 0.999999},
+            RightHand = {0.01025, 1e-05, -0, -0, 0.000203, 0.001083, 0.999999},
+          },
+        },
+        {
+          time = 4.53333,
+          frame = 136,
+          delta = {
+            LowerTorso = {0, 0.00052, -0.02112, 0.002616, 0, 0, 0.999997},
+            UpperTorso = {0.0062, 0.00227, -0.0791, 0.008721, 0.000125, 0.000656, 0.999962},
+            Neck = {0.00622, 0.0044, -0.00842, 0.003489, 0.000122, 0.000657, 0.999994},
+            Head = {0.00622, 0.00851, 0.04304, 0, 0.00012, 0.000658, 1},
+            Jaw = {0.00623, 0.01888, 0.11711, -0.005053, 0.000116, 0.000658, 0.999987},
+            LeftEye = {0.00622, 0.00851, 0.04304, 0, 0.00012, 0.000658, 1},
+            RightEye = {0.00622, 0.00852, 0.04304, 0, 0.00012, 0.000658, 1},
+            LeftUpperArm = {0.00713, 0.0001, -0.02863, 0.004484, 0.001147, 0.000769, 0.999989},
+            LeftLowerArm = {0.00852, -0.00011, 0.01854, -0.000723, 0.001648, 0.000916, 0.999998},
+            LeftHand = {0.00852, -0.00011, 0.01854, -0.000723, 0.001648, 0.000916, 0.999998},
+            RightUpperArm = {0.00531, 0.0001, -0.02863, 0.004485, -0.000902, 0.000546, 0.999989},
+            RightLowerArm = {0.00394, -0.00011, 0.01854, -0.000721, -0.001409, 0.0004, 0.999999},
+            RightHand = {0.00394, -0.00011, 0.01854, -0.000721, -0.001409, 0.0004, 0.999999},
+            LeftUpperLeg = {0, 0.00052, -0.02112, 0.002616, -0, 0, 0.999997},
+            LeftLowerLeg = {-0, 0.00052, -0.02112, 0.002616, 0, 0, 0.999997},
+            LeftFoot = {0, 0.00052, -0.02112, 0.002616, -0, 0, 0.999997},
+            RightUpperLeg = {0, 0.00052, -0.02112, 0.002616, 0, -0, 0.999997},
+            RightLowerLeg = {0, 0.00052, -0.02112, 0.002616, -0, -0, 0.999997},
+            RightFoot = {0, 0.00052, -0.02112, 0.002616, 0, -0, 0.999997},
+          },
+        },
+        {
+          time = 5,
+          frame = 150,
+          delta = {
+            LowerTorso = {0, 0.00045, -0.0183, 0.002267, 0, 0, 0.999997},
+            UpperTorso = {0.00057, 0.00188, -0.06854, 0.007557, 1.2e-05, 6.1e-05, 0.999971},
+            Neck = {0.00057, 0.00383, -0.0073, 0.003023, 1.1e-05, 6.1e-05, 0.999995},
+            Head = {0.00058, 0.00741, 0.03729, 0, 1.1e-05, 6.1e-05, 1},
+            Jaw = {0.00058, 0.01269, 0.07568, -0.002618, 1.1e-05, 6.1e-05, 0.999997},
+            LeftEye = {0.00057, 0.00741, 0.03729, 0, 1.1e-05, 6.1e-05, 1},
+            RightEye = {0.00058, 0.00741, 0.03729, -0, 1.1e-05, 6.1e-05, 1},
+            LeftUpperArm = {0.00136, 8e-05, -0.02481, 0.003886, 0.000899, 0.000156, 0.999992},
+            LeftLowerArm = {0.00254, -8e-05, 0.01607, -0.000626, 0.001336, 0.000283, 0.999999},
+            LeftHand = {0.00254, -8e-05, 0.01607, -0.000626, 0.001336, 0.000283, 0.999999},
+            RightUpperArm = {-0.00021, 8e-05, -0.02481, 0.003886, -0.000877, -3.5e-05, 0.999992},
+            RightLowerArm = {-0.00139, -8e-05, 0.01607, -0.000626, -0.001314, -0.000161, 0.999999},
+            RightHand = {-0.00139, -8e-05, 0.01607, -0.000626, -0.001314, -0.000161, 0.999999},
+            LeftUpperLeg = {0, 0.00045, -0.0183, 0.002267, 0, 0, 0.999997},
+            LeftLowerLeg = {-0, 0.00045, -0.0183, 0.002267, 0, -0, 0.999997},
+            LeftFoot = {0, 0.00045, -0.0183, 0.002267, -0, -0, 0.999997},
+            RightUpperLeg = {0, 0.00045, -0.0183, 0.002267, -0, -0, 0.999997},
+            RightLowerLeg = {0, 0.00045, -0.0183, 0.002267, -0, 0, 0.999997},
+            RightFoot = {0, 0.00045, -0.0183, 0.002267, 0, 0, 0.999997},
+          },
+        },
+        {
+          time = 6,
+          frame = 180,
+          delta = {
+            UpperTorso = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Neck = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Head = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            Jaw = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftEye = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            RightEye = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftUpperArm = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftLowerArm = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            LeftHand = {-0.01025, 1e-05, -0, 0, -0.000203, -0.001083, 0.999999},
+            RightUpperArm = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+            RightLowerArm = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+            RightHand = {-0.01025, 1e-05, -0, -0, -0.000203, -0.001083, 0.999999},
+          },
+        },
+      },
+    },
+  },
+}
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX3">
+			<Properties>
+				<string name="Name">GS17ClipTest</string>
+				<ProtectedString name="Source"><![CDATA[-- GS17ClipTest - plays the four Green Stalker V17 clips on the imported model, to watch them in Studio.
+--
+--   1. Drag this Script from ServerStorage.GreenStalkerV17_Studio into ServerScriptService.
+--   2. Press Run (F8).  (Play, F5, may show the clips only once they are published and their IDs are filled in
+--      below: the temporary IDs of saved clips are made on the server.)
+--   3. Watch the creature and the Output: each clip, and each test pose of PoseTest, is named as it plays
+--      (about 75 seconds in all).  Press Stop when the Output says it is done.
+--   4. Drag the Script back into ServerStorage.GreenStalkerV17_Studio, so it never runs in the game.
+--
+-- It plays the published animations if their IDs are filled in below; otherwise the clips saved by the
+-- Animation Editor in ServerStorage.RBX_ANIMSAVES, through temporary IDs that only work inside Studio.
+-- It changes nothing in the place: the tracks stop at the end and the bones return to rest.
+
+local IDS = {
+	PoseTest = "", -- e.g. "rbxassetid://1234567890", once the clip is published
+	JawOpen = "",
+	HeadTrack = "",
+	Idle = "",
+}
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	return -- a Studio test only
+end
+
+local ServerStorage = game:GetService("ServerStorage")
+local KIT = ServerStorage:FindFirstChild("GreenStalkerV17_Studio") or script.Parent
+local checker = KIT:FindFirstChild("GS17Check")
+if not checker then
+	warn("[GS17 clips] GS17Check is not in ServerStorage.GreenStalkerV17_Studio - insert the kit there (STUDIO_VERIFICATION.md step 2)")
+	return
+end
+local GS17 = require(checker)
+local D = GS17._data
+
+local function say(s)
+	print("[GS17 clips] " .. s)
+end
+
+local function rotAngle(cf)
+	local _, a = cf:ToAxisAngle()
+	a = math.abs(a) % (2 * math.pi)
+	if a > math.pi then
+		a = 2 * math.pi - a
+	end
+	return math.deg(a)
+end
+
+-- the model and its Animator
+local model, why = nil, nil
+for _ = 1, 50 do
+	model, why = GS17._findModel()
+	if model then
+		break
+	end
+	task.wait(0.2)
+end
+if not model then
+	warn("[GS17 clips] " .. tostring(why))
+	return
+end
+local holder = model:FindFirstChildOfClass("AnimationController") or model:FindFirstChildOfClass("Humanoid")
+if not holder then
+	holder = Instance.new("AnimationController")
+	holder.Parent = model
+	say("no AnimationController in the model: added one for this test (setup() adds it for good)")
+end
+local animator = holder:FindFirstChildOfClass("Animator")
+if not animator then
+	animator = Instance.new("Animator")
+	animator.Parent = holder
+end
+local jawBone = model:FindFirstChild("Jaw", true)
+local headBone = model:FindFirstChild("Head", true)
+say("playing on " .. model:GetFullName())
+
+-- load the four clips
+local tracks = {}
+for _, c in D.clips do
+	local id, how = nil, nil
+	if IDS[c.name] and IDS[c.name] ~= "" then
+		id, how = IDS[c.name], "published " .. IDS[c.name]
+	else
+		local inst = GS17._findSaved(c.name)
+		if inst then
+			local ok, res = pcall(function()
+				if inst:IsA("CurveAnimation") then
+					return game:GetService("AnimationClipProvider"):RegisterAnimationClip(inst)
+				end
+				return game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(inst)
+			end)
+			if ok then
+				id, how = res, "saved " .. inst:GetFullName() .. " (temporary Studio id)"
+			else
+				warn("[GS17 clips] " .. c.name .. ": could not register the saved clip: " .. tostring(res))
+			end
+		end
+	end
+	if not id then
+		warn("[GS17 clips] " .. c.name .. ": no published ID above and no saved clip in ServerStorage.RBX_ANIMSAVES - skipped")
+		continue
+	end
+	local anim = Instance.new("Animation")
+	anim.Name = "GreenStalkerV17_" .. c.name
+	anim.AnimationId = id
+	local ok, track = pcall(function()
+		return animator:LoadAnimation(anim)
+	end)
+	if not ok then
+		warn("[GS17 clips] " .. c.name .. ": did not load (" .. tostring(track) .. ")")
+		continue
+	end
+	track.Priority = Enum.AnimationPriority[c.priority]
+	track.Looped = c.loop
+	local t0 = os.clock()
+	while track.Length == 0 and os.clock() - t0 < 10 do
+		task.wait(0.1)
+	end
+	if track.Length == 0 then
+		warn("[GS17 clips] " .. c.name .. ": loaded, but its length is still 0 after 10 s - the clip did not load (" .. how .. ")")
+		continue
+	end
+	local okLen = math.abs(track.Length - c.seconds) <= 0.05
+	local line = string.format("%s: loaded, %.2f s (exported: %.2f s), priority %s, looped %s - from %s",
+		c.name, track.Length, c.seconds, c.priority, tostring(c.loop), how)
+	if okLen then
+		say(line)
+	else
+		warn("[GS17 clips] " .. line)
+	end
+	tracks[c.name] = track
+end
+
+local function jawAngle()
+	if jawBone and jawBone:IsA("Bone") then
+		return rotAngle(jawBone.Transform)
+	end
+	return 0
+end
+
+local function waitUntil(track, t)
+	local t0 = os.clock()
+	while track.IsPlaying and track.TimePosition < t and os.clock() - t0 < t + 5 do
+		task.wait(0.03)
+	end
+end
+
+local sawMotion = false
+
+-- 1. Idle on its own
+local idle = tracks.Idle
+if idle then
+	say("Idle (loops): a slow, shallow breath while the stare holds - 6 s")
+	idle:Play(0.2)
+	task.wait(6)
+end
+
+-- 2. JawOpen over Idle
+local jaw = tracks.JawOpen
+if jaw then
+	say("JawOpen over Idle: opens partly (18 degrees) by 1 s, closes, opens fully (40 degrees) by 2.8 s, closes by 3.9 s")
+	jaw:Play(0)
+	waitUntil(jaw, 1.0)
+	local a1 = jawAngle()
+	waitUntil(jaw, 3.0)
+	local a2 = jawAngle()
+	if a1 > 1 or a2 > 1 then
+		sawMotion = true
+		local good = math.abs(a1 - 18) <= 2 and math.abs(a2 - 40) <= 2
+		local line = string.format("the Jaw bone measured %.1f degrees at 1.0 s (expected 18) and %.1f at 3.0 s (expected 40)", a1, a2)
+		if good then
+			say(line)
+		else
+			warn("[GS17 clips] " .. line)
+		end
+	else
+		say("(the server reported no bone movement - normal in some play modes; judge the jaw by eye)")
+	end
+	task.wait(math.max(0, jaw.Length - jaw.TimePosition) + 0.3)
+end
+
+-- 3. HeadTrack over Idle
+local head = tracks.HeadTrack
+if head then
+	say("HeadTrack over Idle: the eyes lead and the head follows - left, right, down, up, back to the front (7 s)")
+	head:Play(0)
+	waitUntil(head, 1.7)
+	if headBone and headBone:IsA("Bone") and rotAngle(headBone.Transform) > 1 then
+		sawMotion = true
+	end
+	task.wait(math.max(0, head.Length - head.TimePosition) + 0.3)
+end
+
+-- 4. PoseTest, every test pose in turn
+local poseTest = tracks.PoseTest
+if poseTest then
+	say("PoseTest: all 33 test poses, 1.6 s each (52.8 s) - each is named as it is held; compare with the sheets in renders/")
+	if idle then
+		idle:Stop(0.2)
+	end
+	poseTest:Play(0)
+	for i, p in D.poses do
+		waitUntil(poseTest, p.time)
+		say(string.format("  %2d/%d %-15s %s", i, #D.poses, p.name, p.shows))
+	end
+	task.wait(math.max(0, poseTest.Length - poseTest.TimePosition) + 0.3)
+end
+
+for _, t in tracks do
+	t:Stop(0.3)
+end
+task.wait(0.4)
+local n = 0
+for _ in tracks do
+	n += 1
+end
+say(string.format("done: %d of 4 clips played%s. Press Stop, then drag GS17ClipTest back into ServerStorage.GreenStalkerV17_Studio",
+	n, sawMotion and "" or " (judge the movement by eye)"))
+]]></ProtectedString>
+				<bool name="Disabled">false</bool>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>

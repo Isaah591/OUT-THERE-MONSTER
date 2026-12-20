@@ -253,8 +253,19 @@ structure, Blender's Python importer and the separate ufbx-based importer. All 1
 - Import 3D with Rig Type Custom, Scale Unit Stud, Keep Zero Influence Bones on and Merge Meshes off.
 - Set the pupils to Neon red, add an AnimationController, then import the clips.
 
-Roblox Studio doesn't run in this container. The files were verified by reading them back, but they haven't been
-opened in Studio itself.
+**Checking it in Roblox Studio:** `docs/STUDIO_VERIFICATION.md` walks through the import and checks it there.
+- It uses a small kit, `studio/GreenStalkerV17_Studio.rbxmx`, inserted into ServerStorage. Its functions are run
+  from the Command Bar.
+- `report()` checks the 20 bones, the joints, the scale, the eight MeshParts, the maps and the pupils.
+- `poses()` shows and measures all 33 test poses; `clips()` checks the four saved clips frame by frame; `views()`
+  frames the creature at gameplay distances from 6 to 250 studs.
+- The kit changes nothing in the model.
+
+Roblox Studio doesn't run in this container. The files were verified by reading them back, and the kit was tested
+outside Studio (`studio/tests/`), but neither has been opened in Studio itself yet.
+
+**Backup:** `docs/BACKUP.md`. The approved rig is commit `c0ac34f`; nothing in `model/`, `export/`, `textures/` or
+`renders/` has changed since. `backup/` holds checksum lists for this version and for the earlier versions.
 
 ## 7. Files
 
@@ -274,6 +285,15 @@ green_stalker_v17_final/
     RIG_AUDIT.md                               the pose tests and joint ranges
     FBX_VERIFICATION.md                        the export checks
     ROBLOX_IMPORT.md                           export settings and Roblox Studio import steps
+    STUDIO_VERIFICATION.md                     the step-by-step check inside Roblox Studio
+    BACKUP.md                                  the backup point and the checksums
+  studio/                                      the Roblox Studio check kit
+    GreenStalkerV17_Studio.rbxmx               the kit, to insert into ServerStorage (built from src/)
+    src/GS17Check.luau                         the checks (a ModuleScript)
+    src/GS17Data.luau                          the model's own numbers they compare against (generated)
+    src/GS17ClipTest.server.luau               plays the four clips (a Script)
+    tests/run_tests.luau                       the kit's own tests, run with Lune outside Studio
+  backup/                                      checksum lists: this version (at c0ac34f) and the earlier versions
   analysis/                                    every measured number, as JSON
   src/                                         the scripts (below)
 ```
@@ -291,6 +311,10 @@ Run these from the repository root with `bvenv/bin/python` (Blender 5.0 as a Pyt
 | 5 | `src/gs17f_audit.py` | Runs the pose tests and joint sweeps and writes `docs/RIG_AUDIT.md` |
 | 6 | `src/gs17f_preview.py` | Renders the sheets |
 | 7 | `src/gs17f_export.py` | Writes the FBX files and `docs/FBX_VERIFICATION.md` |
+| 8 | `src/gs17f_studio.py` | Reads the game model (read only) and writes the Studio kit's reference, `studio/src/GS17Data.luau` (with `analysis/studio_reference.json`), then bundles `studio/GreenStalkerV17_Studio.rbxmx`. `--fixtures <folder>` also writes the test fixtures for `studio/tests/run_tests.luau` |
+
+The kit's tests run with [Lune](https://github.com/lune-org/lune) 0.11, from the repository root:
+`lune run green_stalker_v17_final/studio/tests/run_tests.luau -- green_stalker_v17_final/studio <folder>/gs17_fixtures.json`.
 
 `src/gs17f_rig.py` defines the skeleton and the limb cuts; `src/gs17f_common.py` holds the shared paths.
 
