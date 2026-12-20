@@ -264,6 +264,13 @@ structure, Blender's Python importer and the separate ufbx-based importer. All 1
 Roblox Studio doesn't run in this container. The files were verified by reading them back, and the kit was tested
 outside Studio (`studio/tests/`), but neither has been opened in Studio itself yet.
 
+**Download for Roblox:** `download/GreenStalkerV17_Roblox.zip` (60.6 MB) holds, byte for byte as committed:
+- `export/GreenStalkerV17.fbx`, with its 28 maps embedded;
+- the four clips;
+- the 28 maps as loose files;
+- the Studio kit, the two Studio guides and the render sheets;
+- a checksum list.
+
 **Backup:** `docs/BACKUP.md`. The approved rig is commit `c0ac34f`; nothing in `model/`, `export/`, `textures/` or
 `renders/` has changed since. `backup/` holds checksum lists for this version and for the earlier versions.
 
