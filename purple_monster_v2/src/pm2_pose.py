@@ -96,7 +96,7 @@ def check():
 def render(name, view, out, h):
     obs, Ps, B, Ws = load(); Qs = pose(Ps, B, Ws, name)
     for o, Q in zip(obs, Qs): o.data.vertices.foreach_set('co', Q.astype(np.float32).ravel()); o.data.normals_split_custom_set([(0, 0, 0)] * len(o.data.loops)); o.data.update()
-    V.setup(20); V.world((.006, .006, .007)); hgt = max(Q[:, 2].max() for Q in Qs) * 1.12; top = hgt * .47; V.VIEWS.update(side=(90, 2, (0, 0, top), hgt, 1.36), q34=(38, 4, (0, 0, top), hgt, 1.12), front=(8, 1, (.12 if name == 'strike' else 0, 0, top), hgt, 1.05)); V.shoot(view, out, h)
+    V.setup(20); V.world((.006, .006, .007)); hgt = max(Q[:, 2].max() for Q in Qs) * (1.12 if name == 'strike' else 1.24); top = hgt * (.47 if name == 'strike' else .43); V.VIEWS.update(side=(90, 2, (0, 0, top), hgt, 1.32), q34=(38, 4, (0, 0, top), hgt, 1.16), front=(8, 1, (.12 if name == 'strike' else 0, 0, top), hgt, 1.05)); V.shoot(view, out, h)
 
 
 if __name__ == '__main__':

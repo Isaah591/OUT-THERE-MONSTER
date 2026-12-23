@@ -54,7 +54,7 @@ else:
     stand(Ps)
 V.setup(32 if kind != 'night' else 40)
 if kind == 'night':
-    V.forest(); SH = dict(torch=(None, (-.9, -5.0, 1.55), (.0, -.1, 1.02), 2.35, 1.6, 1.0, .55), moon=(None, (-2.0, -6.8, 1.25), (.10, .1, 1.08), 2.9, 1.6, .16, 1.1), watch=('listen', (1.3, -9.5, 1.5), (-.2, 0, 1.25), 4.2, 1.6, .10, .9), strike=('strike', (-.7, -5.2, 1.25), (0, -.1, 1.55), 3.5, 1.25, 1.2, .7), reach=('reach', (-1.9, -5.4, 1.0), (0, -.2, .95), 2.5, 1.6, .8, .8))
+    V.forest(); SH = dict(torch=(None, (-.9, -5.0, 1.55), (.0, -.1, 1.02), 2.35, 1.6, 1.0, .55), moon=(None, (-2.0, -6.8, 1.25), (.10, .1, 1.08), 2.9, 1.6, .16, 1.1), watch=('listen', (1.3, -9.5, 1.5), (-.2, 0, 1.25), 4.2, 1.6, .10, .9), strike=('strike', (-1.0, -5.0, 1.25), (.10, -.3, 1.42), 3.1, 1.6, 1.5, .7), reach=('reach', (-1.9, -5.4, 1.0), (0, -.2, .95), 2.5, 1.6, .8, .8))
     for s in views:
         p, cam, t, hg, asp, torch, moon = SH[s]; stand(PZ.pose(Ps, B, Ws, p) if p else Ps); V.night(cam, t, hg, asp, os.path.join(out, f'night_{s}.png'), h, torch, moon)
 else:

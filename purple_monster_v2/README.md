@@ -69,6 +69,8 @@ Measured on the delivered files; full numbers in `analysis/`.
   and its own animations.
 - The jaw hinges at the back of the tooth rows and opens **upwards**. The rows are separate and at least 4 mm apart, so it can open.
 - In the tests the skin stretched most in the *reach* and *strike* poses, at the armpits and hips. A final rig should share that bend over more bones.
+- The game model lacks the sculpt's finest skin grain, so it looks slightly glossier close up. The test poses are rough: they show that the body can do
+  this, not how the finished animation will look.
 
 ## Rebuilding
 
