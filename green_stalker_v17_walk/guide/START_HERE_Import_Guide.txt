@@ -1,0 +1,139 @@
+GREEN STALKER V17 - STALKING WALK
+Import guide for Roblox Studio
+
+
+WHAT IS IN THIS FOLDER
+----------------------
+
+  START_HERE_Import_Guide.txt              this guide
+  Animation/GreenStalkerV17_StalkWalk.fbx  the walk. This is the file you import into Roblox
+  Scripts/WalkToTarget_Example.lua         plays the walk, moves the monster, stops it. Start with this one
+  Scripts/StalkWalk_Module.lua             a fuller version for your finished game (see part 5)
+  Blender/GreenStalkerV17_StalkWalk.blend  the Blender project, with the monster and only this animation
+  Preview/StalkWalk_preview.mp4            how it should look
+
+The FBX holds only the skeleton and the movement. It has no mesh and no textures, so importing it cannot
+replace your monster. The Blender project holds its own copy of the monster so you can see the animation.
+Your original Green Stalker V17 files are not in this folder and were not changed. Keep them.
+
+
+1. BEFORE YOU START
+-------------------
+
+  - Save a copy of your place: File > Save to File As.
+  - The Green Stalker must already be in Workspace, imported from your own GreenStalkerV17.fbx with
+    Rig Type "Custom" and "Keep Zero Influence Bones" on. If it is there, do not import it again.
+  - If you added the older StalkReaction or FlashReaction script, delete it.
+
+
+2. IMPORT THE ANIMATION
+-----------------------
+
+  1. Open the Avatar tab and click Animation Editor. Then click the Green Stalker in the 3D view.
+     If it asks for a name, type StalkWalk and click Create.
+  2. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation".
+  3. Choose Animation/GreenStalkerV17_StalkWalk.fbx.
+       - If it asks for a rig type, choose Custom.
+       - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
+  4. Click the Looping button (two circling arrows, next to Play) so it is ON.
+  5. Three dots (...) > Set Animation Priority > Movement.
+  6. Press Play and compare it with Preview/StalkWalk_preview.mp4.
+     It walks on the spot and the planted foot slides backward. That is correct: the script does the travelling.
+  7. Three dots (...) > Publish to Roblox. Save it, then copy the animation ID.
+     If a group owns OUT THERE, publish it to that group, or it will not play in the game.
+
+
+3. MAKE IT WALK
+---------------
+
+  1. In Explorer, select every part inside the Green Stalker and turn Anchored ON in Properties.
+  2. Right-click ServerScriptService > Insert Object > Script.
+  3. Delete what is in it and paste in everything from Scripts/WalkToTarget_Example.lua.
+  4. At the top, replace the 0 in "rbxassetid://0" with your animation ID.
+     If your monster has another name in Workspace, change MONSTER_NAME too.
+  5. Press Play. After 3 seconds the monster walks to you and stops 7 studs away.
+
+  The animation is made for 1 stud per second: one loop is 3.2 seconds and covers 3.2 studs.
+  To make it faster or slower, change only SPEED. The script changes the animation to match, so the
+  feet do not slide. 0.8 to 1.5 looks best.
+
+
+4. STOP THE WALK AT ITS DESTINATION
+-----------------------------------
+
+  It stops by itself.
+     When the monster is within STOP_DISTANCE of the target, the script stops moving it and fades the
+     animation out. The two parts that do it:
+
+        if gap.Magnitude <= STOP_DISTANCE then     -- close enough?
+            arrived = true
+            break                                  -- stop moving the model
+        end
+        ...
+        walkTrack:Stop(FADE)                       -- stop the looping animation
+
+  Do something when it arrives.
+     Put it where the example prints "The Green Stalker has arrived".
+
+  Stop it early, for example when the player hides.
+     Call stopWalking() from the same script. It ends both the movement and the animation.
+
+  What it does after stopping.
+     It blends back to its normal standing pose. If you play your Green Stalker Idle animation (looped,
+     priority Idle), it blends into that instead, which looks more alive.
+     To freeze it in the walking pose instead, change walkTrack:Stop(FADE) to walkTrack:AdjustSpeed(0).
+     It may freeze with one foot in the air.
+
+  Always stop both. If only the movement stops, it walks on the spot. If only the animation stops, it glides.
+
+
+5. FOR THE FINISHED GAME (OPTIONAL)
+-----------------------------------
+
+  StalkWalk_Module.lua does the same job, and also follows uneven ground, limits how fast the monster turns,
+  starts walking again if the player moves away, and can run several monsters. Use it or the example, not both.
+
+  1. In ServerScriptService, insert a ModuleScript, name it StalkWalk, paste the file in, and set ANIMATION_ID.
+  2. From your own server Script:
+
+        local StalkWalk = require(game.ServerScriptService.StalkWalk)
+        local monster = workspace.GreenStalkerV17
+
+        StalkWalk.start(monster, player.Character)   -- walk to this player
+        StalkWalk.stop(monster)                      -- stop
+
+  If a LocalScript detects your flashlight, have it send a RemoteEvent and call these on the server.
+
+  Neither script walks round walls or trees. That needs Roblox's PathfindingService.
+
+
+6. IF SOMETHING LOOKS WRONG
+---------------------------
+
+  Limbs twist or point the wrong way
+     Import the animation again and choose "Zeroed Rotations" in step 2.3.
+  It walks backward
+     Set FACING to 180 at the top of the script.
+  It walks on the spot and never moves
+     The script is not running, or the monster is already within STOP_DISTANCE of you.
+  It glides without stepping
+     The animation ID is missing or wrong, or was published to a different owner than the game.
+  Its feet slide
+     Something else is moving it too, or SPEED was changed somewhere other than the top of the script.
+  It falls over, drifts or shakes
+     Not every part is anchored.
+  Nothing moves in the Animation Editor
+     The bones do not match. Import the monster again from your own GreenStalkerV17.fbx with Rig Type
+     "Custom" and "Keep Zero Influence Bones" on.
+  The movement looks slightly jerky to players
+     The server only sends an anchored model's position a limited number of times a second. The cure is to
+     move the monster on each player's own screen, which needs a different script.
+
+
+WHAT WAS CHECKED
+----------------
+
+  Checked with the files in this folder, against your own GreenStalkerV17.fbx:
+  the same 20 bones, a matching rest pose, no jump between the last and first frame, no travel over a loop,
+  and movement in both legs, hips, torso, both arms and head.
+  Both scripts were run in a simulated Roblox world. Nothing has been run in Roblox Studio itself.

@@ -1,0 +1,64 @@
+{
+ "checks": {
+  "same 20 bones, same names, same parents": true,
+  "same rest pose": true,
+  "skeleton and movement only: no mesh or texture that could replace the monster's": true,
+  "one clip, 3.2 seconds": true,
+  "loop: the last frame is the first": true,
+  "loop: movement carries on smoothly over the join": true,
+  "in place: Root never moves, and the body ends where it began": true,
+  "both legs, hips, torso, both arms and head all move": true
+ },
+ "measured": {
+  "joint position error studs": 1.7583370208740234e-06,
+  "rest rotation error": 1.9744038581848145e-06,
+  "frames": [
+   0,
+   96
+  ],
+  "seconds": 3.2,
+  "last frame from first: studs": 0.0,
+  "last frame from first: rotation": 0.0,
+  "change of movement across the loop, studs per frame": 0.019495874643325806,
+  "largest inside the clip": 0.05072971433401108,
+  "Root moves studs": 0.0,
+  "hips travel over one loop studs": 0.0,
+  "hips sway inside the loop studs (side, ahead, up)": [
+   0.65,
+   0.36,
+   0.23
+  ],
+  "movement in degrees": {
+   "left leg": {
+    "LeftUpperLeg": 44.0,
+    "LeftLowerLeg": 53.6,
+    "LeftFoot": 54.9
+   },
+   "right leg": {
+    "RightUpperLeg": 37.8,
+    "RightLowerLeg": 41.7,
+    "RightFoot": 48.2
+   },
+   "hips": {
+    "LowerTorso": 13.5
+   },
+   "torso": {
+    "UpperTorso": 9.4
+   },
+   "left arm": {
+    "LeftUpperArm": 16.1,
+    "LeftLowerArm": 13.4,
+    "LeftHand": 10.9
+   },
+   "right arm": {
+    "RightUpperArm": 17.6,
+    "RightLowerArm": 14.4,
+    "RightHand": 10.9
+   },
+   "head": {
+    "Neck": 1.6,
+    "Head": 21.1
+   }
+  }
+ }
+}

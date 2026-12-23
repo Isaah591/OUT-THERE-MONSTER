@@ -3,6 +3,9 @@
 A slow, heavy, stiff walk toward the player: 3.2 seconds, two full steps, and it loops.
 This replaces the lean in `green_stalker_v17_stalk/`.
 
+**To use it, download `GreenStalkerV17_StalkWalk_Final.zip`**, unzip it and open `START_HERE_Import_Guide.txt`. It holds everything
+needed: the animation, the Blender project, the scripts and the guide. The rest of this folder is how it was made.
+
 Watch it first:
 
 * `preview/StalkWalk_preview.mp4`: the whole body from the front and the side, three loops, then half speed. The bar at the
@@ -11,9 +14,11 @@ Watch it first:
 
 | File | What it is |
 |---|---|
+| `GreenStalkerV17_StalkWalk_Final.zip` | **The finished package** |
+| `guide/` | The import guide and the example script, as in the package |
 | `GreenStalkerV17_StalkWalk.fbx` | **The animation, for Roblox.** Skeleton and movement only; it goes onto the monster you already have in Studio |
-| `StalkWalk.luau` | The script that plays it **and moves the monster toward the player** |
-| `GreenStalkerV17_StalkWalk.blend` | The Blender file: the unchanged V17 model, textures packed inside, plus this animation (action `StalkWalk`) |
+| `StalkWalk.luau` | The fuller script: plays it **and moves the monster toward the player** (`StalkWalk_Module.lua` in the package) |
+| `GreenStalkerV17_StalkWalk.blend` | The Blender file: the unchanged V17 model, textures packed inside, with only this animation (action `StalkWalk`) |
 | `src/`, `analysis/` | The scripts that made and checked it (not needed in Roblox) |
 
 ## Import it into Roblox Studio
@@ -22,7 +27,7 @@ The monster must already be in the place, imported from `GreenStalkerV17.fbx` wi
 **Keep Zero Influence Bones: on**. You do not need to import the monster again.
 
 1. Open the **Animation Editor** (Avatar tab) and click the Green Stalker. If it asks for a name, type `StalkWalk`.
-2. Click **⋯ > Import > From FBX Animation** (some Studio versions say **From File**) and choose
+2. Click **⋯ > Import > From File** (some Studio versions say **From FBX Animation**) and choose
    `GreenStalkerV17_StalkWalk.fbx`. If it asks for a rig type, choose **Custom**. If it offers **Imported Rig** or
    **Zeroed Rotations**, choose **Imported Rig**.
 3. **Turn the Looping button ON** (this one loops), and set **⋯ > Set Animation Priority > Movement**.
@@ -123,12 +128,18 @@ python src/walk.py GreenStalkerV17_StalkWalk.blend GreenStalkerV17_StalkWalk.ble
 python src/export_fbx.py GreenStalkerV17_StalkWalk.blend GreenStalkerV17_StalkWalk.fbx
 ```
 
+```bash
+python src/package.py
+```
+
 ## Checked, and not checked
 
 * Played on the original `GreenStalkerV17.fbx` through two separate FBX readers: every vertex on all 97 frames is within
   0.003 mm of the Blender file (`analysis/verify.json`). The model, weights, UVs and 20 bones are unchanged.
 * At 1 stud per second the planted feet slip less than 0.001 mm per frame, nothing goes through the floor, one foot is always
   on the ground, the body never moves backward, and the last frame is exactly the first.
+* The packaged FBX was read back by itself: same 20 bones and rest pose, a smooth join, no travel over a loop, and movement in
+  both legs, hips, torso, both arms and head (`analysis/final_check.json`).
 * Every frame passes the V17 rig's own audit (`analysis/rig_limits.json`).
-* **Not tested in Roblox Studio**, which cannot run where this was made. `StalkWalk.luau` was only run in a simulated world
+* **Not tested in Roblox Studio**, which cannot run where this was made. The scripts were only run in a simulated world
   (turning, stopping, slopes, a moving player, a resized monster).
