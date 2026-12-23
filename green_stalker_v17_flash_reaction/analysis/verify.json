@@ -1,0 +1,82 @@
+{
+ "first_frame_from_rest_mm": 0.0,
+ "last_frame_from_rest_mm": 0.0,
+ "legs_and_feet_move_mm": 0.0,
+ "head_travel_cm_by_frame": [
+  0.0,
+  4.67,
+  9.44,
+  12.41,
+  13.13,
+  13.74,
+  13.96,
+  13.22,
+  13.37,
+  13.18,
+  12.42,
+  12.25,
+  11.69,
+  10.89,
+  9.94,
+  9.13,
+  7.99,
+  6.72,
+  5.56,
+  4.34,
+  3.19,
+  2.13,
+  1.31,
+  1.02,
+  1.17,
+  1.18,
+  1.01,
+  0.75,
+  0.44,
+  0.14,
+  0.0
+ ],
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "FlashReact"
+  ],
+  "start_s": 0.0,
+  "end_s": 1.0,
+  "keys_per_curve": [
+   31
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftUpperArm",
+   "Neck",
+   "RightEye",
+   "RightHand",
+   "RightLowerArm",
+   "RightUpperArm",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.0009216212710616006,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.0008693631945220743,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "starts exactly at the stationary pose": true,
+  "ends exactly at the stationary pose": true,
+  "legs and feet never move": true,
+  "one animation, exactly 0.0 to 1.0 s": true,
+  "a key on every frame (31)": true,
+  "Root, pelvis and legs carry no curves": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 31 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 31 frames": true
+ }
+}
