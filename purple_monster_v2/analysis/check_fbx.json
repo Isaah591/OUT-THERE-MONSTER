@@ -1,0 +1,140 @@
+[
+ {
+  "check": "binary FBX",
+  "ok": true,
+  "megabytes": 21.72
+ },
+ {
+  "check": "15 texture maps embedded",
+  "ok": true,
+  "found": 15
+ },
+ {
+  "check": "five MeshParts, no skeleton",
+  "ok": true,
+  "names": [
+   "Livid_Head",
+   "Livid_LeftArm",
+   "Livid_Leg",
+   "Livid_RightArm",
+   "Livid_Torso"
+  ]
+ },
+ {
+  "check": "Livid_Head: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 19599,
+  "vertices": 9919
+ },
+ {
+  "check": "Livid_Head: no collapsed triangles",
+  "ok": true,
+  "smallest": 3.265938357799314e-05
+ },
+ {
+  "check": "Livid_LeftArm: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 17500,
+  "vertices": 8907
+ },
+ {
+  "check": "Livid_LeftArm: no collapsed triangles",
+  "ok": true,
+  "smallest": 5.11038197146263e-05
+ },
+ {
+  "check": "Livid_Leg: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18499,
+  "vertices": 9346
+ },
+ {
+  "check": "Livid_Leg: no collapsed triangles",
+  "ok": true,
+  "smallest": 2.0219507860019803e-05
+ },
+ {
+  "check": "Livid_RightArm: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 17499,
+  "vertices": 8902
+ },
+ {
+  "check": "Livid_RightArm: no collapsed triangles",
+  "ok": true,
+  "smallest": 6.083499101805501e-06
+ },
+ {
+  "check": "Livid_Torso: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18499,
+  "vertices": 9793
+ },
+ {
+  "check": "Livid_Torso: no collapsed triangles",
+  "ok": true,
+  "smallest": 2.9256229026941583e-05
+ },
+ {
+  "check": "size in studs",
+  "ok": true,
+  "height_studs": 7.112,
+  "height_m": 1.991,
+  "import_unit": 1.0
+ },
+ {
+  "check": "parts meet without gaps: the five together are closed",
+  "ok": true,
+  "open_edges": 0,
+  "non_manifold": 0,
+  "shared_vertices": 1091
+ },
+ {
+  "check": "parts join only where a body joins ",
+  "ok": true,
+  "shared_border_vertices": {
+   "Head-Torso": 269,
+   "LeftArm-Torso": 320,
+   "Leg-Torso": 191,
+   "RightArm-Torso": 311
+  }
+ },
+ {
+  "check": "together one piece",
+  "ok": true,
+  "pieces": 1
+ },
+ {
+  "check": "surface faces outwards",
+  "ok": true,
+  "volume_m3": 0.794
+ },
+ {
+  "check": "normal maps point outwards",
+  "ok": true,
+  "median_blue": {
+   "Head": 252.0,
+   "LeftArm": 251.0,
+   "Leg": 251.0,
+   "RightArm": 251.0,
+   "Torso": 251.0
+  }
+ },
+ {
+  "check": "faces -Y, stands on the origin",
+  "ok": true,
+  "floor_mm": -6.43
+ },
+ {
+  "check": "the bite is still open in the game model, all the way back to the hinge",
+  "ok": true,
+  "triangles_bridging_the_teeth": 0,
+  "smallest_gap_mm": 4.8
+ },
+ {
+  "check": "game model follows the sculpt",
+  "ok": true,
+  "median_mm": 0.99,
+  "p99_mm": 1.8
+ }
+]

@@ -1,0 +1,111 @@
+[
+ {
+  "check": "one connected body",
+  "ok": true,
+  "vertices": 1820139,
+  "triangles": 3640322
+ },
+ {
+  "check": "closed surface, no holes",
+  "ok": true,
+  "open_edges": 0,
+  "non_manifold": 0
+ },
+ {
+  "check": "surface faces outwards",
+  "ok": true,
+  "volume_m3": 0.794
+ },
+ {
+  "check": "size",
+  "ok": true,
+  "height_m": 1.99,
+  "length_m": 2.15,
+  "width_m": 1.41
+ },
+ {
+  "check": "stands on three limbs: two fists and one foot",
+  "ok": true,
+  "touching_vertices": [
+   9755,
+   9895,
+   16488
+  ]
+ },
+ {
+  "check": "balanced: its middle lies between fists and foot",
+  "ok": true,
+  "share_of_the_way_to_the_foot": 0.27
+ },
+ {
+  "check": "exactly three eyes",
+  "ok": true,
+  "vertices": [
+   2975,
+   1992,
+   2507
+  ]
+ },
+ {
+  "check": "no two eyes alike",
+  "ok": true,
+  "area_cm2": [
+   154,
+   99,
+   130
+  ]
+ },
+ {
+  "check": "lowest eye is blind: clouded all over, no pupil, no iris",
+  "ok": true,
+  "median_level": 153,
+  "darkest_level": 131
+ },
+ {
+  "check": "side eye is blind: clouded all over, no pupil, no iris",
+  "ok": true,
+  "median_level": 137,
+  "darkest_level": 100
+ },
+ {
+  "check": "side eye is blind: clouded all over, no pupil, no iris",
+  "ok": true,
+  "median_level": 137,
+  "darkest_level": 112
+ },
+ {
+  "check": "the face is upside down: the mouth lies above all three eyes",
+  "ok": true,
+  "highest_eye_mm": 28,
+  "bite_mm": 119
+ },
+ {
+  "check": "upper and lower teeth do not touch, so the jaw can open",
+  "ok": true,
+  "smallest_gap_mm": 4.0,
+  "teeth": [
+   21,
+   20
+  ]
+ },
+ {
+  "check": "drained parts are ashen, stained parts are dark violet",
+  "ok": true,
+  "ashen": [
+   119,
+   110,
+   110
+  ],
+  "violet": [
+   41,
+   22,
+   40
+  ],
+  "share_stained": 0.49
+ },
+ {
+  "check": "no bright purple anywhere",
+  "ok": true,
+  "strongest_colour_difference": 40
+ }
+]
