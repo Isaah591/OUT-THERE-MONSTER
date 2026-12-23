@@ -1,0 +1,54 @@
+{
+ "parts": {
+  "Head": {
+   "vertices": 9830,
+   "triangles": 19600,
+   "uv_sets": 1,
+   "charts": 337,
+   "uv_area_used": 0.472,
+   "folded_area": 0.0051
+  },
+  "Torso": {
+   "vertices": 10056,
+   "triangles": 19400,
+   "uv_sets": 1,
+   "charts": 852,
+   "uv_area_used": 0.452,
+   "folded_area": 0.0112
+  },
+  "LeftArm": {
+   "vertices": 9243,
+   "triangles": 18499,
+   "uv_sets": 1,
+   "charts": 604,
+   "uv_area_used": 0.466,
+   "folded_area": 0.0073
+  },
+  "RightArm": {
+   "vertices": 9224,
+   "triangles": 18499,
+   "uv_sets": 1,
+   "charts": 649,
+   "uv_area_used": 0.446,
+   "folded_area": 0.0081
+  },
+  "LeftLeg": {
+   "vertices": 9238,
+   "triangles": 18499,
+   "uv_sets": 1,
+   "charts": 419,
+   "uv_area_used": 0.48,
+   "folded_area": 0.0071
+  },
+  "RightLeg": {
+   "vertices": 9086,
+   "triangles": 18499,
+   "uv_sets": 1,
+   "charts": 544,
+   "uv_area_used": 0.468,
+   "folded_area": 0.0094
+  }
+ },
+ "triangles": 112996,
+ "fbx_bytes": 30738060
+}

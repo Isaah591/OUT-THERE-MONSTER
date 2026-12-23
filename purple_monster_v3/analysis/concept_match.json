@@ -1,0 +1,21 @@
+{
+ "note": "outline against the front view of the concept sheet; 1 = identical",
+ "V3": {
+  "overlap": 0.455,
+  "concept_covered": 0.932,
+  "model_outside_concept": 0.292,
+  "median_overhang_mm": 15.5
+ },
+ "V1": {
+  "overlap": 0.425,
+  "concept_covered": 0.94,
+  "model_outside_concept": 0.334,
+  "median_overhang_mm": 11.6
+ },
+ "V2": {
+  "overlap": 0.288,
+  "concept_covered": 0.597,
+  "model_outside_concept": 0.443,
+  "median_overhang_mm": 72.2
+ }
+}
