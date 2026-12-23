@@ -1,5 +1,7 @@
 # Green Stalker V17: flash reaction
 
+> **Replaced.** The Green Stalker no longer reacts to the light. Use `green_stalker_v17_stalk/` instead; this is kept for reference.
+
 A one-second, one-shot flinch for when the player's flashlight hits the Green Stalker.
 Watch it first: `preview/FlashReact_preview.mp4` (full speed twice, then slowed down four times).
 
