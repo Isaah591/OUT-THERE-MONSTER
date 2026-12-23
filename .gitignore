@@ -65,3 +65,5 @@ green_stalker_v17/model/work/
 # all rebuilt by green_stalker_v17_final/src (gs17f_mesh.py, gs17f_bake.py, gs17f_preview.py)
 green_stalker_v17_final/model/work/
 green_stalker_v17_final/textures/source/
+# Purple Monster V1: intermediates, all rebuilt by purple_monster_v1/src
+purple_monster_v1/model/work/

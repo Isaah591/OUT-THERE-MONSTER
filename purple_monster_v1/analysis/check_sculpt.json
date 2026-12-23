@@ -1,0 +1,78 @@
+[
+ {
+  "check": "one connected organism",
+  "ok": true,
+  "vertices": 3488799,
+  "triangles": 6995562
+ },
+ {
+  "check": "closed surface, no holes",
+  "ok": true,
+  "open_edges": 0,
+  "non_manifold": 2
+ },
+ {
+  "check": "surface faces outwards",
+  "ok": true,
+  "volume_m3": 0.337
+ },
+ {
+  "check": "stands on the floor, about 2.4 m tall",
+  "ok": true,
+  "height_m": 2.368
+ },
+ {
+  "check": "fingertips hang by the knees, as measured in the concept",
+  "ok": true,
+  "fingertips_m": 0.508,
+  "knee_m": 0.7
+ },
+ {
+  "check": "shoulders broader than the narrow trunk",
+  "ok": true,
+  "shoulders_m": 1.083,
+  "waist_m": 0.442
+ },
+ {
+  "check": "leans forward: the head hangs in front of the hips",
+  "ok": true,
+  "head_ahead_mm": 393
+ },
+ {
+  "check": "sculpt: upper central socket is hollow, nothing inside",
+  "ok": true,
+  "shallowest_mm": 221,
+  "median_mm": 244,
+  "rays": 37
+ },
+ {
+  "check": "sculpt: lower, creature's right socket is hollow, nothing inside",
+  "ok": true,
+  "shallowest_mm": 128,
+  "median_mm": 137,
+  "rays": 37
+ },
+ {
+  "check": "sculpt: lower, creature's left socket is hollow, nothing inside",
+  "ok": true,
+  "shallowest_mm": 95,
+  "median_mm": 148,
+  "rays": 37
+ },
+ {
+  "check": "sockets are black inside (linear albedo)",
+  "ok": true,
+  "brightest": 0.0002,
+  "vertices": 6176
+ },
+ {
+  "check": "dark, withered purple: no bright colour",
+  "ok": true,
+  "median_srgb": [
+   69,
+   51,
+   69
+  ],
+  "p995_channel": 113
+ }
+]

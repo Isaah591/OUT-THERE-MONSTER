@@ -1,0 +1,46 @@
+{
+ "PurpleMonsterV1_Head": {
+  "edges": 28417,
+  "stretched_over_1_5": 0.00236,
+  "stretched_over_2": 0.00229,
+  "p99": 1.15,
+  "max_influences": 3
+ },
+ "PurpleMonsterV1_LeftArm": {
+  "edges": 26280,
+  "stretched_over_1_5": 0.01895,
+  "stretched_over_2": 0.00407,
+  "p99": 1.715,
+  "max_influences": 4
+ },
+ "PurpleMonsterV1_LeftLeg": {
+  "edges": 27798,
+  "stretched_over_1_5": 0.00464,
+  "stretched_over_2": 0.00022,
+  "p99": 1.416,
+  "max_influences": 3
+ },
+ "PurpleMonsterV1_RightArm": {
+  "edges": 26333,
+  "stretched_over_1_5": 0.00103,
+  "stretched_over_2": 0.0,
+  "p99": 1.285,
+  "max_influences": 4
+ },
+ "PurpleMonsterV1_RightLeg": {
+  "edges": 27791,
+  "stretched_over_1_5": 0.00209,
+  "stretched_over_2": 0.00036,
+  "p99": 1.27,
+  "max_influences": 3
+ },
+ "PurpleMonsterV1_Torso": {
+  "edges": 29580,
+  "stretched_over_1_5": 0.00085,
+  "stretched_over_2": 0.0,
+  "p99": 1.3,
+  "max_influences": 4
+ },
+ "shared_border_vertices": 1124,
+ "largest_border_gap_mm": 0.0
+}
