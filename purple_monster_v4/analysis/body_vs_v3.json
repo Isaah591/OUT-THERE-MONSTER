@@ -1,0 +1,38 @@
+{
+ "metres": {
+  "height": {
+   "V3": 2.41,
+   "V4": 2.41
+  },
+  "across_the_arms": {
+   "V3": 1.47,
+   "V4": 1.52
+  },
+  "shoulders": {
+   "V3": 1.14,
+   "V4": 1.08
+  },
+  "waist": {
+   "V3": 0.46,
+   "V4": 0.46
+  },
+  "forearm": {
+   "V3": 0.28,
+   "V4": 0.27
+  },
+  "fingertips_above_floor": {
+   "V3": 0.47,
+   "V4": 0.41
+  }
+ },
+ "overlap_front": {
+  "whole": 0.887,
+  "trunk_and_arms": 0.968,
+  "legs": 0.783
+ },
+ "overlap_side": {
+  "whole": 0.877,
+  "trunk_and_arms": 0.935,
+  "legs": 0.78
+ }
+}

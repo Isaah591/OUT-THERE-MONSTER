@@ -1,0 +1,131 @@
+[
+ {
+  "check": "one connected body",
+  "ok": true,
+  "vertices": 2243242,
+  "triangles": 4487892
+ },
+ {
+  "check": "closed surface, no holes",
+  "ok": true,
+  "open_edges": 0,
+  "non_manifold": 0
+ },
+ {
+  "check": "surface faces outwards",
+  "ok": true,
+  "volume_m3": 0.436
+ },
+ {
+  "check": "size",
+  "ok": true,
+  "height_m": 2.41,
+  "length_m": 0.83,
+  "width_m": 1.52
+ },
+ {
+  "check": "stands on two feet and nothing else",
+  "ok": true,
+  "touching_vertices": [
+   15060,
+   14663
+  ]
+ },
+ {
+  "check": "balanced: its middle lies over the feet",
+  "ok": true,
+  "middle_y_mm": -24,
+  "feet_y_mm": [
+   -381,
+   153
+  ]
+ },
+ {
+  "check": "long arms: the claws hang to the knees, well clear of the floor",
+  "ok": true,
+  "fingertips_m": 0.41,
+  "knee_m": 0.7
+ },
+ {
+  "check": "the head sits above the torso and ahead of it",
+  "ok": true,
+  "head_from_m": 1.96,
+  "chest_up_to_m": 1.82,
+  "head_ahead_mm": 227
+ },
+ {
+  "check": "broad shoulders over a narrow waist: imposing, not a tank",
+  "ok": true,
+  "shoulders_m": 1.08,
+  "waist_m": 0.46
+ },
+ {
+  "check": "exactly three eyes",
+  "ok": true,
+  "vertices": [
+   2446,
+   1095,
+   1118
+  ]
+ },
+ {
+  "check": "right eye is blind: no pupil, no iris, no light, deep in a dark socket",
+  "ok": true,
+  "middle": 80,
+  "around_it": 88,
+  "brightest": 117,
+  "depth_mm": 43
+ },
+ {
+  "check": "top eye is blind: no pupil, no iris, no light, deep in a dark socket",
+  "ok": true,
+  "middle": 79,
+  "around_it": 77,
+  "brightest": 116,
+  "depth_mm": 35
+ },
+ {
+  "check": "left eye is blind: no pupil, no iris, no light, deep in a dark socket",
+  "ok": true,
+  "middle": 81,
+  "around_it": 81,
+  "brightest": 114,
+  "depth_mm": 37
+ },
+ {
+  "check": "upper and lower teeth do not touch, so the jaw can move",
+  "ok": true,
+  "smallest_gap_mm": 28.8
+ },
+ {
+  "check": "irregular teeth: long, short and broken",
+  "ok": true,
+  "teeth": [
+   9,
+   10
+  ],
+  "shortest_mm": 48,
+  "longest_mm": 148,
+  "broken": 4
+ },
+ {
+  "check": "dark, withered purple hide over nearly black tissue",
+  "ok": true,
+  "hide": [
+   62,
+   41,
+   62
+  ],
+  "tissue": [
+   31,
+   13,
+   25
+  ],
+  "share_of_the_surface_torn_open": 0.16
+ },
+ {
+  "check": "no bright purple anywhere",
+  "ok": true,
+  "strongest_colour_difference": 33
+ }
+]

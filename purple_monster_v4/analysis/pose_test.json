@@ -1,0 +1,113 @@
+{
+ "stalk": {
+  "PurpleMonsterV4_Head": {
+   "stretched_over_2": 0.01051,
+   "p99": 2.094,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftArm": {
+   "stretched_over_2": 7e-05,
+   "p99": 1.306,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftLeg": {
+   "stretched_over_2": 0.0,
+   "p99": 1.262,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightArm": {
+   "stretched_over_2": 0.0,
+   "p99": 1.319,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightLeg": {
+   "stretched_over_2": 0.0,
+   "p99": 1.18,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_Torso": {
+   "stretched_over_2": 0.00155,
+   "p99": 1.353,
+   "max_influences": 4
+  },
+  "shared_border_vertices": 1650,
+  "largest_border_gap_mm": 0.0,
+  "left_foot_above_floor_mm": 0.0,
+  "right_foot_above_floor_mm": 1.4,
+  "height_m": 2.28
+ },
+ "grab": {
+  "PurpleMonsterV4_Head": {
+   "stretched_over_2": 0.01118,
+   "p99": 2.302,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftArm": {
+   "stretched_over_2": 0.0054,
+   "p99": 1.778,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftLeg": {
+   "stretched_over_2": 0.00029,
+   "p99": 1.312,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightArm": {
+   "stretched_over_2": 0.0,
+   "p99": 1.391,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightLeg": {
+   "stretched_over_2": 0.0,
+   "p99": 1.368,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_Torso": {
+   "stretched_over_2": 0.00484,
+   "p99": 1.687,
+   "max_influences": 4
+  },
+  "shared_border_vertices": 1650,
+  "largest_border_gap_mm": 0.0,
+  "left_foot_above_floor_mm": 1.6,
+  "right_foot_above_floor_mm": 0.0,
+  "height_m": 2.19
+ },
+ "roar": {
+  "PurpleMonsterV4_Head": {
+   "stretched_over_2": 0.0042,
+   "p99": 1.289,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftArm": {
+   "stretched_over_2": 0.00187,
+   "p99": 1.535,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_LeftLeg": {
+   "stretched_over_2": 0.0,
+   "p99": 1.065,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightArm": {
+   "stretched_over_2": 0.00241,
+   "p99": 1.617,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_RightLeg": {
+   "stretched_over_2": 0.0,
+   "p99": 1.071,
+   "max_influences": 3
+  },
+  "PurpleMonsterV4_Torso": {
+   "stretched_over_2": 0.00733,
+   "p99": 1.829,
+   "max_influences": 4
+  },
+  "shared_border_vertices": 1650,
+  "largest_border_gap_mm": 0.0,
+  "left_foot_above_floor_mm": 0.0,
+  "right_foot_above_floor_mm": 0.3,
+  "height_m": 2.46
+ }
+}

@@ -1,0 +1,155 @@
+[
+ {
+  "check": "binary FBX",
+  "ok": true,
+  "megabytes": 28.94
+ },
+ {
+  "check": "18 texture maps embedded",
+  "ok": true,
+  "found": 18
+ },
+ {
+  "check": "six MeshParts, no skeleton",
+  "ok": true,
+  "names": [
+   "PurpleMonsterV4_Head",
+   "PurpleMonsterV4_LeftArm",
+   "PurpleMonsterV4_LeftLeg",
+   "PurpleMonsterV4_RightArm",
+   "PurpleMonsterV4_RightLeg",
+   "PurpleMonsterV4_Torso"
+  ]
+ },
+ {
+  "check": "PurpleMonsterV4_Head: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 19600,
+  "vertices": 9996
+ },
+ {
+  "check": "PurpleMonsterV4_Head: no collapsed triangles",
+  "ok": true,
+  "smallest": 1.138008610723773e-05
+ },
+ {
+  "check": "PurpleMonsterV4_LeftArm: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18499,
+  "vertices": 9372
+ },
+ {
+  "check": "PurpleMonsterV4_LeftArm: no collapsed triangles",
+  "ok": true,
+  "smallest": 1.5363792044809088e-05
+ },
+ {
+  "check": "PurpleMonsterV4_LeftLeg: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18500,
+  "vertices": 9226
+ },
+ {
+  "check": "PurpleMonsterV4_LeftLeg: no collapsed triangles",
+  "ok": true,
+  "smallest": 3.7189911950008536e-07
+ },
+ {
+  "check": "PurpleMonsterV4_RightArm: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18500,
+  "vertices": 9374
+ },
+ {
+  "check": "PurpleMonsterV4_RightArm: no collapsed triangles",
+  "ok": true,
+  "smallest": 1.7899654267239384e-05
+ },
+ {
+  "check": "PurpleMonsterV4_RightLeg: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 18499,
+  "vertices": 9175
+ },
+ {
+  "check": "PurpleMonsterV4_RightLeg: no collapsed triangles",
+  "ok": true,
+  "smallest": 1.925739888974931e-05
+ },
+ {
+  "check": "PurpleMonsterV4_Torso: under 20,000 triangles, one material, one UV set in range",
+  "ok": true,
+  "triangles": 19400,
+  "vertices": 10304
+ },
+ {
+  "check": "PurpleMonsterV4_Torso: no collapsed triangles",
+  "ok": true,
+  "smallest": 1.0859638678084593e-05
+ },
+ {
+  "check": "size in studs",
+  "ok": true,
+  "height_studs": 8.581,
+  "height_m": 2.403,
+  "import_unit": 1.0
+ },
+ {
+  "check": "parts meet without gaps: the six together are closed",
+  "ok": true,
+  "open_edges": 0,
+  "non_manifold": 0,
+  "shared_vertices": 1652
+ },
+ {
+  "check": "parts join only where a body joins ",
+  "ok": true,
+  "shared_border_vertices": {
+   "Head-Torso": 516,
+   "LeftArm-Torso": 407,
+   "LeftLeg-RightLeg": 38,
+   "LeftLeg-Torso": 126,
+   "RightArm-Torso": 474,
+   "RightLeg-Torso": 93
+  }
+ },
+ {
+  "check": "together one piece",
+  "ok": true,
+  "pieces": 1
+ },
+ {
+  "check": "surface faces outwards",
+  "ok": true,
+  "volume_m3": 0.435
+ },
+ {
+  "check": "normal maps point outwards",
+  "ok": true,
+  "median_blue": {
+   "Head": 249.0,
+   "LeftArm": 248.0,
+   "LeftLeg": 247.0,
+   "RightArm": 246.0,
+   "RightLeg": 247.0,
+   "Torso": 245.0
+  }
+ },
+ {
+  "check": "faces -Y, stands on the origin",
+  "ok": true,
+  "floor_mm": -0.15
+ },
+ {
+  "check": "the mouth is still open in the game model",
+  "ok": true,
+  "triangles_bridging_the_teeth": 0,
+  "smallest_gap_mm": 28.9
+ },
+ {
+  "check": "game model follows the sculpt",
+  "ok": true,
+  "median_mm": 1.15,
+  "p99_mm": 2.48
+ }
+]
