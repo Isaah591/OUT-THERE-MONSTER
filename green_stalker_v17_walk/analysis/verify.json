@@ -1,0 +1,132 @@
+{
+ "Left: lifts cm": 22.4,
+ "Left: frames in the air": 33,
+ "Left: frames flat on the ground": 52,
+ "Left: planted foot slips mm per frame": 0.0003123179139561392,
+ "Left: carried forward cm": 89.6,
+ "Right: lifts cm": 18.5,
+ "Right: frames in the air": 35,
+ "Right: frames flat on the ground": 50,
+ "Right: planted foot slips mm per frame": 0.00031955038332670007,
+ "Right: carried forward cm": 89.6,
+ "frames with both feet on the ground": 28,
+ "hips over the right leg while the left foot is up cm": 9.2,
+ "hips over the left leg while the right foot is up cm": 8.9,
+ "body speed cm/s: slowest, fastest": [
+  1.3,
+  43.6
+ ],
+ "body rises and drops cm": 6.4,
+ "chest turns deg": [
+  -10.8,
+  10.8
+ ],
+ "face_turned_from_player_deg": 0.36380351300593405,
+ "eyes_off_player_deg": 0.03956468205889273,
+ "last_frame_from_first_mm": 0.0,
+ "largest change of speed mm/frame, by part": {
+  "Eyes": [
+   7.9,
+   79
+  ],
+  "Head": [
+   8.0,
+   79
+  ],
+  "Jaw": [
+   8.1,
+   75
+  ],
+  "LeftArm": [
+   9.6,
+   79
+  ],
+  "LeftLeg": [
+   19.9,
+   94
+  ],
+  "RightArm": [
+   8.3,
+   79
+  ],
+  "RightLeg": [
+   19.5,
+   47
+  ],
+  "Torso": [
+   9.0,
+   79
+  ]
+ },
+ "change of speed at the loop's seam mm/frame": {
+  "Eyes": 0.5,
+  "Head": 0.5,
+  "Jaw": 0.5,
+  "LeftArm": 1.5,
+  "LeftLeg": 6.2,
+  "RightArm": 1.5,
+  "RightLeg": 0.5,
+  "Torso": 0.6
+ },
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "StalkWalk"
+  ],
+  "start_s": 0.0,
+  "end_s": 3.2,
+  "keys_per_curve": [
+   97
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftFoot",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftLowerLeg",
+   "LeftUpperArm",
+   "LeftUpperLeg",
+   "LowerTorso",
+   "Neck",
+   "RightEye",
+   "RightFoot",
+   "RightHand",
+   "RightLowerArm",
+   "RightLowerLeg",
+   "RightUpperArm",
+   "RightUpperLeg",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.0020296782357023817,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.0017056474243576562,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "Left foot clearly lifts (over 15 cm)": true,
+  "Left foot is planted flat and does not slip (0.1 mm)": true,
+  "Right foot clearly lifts (over 15 cm)": true,
+  "Right foot is planted flat and does not slip (0.1 mm)": true,
+  "each foot is carried forward 89.6 cm (3.2 studs) per loop": true,
+  "nothing goes through the floor": true,
+  "one foot is always on the ground": true,
+  "hips shift over the leg that carries the weight": true,
+  "the body never moves backward": true,
+  "face never turns from the player (2 degrees)": true,
+  "eyes never leave the player": true,
+  "loops: the last frame is the first": true,
+  "no jolt at the loop's seam": true,
+  "one animation, exactly 0.0 to 3.2 s": true,
+  "a key on every frame (97)": true,
+  "Root carries no curves (the game moves the monster)": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 97 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 97 frames": true
+ }
+}

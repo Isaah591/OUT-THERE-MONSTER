@@ -1,5 +1,7 @@
 # Green Stalker V17: stalking the player
 
+> **Replaced.** The Green Stalker now really walks. Use `green_stalker_v17_walk/` instead; this is kept for reference.
+
 The flashlight does nothing to it. It has already noticed the player, and it creeps closer.
 This replaces the flinch in `green_stalker_v17_flash_reaction/`.
 
