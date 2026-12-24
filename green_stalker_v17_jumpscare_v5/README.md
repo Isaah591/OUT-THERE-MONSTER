@@ -1,4 +1,6 @@
-# Green Stalker V17: jumpscare V5 (waiting for approval)
+# Green Stalker V17: jumpscare V5
+
+> **Replaced.** The arm slams from side to side looked like dancing. Use `green_stalker_v17_jumpscare_v6/` instead; this is kept for reference.
 
 A 1.4-second one-shot in the spirit of the first Five Nights at Freddy's: the whole upper body hurls itself at the player, again and again.
 Replaces V4, which stood close and stared. The stalking walk is unchanged.

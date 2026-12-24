@@ -1,0 +1,222 @@
+{
+ "Left foot: slips while it is planted, mm per frame": 0.0,
+ "Right foot: slips while it is planted, mm per frame": 0.0,
+ "both feet at once: highest the lower one gets, cm": 2.2,
+ "pupils: share of each that the camera sees, smallest on any frame (0.78 is all of it: the rest is its far side)": [
+  0.78,
+  0.78
+ ],
+ "pupils: where they are in the picture after the impact, left/right and down/up (-1..1 = its height)": [
+  [
+   -0.4,
+   0.42
+  ],
+  [
+   0.44,
+   0.75
+  ]
+ ],
+ "the face: height in picture heights after the impact, smallest and largest": [
+  0.94,
+  1.28
+ ],
+ "the eyes from the camera on each frame from the launch, studs": [
+  6.63,
+  5.8,
+  3.65,
+  1.46,
+  1.14,
+  0.99,
+  0.95,
+  1.04,
+  1.0,
+  1.03,
+  0.98,
+  1.01,
+  0.97,
+  0.98,
+  0.99,
+  0.96,
+  0.98,
+  0.94,
+  0.99,
+  0.97,
+  0.96,
+  0.99,
+  0.94,
+  0.96,
+  0.93,
+  0.95,
+  0.92
+ ],
+ "furthest it ever draws back again, studs": 0.09,
+ "from standing still to face in the camera, s": 0.2,
+ "length of the close-up, s": 0.67,
+ "the face: furthest it points away from the camera, degrees": 16.2,
+ "head tilt after the impact, degrees": [
+  -1.2,
+  1.0
+ ],
+ "nearest part of the face to the camera, studs: start, impact, thrust, closest, end": [
+  6.27,
+  1.08,
+  0.55,
+  0.53,
+  0.53
+ ],
+ "furthest the nearest part of the face ever is from the camera after the impact, studs": 1.08,
+ "nearest thing in the picture, studs deep: smallest, on frame": [
+  0.53,
+  30
+ ],
+ "nearest surface to the camera point, studs: smallest, on frame": [
+  0.53,
+  30
+ ],
+ "nearest part of the face in the picture, studs deep: smallest, on frame": [
+  0.53,
+  30
+ ],
+ "mean speed of each part in each beat, m/s": {
+  "Still": {
+   "skull": 0.0,
+   "chest": 0.0,
+   "left arm": 0.0,
+   "right arm": 0.0,
+   "hips": 0.0
+  },
+  "Rush": {
+   "skull": 14.6,
+   "chest": 14.5,
+   "left arm": 19.2,
+   "right arm": 18.8,
+   "hips": 13.5
+  },
+  "Face attack": {
+   "skull": 1.6,
+   "chest": 1.2,
+   "left arm": 1.2,
+   "right arm": 1.2,
+   "hips": 0.8
+  },
+  "Close-up": {
+   "skull": 0.3,
+   "chest": 0.2,
+   "left arm": 0.3,
+   "right arm": 0.3,
+   "hips": 0.2
+  }
+ },
+ "length of each beat, s": {
+  "Still": 0.13,
+  "Rush": 0.1,
+  "Face attack": 0.13,
+  "Close-up": 0.63
+ },
+ "head, chest and hips from the launch to the end, studs from side to side / up and down / to and fro": {
+  "skull": [
+   0.04,
+   0.6,
+   5.72
+  ],
+  "chest": [
+   0.14,
+   0.43,
+   5.6
+  ],
+  "hips": [
+   0.14,
+   0.26,
+   5.15
+  ]
+ },
+ "the two hands: largest difference in how far forward / how high, studs": [
+  0.11,
+  0.07
+ ],
+ "the hands: furthest either goes back after going forward, studs": 0.06,
+ "the hands: highest above the eyes, studs (negative = below)": -1.16,
+ "the head in the close-up, studs from side to side / up and down / to and fro": [
+  0.0,
+  0.1,
+  0.11
+ ],
+ "it ends in another pose than it starts in: largest difference, cm": 158,
+ "longest with neither the head (0.25 m/s) nor the jaw (0.8 degrees a frame) moving after the impact, frames": 0,
+ "skull speed at the end of the rush, m/s": 18.5,
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "JumpscareV6"
+  ],
+  "start_s": 0.0,
+  "end_s": 1.0,
+  "keys_per_curve": [
+   31
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftFoot",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftLowerLeg",
+   "LeftUpperArm",
+   "LeftUpperLeg",
+   "LowerTorso",
+   "Neck",
+   "RightEye",
+   "RightFoot",
+   "RightHand",
+   "RightLowerArm",
+   "RightLowerLeg",
+   "RightUpperArm",
+   "RightUpperLeg",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.003518271380422847,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.0033775232208637495,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "the left foot does not slide while it is planted": true,
+  "the right foot does not slide while it is planted": true,
+  "the left foot lands exactly on the impact": true,
+  "no jump: one foot is always within 3 cm of the ground": true,
+  "nothing goes through the floor": true,
+  "both pupils are in plain view on every frame": true,
+  "both pupils stay inside the picture": true,
+  "one lunge: from the launch to the end of the face attack every frame is closer than the last": true,
+  "it never draws back for another go (0.12 studs at most)": true,
+  "the face is taller than the picture through the whole close-up": true,
+  "the mouth opens wider on every frame of the lunge, to its widest": true,
+  "the face never turns away from the camera (within 20 degrees)": true,
+  "the head tilts by no more than 2 degrees": true,
+  "no part of the face in the picture is closer than 0.5 studs (Roblox may not draw nearer things)": true,
+  "nothing touches the camera": true,
+  "the face never passes the camera": true,
+  "ends with the face at its closest": true,
+  "ends with the mouth wide open": true,
+  "dead straight: head, chest and hips stay within 0.15 studs from side to side": true,
+  "no twisting and no sideways leaning: the trunk only bends forward": true,
+  "both arms go together, never in turn (within 0.35 studs of each other)": true,
+  "each arm goes forward once and stays there": true,
+  "the arms are never raised: the hands stay below the eyes": true,
+  "the close-up is held: the head moves less than 0.2 studs any way": true,
+  "a one-shot: it ends in the player's face and never comes back to where it began": true,
+  "never holds a pose for more than 2 frames after the impact": true,
+  "still before the rush, then very fast": true,
+  "one animation, exactly 0.0 to 1.0 s": true,
+  "a key on every frame (31)": true,
+  "Root carries no curves (the game moves the monster)": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 31 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 31 frames": true
+ }
+}

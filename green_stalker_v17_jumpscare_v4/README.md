@@ -1,6 +1,6 @@
 # Green Stalker V17: jumpscare V4
 
-> **Replaced.** It stood close and stared instead of attacking. Use `green_stalker_v17_jumpscare_v5/` instead; this is kept for reference.
+> **Replaced.** It stood close and stared instead of attacking. Use `green_stalker_v17_jumpscare_v6/` instead; this is kept for reference.
 
 A 1.7-second one-shot built around the eyes. The face rushes at the player, stops right in front of them and does not look away. Replaces V3,
 which shook too much and lost the eyes. The stalking walk is unchanged.

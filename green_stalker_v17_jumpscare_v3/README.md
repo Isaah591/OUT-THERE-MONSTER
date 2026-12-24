@@ -1,6 +1,6 @@
 # Green Stalker V17: jumpscare V3
 
-> **Replaced.** It shook too much and the eyes were lost. Use `green_stalker_v17_jumpscare_v5/` instead; this is kept for reference.
+> **Replaced.** It shook too much and the eyes were lost. Use `green_stalker_v17_jumpscare_v6/` instead; this is kept for reference.
 
 A 1.8-second one-shot. It rushes into the player's face and then tears at it. Replaces V2, which arrived and held still.
 The stalking walk is unchanged.
