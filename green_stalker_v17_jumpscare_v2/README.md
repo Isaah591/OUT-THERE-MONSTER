@@ -1,6 +1,6 @@
 # Green Stalker V17: jumpscare V2
 
-> **Replaced.** It reached the camera and then held still. Use `green_stalker_v17_jumpscare_v3/` instead; this is kept for reference.
+> **Replaced.** It reached the camera and then held still. Use `green_stalker_v17_jumpscare_v4/` instead; this is kept for reference.
 
 A 0.9-second one-shot. It stands there, and then its face is in the player's face. Replaces the first version
 (`green_stalker_v17_jumpscare/`), which read as a crouch and a pounce. The stalking walk is unchanged.

@@ -1,0 +1,205 @@
+{
+ "Left foot: slips while it is planted, mm per frame": 0.0,
+ "Right foot: slips while it is planted, mm per frame": 0.0,
+ "both feet at once: highest the lower one gets, cm": 1.7,
+ "pupils: share of each that the camera sees, smallest on any frame (0.78 is all of it: the rest is its far side)": [
+  0.78,
+  0.78
+ ],
+ "pupils: where they are in the picture after the impact, left/right and down/up (-1..1 = its height)": [
+  [
+   -0.38,
+   0.4
+  ],
+  [
+   0.19,
+   0.65
+  ]
+ ],
+ "the face: height in picture heights after the impact, smallest and largest": [
+  0.99,
+  1.25
+ ],
+ "the face: furthest it points away from the camera, degrees": 11.7,
+ "head tilt after the impact, degrees": [
+  -7.0,
+  8.0
+ ],
+ "head ticks (more than 4 degrees in one frame), on frames": [
+  18,
+  34,
+  47
+ ],
+ "nearest part of the face to the camera, studs: start, impact, thrust, closest, end": [
+  6.27,
+  1.22,
+  0.83,
+  0.79,
+  0.79
+ ],
+ "furthest the nearest part of the face ever is from the camera after the impact, studs": 1.37,
+ "nearest thing in the picture, studs deep: smallest, on frame": [
+  0.79,
+  51
+ ],
+ "nearest surface to the camera point, studs: smallest, on frame": [
+  0.79,
+  51
+ ],
+ "nearest part of the face in the picture, studs deep: smallest, on frame": [
+  0.79,
+  51
+ ],
+ "mean speed of each part in each beat, m/s": {
+  "Standing": {
+   "skull": 0.0,
+   "chest": 0.1,
+   "left arm": 0.2,
+   "right arm": 0.2,
+   "hips": 0.1
+  },
+  "Rush": {
+   "skull": 10.7,
+   "chest": 10.4,
+   "left arm": 12.7,
+   "right arm": 12.8,
+   "hips": 10.0
+  },
+  "Impact": {
+   "skull": 1.5,
+   "chest": 1.0,
+   "left arm": 1.5,
+   "right arm": 2.0,
+   "hips": 0.5
+  },
+  "Stare": {
+   "skull": 0.4,
+   "chest": 0.3,
+   "left arm": 0.5,
+   "right arm": 0.4,
+   "hips": 0.2
+  },
+  "Tick": {
+   "skull": 0.3,
+   "chest": 0.4,
+   "left arm": 0.4,
+   "right arm": 0.3,
+   "hips": 0.5
+  },
+  "Thrust": {
+   "skull": 1.4,
+   "chest": 0.9,
+   "left arm": 0.9,
+   "right arm": 1.5,
+   "hips": 0.7
+  },
+  "Glare": {
+   "skull": 0.1,
+   "chest": 0.1,
+   "left arm": 0.4,
+   "right arm": 0.4,
+   "hips": 0.2
+  },
+  "Final thrust": {
+   "skull": 1.6,
+   "chest": 1.1,
+   "left arm": 1.8,
+   "right arm": 1.2,
+   "hips": 0.7
+  },
+  "In your face": {
+   "skull": 0.4,
+   "chest": 0.3,
+   "left arm": 0.4,
+   "right arm": 0.4,
+   "hips": 0.2
+  }
+ },
+ "length of each beat, s": {
+  "Standing": 0.1,
+  "Rush": 0.13,
+  "Impact": 0.13,
+  "Stare": 0.2,
+  "Tick": 0.13,
+  "Thrust": 0.17,
+  "Glare": 0.2,
+  "Final thrust": 0.17,
+  "In your face": 0.3
+ },
+ "the head after the impact, studs from side to side / up and down / to and fro": [
+  0.02,
+  0.53,
+  0.52
+ ],
+ "the chest changes direction sideways, times": 4,
+ "longest with neither the head (0.25 m/s) nor the jaw (0.8 degrees a frame) moving after the impact, frames": 0,
+ "skull speed at the end of the rush, m/s": 17.6,
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "JumpscareV4"
+  ],
+  "start_s": 0.0,
+  "end_s": 1.7,
+  "keys_per_curve": [
+   52
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftFoot",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftLowerLeg",
+   "LeftUpperArm",
+   "LeftUpperLeg",
+   "LowerTorso",
+   "Neck",
+   "RightEye",
+   "RightFoot",
+   "RightHand",
+   "RightLowerArm",
+   "RightLowerLeg",
+   "RightUpperArm",
+   "RightUpperLeg",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.003207078523879121,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.003137480524802818,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "the left foot does not slide while it is planted": true,
+  "the right foot does not slide while it is planted": true,
+  "the left foot lands exactly on the impact": true,
+  "the right foot stamps down exactly on the final thrust": true,
+  "no jump: one foot is always within 3 cm of the ground": true,
+  "nothing goes through the floor": true,
+  "both pupils are in plain view on every frame": true,
+  "both pupils stay well inside the picture": true,
+  "the face fills the picture from top to bottom from the impact to the end (at least 0.9)": true,
+  "the face never turns away from the camera (within 15 degrees)": true,
+  "small and few: the head never tilts more than 10 degrees, and jerks at most 4 times": true,
+  "no part of the face in the picture is closer than 0.5 studs (Roblox may not draw nearer things)": true,
+  "nothing touches the camera": true,
+  "the face never passes the camera": true,
+  "ends with the face at its closest": true,
+  "ends with the mouth wide open": true,
+  "no shaking from side to side: it moves mainly to and fro": true,
+  "the body does not shake (5 sideways changes of direction at most)": true,
+  "never holds a pose for more than 2 frames after the impact": true,
+  "still before the rush, then very fast": true,
+  "one animation, exactly 0.0 to 1.7 s": true,
+  "a key on every frame (52)": true,
+  "Root carries no curves (the game moves the monster)": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 52 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 52 frames": true
+ }
+}

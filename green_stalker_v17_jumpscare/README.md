@@ -1,6 +1,6 @@
 # Green Stalker V17: jumpscare, first version
 
-> **Replaced.** It read as a crouch and a pounce. Use `green_stalker_v17_jumpscare_v3/` instead; this is kept for reference.
+> **Replaced.** It read as a crouch and a pounce. Use `green_stalker_v17_jumpscare_v4/` instead; this is kept for reference.
 
 A 1.4-second one-shot attack, separate from the stalking walk, which is unchanged.
 
