@@ -12,6 +12,48 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## Scariness refinement (fourth preview)
+
+The polished Design 1 was approved as the foundation. This pass changes the head, the way the creature stands and the depth of its colours. Body, hide layout and hooked pincers are the approved ones.
+
+| Picture | Shows |
+|---|---|
+| `renders/dread_1_before_and_after.png` | Before and after, front and three-quarter |
+| `renders/dread_2_face.png` | Before and after, face |
+| `renders/dread_3_night.png` | Before and after in the forest at night, from three distances |
+| `renders/dread_4_side_and_back.png` | Before and after, side and back |
+| `renders/dread_5_hands_and_hide.png` | Before and after, hands, chest, head from below |
+
+Both versions are rendered with the same cameras and lights in every pair. Only the cameras of the hand close-ups follow the hands, because the arms are held differently.
+
+**What changed**
+
+- **Eyes.** Still three, in the same places, empty and blind. The round, raised rims are gone. Each socket now has its own torn outline, lies in a sunken orbit with the hide drawn into it in pleats, and widens behind the rim, so that no light reaches the back.
+- **Mouth.** The jaw hangs open on stretched, torn cheeks and sits askew. Behind it the mouth runs back into a gullet. The teeth are worn stumps of uneven length with gaps between them, dark at the root.
+- **Skull.** The round head with its tuft became an uneven skull: caved in on its right side, a brow over the sockets, a sloping forehead, a ridge off the middle and a split that runs up from the upper socket.
+- **Posture.** The trunk leans forward, the head is pushed out low between raised shoulders and tilted, the arms are held forward and one foot is ahead of the other. The waist is a little hollower and the arms a little leaner.
+- **Surface.** Folds and tears are measured in the sculpt and fall off into burgundy and near-black. The hide is darker and duller, in a deeper violet with burgundy bruises, and only worn ridges and wet edges catch the light.
+
+**Checked with `pm5_dread_check.py`**
+
+| | Before | After |
+|---|---|---|
+| Separate pieces, open edges | 1, 0 | 1, 0 |
+| Furthest that anything stands off the body (before: without crown, jaw and claws; after: without teeth and claws) | 23 mm | 23 mm |
+| Claws: shape against the approved ones | | sculpted within 0.1 mm, then moved and turned as one piece |
+| Outline shared, before the bend: front, three-quarter, side, back three-quarter | | 99 %, 99 %, 97 %, 99 % |
+| Outline shared, after the bend | | 80 %, 70 %, 65 %, 68 % |
+| Height, width | 2.44 m, 1.49 m | 2.41 m, 1.57 m |
+| Head | | 9.5 cm further forward, 7.5 cm lower |
+| Average hide colour (sRGB) | 34, 26, 45 | 16, 7, 29 |
+| Average colour of the open flesh (sRGB) | 16, 7, 12 | 13, 4, 7 |
+
+The outlines are compared twice. Before the bend they show how little the body itself changed. After it they differ because the creature stands differently.
+
+**At night.** Under the same torch the chest is about a fifth darker than before, the shoulder a quarter and the brow a twentieth, so the face stands out more. The hue stays violet: 260 to 264 degrees on head, chest and shoulder, 281 on the arm. The sockets and the mouth are black.
+
+**For Roblox.** A trial reduction to 52,000 triangles, 14,000 of them for the head, stays within 5.2 mm of the sculpt on the head and 10.5 mm on the body (typically 1.3 to 1.7 mm). The limit is 20,000 per MeshPart. It was a test only: the game model, textures and FBX are made after approval. The hide is so dark that its sheen matters more than its colour, so the roughness has to be checked in Studio under the game's own torch.
+
 ## Design 1, polished (third preview)
 
 Design 1 was chosen for the hands. This pass cleans up the surface and darkens the colours. The body under the surface is the same.
@@ -136,4 +178,12 @@ python pm5_skin.py ../model/work/q_f.npz ../model/work/s_final.npz withered
 python pm5_polish_check.py ../model/work/q_f.npz ../model/work/s_final.npz
 python pm5_preview.py final front,q34,q34l,side,sidel,back,shoulderr,shoulderl,shoulderrb,shoulderlb,clawr,clawrs,clawl,face,torch,torchnear
 python pm5_final_sheets.py
+
+python pm5_dread.py ../model/work/q_dread.npz .0035              # scariness refinement: the sculpt
+python pm5_skin.py ../model/work/q_dread.npz ../model/work/sk_dread.npz withered
+python pm5_dread_finish.py ../model/work/q_dread.npz ../model/work/sk_dread.npz ../model/work/s_dread.npz          # colour depth and posture
+python pm5_dread_check.py mesh ../model/work/q_dread.npz ../model/work/sk_dread.npz ../model/work/s_dread.npz          # also: stand, outline, shape
+python pm5_dread_view.py final front,q34,face,face34,facelow,side,back,clawr,clawrs,chest,torch,meet,torchface 1000 14 1.8
+python pm5_dread_view.py dread front,q34,face,face34,facelow,side,back,clawr,clawrs,chest,torch,meet,torchface 1000 14 1.8
+python pm5_dread_sheets.py
 ```
