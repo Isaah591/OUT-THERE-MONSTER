@@ -56,8 +56,10 @@ def view(im, angles, f):
     return Image.fromarray(np.stack([map_coordinates(im[..., i], [r, c], order=1) for i in range(3)], -1).round().clip(0, 255).astype(np.uint8))
 
 
-def label(im, text, size=20, at=(18, 14)):
+def label(im, text, size=20):
+    """In the bottom left corner: at the top it would hide an eye."""
     im = im.copy()
+    at = size, im.height - 2 * size
     d = ImageDraw.Draw(im)
     b = d.textbbox(at, text, font=F(size))
     d.rectangle((b[0] - 8, b[1] - 6, b[2] + 8, b[3] + 6), fill=(0, 0, 0))
@@ -108,7 +110,7 @@ def main(src, out):
     S = Image.new("RGB", (n * w, 2 * h * math.ceil((T + 1) / n)), (14, 15, 18))
     for f in range(T + 1):
         r, c = divmod(f, n)
-        S.paste(label(still[f].resize((w, h), Image.LANCZOS), f"{f}   {f / 30:.2f} s   {stage(f)}", 13, (9, 7)), (c * w, 2 * r * h))
+        S.paste(label(still[f].resize((w, h), Image.LANCZOS), f"{f}   {f / 30:.2f} s   {stage(f)}", 13), (c * w, 2 * r * h))
         S.paste(side[f].resize((w, h), Image.LANCZOS), (c * w, (2 * r + 1) * h))
     S.save(os.path.join(out, "JumpscareV6_every_frame.png"))
 
