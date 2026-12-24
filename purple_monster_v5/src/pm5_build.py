@@ -4,7 +4,7 @@
 A dark, sunken core; on it the hide, only where the drawing shows it, with ragged lifted edges; shreds that stand out from the outline; sockets, jaw and hands.
 Saved per vertex: m (distance to the edge of the hide, negative in a gap), b (height above the smooth body), e2 (distance to the edge of the upper layer), and distances to teeth, strands, digits and sockets.
 """
-import sys, time
+import os, sys, time
 import numpy as np, scipy.sparse as sp
 from scipy import ndimage
 from scipy.spatial import cKDTree
@@ -174,7 +174,7 @@ if __name__ == '__main__':
     t0 = time.time(); out, h = sys.argv[1], float(sys.argv[2]); box = [np.array(eval(q), float) for q in sys.argv[3:5]]; prepare(); G['rim'] = rims(); print('prepared', f'{time.time() - t0:.0f} s', np.round(G['rim'], 3), flush=True)
     a, b = box or (np.array([-.80, -.70, -.02]), np.array([.72, .48, 2.50])); n = np.ceil((b - a) / h).astype(int); w = max(4, n[2] // 64)
     with Pool(4) as p: F = np.concatenate(p.map(_slab, [(a + (0, 0, i * h), (n[0], n[1], min(w, n[2] - i)), h) for i in range(0, n[2], w)], chunksize=1), 2)
-    print('field', F.shape, f'{time.time() - t0:.0f} s', flush=True); F = np.pad(F, 1, constant_values=.03); v, f, _, _ = marching_cubes(F, 0.); del F; f = f[:, ::-1] if False else f; v = ((v - 1) * h + a).astype(np.float32); v, f = whole(v, f); v = smooth(v, f, 3).astype(np.float32)
+    print('field', F.shape, f'{time.time() - t0:.0f} s', flush=True); box or np.savez(os.path.join(os.path.dirname(os.path.abspath(out)), 'field.npz'), F=F, a=a, h=h); F = np.pad(F, 1, constant_values=.03); v, f, _, _ = marching_cubes(F, 0.); del F; f = f[:, ::-1] if False else f; v = ((v - 1) * h + a).astype(np.float32); v, f = whole(v, f); v = smooth(v, f, 3).astype(np.float32)
     N = normals(v, f)
     if (np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]) * v[f[:, 0]]).sum() < 0: f = f[:, ::-1]; N = -N
     with Pool(4) as p: K = np.concatenate(p.map(_vert, np.array_split(v.astype(float), max(4, len(v) // 60000)), chunksize=1))
