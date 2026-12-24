@@ -1,0 +1,133 @@
+GREEN STALKER V17 - JUMPSCARE
+Setup guide for Roblox Studio
+
+
+WHAT IS IN THIS FOLDER
+----------------------
+
+  START_HERE_Roblox_Setup.txt                  this guide
+  Animation/GreenStalkerV17_JumpscareV6.fbx    the jumpscare. This is the file you import into Roblox
+  Scripts/1_PlayJumpscare_Simple.lua           loads the animation and plays it once
+  Scripts/2_FullJumpscare_LocalScript.lua      the complete jumpscare, as in the preview
+  Scripts/JumpscareCameraShake.lua             the camera jolt. Optional, used by script 2
+  Blender/GreenStalkerV17_JumpscareV6.blend    the Blender project: monster, rig and this animation
+  Preview/                                     how it should look
+
+The FBX holds the skeleton and the movement: 1.0 second, 31 frames, 30 per second. It has no mesh and no
+textures on purpose, so importing it cannot replace your monster.
+Your original Green Stalker V17 files and the stalking walk are not in this folder and were not changed.
+
+
+1. BEFORE YOU START
+-------------------
+
+  - Save a copy of your place: File > Save to File As.
+  - The Green Stalker must already be in Workspace, imported from your own GreenStalkerV17.fbx with
+    Rig Type "Custom" and "Keep Zero Influence Bones" on. If it is there, do not import it again.
+  - Do not use Import 3D for the jumpscare FBX. It goes in through the Animation Editor (part 2).
+
+
+2. IMPORT THE ANIMATION
+-----------------------
+
+  1. Open the Avatar tab and click Animation Editor. Then click the Green Stalker in the 3D view.
+     If it asks for a name, type Jumpscare and click Create.
+     If an animation is already open there, such as the walk, publish or save it first.
+  2. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation".
+  3. Choose Animation/GreenStalkerV17_JumpscareV6.fbx.
+       - If it asks for a rig type, choose Custom.
+       - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
+  4. Make sure the Looping button (two circling arrows, next to Play) is OFF.
+     Check this even if you never turned it on: Studio has had a bug that turns it on during import.
+  5. Three dots (...) > Set Animation Priority > Action.
+  6. Check that it arrived: the timeline has keys from 0 to 1 second, and pressing Play moves the monster.
+     It lunges only a short way here. That is correct: the script moves the model the rest of the way.
+
+
+3. PUBLISH IT AND GET THE ANIMATION ID
+--------------------------------------
+
+  1. Three dots (...) > Publish to Roblox.
+  2. Type a name, for example GreenStalker_Jumpscare.
+  3. Set the creator to whoever owns OUT THERE. If a group owns the game, choose that group.
+     With the wrong owner the animation will not play in the game.
+  4. Click Save. The window then shows the asset ID, a long number. Click the copy button beside it.
+     Closed the window too early? Go to create.roblox.com > Creations > Development Items > Animations,
+     find it, click its three dots and choose Copy Asset ID.
+  5. In the scripts, the number goes after rbxassetid:// like this:
+
+        local ANIMATION_ID = "rbxassetid://1234567890"
+
+
+4. TEST IT: PLAY THE ANIMATION ONCE
+-----------------------------------
+
+  1. In Explorer, open StarterPlayer, right-click StarterPlayerScripts > Insert Object > LocalScript.
+  2. Delete what is in it and paste in everything from Scripts/1_PlayJumpscare_Simple.lua.
+  3. Put in your animation ID. If your monster has another name in Workspace, change MONSTER_NAME too.
+  4. Press Play, stand in front of the monster and press J.
+
+  It plays once, holds its final pose for half a second and stops. The lines that make it a one-shot:
+
+        track.Looped = false
+        track:Play(0)
+
+  When this works, delete this LocalScript. Script 2 replaces it.
+
+
+5. THE COMPLETE JUMPSCARE
+-------------------------
+
+  This adds the rush at the player, the camera, the jolt, your scream and a cut to black.
+
+  1. In Workspace, right-click your finished Green Stalker > Duplicate. Drag the copy into ReplicatedStorage
+     and name it GreenStalkerV17. Set up the red eyes (Neon and PointLights) before you copy it.
+  2. In ReplicatedStorage, insert a ModuleScript, name it JumpscareCameraShake and paste in
+     Scripts/JumpscareCameraShake.lua. Skip this if you do not want the jolt.
+  3. In ReplicatedStorage, insert a RemoteEvent and name it JumpscareEvent.
+  4. In StarterPlayerScripts, insert a LocalScript and paste in Scripts/2_FullJumpscare_LocalScript.lua.
+  5. Put in your animation ID, and the ID of your scream if you have one.
+  6. Press Play and press J. Compare it with Preview/JumpscareV6_player_view.mp4.
+
+  To start it from your game, use this in a server Script, where "player" is the one who gets caught:
+
+        game.ReplicatedStorage.JumpscareEvent:FireClient(player)
+
+  For example, in WalkToTarget_Example.lua, put it where the walk prints "The Green Stalker has arrived".
+  When your game is finished, change TEST_KEY to nil so that J no longer starts it.
+
+  Good to know
+     - The monster appears 9.5 studs in front of the player, in the direction they are looking. If a wall or
+       tree is closer than that, it can hide the first moment.
+     - Do not add your own movement to the attack. The script moves the model in time with the animation.
+
+
+6. IF SOMETHING LOOKS WRONG
+---------------------------
+
+  Limbs twist or point the wrong way
+     Import the animation again and choose "Zeroed Rotations" in step 2.3.
+  Nothing moves in the Animation Editor
+     The bones do not match. Import the monster again from your own GreenStalkerV17.fbx with Rig Type
+     "Custom" and "Keep Zero Influence Bones" on.
+  Output says "The jumpscare animation has not loaded"
+     The ID is missing or wrong, or the animation was published to a different owner than the game.
+     If you press J in the very first moment of the game, wait a little and try again.
+  Nothing happens when you press J
+     The script must be a LocalScript in StarterPlayerScripts. Look for red text in View > Output.
+  The monster snaps back to standing at the end
+     Another script stops the animation, or plays one with a higher priority.
+  It repeats
+     Another script is playing it with Looped on, or calls the jumpscare again and again.
+  The face is too dark or too bright
+     Change LIGHT at the top of script 2.
+
+
+WHAT WAS CHECKED
+----------------
+
+  The FBX in this folder was opened again on its own and compared with your GreenStalkerV17.fbx and with the
+  approved animation: it contains one real animation, 1.0 second long, on the same 20 bones, and it ends in the
+  approved final pose instead of returning to the start.
+  The scripts were run in a simulated Roblox world. Nothing has been run in Roblox Studio itself, so do the
+  test in part 4 before you build on it.

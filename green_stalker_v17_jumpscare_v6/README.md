@@ -1,7 +1,10 @@
-# Green Stalker V17: jumpscare V6 (waiting for approval)
+# Green Stalker V17: jumpscare V6 (approved)
 
 A 1.0-second one-shot: one straight, violent lunge into the player's face. Replaces V5, whose arm slams and changes of side looked
 like dancing. The stalking walk is unchanged.
+
+**To use it, download `GreenStalkerV17_Jumpscare_Final.zip` and open `START_HERE_Roblox_Setup.txt` in it.**
+`src/package.py` builds the ZIP; `src/final_check.py` checks it (`analysis/final_check.json`).
 
 Watch `preview/JumpscareV6_player_view.mp4` (the animation alone, then with the camera jolt, then slow motion) and
 `preview/JumpscareV6_side_view.mp4`. Every single frame, both views: `preview/JumpscareV6_every_frame.png`, or as a slow video
@@ -23,6 +26,8 @@ Watch `preview/JumpscareV6_player_view.mp4` (the animation alone, then with the 
   animation.
 * **The player's camera** for the framing in the preview: 9.5 studs in front of where the model starts, 6.1 studs above the ground. During the rush it goes
   from looking 2 degrees up to 1.5 degrees down, and its field of view from 70 to 60. The script has to hold the camera there during the jumpscare.
+* **The scripts** in `scripts/` do all of this: `1_PlayJumpscare_Simple.lua` only plays the animation once,
+  `2_FullJumpscare_LocalScript.lua` is the whole attack.
 * **The camera jolt** is separate and optional: `scripts/JumpscareCameraShake.lua`. One jolt as the face hits the camera, then nothing. The preview was
   shaken by this very file.
 * **The scream** should start with the rush, at 0.133 s, at full volume. The previews have no sound.

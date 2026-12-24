@@ -1,0 +1,80 @@
+{
+ "checks": {
+  "same 20 bones, same names, same parents": true,
+  "same rest pose": true,
+  "skeleton and movement only: no mesh or texture that could replace the monster's": true,
+  "it contains exactly one animation": true,
+  "frames 0 to 30: exactly 1.0 second": true,
+  "it is a real animation: 19 bones move, Root stays for the game": true,
+  "stands still, the back leg pushes off at frame 3, everything attacks from frame 4": true,
+  "it keeps moving to the last frame": true,
+  "one-shot: it does not return to its first pose": true,
+  "Blender project: only this animation, 0 to 30 at 30 fps, ready to play": true,
+  "Blender project: monster (8 meshes), rig and textures inside the file": true,
+  "all 31 frames, final pose included, match the approved animation": true
+ },
+ "measured": {
+  "animations in the static monster file, for comparison": 0,
+  "rest: joint position error studs": 1.7583370208740234e-06,
+  "rest: rotation error": 1.9744038581848145e-06,
+  "frames": [
+   0.0,
+   30.0
+  ],
+  "how far each bone turns, degrees": {
+   "Head": 7.3,
+   "Jaw": 54.4,
+   "LeftEye": 16.7,
+   "LeftFoot": 14.0,
+   "LeftHand": 98.1,
+   "LeftLowerArm": 78.0,
+   "LeftLowerLeg": 15.0,
+   "LeftUpperArm": 56.1,
+   "LeftUpperLeg": 28.8,
+   "LowerTorso": 7.0,
+   "Neck": 8.6,
+   "RightEye": 15.0,
+   "RightFoot": 32.0,
+   "RightHand": 94.3,
+   "RightLowerArm": 75.2,
+   "RightLowerLeg": 33.2,
+   "RightUpperArm": 54.4,
+   "RightUpperLeg": 18.6,
+   "Root": 0.0,
+   "UpperTorso": 15.4
+  },
+  "how far each joint moves, studs": {
+   "Head": 1.63,
+   "Jaw": 1.62,
+   "LeftEye": 1.58,
+   "LeftFoot": 1.34,
+   "LeftHand": 3.93,
+   "LeftLowerArm": 2.7,
+   "LeftLowerLeg": 1.23,
+   "LeftUpperArm": 1.45,
+   "LeftUpperLeg": 0.93,
+   "LowerTorso": 0.95,
+   "Neck": 1.56,
+   "RightEye": 1.55,
+   "RightFoot": 0.81,
+   "RightHand": 3.82,
+   "RightLowerArm": 2.64,
+   "RightLowerLeg": 1.08,
+   "RightUpperArm": 1.45,
+   "RightUpperLeg": 0.93,
+   "Root": 0.0,
+   "UpperTorso": 1.04
+  },
+  "bones that move": 19,
+  "largest change per frame: standing, take-off (back leg / all else), attack": [
+   0.0,
+   0.3742,
+   0.0,
+   1.537
+  ],
+  "last frame from the first, studs": 3.9307448863983154,
+  "against the approved animation: joints studs": 5.7220458984375e-06,
+  "against the approved animation: rotation": 4.5979395508766174e-06,
+  "final pose against the approved one: joints studs": 4.172325134277344e-06
+ }
+}
