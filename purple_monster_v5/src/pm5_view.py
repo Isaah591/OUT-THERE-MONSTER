@@ -6,7 +6,8 @@ from mathutils import Vector
 
 # angle round the creature (0 = from the front, 90 = its right side), camera height angle, point looked at, frame height in metres, width / height
 BODY = (-.03, -.08, 1.22)
-VIEWS = dict(handsf=(0, 0, (-.045, -.35, .80), .80, 2.05), clawr=(0, 0, (-.60, -.30, .78), .72, .80), clawl=(0, 0, (.56, -.45, .82), .72, .80), clawrs=(90, 0, (-.60, -.24, .78), .72, .80), clawls=(-90, 0, (.56, -.43, .82), .72, .80), clawr3=(40, 6, (-.60, -.28, .78), .72, .80), clawl3=(-40, 6, (.56, -.44, .82), .72, .80),
+VIEWS = dict(shoulderr=(28, 10, (-.36, -.02, 1.86), .86, 1.15), shoulderl=(-28, 10, (.32, -.02, 1.84), .86, 1.15), shoulderrb=(150, 12, (-.34, .05, 1.84), .86, 1.15), shoulderlb=(-150, 12, (.30, .05, 1.84), .86, 1.15),
+             handsf=(0, 0, (-.045, -.35, .80), .80, 2.05), clawr=(0, 0, (-.60, -.30, .78), .72, .80), clawl=(0, 0, (.56, -.45, .82), .72, .80), clawrs=(90, 0, (-.60, -.24, .78), .72, .80), clawls=(-90, 0, (.56, -.43, .82), .72, .80), clawr3=(40, 6, (-.60, -.28, .78), .72, .80), clawl3=(-40, 6, (.56, -.44, .82), .72, .80),
              front=(0, 0, BODY, 2.62, .62), q34=(36, 4, BODY, 2.66, .74), q34l=(-36, 4, BODY, 2.66, .74), side=(90, 0, BODY, 2.62, .56), sidel=(-90, 0, BODY, 2.62, .56), back=(180, 0, BODY, 2.62, .62), q34b=(145, 6, BODY, 2.66, .74),
              face=(0, 0, (.01, -.30, 2.13), .72, .86), face34=(32, 2, (0, -.24, 2.13), .76, .92), face34l=(-32, 0, (0, -.24, 2.13), .76, .92), faces=(90, 0, (0, -.18, 2.12), .80, 1.0), bust=(-12, 0, (0, -.05, 1.90), 1.25, 1.2), hand=(-14, 3, (.58, -.45, .82), .74, .80), handr=(14, 3, (-.62, -.25, .82), .74, .80),
              feet=(-6, 10, (-.02, -.05, .26), 1.25, 1.6), back2=(168, 14, (0, .10, 1.86), 1.25, 1.2), chest=(-4, 0, (-.05, -.30, 1.62), .70, 1.15), shin=(-4, 2, (.24, -.10, .55), .70, 1.0), arm=(30, 2, (-.56, 0, 1.40), 1.35, .62), leg=(10, 2, (-.33, 0, .62), 1.35, .60))
@@ -130,11 +131,11 @@ def forest(seed=4, clearpath=1.35):
     L.new(v.outputs[0], N['Material Output'].inputs['Volume']); c.data.materials.append(m); bpy.context.scene.cycles.volume_bounces = 0
 
 
-def night(cam, target, hgt, asp, path, height, torch=0.0, moon=1.0):
+def night(cam, target, hgt, asp, path, height, torch=0.0, moon=1.0, haze=.012):
     """moonlight from behind and to one side; `torch`: strength of a hand torch held at the camera"""
     clear(); p, T = Vector(cam), Vector(target); D = (T - p).length; world((.0010, .0014, .0021)); area((3.6, 7.5, 7.0), (0, 0, 1.0), 1.6, 900 * moon, (.62, .76, 1)); area((-6.5, -2.0, 6.0), (0, 0, 1.0), 2.6, 120 * moon, (.60, .72, 1))
     for m in bpy.data.materials:
-        if m.name.startswith('haze'): m.node_tree.nodes['Volume Scatter'].inputs['Density'].default_value = .045 if torch < .5 else .012
+        if m.name.startswith('haze'): m.node_tree.nodes['Volume Scatter'].inputs['Density'].default_value = .045 if torch < .5 else haze
     if torch:   # held out to one side, so that it does not light the haze in front of the lens
         l = bpy.data.lights.new('torch', 'SPOT'); l.energy = 900 * torch; l.spot_size = math.radians(36); l.spot_blend = .7; l.shadow_soft_size = .03; l.color = (1, .95, .88); o = bpy.data.objects.new('torch', l); bpy.context.scene.collection.objects.link(o); o.location = p + Vector((-1.9, .7, .55)); o.rotation_euler = (T - o.location).to_track_quat('-Z', 'Y').to_euler()
     c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); sc = bpy.context.scene; sc.collection.objects.link(o); o.location = p; o.rotation_euler = (T - p).to_track_quat('-Z', 'Y').to_euler(); c.sensor_fit = 'VERTICAL'; c.sensor_height = 24; c.lens = 24 * D / hgt; c.clip_start = .05

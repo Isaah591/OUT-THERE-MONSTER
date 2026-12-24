@@ -12,6 +12,45 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## Design 1, polished (third preview)
+
+Design 1 was chosen for the hands. This pass cleans up the surface and darkens the colours. The body under the surface is the same.
+
+| Picture | Shows |
+|---|---|
+| `renders/final_1_front_and_three_quarter.png` | Front and both three-quarter views |
+| `renders/final_2_sides_and_back.png` | Both sides and the back |
+| `renders/final_3_shoulders.png` | Both shoulders, front and back |
+| `renders/final_4_hands_and_head.png` | Hands and head |
+| `renders/final_5_night.png` | In the forest at night, lit by a hand torch |
+| `renders/final_6_before_and_after.png` | The hand preview beside this one |
+
+**What was cleaned up**
+
+- Gone: the piece above its right shoulder, the strap round the neck, the loose sheet across the back of the hips, the ribs along arms and legs. They were thin sheets copied from the outline of the drawing.
+- Gone: the separate strips with fringed ends. One torn layer of hide runs from the nape over both shoulders instead, with sinews that tie neck, shoulder and arm together.
+- The crease between neck and shoulders is filled by up to 21 mm.
+- Specks, crumbs and ladder-like lines at the edges of the hide are gone. The drawn gaps stay. The tops of the shoulders and the sides of the chest behind the arms, which no view of the concept shows, are closed.
+- Lumps that hung on by a narrow neck, thin flakes and hairline cracks are taken away or filled (69 lumps, most about 2 cm across; the two largest sat inside the left heel and beside the left knee).
+- The points on the crown are now a low, ragged tuft.
+
+**Checked with `pm5_polish_check.py` against Design 1**
+
+| | Before | After |
+|---|---|---|
+| Furthest that anything stands off the body (without crown, jaw and claws) | 102 mm | 23 mm |
+| Separate pieces, open edges | 1, 0 | 1, 0 |
+| Outline shared with Design 1: front, three-quarter, side, back three-quarter | | 94 %, 94 %, 92 %, 95 % |
+| Average hide colour (sRGB) | 69, 51, 74 | 32, 24, 42 |
+
+Claws, jaw, teeth and eye sockets are where they were: half of their points lie within 0.7 mm of Design 1, 95 % within 4 mm. The outline differs where pieces were taken away: above the right shoulder, and the ragged fringe down the back, which is why the side view changes most.
+
+That fringe was also part of the drawing's edge, so the outline follows the concept a little less closely than before: the typical distance is 16 mm instead of 12 mm from the front, 25 mm instead of 23 mm from the side, and 32 mm as before from the back.
+
+**At night.** Under the torch the hide has a hue of 262 to 269 degrees on head, body and hands and 281 on the feet (Design 1: 277 to 291, and 306 on the feet), so it reads as violet and charcoal, not pink. The surface reflects only about a quarter of the light it did before. For these pictures the torch is therefore stronger than in the earlier previews (1.8 times for the whole body, 1.5 times for the closer one) and the moon a third weaker. In the game, the torch may need a similar lift.
+
+This is still the high-detail sculpt. The game model (triangle limit, baked textures, FBX) is made after approval.
+
 ## Hands without fingers (second preview)
 
 The hands are the one part that changed after the first preview. The forearm now hardens into hooked claws. There are no fingers, knuckles, palm or nails.
@@ -91,4 +130,10 @@ python pm5_skin.py ../model/work/h_twin.npz ../model/work/s_hands_twin.npz fibre
 python pm5_hands_check.py twin
 python pm5_preview.py hands_twin front,side,clawr,clawrs,clawl,clawls
 python pm5_hand_sheets.py
+
+python pm5_polish.py ../model/work/q_f.npz .0035                 # the polished sculpt
+python pm5_skin.py ../model/work/q_f.npz ../model/work/s_final.npz withered
+python pm5_polish_check.py ../model/work/q_f.npz ../model/work/s_final.npz
+python pm5_preview.py final front,q34,q34l,side,sidel,back,shoulderr,shoulderl,shoulderrb,shoulderlb,clawr,clawrs,clawl,face,torch,torchnear
+python pm5_final_sheets.py
 ```
