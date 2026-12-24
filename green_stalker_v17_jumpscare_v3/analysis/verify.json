@@ -1,0 +1,217 @@
+{
+ "Left foot: slips while it is planted, mm per frame": 0.001,
+ "Right foot: slips while it is planted, mm per frame": 0.0,
+ "both feet at once: highest the lower one gets, cm": 1.7,
+ "nearest part of the face to the camera, studs: start, impact, thrust, closest, end": [
+  5.77,
+  0.71,
+  0.5,
+  0.44,
+  0.44
+ ],
+ "furthest the nearest part of the face ever is from the camera after the impact, studs": 1.07,
+ "nearest thing in the picture, studs deep: smallest, on frame": [
+  0.39,
+  46
+ ],
+ "nearest surface to the camera point, studs: smallest, on frame": [
+  0.53,
+  43
+ ],
+ "nearest part of the face in the picture, studs deep: smallest, on frame": [
+  0.51,
+  54
+ ],
+ "mean speed of each part in each beat, m/s": {
+  "Standing": {
+   "skull": 0.0,
+   "chest": 0.0,
+   "left arm": 0.0,
+   "right arm": 0.0,
+   "hips": 0.0
+  },
+  "Rush": {
+   "skull": 10.7,
+   "chest": 10.3,
+   "left arm": 12.5,
+   "right arm": 13.1,
+   "hips": 9.8
+  },
+  "Slam": {
+   "skull": 2.7,
+   "chest": 2.5,
+   "left arm": 3.7,
+   "right arm": 4.5,
+   "hips": 2.8
+  },
+  "Wrench": {
+   "skull": 2.8,
+   "chest": 3.7,
+   "left arm": 4.9,
+   "right arm": 5.7,
+   "hips": 4.3
+  },
+  "Hitch": {
+   "skull": 1.0,
+   "chest": 1.8,
+   "left arm": 4.2,
+   "right arm": 5.2,
+   "hips": 2.4
+  },
+  "Bite": {
+   "skull": 2.0,
+   "chest": 3.5,
+   "left arm": 4.7,
+   "right arm": 5.2,
+   "hips": 4.1
+  },
+  "Frenzy": {
+   "skull": 3.2,
+   "chest": 5.2,
+   "left arm": 6.4,
+   "right arm": 5.8,
+   "hips": 6.4
+  },
+  "Stare": {
+   "skull": 1.5,
+   "chest": 2.2,
+   "left arm": 3.4,
+   "right arm": 2.6,
+   "hips": 3.1
+  },
+  "Final thrust": {
+   "skull": 1.7,
+   "chest": 2.2,
+   "left arm": 3.5,
+   "right arm": 3.0,
+   "hips": 2.2
+  }
+ },
+ "length of each beat, s": {
+  "Standing": 0.1,
+  "Rush": 0.13,
+  "Slam": 0.13,
+  "Wrench": 0.2,
+  "Hitch": 0.1,
+  "Bite": 0.2,
+  "Frenzy": 0.37,
+  "Stare": 0.13,
+  "Final thrust": 0.43
+ },
+ "skull speed after the impact, m/s: slowest and fastest frame": [
+  0.36,
+  4.6
+ ],
+ "longest the skull is nearly still (under 0.4 m/s) after the impact, frames": 1,
+ "sideways jerks: frames between them": [
+  4,
+  2,
+  1,
+  1,
+  5,
+  2,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  3,
+  5,
+  2,
+  3,
+  3
+ ],
+ "sideways jerks: size in degrees": [
+  35,
+  64,
+  14,
+  4,
+  32,
+  3,
+  9,
+  32,
+  30,
+  36,
+  52,
+  14,
+  12,
+  60,
+  18,
+  8,
+  28,
+  18,
+  28,
+  34,
+  25
+ ],
+ "how much the attack repeats itself (0 = not at all, 1 = a loop)": 0.36,
+ "skull speed at the end of the rush, m/s": 18.0,
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "JumpscareV3"
+  ],
+  "start_s": 0.0,
+  "end_s": 1.8,
+  "keys_per_curve": [
+   55
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftFoot",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftLowerLeg",
+   "LeftUpperArm",
+   "LeftUpperLeg",
+   "LowerTorso",
+   "Neck",
+   "RightEye",
+   "RightFoot",
+   "RightHand",
+   "RightLowerArm",
+   "RightLowerLeg",
+   "RightUpperArm",
+   "RightUpperLeg",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.007592201308933941,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.0035553559383101918,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "the left foot does not slide while it is planted": true,
+  "the right foot does not slide while it is planted": true,
+  "the left foot lands exactly on the impact": true,
+  "the right foot stamps down exactly on the final thrust": true,
+  "no jump: one foot is always within 3 cm of the ground": true,
+  "nothing goes through the floor": true,
+  "no part of the face in the picture is closer than 0.5 studs (Roblox may not draw nearer things)": true,
+  "nothing touches the camera": true,
+  "the face never passes the camera": true,
+  "the face stays within 1.1 studs of the camera from the impact to the end": true,
+  "ends with the mouth wide open": true,
+  "skull, chest, hips and both arms all move in every beat of the attack": true,
+  "never holds a pose: the skull is not still for more than 2 frames after the impact": true,
+  "it does not loop: no stretch of it repeats (below 0.5)": true,
+  "still before the rush, then very fast": true,
+  "one animation, exactly 0.0 to 1.8 s": true,
+  "a key on every frame (55)": true,
+  "Root carries no curves (the game moves the monster)": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 55 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 55 frames": true
+ }
+}
