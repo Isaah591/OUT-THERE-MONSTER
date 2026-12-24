@@ -1,0 +1,88 @@
+{
+ "Left foot: slips on the ground before the launch and in the final hold, mm per frame": 0.0004804201848867177,
+ "Left foot: carried forward studs": 5.82,
+ "Right foot: slips on the ground before the launch and in the final hold, mm per frame": 3.3737733036731434,
+ "Right foot: carried forward studs": 4.11,
+ "frames with both feet off the ground": [
+  20,
+  21
+ ],
+ "nearest part of the face to the camera, studs: start, launch, impact, closest, end": [
+  7.29,
+  8.24,
+  0.9,
+  0.67,
+  0.67
+ ],
+ "nearest surface to the camera point, studs": 0.69,
+ "head speed m/s: before the launch, fastest, two frames after the impact": [
+  1.39,
+  15.2,
+  0.95
+ ],
+ "furthest any point of each part moves in the launch, without the travel, cm": {
+  "Eyes": 78,
+  "Head": 83,
+  "Jaw": 82,
+  "LeftArm": 200,
+  "LeftLeg": 52,
+  "RightArm": 218,
+  "RightLeg": 69,
+  "Torso": 90
+ },
+ "clip": {
+  "version": 7400,
+  "takes": [
+   "Jumpscare"
+  ],
+  "start_s": 0.0,
+  "end_s": 1.3999999999783486,
+  "keys_per_curve": [
+   43
+  ],
+  "bones": [
+   "Head",
+   "Jaw",
+   "LeftEye",
+   "LeftFoot",
+   "LeftHand",
+   "LeftLowerArm",
+   "LeftLowerLeg",
+   "LeftUpperArm",
+   "LeftUpperLeg",
+   "LowerTorso",
+   "Neck",
+   "RightEye",
+   "RightFoot",
+   "RightHand",
+   "RightLowerArm",
+   "RightLowerLeg",
+   "RightUpperArm",
+   "RightUpperLeg",
+   "UpperTorso"
+  ],
+  "meshes": 0
+ },
+ "python importer: largest vertex error mm": 0.0032705869697017107,
+ "python importer: actions": 1,
+ "ufbx importer: largest vertex error mm": 0.0032390614252275447,
+ "ufbx importer: actions": 1,
+ "checks": {
+  "it leaves the ground: both feet in the air at once": true,
+  "the left foot lands exactly on the impact": true,
+  "nothing goes through the floor": true,
+  "the face stops right in front of the camera and never passes through it": true,
+  "nothing touches the camera": true,
+  "slow, then very fast, then stopped": true,
+  "every part of the body takes part": true,
+  "one animation, exactly 0.0 to 1.4 s": true,
+  "a key on every frame (43)": true,
+  "Root carries no curves (the game moves the monster)": true,
+  "character FBX and .blend: same 20 bones": true,
+  "character FBX and .blend: same rest mesh": true,
+  "character FBX and .blend: same skin weights": true,
+  "character FBX and .blend: same UVs": true,
+  "python importer: the clip on the character FBX matches the .blend on all 43 frames": true,
+  "ufbx importer: the clip on the character FBX matches the .blend on all 43 frames": true
+ }
+}
