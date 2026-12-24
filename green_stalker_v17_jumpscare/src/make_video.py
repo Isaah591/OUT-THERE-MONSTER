@@ -1,4 +1,4 @@
-"""Puts the rendered frames (preview.py: player 1280x720, side 640x360) together.
+"""Puts the rendered frames (preview.py: player 960x540, side 640x360) together.
 
     python make_video.py <frames_dir> <preview_dir>
 
@@ -26,9 +26,9 @@ def label(im, text, size=20, at=(18, 14)):
 
 
 def slow(f):
-    im, s = load("player", f), load("side", f).crop((0, 0, 640, 360)).resize((480, 270), Image.LANCZOS)
-    im.paste((0, 0, 0), (im.width - 488, im.height - 278, im.width, im.height))
-    im.paste(s, (im.width - 484, im.height - 274))
+    im, s = load("player", f), load("side", f).crop((0, 0, 640, 360)).resize((368, 207), Image.LANCZOS)
+    im.paste((0, 0, 0), (im.width - 376, im.height - 215, im.width, im.height))
+    im.paste(s, (im.width - 372, im.height - 211))
     return label(im, f"Slow motion   {f / 30:.2f} s   {stage(f)}")
 
 
