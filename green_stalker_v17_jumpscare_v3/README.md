@@ -13,7 +13,7 @@ Watch `preview/JumpscareV3_player_view.mp4` (the animation alone, then with the 
 | 0.23 - 0.37 s | **Slam** | It hits, overshoots, throws its head up and its jaw clacks half shut |
 | 0.37 - 0.57 s | **Wrench** | Torso and skull are wrenched to one side and then right across to the other, 64 degrees in 0.07 s. One arm goes up beside the camera |
 | 0.57 - 0.67 s | Hitch | It jams there, crooked, jaw trembling |
-| 0.67 - 0.87 s | **Bite** | It lunges mouth first, the jaw snaps shut and is ripped open again. The other arm is raised |
+| 0.67 - 0.87 s | **Bite** | It lunges mouth first, the jaw clamps down and is ripped open again. The other arm is raised |
 | 0.87 - 1.23 s | **Frenzy** | Uneven jerks from side to side while the arms claw down past the camera in turn. The front foot stamps |
 | 1.23 - 1.37 s | Stare | A split second of looking at the player with both red eyes, jaw half shut |
 | 1.37 - 1.80 s | **Final thrust** | The back foot stamps forward and the whole body drives in, three more jerks, ending closest of all with the mouth wide open |
