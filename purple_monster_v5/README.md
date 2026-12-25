@@ -12,6 +12,55 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## Body refinement (fifth preview)
+
+The head is approved and final. This pass rebuilds everything below it: the body no longer reads as a large teddy bear. It is still a preview of the high-detail sculpt.
+
+| Picture | Shows |
+|---|---|
+| `renders/body_1_front_and_three_quarter.png` | Before and after, front and three-quarter |
+| `renders/body_2_side_and_back.png` | Before and after, side and back |
+| `renders/body_3_outlines.png` | Old and new outline on top of each other |
+| `renders/body_4_hips_and_shoulders.png` | Before and after, hips, shoulders, back |
+| `renders/body_5_night.png` | Before and after in the forest at night, front, side and back |
+| `renders/body_6_head_unchanged.png` | Before and after, face |
+| `renders/body_7_shape_in_clay.png` | Before and after in plain light clay, all four sides: only the shape |
+
+Cameras and lights are the same in every pair. Only the close views follow the body, because head and hips stand a little lower.
+
+**What changed**
+
+- **Pelvis and glutes.** The round glutes are gone. A small, bony pelvis with a wedge of tail bone runs into the thighs without a shelf.
+- **Waist and belly.** The belly is drawn in below the ribs, with hollows beside the spine and above the hip bones.
+- **Shoulders.** Instead of round caps there is a ridge of bone that sags between neck and corner. The right shoulder stands higher than the left. The collar bones arch down into the chest.
+- **Rib cage and back.** A narrow, deep rib cage sits slightly crooked on the pelvis. The back is highest right behind the neck. The ribs and a spine that wanders off the middle show under the hide, and lie bare in the open wound above the waist.
+- **Arms.** As long as before, with thin upper arms, tendons and heavy forearms that lead into the pincers.
+- **Legs.** Lean, with tendons, knees and shins. The feet are the same.
+- **Posture.** The trunk leans forward, the knees are bent, the arms are held forward and apart. It is not a crouch.
+
+**Measured with `pm5_body_check.py`**
+
+| | Before | After |
+|---|---|---|
+| Hips, width | 69 cm | 47 cm |
+| Hips, depth from front to back | 46 cm | 28 cm |
+| How far the glutes stand out behind the waist | 12.2 cm | 4.6 cm |
+| Waist, width | 38 cm | 29 cm |
+| Rib cage, width at the height of the armpits | 59 cm | 62 cm |
+| Upper arm, right | 24 cm | 20 cm |
+| Forearm, right | 32 cm | 25 cm |
+| Shoulders, width | 103 cm | 105 cm |
+| Standing height | 2.41 m | 2.35 m |
+| Separate pieces, open edges | | 1, 0 |
+
+The shoulders are as wide as before, but flatter and angular. The creature stands 6.5 cm lower because it leans further and bends its knees. The head has kept its size.
+
+**What stayed the same**
+
+- **Head.** It is copied from the approved sculpt, moved 8.5 cm forward and 6.5 cm down as one piece, not turned. 99.0 % of its 92,113 points are at their exact place. On the face, jaw and teeth the largest difference is 0.34 mm. Only the lower edge of the neck was changed, to meet the new body.
+- **Pincers.** 96 % of their points are within 1 mm of the approved ones. The rest is at the base and the wrist, where they meet the leaner arm.
+- **Material.** The same layers of hide, wounds and colours, laid on the new body at the same anatomical places.
+
 ## Scariness refinement (fourth preview)
 
 The polished Design 1 was approved as the foundation. This pass changes the head, the way the creature stands and the depth of its colours. Body, hide layout and hooked pincers are the approved ones.
@@ -186,4 +235,13 @@ python pm5_dread_check.py mesh ../model/work/q_dread.npz ../model/work/sk_dread.
 python pm5_dread_view.py final front,q34,face,face34,facelow,side,back,clawr,clawrs,chest,torch,meet,torchface 1000 14 1.8
 python pm5_dread_view.py dread front,q34,face,face34,facelow,side,back,clawr,clawrs,chest,torch,meet,torchface 1000 14 1.8
 python pm5_dread_sheets.py
+
+python pm5_body.py ../model/work/q_body.npz .0035                # body refinement: the sculpt (add "clay" and .008 for a quick look)
+python pm5_skin.py ../model/work/q_body.npz ../model/work/sk_body.npz withered
+python pm5_body_finish.py ../model/work/q_body.npz ../model/work/sk_body.npz ../model/work/s_body.npz          # approved head, wounds and posture
+python pm5_body_check.py head                                    # also: claws, mesh, stand, size
+python pm5_body_view.py dread front,q34,side,back,q34b,hips,hipb,topb,face,face34,torch,nside,nback 1000 14
+python pm5_body_view.py body front,q34,side,back,q34b,hips,hipb,topb,face,face34,torch,nside,nback 1000 14
+python pm5_body_view.py dread front,q34,side,back 900 8 1.8 clay  # and the same for body: the shape without the hide
+python pm5_body_sheets.py
 ```
