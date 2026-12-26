@@ -12,7 +12,49 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
-## Fuller upper arms (tenth preview, for approval)
+## Horror directions (eleventh preview, to choose from)
+
+How far can the horror go? The approved creature stays the baseline and is untouched. These are four separate explorations to hold against it. **They are sculpts to judge. Nothing has been applied to a game model.**
+
+| Picture | Shows |
+|---|---|
+| `renders/horror_1_front.png` to `horror_4_back.png` | Baseline and all four directions from the front, three-quarter, side and back. Same cameras, light and scale; all pictures lifted by the same amount so that the dark hide can be judged on any screen |
+| `renders/horror_5_husk.png` to `horror_8_drag.png` | Each direction against the baseline, all four sides |
+| `renders/horror_9_silhouettes.png` | Outlines only, and out of focus as at the edge of the light |
+| `renders/horror_10_night.png` | Forest at night by torch, each from where its idea works best (here cameras and torch strength differ; the Husk has a second torch behind it) |
+| `renders/horror_11_clay.png` | Plain clay, three-quarter and back |
+
+**What the study showed.** The face, the pincers and the hide already work. What holds the creature back is that all of its horror is on the surface. Out of focus, the outline is a big man standing still, and a body the eye can file under "man" is a body it knows how to deal with. So nothing was decorated. Each direction breaks one thing that is taken for granted about every living body, strongly enough to be read in a black outline.
+
+| Direction | What it breaks | What you see |
+|---|---|---|
+| **1 The Husk** | There is something inside | Something climbed out of its back. What walks is the empty skin, torn open from the neck to the hips at the back and through the belly in front. You see the forest, or somebody else's torch, straight through it. The question it leaves: where is the thing that came out? |
+| **2 The Passenger** | That is one creature | The body that walks has no head, only the hole where one was. Something paler sits on its back, has grown into its flanks like roots, holds it with two hooked arms, and looks at you over its shoulder. The face you know was never the big one's face |
+| **3 The Stoop** | The head is at the top | 3.07 m tall, a joint too many in arms and legs. The highest points are the shoulders and the arch of the neck, not a head. The face hangs on a long bent neck in front of its own chest, about where it always was: the body has climbed up behind it. From behind there is no head at all |
+| **4 The Drag** | A thing this size stands up | It lies. The legs are withered and trail behind, and the pincers have become the hooks it hauls itself along with. The elbows stand higher than the back, and the face is at the height of your knees |
+
+**Kept in all four:** the approved face. It is only moved, and in the Passenger and the Stoop tilted by 11 and 9 degrees as a whole. Measured on 44,707 points of it, half lie within 0.09 mm of the approved face and 99 of 100 within 1.1 mm, which is the grain of the new sculpting grid. Also kept: the hooked pincers, the torn hide and its colours. All limbs are the approved sculpt's own, bent and stretched. New surfaces (insides, torn edges) have the wine red of the existing tears.
+
+| | Height | Width | Depth | Outline shared with the baseline, front / side |
+|---|---|---|---|---|
+| Baseline | 2.41 m | 1.57 m | 1.24 m | |
+| Husk | 2.61 m | 1.57 m | 1.24 m | 79 / 81 % |
+| Passenger | 2.80 m | 1.59 m | 1.24 m | 63 / 52 % |
+| Stoop | 3.07 m | 1.79 m | 1.57 m | 33 / 29 % |
+| Drag | 1.64 m | 1.88 m | 2.70 m | 24 / 25 % |
+
+**Honest comparison** (my own reading; which one frightens most is for you to judge)
+
+- *Husk*: the smallest break with what is approved, and the least likely to be mistaken for another monster. Same stance and same limbs, so the same kind of skeleton and movements as the baseline (the chest and head sit 20 cm higher). Weak from the pure side view, where the opening is hidden and it looks like the baseline. The thin walls need two-sided surfaces in Roblox.
+- *Passenger*: the strongest story, and the slowest to read. It needs a second look, which a player who is running does not take. Twice the arms to animate, and the busiest shape of the four.
+- *Stoop*: the strongest outline and the most frightening standing still. It loses the heavy body that has been approved so far. Three metres need high doors, and the hanging head needs its own animation to come alive.
+- *Drag*: the most frightening in motion and the least like a man. It gives up the standing figure entirely, needs a completely new set of movements, and is easy to miss behind low cover.
+
+Tried and dropped: **The Wrung**, a body twisted like a wet cloth, which lost its weight and read as a lamp stand; a creature that wears its own shed faces, and one that imitates a tree, which were both decoration and not a different body.
+
+To rebuild (from `src/`, needs the tenth preview's `s_x_arms.npz`): `python pm5_horror.py KIND` with husk, passenger, stoop or drag; pictures `python pm5_horror_view.py h_KIND front,q34,side,back,hero 1000 14 2.8` and `... q34,back 760 8 1.8 clay` (also for `x_arms`); sheets `python pm5_horror_sheets.py`; checks `python pm5_horror_check.py KIND`. A cell size such as `.007` after KIND builds a quick rough version.
+
+## Fuller upper arms (tenth preview, approved: the current baseline)
 
 The refined original of the ninth preview is approved as the foundation. This is one small, local change to it: between shoulder and elbow the arms were noticeably thinner than the forearms, so the **upper arms** got a little more mass. The forearms were not reduced.
 
