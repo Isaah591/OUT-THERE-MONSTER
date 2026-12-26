@@ -12,7 +12,55 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
-## New body: the original's mass with an anatomy (eighth preview, for approval)
+## Refined original (ninth preview, for approval)
+
+The new body of the eighth preview was too bulky, rounded and fleshy and is **not taken further**. The original heavy body is the foundation again. This time nothing was laid on it: the original sculpt itself was used, with the same points, tears, plates and colours, and its form was shifted a little from below. What rises is balanced by what sinks beside it, so outline and mass stay the original's. **This is a sculpt to judge. Nothing has been applied to a game model, and there is no FBX or skeleton for it.**
+
+| Picture | Shows |
+|---|---|
+| `renders/refined_1_front_three_quarter_side_back.png` | Original and refined original from the four sides |
+| `renders/refined_2_shape_in_clay.png` | The same in plain light clay: only the shape |
+| `renders/refined_3_outlines.png` | Where the outline differs, four sides |
+| `renders/refined_4_chest_and_back.png` | Chest, shoulders and back, close |
+| `renders/refined_5_pelvis_and_seat.png` | Waist, pelvis, hips and seat, close |
+| `renders/refined_6_legs.png` | Thigh, knee and calf, close |
+| `renders/refined_7_head_unchanged.png` | The approved head on both |
+| `renders/refined_8_night.png` | In the forest at night, front and back |
+
+**What was put right**
+
+| | Original | Refined |
+|---|---|---|
+| Chest, shoulders, arms | The arms stand beside the chest like sleeves | Collar bone and breast muscle run into the arm, more wasted on its left. Behind, the ridge of the shoulder blade and two muscles do the same. The shoulder muscle ends in a point halfway down the upper arm, with a muscle in front of it and one behind |
+| Torso | A round barrel with an open rim over a pleated tube | Ribs slant round the sides to an arch over a sunken belly. A spine lies between two columns of muscle, also in the open wound at the back |
+| Waist and pelvis | The hips begin as a square box | The rim of the chest draws in and the hips slope from the waist to the outside of the thigh. Hip bones, groin, a flat tail bone |
+| Hips and seat | A ball with a hard crease under it | Flat on top, the crease below filled, running down into the thigh |
+| Legs | Tubes, thickest at the knee | A long muscle in front of the thigh, a kneecap with hollows beside it, a shin bone, a hollow behind the knee, two uneven heads of the calf, a heel cord |
+
+The accidental lumps between 3 and 12 cm wide were lowered where they hid these forms. The rough skin itself, the splits and the ragged edges are the original's. The colour is the original's too, slightly darker where the form sinks and slightly lighter where it rises.
+
+**Measured against the original** (cross-section = average area of three level slices)
+
+| | Change | | Change |
+|---|---|---|---|
+| Volume | -0.8 % (515.6 to 511.6 l) | Height | none (2.411 m) |
+| Outline, front and back | -0.2 % | Outline, side | +0.8 % |
+| Outline, three-quarter | -0.3 % | Chest | -1.8 % |
+| Waist | +3.3 % | Hips | -10.9 % |
+| Seat and top of the thighs | +1.7 % | Thighs (right / left) | +6.6 / +8.3 % |
+| Knees (right / left) | -9.4 / -7.9 % | Calves (right / left) | +7.3 / +9.5 % |
+| Ankles (right / left) | -7.0 / -8.2 % | Upper arms (right / left) | +2.7 / +1.3 % |
+
+The hips lose the square corners and the ball of the seat. The weight of the legs shifts a little from the knee and ankle to the thigh and calf. Outside head and pincers half of the points moved less than 4 mm, 95 % less than 31 mm, the most 82 mm.
+
+- **Head and pincers:** all 91,387 points of the head and all 127,429 points of the pincers are exactly where they were, with the same colour.
+- **Mesh:** one closed piece, no open edges. About 2,800 of 2.4 million tiny faces turned over inside deep splits, and 57,000 pairs of faces cut through each other there; the original already has 46,000 such pairs. They do not show, and a game model would be rebuilt over the surface anyway.
+
+**What to know when judging it.** From the front in the dark hide the change is quiet, because the outline is meant to stay; the clay pictures, the side and the back show it most clearly. The pincers were not touched, and the feet moved by 2 mm at most.
+
+Rebuilding: `python src/pm5_refine.py` (needs the work files of the original, see "Rebuilding" below), then `src/pm5_explore_view.py x_refine ...` for the pictures, `src/pm5_refine_check.py head|mesh|size|cross` for the checks and `src/pm5_refine_sheets.py` for the sheets.
+
+## New body: the original's mass with an anatomy (eighth preview, not taken further)
 
 The original heavy body (`dread`) is the foundation again, not Approach A. Bones and muscle groups were laid onto its own form, so that weight was added where a body carries it. **This is a sculpt to judge. Nothing has been applied to a game model, and there is no FBX or skeleton for it.** Head, pincers, height and stance are those of the original.
 
