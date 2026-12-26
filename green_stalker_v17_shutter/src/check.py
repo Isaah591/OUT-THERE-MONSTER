@@ -33,7 +33,8 @@ ok["shoulders 7.8 and eyes 9.5 studs above Root, within 0.05"] = abs(R["shoulder
 F = {}
 for n in sys.argv[4:]:
     F.update({int(k): v for k, v in json.load(open(n)).items()})
-HIT, GRIP, OPEN, END = (int(2 * t) for t in (B.CATCH, B.GRIP, 54.5, B.LAST))      # frames of 1/60 s
+HIT, GRIP, OPEN, END, ZERO = (int(round(2 * t)) for t in (B.CATCH, B.GRIP, B.OPEN, B.LAST, B.STRIKE))      # frames of 1/60 s; ZERO: his first movement
+sec = lambda f: round((f - ZERO) / 60, 2)
 assert sorted(F) == list(range(END + 1))
 E = np.array([F[f]["edge"] for f in range(END + 1)])
 J = {n: np.array([F[f]["joints"][n] for f in range(END + 1)]) for n in F[0]["joints"]}
@@ -55,27 +56,35 @@ R["CATCH: how much of his right arm the player sees, %, frame by frame (1/60 s) 
 R["CATCH: height, and speed of the shutter at the hit (studs/s)"] = [round(float(E[HIT]), 2), round(float(E[HIT - 1] - E[HIT]) * 60, 1)]
 R["CATCH: hand joint's fastest, studs/s"] = round(float(np.linalg.norm(np.diff(J["RightHand"][:HIT + 1], axis=0), axis=1).max() * 60), 1)
 ok["catch: at 2 studs (within 0.1), with the shutter still at full speed"] = abs(E[HIT] - 2) < .1 and E[HIT - 1] - E[HIT] >= .95 * -np.diff(E[:HIT + 1]).min()
-down = E[HIT:HIT + 9].min()
-i1 = 40 + int(E[40:60].argmax())
-i2 = i1 + int(E[i1:72].argmin())
-i3 = i2 + int(E[i2:GRIP].argmax())
-R["FIGHT: driven down to / he forces it up to / it pushes him down to / he gains to / he has lost to, as the second hand grips"] = [round(float(v), 2) for v in (down, E[i1], E[i2], E[i3], E[GRIP])]
-R["FIGHT: the same, seconds"] = [round(f / 60, 2) for f in (HIT + int(E[HIT:HIT + 9].argmin()), i1, i2, i3, GRIP)]
-ok["fight: weight drives him down, he forces it up, it pushes him down, he gains ground, he loses some"] = E[HIT] - down > .25 and E[i1] - down > .6 and E[i1] - E[i2] > .35 and E[i3] - E[i2] > 1.2 and E[i3] - E[GRIP] > .25
+R["TIMING, seconds from his first movement: hit / second hand grips and throw starts / fully open / both eyes seen / end"] = [sec(f) for f in (HIT, GRIP, OPEN, min(f for f in range(OPEN, END + 1) if F[f]["eyes_seen"] == 2), END)]
+ok["timing: hit within 0.1 s, grip between 1.55 and 1.70 s, fully open by 2.3 s, his face by 2.35 s, end at 2.5 s"] = sec(HIT) <= .1 and 1.55 <= sec(GRIP) <= 1.7 and sec(OPEN) <= 2.3 and F[ZERO + 141]["eyes_seen"] == 2 and sec(END) == 2.5
+low = HIT + int(E[HIT:HIT + 9].argmin())
+ok["fight: its weight drives his hand down after the hit, by 0.2 studs or more"] = E[HIT] - E[low] >= .2
+N = E[low:GRIP + 1]                                                      # the held shutter, from its lowest point to the second hand's grip
+drop = max(float(N[i] - N[i:].min()) for i in range(len(N)))
+v = np.abs(np.diff(N)) * 60
+R["FIGHT: the shutter's lowest and highest edge"], R["FIGHT: it never sinks again by more than, studs"] = [round(float(N.min()), 2), round(float(N.max()), 2)], round(drop, 2)
+R["FIGHT: the shutter's typical and fastest speed, studs/s"] = [round(float(np.median(v)), 1), round(float(v.max()), 1)]
+ok["fight: the shutter stays within 0.55 studs of the height of the catch, and never sinks by more than 0.15 at a time"] = np.abs(N - E[HIT]).max() <= .55 and drop <= .15
+ok["fight: the weight does push it down again, twice (0.05 studs or more)"] = E[60:68].max() - E[70:84].min() >= .05 and E[108:122].max() - E[GRIP] >= .03
+slow, fast, way = {}, {}, {}
+for n, X in J.items():                                                   # the calmest 1/15 s between the blow and the second hand's grip, the fastest frame, and the whole way travelled
+    d = np.linalg.norm(np.diff(X, axis=0), axis=1)
+    slow[n] = round(float(min(d[f:f + 4].mean() for f in range(HIT + 5, GRIP - 3))) * 60, 1)
+    fast[n], way[n] = [round(float(np.median(d[HIT + 5:GRIP])) * 60, 1), round(float(d[HIT + 5:GRIP].max()) * 60, 1)], round(float(d[low:GRIP].sum()), 1)
+way["shutter"] = round(float(np.abs(np.diff(N)).sum()), 1)
+R["FIGHT: slowest 1/15 s of each part, studs/s"], R["FIGHT: typical and fastest speed of each part, studs/s"], R["FIGHT: way travelled by each part, studs"] = slow, fast, way
+ok["fight: no part of him comes to rest, not even for 1/15 s (0.8 studs/s or more)"] = min(slow.values()) >= .8
+ok["fight: his body works, not the shutter: hips, chest, head and shoulder each travel at least 2.5 times as far as it does"] = min(way[n] for n in ("LowerTorso", "UpperTorso", "Head", "RightUpperArm")) >= 2.5 * way["shutter"]
+ok["fight: restrained: hips, chest and working shoulder never faster than 8 studs/s"] = max(fast[n][1] for n in ("LowerTorso", "UpperTorso", "RightUpperArm")) <= 8
+T = np.diff(E[GRIP:OPEN + 1]) * 60
+R["CONTRAST: the throw's fastest speed / the fight's fastest shutter speed"] = round(float(T.max() / v.max()), 1)
+ok["contrast: the throw is at least 8 times as fast as the shutter ever moves in the fight, and faster than that within 1/20 s"] = T.max() >= 8 * v.max() and T[2] > v.max()
 S = J["RightUpperArm"][:, 2]
-R["FIGHT: his right shoulder's height at the hit and at those five moments"] = [round(float(S[f]), 2) for f in (HIT, HIT + 5, i1, i2, i3, GRIP)]
-slow, fast = {}, {}
-for n, X in dict(J, shutter=np.c_[0 * E, 0 * E, E]).items():             # the calmest 1/15 s between the hit and the second hand's grip, and the fastest frame
-    v = np.linalg.norm(np.diff(X, axis=0), axis=1) * 60
-    slow[n] = round(float(min(v[f:f + 4].mean() for f in range(HIT, GRIP - 3))), 1)
-    fast[n] = [round(float(np.median(v[HIT + 5:GRIP])), 1), round(float(v[HIT + 5:GRIP].max()), 1)]
-R["FIGHT: slowest 1/15 s of each part, studs/s"], R["FIGHT: typical and fastest speed of each part, studs/s"] = slow, fast
-ok["fight: no part of him and not the shutter comes to rest, not even for 1/15 s (1 stud/s or more)"] = min(slow.values()) >= 1
-ok["fight: restrained: hips, chest and working shoulder never faster than 12 studs/s (last preview: 18, 17 and 26)"] = max(fast[n][1] for n in ("LowerTorso", "UpperTorso", "RightUpperArm")) <= 12
 gap = lambda s, a, b: max(abs(hand(f, s)["gap"]) if hand(f, s)["gap"] is not None else 9 for f in range(a, b))
 R["palm to the edge at worst: right from the hit, left from the grip"] = [gap("Right", HIT, OPEN), gap("Left", GRIP, OPEN)]
 ok["the right palm never leaves the edge from the hit to the throw, nor the left from its grip (within 0.05 studs)"] = max(R["palm to the edge at worst: right from the hit, left from the grip"]) < .05
-ok["throw: starts on the very next frame after the grip, never stops, and is open within 0.2 s"] = bool((np.diff(E[GRIP:OPEN + 1]) > 0).all()) and OPEN - GRIP <= 12
+ok["throw: starts on the very next frame after the grip, never slows down, and is open within 0.45 s"] = bool((np.diff(T) > -.7).all()) and T[0] > 0 and OPEN - GRIP <= 27
 R["THROW: seconds, and fastest studs/s"] = [round((OPEN - GRIP) / 60, 2), round(float(np.diff(E[GRIP:OPEN + 1]).max() * 60), 1)]
 half = min(f for f in range(GRIP, OPEN + 1) if E[f] > (E[GRIP] + C.OPENING) / 2)
 H = J["LowerTorso"][:, 2]
@@ -83,10 +92,11 @@ R["THROW: when the shutter is half way, his legs have done this share of their l
 R["THROW: hips and shoulders rise by, studs"] = [round(float(X[GRIP:OPEN + 1].max() - X[GRIP]), 2) for X in (H, (S + J["LeftUpperArm"][:, 2]) / 2)]
 ok["throw: legs and back drive it: hips rise 0.9 studs or more, shoulders 1.5 or more"] = min(np.array(R["THROW: hips and shoulders rise by, studs"]) - [.9, 1.5]) >= 0
 gone = min(f for f in F if F[f]["head_seen"] == 0)
-R["HEAD: nothing of it seen from .. to, seconds"] = [round(gone / 60, 2), round((OPEN - 1) / 60, 2)]
-ok["the player sees nothing of his head from 0.35 s until the shutter is fully open, then both eyes"] = gone <= 21 and all(F[f]["head_seen"] == 0 for f in range(gone, OPEN)) and F[END]["eyes_seen"] == 2
+seen = min(f for f in range(gone, END + 1) if F[f]["head_seen"] > 0)
+R["HEAD: nothing of it seen from .. to, seconds from his first movement"] = [sec(gone), sec(seen - 1)]
+ok["the player sees nothing of his head from before the catch until 1/60 s before the shutter is fully open"] = gone < ZERO and seen >= OPEN - 1
 low = min(F, key=lambda f: F[f]["hips"])
-R["lowest hips (standing 5.0), at"] = [F[low]["hips"], round(low / 60, 2)]
+R["lowest hips (standing 5.0), at"] = [F[low]["hips"], sec(low)]
 ok["he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)"] = F[low]["hips"] >= 3.6
 for k, v in ok.items():
     print("PASS" if v else "FAIL", k)

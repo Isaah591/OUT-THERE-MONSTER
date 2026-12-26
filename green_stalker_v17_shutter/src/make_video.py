@@ -1,10 +1,12 @@
-"""The rough motion as one labelled video: normal speed twice, then slowed down 4 times; 60 frames a second.   python make_video.py <frame dir> <out.mp4>"""
-import os, subprocess, sys
+"""The rough motion as one labelled video: normal speed twice, then slowed down 4 times; 60 frames a second.   python make_video.py <frame dir> <out.mp4> <rough_motion_every_frame.json>"""
+import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 D, out = sys.argv[1:3]
 F = lambda s: ImageFont.load_default(size=s)
-N = [(0, "The shutter falls. Arms at rest"), (29, "1. HE STOPS IT at 2 studs"), (34, "2. Its weight forces him down"), (40, "2. He forces it up"), (54, "2. It pushes him back down"), (63, "2. Slowly gaining ground"),
-     (90, "2. Losing ground, the second hand comes"), (100, "3. SECOND HAND GRIPS"), (101, "4. One explosive heave"), (109, "5. Fully open: his face"), (116, "Your approved jumpscare")]
+ZERO = 28                                                                # frame of his first movement: 0.00 s
+N = [(0, "The shutter falls. Arms at rest"), (29, "1. HE STOPS IT at 2 studs"), (34, "2. Its weight forces him down"), (41, "2. Fights it with legs, back and shoulder"), (69, "2. It drags his shoulder down"), (84, "2. Works it a little higher"),
+     (115, "2. Still holding as the second hand comes"), (129, "3. SECOND HAND GRIPS"), (131, "4. Throws it up with his whole body"), (156, "5. Fully open: his face"), (179, "Your approved jumpscare")]
+edge = {int(k): v["edge"] for k, v in json.load(open(sys.argv[3])).items()}
 fr = len([n for n in os.listdir(D) if n.startswith("side_")])
 w, h = Image.open(f"{D}/side_000.png").size
 top = 70 + h % 2                                                           # the encoder wants an even height
@@ -16,9 +18,9 @@ for rep, name in ((1, "normal speed"), (1, "normal speed"), (4, "slowed down 4 t
         I.paste(Image.open(f"{D}/side_{f:03d}.png").convert("RGB"), (w, top))
         d = ImageDraw.Draw(I)
         d.text((14, 8), [t for a, t in N if a <= f][-1], font=F(27), fill=(255, 205, 90))
-        d.text((14, 42), f"What the player sees      {f / 60:.2f} s, {name}", font=F(19), fill=(215, 215, 210))
+        d.text((14, 42), f"What the player sees      {(f - ZERO) / 60:.2f} s, {name}", font=F(19), fill=(215, 215, 210))
         d.text((w + 14, 8), "ROUGH MOVEMENT, NOT THE FINAL ANIMATION", font=F(27), fill=(235, 235, 230))
-        d.text((w + 14, 42), "Side view, wall cut away", font=F(19), fill=(215, 215, 210))
+        d.text((w + 14, 42), f"Side view, wall cut away      shutter at {edge.get(f, 8.1):.1f} studs", font=F(19), fill=(215, 215, 210))
         n = rep if 0 < f < fr - 1 else 20 + rep
         for _ in range(n):
             ff.stdin.write(I.tobytes())

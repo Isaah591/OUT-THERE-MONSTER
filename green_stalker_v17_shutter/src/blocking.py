@@ -12,22 +12,23 @@ import bpy
 from mathutils import Matrix
 import scene as C, poses as Q
 
-# Times are in frames of 1/30 s; the motion itself is solved at 60 a second, so every half frame.
-STRIKE, CATCH, GRIP = 14, 15.5, 50                                       # his first movement; the hand meets the moving shutter; the second hand grips and the throw starts at once
-KEYS = [(0, "start"), (STRIKE, "start"), (14.5, ("start", "catch", .1)), (15, ("start", "catch", .52)), (CATCH, "catch"), (17.8, "driven"), (19.5, ("driven", "up1", .12)), (23, ("driven", "up1", .6)),
-        (26, "up1"), (28.5, ("up1", "down1", .5)), (31, "down1"), (34, ("down1", "up2", .24)), (37, ("down1", "up2", .47)), (40.5, ("down1", "up2", .73)), (44.5, "up2"), (46.3, ("up2", "down2", .5)),
-        (48, "down2"), (GRIP, "second"), (51.5, "drive"), (53, "lift"), (54, "peak"), (55, ("peak", "open", .5)), (57, "open"), (57.5, "open")]
-# Up to the catch this is the fall from the brief, at full speed into his hand.  Then its weight drives him down, he forces it up, it pushes him down again, he gains
-# ground bit by bit, and loses some of it as the second hand comes.  Small hitches all the way: neither side ever gives in
-EDGE = Curve([0, 6, 9, 12, 13.5, 15, 15.5, 16.5, 17.8, 19, 20, 21, 23, 24, 26, 27, 28.5, 29.5, 31, 32, 34, 35, 37, 38, 40, 41, 43.5, 44.5, 45.5, 47, 48, 49.2, 50, 50.5, 51, 52, 53, 54, 54.5, 57.5],
-             [8.10, 7.96, 7.39, 5.86, 4.52, 2.64, 2.0, 1.76, 1.66, 1.71, 1.84, 1.82, 2.16, 2.14, 2.51, 2.43, 2.23, 2.21, 2.02, 2.10, 2.46, 2.42, 2.86, 2.80, 3.26, 3.20, 3.72, 3.80, 3.72, 3.55, 3.57, 3.43, 3.40, 3.55, 3.88, 4.80, 6.0, 7.2, 8.1, 8.1])
-LAST, JUMP = 57.5, 7                                                     # the jumpscare goes on from its own frame 7, already past the block above the doorway
-STEPS = [(CATCH, 18, Q.STAND, Q.BRACE, .12), (51.5, 54.5, Q.BRACE, Q.DRIVE, .35)]      # the left foot: driven out behind him by the blow, planted for the whole fight, through with the throw
+# Times are in frames of 1/30 s from the start of the shutter's fall; the motion itself is solved at 60 a second, so every half frame.
+# at(t) turns seconds counted from his first movement, as in the brief for the timing, into such frames.
+STRIKE, CATCH = 14, 15.5                                                 # his first movement (0.00 s); the hand meets the moving shutter (0.05 s)
+at = lambda t: STRIKE + 30 * t
+GRIP, OPEN, LAST, JUMP = at(1.7), 78, at(2.5), 7                    # the second hand has gripped and the throw starts at once; fully open; the jumpscare goes on from its own frame 7
+KEYS = [(0, "start"), (STRIKE, "start"), (14.5, ("start", "catch", .1)), (15, ("start", "catch", .52)), (CATCH, "catch"), (at(.13), "driven"),
+        (at(.24), ("driven", "legs", .25)), (at(.42), "legs"), (at(.62), "back"), (at(.8), "sag"), (at(.93), ("sag", "brace", .5)), (at(1.05), "brace"), (at(1.18), ("brace", "gain", .45)),
+        (at(1.4), "gain"), (at(1.56), "reach"), (GRIP, "second"), (at(1.836), "explode"), (at(1.927), "drive"), (at(2.022), "lift"), (at(2.088), "peak"), (OPEN, "top"),
+        (at(2.21), ("top", "open", .35)), (at(2.32), "open"), (LAST, "loom")]
+# Up to the catch this is the fall from the brief, at full speed into his hand.  Then it stays near that height: its weight sinks it a little, he creeps it up, it sinks a little again
+EDGE = Curve([0, 6, 9, 12, 13.5, 15, 15.5, at(.085), at(.13), at(.22), at(.42), at(.6), at(.8), at(.88), at(1.02), at(1.1), at(1.18), at(1.38), at(1.48), at(1.6), GRIP],
+             [8.10, 7.96, 7.39, 5.86, 4.52, 2.64, 2.0, 1.82, 1.77, 1.79, 1.97, 2.09, 2.01, 2.03, 2.16, 2.20, 2.19, 2.47, 2.49, 2.46, 2.45])
+POWER = 1.7                                                              # the throw: already faster than anything before it after 1/20 s, and faster and faster until the shutter slams into the top
+STEPS = [(CATCH, 18, Q.STAND, Q.BRACE, .12), (at(1.88), at(2.12), Q.BRACE, Q.DRIVE, .35)]      # the left foot: driven out behind him by the blow, planted for the whole fight, through with the throw
 # In the fight the load travels: when the shutter pushes, hand first, then chest, hips, head; when he pushes, legs and hips first and the chest after them (delay in frames)
-LAG = dict(UT=.4, LT=.6, h=.9, N=.9, H=1.1, LA=.9, LE=1.1, LW=1.1)
-PUSH = Curve([15.5, 17.8, 20, 25, 27, 30, 32.5, 43, 45.5, 50], [1, 1, -.7, -.5, 1, .8, -.7, -.4, 1, 0])
-# small changes of leverage under the load: he settles his weight over the right leg, turns the elbow in, drops the shoulder, tries again
-SHIFT = [Curve([15.5, 18, 22, 25, 29, 33, 36, 39, 42, 46, 50], y) for y in ([0, .5, -.6, .3, .9, -.8, .3, -.7, .5, .6, 0], [0, .8, .1, -.7, .6, .7, -.6, .4, -.8, .5, 0])]
+LAG = dict(UT=.5, LT=.8, h=1.2, N=1.2, H=1.5, LA=1.3, LE=1.6, LW=1.6)
+PUSH = Curve([CATCH, at(.13), at(.24), at(.55), at(.7), at(.82), at(.95), at(1.35), at(1.5), GRIP], [1, 1, -.7, -.5, 1, .8, -.7, -.4, .8, 0])
 
 
 def fight(f):
@@ -37,17 +38,25 @@ def fight(f):
 
 def strain(f):
     """How hard he shakes: from the blow until the moment the second hand grips, never less than 3/4."""
-    return float(np.clip((f - CATCH) / 1.5, 0, 1) * np.clip(GRIP + .5 - f, 0, 1) * (.75 + .25 * np.sin(f / 30 * 9 + 1)))
+    return float(np.clip((f - CATCH) / 1.5, 0, 1) * np.clip(GRIP + .5 - f, 0, 1) * (.8 + .2 * np.sin(f / 30 * 7 + 1)))
 
 
 def tremble(f, k):
-    """Several quick rhythms on top of each other, so that no moment of the fight is at rest."""
+    """Several quick rhythms on top of each other: muscles at their limit."""
     t = f / 30
     return (np.sin(2 * np.pi * 6.7 * t + 1.7 * k) + .7 * np.sin(2 * np.pi * 10.3 * t + 2.9 * k) + .4 * np.sin(2 * np.pi * 14.9 * t + 4.1 * k)) / 1.5
 
 
+def adjust(f, k):
+    """Slower, uneven: he settles his weight, turns the elbow in, drops the shoulder, tries again."""
+    t = f / 30
+    return (np.sin(2 * np.pi * 1.55 * t + 2.3 * k) + .6 * np.sin(2 * np.pi * 2.7 * t + 1.1 * k + 1)) / 1.3
+
+
 def edge(f):
-    return float(EDGE(f) + (.05 * strain(f) * tremble(f, 0) if f < GRIP else 0))
+    if f > GRIP:
+        return float(EDGE(GRIP) + (C.OPENING - EDGE(GRIP)) * min((f - GRIP) / (OPEN - GRIP), 1) ** POWER)
+    return float(EDGE(f) + .008 * strain(f) * tremble(f, 0))             # a shiver, no more: the weight is far too great to bounce
 
 
 def keys(R, wd, i, n):
@@ -57,29 +66,32 @@ def keys(R, wd, i, n):
 def frame(R, K, f):
     mix = lambda k, g: g(k) if isinstance(k, str) else g(k[0]) * (1 - k[2]) + g(k[1]) * k[2]
     t = [a for a, _ in KEYS]
-    at = lambda g, f=f: Curve(t, [mix(k, g) for _, k in KEYS])(f)
+    val = lambda g, f=f: Curve(t, [mix(k, g) for _, k in KEYS])(f)
     lag = lambda k: next((x for n, x in LAG.items() if k.startswith(n)), 0) * fight(f) * float(PUSH(np.clip(f, CATCH, GRIP)))
-    v = {k: float(at(lambda n: K[n][k], f - lag(k))) for k in Q.FREE}
+    v = {k: float(val(lambda n: K[n][k], f - lag(k))) for k in Q.FREE}
     a = strain(f)
-    for i, (k, x) in enumerate(dict(UTx=.8, UTz=.8, UTy=.6, LTx=.55, LTz=.5, Hx=1.0, Hy=1.1, Hz=.8, LAx=1.2, LE=1.6, RAy=1.2, hx=.03, hy=.03, hz=.036).items()):
+    for i, (k, x) in enumerate(dict(UTx=1.0, UTz=1.0, UTy=.8, LTx=.65, LTz=.6, Hx=1.0, Hy=1.1, Hz=.8, LAx=1.2, LE=1.6, RAy=1.2, hx=.036, hy=.036, hz=.043).items()):
         v[k] += x * a * tremble(f - .6, i + 1)
-    a, b = (fight(f) * float(c(np.clip(f, CATCH, GRIP))) for c in SHIFT)
-    for k, x in dict(hx=-.1 * a, hz=-.06 * b, LTz=1.8 * a, UTz=1.2 * b, UTy=1.5 * a, LTx=1.2 * b, RAy=5 * a, Hz=-1.5 * b).items():
+    a, b, c = (fight(f) * adjust(f, k) for k in (0, 1, 2))
+    for k, x in dict(hx=-.16 * a, hy=.12 * c, hz=-.1 * b, LTz=2.4 * a, UTz=2 * b, UTy=2.4 * a, LTx=2 * b, RAy=5 * a, Hz=-1.5 * b, Hy=2 * c, LAx=2 * c, LE=3 * a).items():
         v[k] += x
-    p = dict(edge=edge(f), tilt=float(at(lambda n: Q.POSES[n].get("tilt", 0))), jaw=float(max(at(lambda n: Q.POSES[n]["jaw"]) + strain(f) * tremble(f, 9), 0)), palm={}, palm_z={}, left=None, face=None, hip=None)
+    p = dict(edge=edge(f), tilt=float(val(lambda n: Q.POSES[n].get("tilt", 0))), jaw=float(max(val(lambda n: Q.POSES[n]["jaw"]) + strain(f) * tremble(f, 9), 0)), palm={}, palm_z={}, left=None, face=None, hip=None)
     t0, t1, u, w, up = STEPS[0] if f < 30 else STEPS[1]
     s = float(np.clip((f - t0) / (t1 - t0), 0, 1))
     e = s * (2 - s) if f < 30 else s * s * (3 - 2 * s)                   # the blow throws it back at once
-    heel = [float(at(lambda n: (*Q.POSES[n]["feet"][k], 0)[4])) for k in "RL"]
+    heel = [float(val(lambda n: (*Q.POSES[n]["feet"][k], 0)[4])) for k in "RL"]
     p["feet"] = dict(R=(*u["R"], heel[0]), L=tuple(x + (y - x) * e for x, y in zip(u["L"], w["L"]))[:3] + (up * np.sin(np.pi * s), heel[1]))
     if CATCH <= f:
         g = lambda n, i: Q.POSES[n]["palm"].get("R", (-1.0, 2.9))[i]
-        p["palm"]["R"] = (float(at(lambda n: g(n, 0))), float(at(lambda n: g(n, 1))))
+        p["palm"]["R"] = (float(val(lambda n: g(n, 0))), float(val(lambda n: g(n, 1))))
         p["palm_z"]["R"] = min(p["edge"], 7.95)
-    if GRIP <= f:
+        w = strain(f)                                                    # the hand works under the edge: it slips a little and digs in again
+        p["palm"]["R"] = (p["palm"]["R"][0] + w * (.07 * adjust(f, 3) + .015 * tremble(f, 10)), p["palm"]["R"][1] + w * .04 * adjust(f, 4))
+        p["tilt"] += w * (.05 * adjust(f, 5) + .02 * tremble(f, 11))
+    if GRIP - .5 <= f:                                                   # it comes up from below and closes on the edge
         g = lambda n, i: Q.POSES[n]["palm"].get("L", (1.4, 2.9))[i]
-        p["palm"]["L"] = (float(at(lambda n: g(n, 0))), float(at(lambda n: g(n, 1))))
-        p["palm_z"]["L"] = min(p["edge"], 7.95)
+        p["palm"]["L"] = (float(val(lambda n: g(n, 0))), float(val(lambda n: g(n, 1))))
+        p["palm_z"]["L"] = min(p["edge"], 7.95) - .08 * max(GRIP - f, 0)
     p["want"] = {k: (x, 4) for k, x in v.items() if k[0] != "h"}
     p["want"].update({k: (v[k], 60) for k in ("hx", "hy", "hz")})
     v, B, W, s = Q.settle(R, p, v, 1e-4)
