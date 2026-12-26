@@ -175,7 +175,7 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
             sc.camera = cam
             if inside:
                 sc.camera = free
-                p, t, lens = {"side": ((-26, -1.2, 5.6), (0, -.9, 5.05), 43), "inside": ((-15, 17, 8.5), (0.2, -1.4, 4.7), 44)}[v]
+                p, t, lens = {"side": ((-26, -1.2, 6.2), (0, -.9, 5.75), 36.5), "inside": ((-15, 17, 8.5), (0.2, -1.4, 4.7), 44)}[v]
                 free.location, free.data.lens = p, lens
                 aim(free, t)
             bpy.context.view_layer.update()

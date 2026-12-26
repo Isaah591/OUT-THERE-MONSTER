@@ -1,0 +1,121 @@
+{
+ "checks": {
+  "same 20 bones, parents and joint positions as your FBX (unscaled)": true,
+  "same 8 meshes, same triangle counts and size as your FBX": true,
+  "the FBX itself is at scale 1; 1.238 is applied once, on the object": true,
+  "shoulders 7.8 and eyes 9.5 studs above Root, within 0.05": true,
+  "the shutter is 9.25 x 10.3 x 1.1, 3 studs ahead of Root, and never above 8.1": true,
+  "every frame: nothing goes into the shutter, the block, the walls or the floor": true,
+  "catch: no preparation: until 0.05 s before the hit no part of him has moved (0.02 studs), arms hanging": true,
+  "catch: his hand is not under the shutter in any frame before the hit": true,
+  "catch: at 2 studs (within 0.1), with the shutter still at full speed": true,
+  "catch: he stops it within 0.15 studs of where his hand meets it": true,
+  "push: the shutter only ever rises: it never stops and never sinks, not in one frame": true,
+  "push: slow and steady: 1 to 1.5 studs in all, never faster than 2 studs/s": true,
+  "push: no part of him stops, not even for 1/10 s": true,
+  "push: his whole body goes up with it: hips 0.4 studs or more, chest 0.4, working shoulder 0.8, by the time the endings part": true,
+  "push: restrained: hips, chest and working shoulder never faster than 6.5 studs/s": true,
+  "timing: grip at 1.7 s, fully open by 2.05 s, his face by 2.35 s, end at 2.5 s": true,
+  "one hand holds it alone until the second is there: the left hand is not under the shutter before 1.6 s": true,
+  "throw: starts on the very next frame after the grip, gets faster and faster, and is open within 0.35 s": true,
+  "throw: at least 15 times as fast as anything in the push": true,
+  "the right palm never leaves the edge from the hit to the release, nor the left from its grip (within 0.05 studs)": true,
+  "throw: the whole body drives it: hips rise 0.9 studs or more, shoulders 1.9 or more": true,
+  "throw: both hands finish overhead, wrists 10.5 studs up or more": true,
+  "the player sees nothing of his head from before the catch until 1/60 s before the shutter is fully open": true,
+  "he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)": true
+ },
+ "measured": {
+  "shoulder joints above Root": 7.826,
+  "eyes above Root": 9.498,
+  "CATCH: seconds from his first movement to the hit": 0.05,
+  "CATCH: how much of his right arm the player sees, %, frame by frame (1/60 s) up to the hit": [
+   89.6,
+   84.6,
+   71.6,
+   58.2,
+   33.7,
+   9.6,
+   0.0,
+   0.0,
+   10.6
+  ],
+  "CATCH: height, and speed of the shutter at the hit (studs/s)": [
+   2.0,
+   38.4
+  ],
+  "CATCH: hand joint's fastest, studs/s": 123.4,
+  "CATCH: it still sinks by, studs, before he has it": 0.13,
+  "PUSH: from .. to, seconds": [
+   0.13,
+   1.7
+  ],
+  "PUSH: the shutter's edge from .. to": [
+   1.87,
+   3.2
+  ],
+  "PUSH: the shutter's slowest, typical and fastest speed, studs/s": [
+   0.23,
+   0.88,
+   1.47
+  ],
+  "PUSH: slowest 1/10 s of each part, studs/s": {
+   "LowerTorso": 0.53,
+   "Head": 1.68,
+   "RightHand": 0.52,
+   "LeftHand": 1.42,
+   "RightUpperArm": 0.93,
+   "LeftUpperArm": 1.46,
+   "UpperTorso": 0.6
+  },
+  "PUSH: fastest frame of each part, studs/s": {
+   "LowerTorso": 3.3,
+   "Head": 8.0,
+   "RightHand": 3.3,
+   "LeftHand": 15.3,
+   "RightUpperArm": 6.0,
+   "LeftUpperArm": 7.4,
+   "UpperTorso": 3.5
+  },
+  "PUSH: how far each part has come up by the split, studs": {
+   "LowerTorso": 0.51,
+   "Head": 0.89,
+   "RightHand": 0.92,
+   "LeftHand": 0.39,
+   "RightUpperArm": 0.98,
+   "LeftUpperArm": 0.53,
+   "UpperTorso": 0.55
+  },
+  "TIMING, seconds from his first movement: hit / second hand grips and throw starts / shutter leaves his hands / fully open / both eyes seen / end": [
+   0.05,
+   1.7,
+   1.93,
+   2.0,
+   2.27,
+   2.5
+  ],
+  "THROW: seconds, and the shutter's fastest speed, studs/s": [
+   0.3,
+   30.3
+  ],
+  "THROW: that is so many times its fastest speed in the push": 20.6,
+  "palm to the edge at worst: right from the hit, left from the grip, to the release": [
+   0.005,
+   0.003
+  ],
+  "THROW: hips, shoulders and hands rise by, studs": [
+   1.09,
+   2.06,
+   7.94
+  ],
+  "THROW: both wrists get as high as, studs (eyes 10.2)": 11.01,
+  "HEAD: nothing of it seen from .. to, seconds": [
+   -0.15,
+   1.97
+  ],
+  "lowest hips (standing 5.0), at": [
+   3.89,
+   0.13
+  ]
+ }
+}
