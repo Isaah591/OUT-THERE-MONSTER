@@ -3,7 +3,7 @@
   "check": "binary FBX 7.4",
   "ok": true,
   "version": 7400,
-  "megabytes": 32.4
+  "megabytes": 32.5
  },
  {
   "check": "seven MeshParts with the planned names, nothing else",

@@ -53,7 +53,7 @@ The sculpt has 2,411,988 triangles in one piece. Roblox allows fewer than 20,000
 
 1 stud = 0.28 m, as for ASTRA (10.30 studs) and the Green Stalker (8.41 studs). This creature is **8.61 studs** tall, 5.60 wide and 4.44 deep. All three files have the same axes and units and face Roblox's front.
 
-The exported file was read back and passed every check (`analysis/check_file.json`, `analysis/check_scale.json`). **Roblox Studio itself cannot run here**, so the import is still untested.
+The exported file was read back and passed every check (`analysis/check_file.json`, `analysis/check_scale.json`). The hidden closing surfaces were also looked for from 40 directions (`analysis/caps_seen.json`): at most 13 mm² show in one view, too little to see. **Roblox Studio itself cannot run here**, so the import is still untested.
 
 ## Folders
 

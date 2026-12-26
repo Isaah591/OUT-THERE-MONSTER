@@ -27,7 +27,7 @@ From the ZIP:
 
 | Group | Setting | Set to | Why |
 |---|---|---|---|
-| File General | Upload to Roblox | off, if you like | this is only a test copy; the rigged file will replace it |
+| File General | Upload to Roblox | off | Roblox recommends this for testing: no extra copies in your Toolbox. The rigged file will be uploaded |
 | File General | Add to Workspace | **on** | otherwise nothing appears |
 | File General | Anchored | **on** | keeps the seven parts standing still; with a skeleton this will be off |
 | Rig General | Rig Type | **No Rig** (may not be shown) | there is no skeleton in this file |

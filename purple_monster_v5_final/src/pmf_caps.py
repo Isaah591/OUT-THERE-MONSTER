@@ -125,9 +125,10 @@ def bury(v, c, body, room, rounds=6, shortest=.006):
         C = [t for k, t in enumerate(C) if k not in busy] + add
         if not busy: break
     show = np.full(len(C), -1.); at = np.zeros((len(C), 3))                             # what still shows: how far out, and where
+    n = 9; fine = np.array([(i + 1 / 3, j + 1 / 3, n - i - j - 2 / 3) for i in range(n) for j in range(n - i)]) / n
     for k, t in enumerate(C):
         X = np.array([P[i] for i in t])
-        for q in B @ X:
+        for q in fine @ X:
             e = -body.depth(q)
             if e > show[k]: show[k], at[k] = e, q
     return np.array(P[n0:]).reshape(-1, 3), np.array(C, int), show, at
