@@ -1,12 +1,11 @@
-"""Checks the preview poses on the meshes Blender itself deforms, and that rig and model are the V17 originals.
+"""Checks the rough motion frame by frame, on the meshes Blender itself deforms, and that rig and model are the V17 originals.
 
-    python check.py <reference scene .blend> <GreenStalkerV17.fbx> <out.json>"""
+    python check.py <reference scene .blend> <GreenStalkerV17.fbx> <out.json> <json files written by visible.py ...>"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy, addon_utils
-import scene as C, poses as Q, visible
+import scene as C, poses as Q, blocking as B
 blend, fbx, out = sys.argv[1:4]
-seen = visible.main(blend, 1, len(Q.MAIN))[0]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("io_scene_fbx")
 bpy.ops.import_scene.fbx(filepath=fbx)
@@ -31,44 +30,56 @@ ok["the FBX itself is at scale 1; 1.238 is applied once, on the object"] = fbx_s
 g = lambda n: np.array(ao.matrix_world @ ao.data.bones[n].head_local)
 R["shoulder joints above Root"], R["eyes above Root"] = round(float((g("LeftUpperArm") + g("RightUpperArm"))[2] / 2), 3), round(float((g("LeftEye") + g("RightEye"))[2] / 2), 3)
 ok["shoulders 7.8 and eyes 9.5 studs above Root, within 0.05"] = abs(R["shoulder joints above Root"] - 7.8) < .05 and abs(R["eyes above Root"] - 9.5) < .05
+F = {}
+for n in sys.argv[4:]:
+    F.update({int(k): v for k, v in json.load(open(n)).items()})
+HIT, GRIP, OPEN, END = (int(2 * t) for t in (B.CATCH, B.GRIP, 54.5, B.LAST))      # frames of 1/60 s
+assert sorted(F) == list(range(END + 1))
+E = np.array([F[f]["edge"] for f in range(END + 1)])
+J = {n: np.array([F[f]["joints"][n] for f in range(END + 1)]) for n in F[0]["joints"]}
+hand = lambda f, s: F[f]["hand"][s]
 sh = bpy.data.objects["REF_Shutter"]
-for n in Q.MAIN:
-    p, look = Q.POSES[n], seen[Q.POSES[n]["frame"]]
-    sc.frame_set(p["frame"])
-    dg = bpy.context.evaluated_depsgraph_get()
-    P = {}
-    for o in ao.children:
-        e = o.evaluated_get(dg)
-        me = e.to_mesh()
-        v = np.empty(len(me.vertices) * 3)
-        me.vertices.foreach_get("co", v)
-        M = np.array(e.matrix_world)
-        P[o.name[len(Q.ARM) + 1:]] = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
-        e.to_mesh_clear()
-    A = np.concatenate(list(P.values()))
-    c, d = np.array(sh.matrix_world.translation), np.array(sh.dimensions)
-    lo, hi = c - np.array([C.SHUTTER_W, C.SHUTTER_T, C.SHUTTER_H]) / 2, c + np.array([C.SHUTTER_W, C.SHUTTER_T, C.SHUTTER_H]) / 2
-    into = np.minimum(A - lo, hi - A).min(1).max()
-    wall = np.minimum.reduce([A[:, 2] - C.OPENING, C.WALL_T / 2 - np.abs(A[:, 1] + C.SHUTTER_AHEAD)]).max()
-    side = np.minimum.reduce([np.abs(A[:, 0]) - C.SHUTTER_W / 2, C.WALL_T / 2 - np.abs(A[:, 1] + C.SHUTTER_AHEAD)]).max()
-    r = R[n] = {"shutter bottom": round(float(lo[2]), 3), "into the shutter": round(float(into), 3), "into the floor": round(float(-A[:, 2].min()), 3), "top of him": round(float(A[:, 2].max()), 2)}
-    ok[f"{n}: shutter at {p['edge']}, its centre 5.15 higher and 3 studs ahead of Root"] = np.abs(c - [0, -3, p["edge"] + 5.15]).max() < 1e-5
-    ok[f"{n}: nothing in the shutter, floor, block or side walls (within 0.05 studs)"] = into < .05 and -A[:, 2].min() < .05 and wall < 0 and side < 0
-    for s in p["palm"]:
-        n2 = {"R": "Right", "L": "Left"}[s]
-        V = P[n2 + "Arm"]
-        u = V[(V[:, 1] > lo[1]) & (V[:, 1] < hi[1])]
-        r[n2 + " palm to the edge"], r[n2 + " hand reaches under"] = round(float(lo[2] - u[:, 2].max()), 3), round(float(hi[1] - V[:, 1].min()), 2)
-        gap = .2 if n == "open" else .02                                 # thrown open: it is just leaving his hands
-        ok[f"{n}: {n2.lower()} palm touches the bottom edge (within {gap} studs)"] = abs(lo[2] - u[:, 2].max()) < gap
-    r["how much of his head the player sees, %"], r["hip joint above the floor (standing 5.0)"] = look["head_seen"], look["hips"]
-    if n != "open":
-        ok[f"{n}: the player sees nothing of his head, jaw or eyes"] = look["head_seen"] == 0
-    if n == "open":
-        ok["open: the player sees both of his eyes"] = look["eyes_seen"] == 2
-    ok[f"{n}: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)"] = look["hips"] >= 4.0
-    F = np.concatenate([P["Head"], P["Jaw"]])
-    r["face to the shutter's near face"] = round(float(F[:, 1].min() - hi[1]), 2)
+good = []
+for f in range(0, END + 1, 5):
+    sc.frame_set(f)
+    good.append(np.abs(np.array(sh.matrix_world.translation) - [0, -3, F[f]["edge"] + 5.15]).max() < .006)
+ok["the shutter is 9.25 x 10.3 x 1.1, 3 studs ahead of Root, and never above 8.1"] = all(good) and np.abs(np.array(sh.dimensions) - [9.25, 1.1, 10.3]).max() < 1e-4 and E.max() <= 8.1
+ok["every frame: nothing goes into the shutter, the block, the walls or the floor"] = not any(F[f]["clip"] for f in F)
+first = min(f for f in F if hand(f, "Right")["under"] > 0)
+R["CATCH: his arm is first under the shutter, seconds before the hit"], R["CATCH: height, and speed of the shutter at the hit (studs/s)"] = round((HIT - first) / 60, 3), [round(float(E[HIT]), 2), round(float(E[HIT - 1] - E[HIT]) * 60, 1)]
+R["CATCH: hand joint's fastest, studs/s"] = round(float(np.linalg.norm(np.diff(J["RightHand"][:HIT + 1], axis=0), axis=1).max() * 60), 1)
+fall = (hand(first, "Right")["lowest"] - hand(first + 1, "Right")["lowest"]) * 60
+R["CATCH: how fast his hand is still falling as it slides under, studs/s"] = round(fall, 1)
+ok["catch: his hand never waits: it slides under 1/30 s before the hit at the earliest, still falling as fast as the shutter"] = HIT - first <= 2 and fall >= 35
+ok["catch: 0.1 s before the hit he still stands (hips 4.8 or higher) with his hand above 3.5 studs"] = F[HIT - 6]["hips"] >= 4.8 and hand(HIT - 6, "Right")["lowest"] > 3.5
+ok["catch: at 2 studs (within 0.1), with the shutter still at full speed"] = abs(E[HIT] - 2) < .1 and E[HIT - 1] - E[HIT] >= .95 * -np.diff(E[:HIT + 1]).min()
+ok["catch: its weight still drives his hand down after the hit, by 0.25 studs or more"] = E[HIT] - E[HIT:HIT + 8].min() >= .25
+turn, last, way = [], E[HIT + 4], 1                                      # how often the fight tips over by 0.3 studs or more
+for f in range(HIT + 4, GRIP + 1):
+    if way * (E[f] - last) > 0:
+        last = E[f]
+    elif abs(E[f] - last) >= .3:
+        turn.append((round(f / 60, 2), round(float(last), 2)))
+        last, way = E[f], -way
+R["FIGHT: turning points (noticed at, height)"] = turn
+ok["fight: it tips one way or the other at least 8 times"] = len(turn) >= 8
+slow = {}
+for n, X in dict(J, shutter=np.c_[0 * E, 0 * E, E]).items():             # the calmest 1/15 s between the hit and the second hand's grip
+    v = np.linalg.norm(np.diff(X, axis=0), axis=1) * 60
+    slow[n] = round(float(min(v[f:f + 4].mean() for f in range(HIT, GRIP - 3))), 1)
+R["FIGHT: slowest 1/15 s of each part, studs/s"] = slow
+ok["fight: no part of him and not the shutter comes to rest, not even for 1/15 s (3 studs/s or more)"] = min(slow.values()) >= 3
+gap = lambda s, a, b: max(abs(hand(f, s)["gap"]) if hand(f, s)["gap"] is not None else 9 for f in range(a, b))
+R["palm to the edge at worst: right from the hit, left from the grip"] = [gap("Right", HIT, OPEN), gap("Left", GRIP, OPEN)]
+ok["the right palm never leaves the edge from the hit to the throw, nor the left from its grip (within 0.05 studs)"] = max(R["palm to the edge at worst: right from the hit, left from the grip"]) < .05
+ok["throw: starts on the very next frame after the grip, never stops, and is open within 0.2 s"] = bool((np.diff(E[GRIP:OPEN + 1]) > 0).all()) and OPEN - GRIP <= 12
+R["THROW: seconds, and fastest studs/s"] = [round((OPEN - GRIP) / 60, 2), round(float(np.diff(E[GRIP:OPEN + 1]).max() * 60), 1)]
+gone = min(f for f in F if F[f]["head_seen"] == 0)
+R["HEAD: nothing of it seen from .. to, seconds"] = [round(gone / 60, 2), round((OPEN - 1) / 60, 2)]
+ok["the player sees nothing of his head from 0.35 s until the shutter is fully open, then both eyes"] = gone <= 21 and all(F[f]["head_seen"] == 0 for f in range(gone, OPEN)) and F[END]["eyes_seen"] == 2
+low = min(F, key=lambda f: F[f]["hips"])
+R["lowest hips (standing 5.0), at"] = [F[low]["hips"], round(low / 60, 2)]
+ok["he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)"] = F[low]["hips"] >= 3.6
 for k, v in ok.items():
     print("PASS" if v else "FAIL", k)
 for k, v in R.items():

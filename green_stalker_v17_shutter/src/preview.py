@@ -84,11 +84,13 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
     bpy.ops.wm.open_mainfile(filepath=blend)
     sc, ao = bpy.context.scene, bpy.data.objects[Q.ARM]
     col, sh, cam = reference()
-    sc.render.fps = 30
     shots = {int(k): v for k, v in json.loads(sc.get("shots", "{}")).items()}      # only the rough motion has these (blocking.py)
     if shots:
-        a, b = (int(v) for v in names.split("-"))
-        order = {f"{f:03d}": f for f in range(a, b + 1)}
+        order = {}
+        for x in names.split(","):                                       # 0-40 or 0-40/2 (every second one) or 17
+            x, n = (x.split("/") + ["1"])[:2]
+            a, b = (x.split("-") * 2)[:2]
+            order.update({f"{f:03d}": f for f in range(int(a), int(b) + 1, int(n))})
     else:
         order = {n: Q.POSES[n]["frame"] for n in Q.POSES if n in names.split(",")}
     for f, z in shots.items():
