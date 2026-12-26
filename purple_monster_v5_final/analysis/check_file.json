@@ -1,0 +1,187 @@
+[
+ {
+  "check": "binary FBX 7.4",
+  "ok": true,
+  "version": 7400,
+  "megabytes": 32.4
+ },
+ {
+  "check": "seven MeshParts with the planned names, nothing else",
+  "ok": true,
+  "names": [
+   "PurpleMonsterV5_Head",
+   "PurpleMonsterV5_Jaw",
+   "PurpleMonsterV5_LeftArm",
+   "PurpleMonsterV5_LeftLeg",
+   "PurpleMonsterV5_RightArm",
+   "PurpleMonsterV5_RightLeg",
+   "PurpleMonsterV5_Torso"
+  ],
+  "objects": {
+   "Geometry/Mesh": 7,
+   "Model/Mesh": 7,
+   "Material/": 7,
+   "Texture/": 28,
+   "Video/Clip": 28
+  }
+ },
+ {
+  "check": "no skeleton in this file yet",
+  "ok": true
+ },
+ {
+  "check": "28 maps embedded, 1024 x 1024, colour and normal 24-bit, roughness and metalness 8-bit grey",
+  "ok": true,
+  "found": 28,
+  "wrong": []
+ },
+ {
+  "check": "Head: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 18728,
+  "points": 9312,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 1.3963720846277283e-07
+ },
+ {
+  "check": "Jaw: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 9842,
+  "points": 4895,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 6.109915830165846e-06
+ },
+ {
+  "check": "Torso: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 19982,
+  "points": 9919,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 3.0213279842428165e-06
+ },
+ {
+  "check": "LeftArm: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 17742,
+  "points": 8803,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 3.0495237979266676e-07
+ },
+ {
+  "check": "RightArm: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 17648,
+  "points": 8798,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 4.333649030741071e-06
+ },
+ {
+  "check": "LeftLeg: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 17036,
+  "points": 8438,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 8.800437171885278e-06
+ },
+ {
+  "check": "RightLeg: under 20,000 triangles, closed, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 17034,
+  "points": 8447,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "smallest_area_studs2": 7.875785286159953e-07
+ },
+ {
+  "check": "all triangles together",
+  "ok": true,
+  "triangles": 118012,
+  "green_stalker_v17": 110136
+ },
+ {
+  "check": "height: the approved sculpt divided by 0.28 m per stud",
+  "ok": true,
+  "studs": 8.609,
+  "metres": 2.4106,
+  "sculpt_metres": 2.411
+ },
+ {
+  "check": "stands on the floor at the origin",
+  "ok": true,
+  "lowest_studs": -0.003
+ },
+ {
+  "check": "file axes: Y up; the same as in the earlier monsters",
+  "ok": true,
+  "UpAxis": 1,
+  "UpAxisSign": 1,
+  "FrontAxis": 2,
+  "FrontAxisSign": -1,
+  "CoordAxis": 0,
+  "CoordAxisSign": -1,
+  "UnitScaleFactor": 100.0
+ },
+ {
+  "check": "faces the front",
+  "ok": true,
+  "head_ahead_of_torso_m": 0.368
+ },
+ {
+  "check": "not mirrored: its left claw is the lower one, as in the sculpt",
+  "ok": true,
+  "left_claw_m": 0.648,
+  "right_claw_m": 0.761
+ },
+ {
+  "check": "the parts meet point for point, no gaps",
+  "ok": true,
+  "border_points_without_a_partner": 0,
+  "shared": {
+   "Jaw-Head": 197,
+   "Torso-Head": 315,
+   "Torso-Jaw": 168,
+   "LeftArm-Torso": 245,
+   "RightArm-Torso": 150,
+   "LeftLeg-Torso": 219,
+   "RightLeg-Torso": 226
+  }
+ },
+ {
+  "check": "follows the approved sculpt",
+  "ok": true,
+  "Head": {
+   "median_mm": 0.15,
+   "p99_mm": 0.77
+  },
+  "Jaw": {
+   "median_mm": 0.12,
+   "p99_mm": 0.79
+  },
+  "Torso": {
+   "median_mm": 0.46,
+   "p99_mm": 1.93
+  },
+  "LeftArm": {
+   "median_mm": 0.37,
+   "p99_mm": 1.53
+  },
+  "RightArm": {
+   "median_mm": 0.39,
+   "p99_mm": 1.56
+  },
+  "LeftLeg": {
+   "median_mm": 0.47,
+   "p99_mm": 1.98
+  },
+  "RightLeg": {
+   "median_mm": 0.45,
+   "p99_mm": 1.85
+  }
+ }
+]
