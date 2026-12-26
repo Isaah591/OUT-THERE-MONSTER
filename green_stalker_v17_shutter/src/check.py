@@ -4,8 +4,9 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy, addon_utils
-import scene as C, poses as Q
+import scene as C, poses as Q, visible
 blend, fbx, out = sys.argv[1:4]
+seen = visible.main(blend, 1, len(Q.MAIN))[0]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("io_scene_fbx")
 bpy.ops.import_scene.fbx(filepath=fbx)
@@ -30,8 +31,9 @@ ok["the FBX itself is at scale 1; 1.238 is applied once, on the object"] = fbx_s
 g = lambda n: np.array(ao.matrix_world @ ao.data.bones[n].head_local)
 R["shoulder joints above Root"], R["eyes above Root"] = round(float((g("LeftUpperArm") + g("RightUpperArm"))[2] / 2), 3), round(float((g("LeftEye") + g("RightEye"))[2] / 2), 3)
 ok["shoulders 7.8 and eyes 9.5 studs above Root, within 0.05"] = abs(R["shoulder joints above Root"] - 7.8) < .05 and abs(R["eyes above Root"] - 9.5) < .05
-sh, cam = bpy.data.objects["REF_Shutter"], bpy.data.objects["REF_PlayerCamera"]
-for n, p in Q.POSES.items():
+sh = bpy.data.objects["REF_Shutter"]
+for n in Q.MAIN:
+    p, look = Q.POSES[n], seen[Q.POSES[n]["frame"]]
     sc.frame_set(p["frame"])
     dg = bpy.context.evaluated_depsgraph_get()
     P = {}
@@ -57,19 +59,16 @@ for n, p in Q.POSES.items():
         V = P[n2 + "Arm"]
         u = V[(V[:, 1] > lo[1]) & (V[:, 1] < hi[1])]
         r[n2 + " palm to the edge"], r[n2 + " hand reaches under"] = round(float(lo[2] - u[:, 2].max()), 3), round(float(hi[1] - V[:, 1].min()), 2)
-        ok[f"{n}: {n2.lower()} palm touches the bottom edge (within 0.02 studs)"] = abs(lo[2] - u[:, 2].max()) < .02
+        gap = .2 if n == "open" else .02                                 # thrown open: it is just leaving his hands
+        ok[f"{n}: {n2.lower()} palm touches the bottom edge (within {gap} studs)"] = abs(lo[2] - u[:, 2].max()) < gap
+    r["how much of his head the player sees, %"], r["hip joint above the floor (standing 5.0)"] = look["head_seen"], look["hips"]
+    if n in ("catch", "struggle", "second"):
+        ok[f"{n}: the player sees nothing of his head, jaw or eyes"] = look["head_seen"] == 0
+    if n == "open":
+        ok["open: the player sees both of his eyes"] = look["eyes_seen"] == 2
+    ok[f"{n}: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)"] = look["hips"] >= 4.0
     F = np.concatenate([P["Head"], P["Jaw"]])
     r["face to the shutter's near face"] = round(float(F[:, 1].min() - hi[1]), 2)
-    eye = [np.array((ao.matrix_world @ ao.pose.bones[e].matrix).translation) for e in ("LeftEye", "RightEye")]
-    k = np.array(cam.location)
-    vis = []
-    for q in eye:                                                       # straight line from the camera to the eye: blocked by the shutter?
-        t = np.linspace(0, 1, 4000)[:, None]
-        L = k + (q - k) * t
-        vis.append(not bool(((L > lo) & (L < hi)).all(1).any()))
-    r["eyes"], r["player's line of sight to the eyes clear of the shutter"] = [q.round(2).tolist() for q in eye], vis
-    a = lo[2]                                                           # the highest thing the player sees at Root's distance and at the face
-    r["highest the player can see, 1 stud ahead of Root"] = round(float(k[2] + (a - k[2]) * ((7.0) / (4.45 if a < k[2] else 5.55))), 2)
 for k, v in ok.items():
     print("PASS" if v else "FAIL", k)
 for k, v in R.items():

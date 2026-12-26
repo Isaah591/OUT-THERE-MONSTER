@@ -6,7 +6,7 @@ player   the camera asked for: 5 studs from the shutter, 4.5 studs up, turned to
 ghost    the same camera, the shutter see-through, to judge the pose behind it
 side     from the creature's right, wall cut away        inside   from the monster's side, three-quarter
 """
-import math, os, sys
+import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene as C
 import poses as Q
@@ -85,22 +85,37 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
     sc, ao = bpy.context.scene, bpy.data.objects[Q.ARM]
     col, sh, cam = reference()
     sc.render.fps = 30
-    order = [n for n in Q.POSES if n in names.split(",")]
-    for n in Q.POSES:
+    shots = {int(k): v for k, v in json.loads(sc.get("shots", "{}")).items()}      # only the rough motion has these (blocking.py)
+    if shots:
+        a, b = (int(v) for v in names.split("-"))
+        order = {f"{f:03d}": f for f in range(a, b + 1)}
+    else:
+        order = {n: Q.POSES[n]["frame"] for n in Q.POSES if n in names.split(",")}
+    for f, z in shots.items():
+        sh.location.z = z["edge"] + C.SHUTTER_H / 2
+        sh.keyframe_insert("location", index=2, frame=f)
+        cam.location.z, cam.data.angle = C.CAM_Z, math.radians(C.CAM_FOV)
+        aim(cam, (0, -C.SHUTTER_AHEAD, gaze(z["edge"])))
+        if "jump" in z:                                                  # the jumpscare script's own camera
+            t = z["jump"]
+            cam.location.z, cam.data.angle, cam.rotation_euler = 6.1 * C.SCALE, math.radians(70 - 10 * t), (math.radians(90 + 2 - 3.5 * t), 0, 0)
+        for o, k in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens")):
+            o.keyframe_insert(k, frame=f)
+    for n in Q.MAIN if not shots else ():
         f = Q.POSES[n]["frame"]
         sh.location.z = Q.POSES[n]["edge"] + C.SHUTTER_H / 2
         sh.keyframe_insert("location", index=2, frame=f)
-        aim(cam, (0, -C.SHUTTER_AHEAD, LOOK(n)))
+        aim(cam, (0, -C.SHUTTER_AHEAD, gaze(Q.POSES[n]["edge"])))
         cam.keyframe_insert("rotation_euler", frame=f)
         sc.timeline_markers.new(n, frame=f)
-    for a in (sh, cam):
+    for a in (sh, cam, *([cam.data] if shots else [])):
         for l in a.animation_data.action.layers:
             for st in l.strips:
                 for cb in st.channelbags:
                     for fc in cb.fcurves:
                         for k in fc.keyframe_points:
                             k.interpolation = "CONSTANT"
-    sc.frame_start, sc.frame_end, sc.camera = 0, 5, cam
+    sc.frame_start, sc.frame_end, sc.camera = 0, max(shots or [len(Q.MAIN)]), cam
     if save:
         for i in bpy.data.images:
             if i.source == "FILE" and not i.packed_file:
@@ -152,24 +167,24 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
             elif o.name.startswith("REF_Overhead"):
                 o.scale.x = 1
         for n in order:
-            sc.frame_set(Q.POSES[n]["frame"])
+            sc.frame_set(order[n])
             sc.camera = cam
             if inside:
                 sc.camera = free
-                p, t, lens = {"side": ((-24, -.6, 4.4), (0, -.6, 4.4), 62), "inside": ((-10, 15, 6.5), (0, -1, 3.4), 40)}[v]
+                p, t, lens = {"side": ((-26, -1.2, 5.6), (0, -.9, 5.05), 43), "inside": ((-10, 15, 6.5), (0, -1, 3.4), 40)}[v]
                 free.location, free.data.lens = p, lens
                 aim(free, t)
             bpy.context.view_layer.update()
             for s, l in zip(("LeftEye", "RightEye"), glow):
                 p = (ao.matrix_world @ ao.pose.bones[s].matrix).translation
-                l.location = p + (Vector((0, -C.CAM_AHEAD, C.CAM_Z)) - p).normalized() * .15
+                l.location = p + (cam.location - p).normalized() * .15
             sc.render.filepath = os.path.join(out, f"{v}_{n}.png")
             bpy.ops.render.render(write_still=True)
 
 
-def LOOK(n):
-    """Height the player looks at, at the shutter: the hand while the gap is low, then the middle of the gap."""
-    return max(1.9, Q.POSES[n]["edge"] * .75)
+def gaze(edge):
+    """Height the player looks at, at the shutter: into the gap, higher as it opens."""
+    return max(1.9, edge * .62)
 
 
 if __name__ == "__main__":

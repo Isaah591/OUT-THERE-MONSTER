@@ -4,160 +4,97 @@
   "same 8 meshes, same triangle counts and size as your FBX": true,
   "the FBX itself is at scale 1; 1.238 is applied once, on the object": true,
   "shoulders 7.8 and eyes 9.5 studs above Root, within 0.05": true,
-  "catch: shutter at 2.0, its centre 5.15 higher and 3 studs ahead of Root": true,
+  "catch: shutter at 4.1, its centre 5.15 higher and 3 studs ahead of Root": true,
   "catch: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
   "catch: right palm touches the bottom edge (within 0.02 studs)": true,
-  "struggle: shutter at 1.6, its centre 5.15 higher and 3 studs ahead of Root": true,
+  "catch: the player sees nothing of his head, jaw or eyes": true,
+  "catch: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)": true,
+  "struggle: shutter at 4.4, its centre 5.15 higher and 3 studs ahead of Root": true,
   "struggle: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
   "struggle: right palm touches the bottom edge (within 0.02 studs)": true,
-  "raised: shutter at 2.8, its centre 5.15 higher and 3 studs ahead of Root": true,
-  "raised: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
-  "raised: right palm touches the bottom edge (within 0.02 studs)": true,
-  "second4: shutter at 4.0, its centre 5.15 higher and 3 studs ahead of Root": true,
-  "second4: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
-  "second4: right palm touches the bottom edge (within 0.02 studs)": true,
-  "second4: left palm touches the bottom edge (within 0.02 studs)": true,
-  "second5: shutter at 5.0, its centre 5.15 higher and 3 studs ahead of Root": true,
-  "second5: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
-  "second5: right palm touches the bottom edge (within 0.02 studs)": true,
-  "second5: left palm touches the bottom edge (within 0.02 studs)": true
+  "struggle: the player sees nothing of his head, jaw or eyes": true,
+  "struggle: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)": true,
+  "second: shutter at 5.4, its centre 5.15 higher and 3 studs ahead of Root": true,
+  "second: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
+  "second: right palm touches the bottom edge (within 0.02 studs)": true,
+  "second: left palm touches the bottom edge (within 0.02 studs)": true,
+  "second: the player sees nothing of his head, jaw or eyes": true,
+  "second: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)": true,
+  "lift: shutter at 6.9, its centre 5.15 higher and 3 studs ahead of Root": true,
+  "lift: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
+  "lift: right palm touches the bottom edge (within 0.02 studs)": true,
+  "lift: left palm touches the bottom edge (within 0.02 studs)": true,
+  "lift: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)": true,
+  "open: shutter at 8.1, its centre 5.15 higher and 3 studs ahead of Root": true,
+  "open: nothing in the shutter, floor, block or side walls (within 0.05 studs)": true,
+  "open: right palm touches the bottom edge (within 0.2 studs)": true,
+  "open: left palm touches the bottom edge (within 0.2 studs)": true,
+  "open: the player sees both of his eyes": true,
+  "open: he stands (hips at 4.0 studs or higher; the rejected poses had 2.3 to 2.9)": true
  },
  "measured": {
   "shoulder joints above Root": 7.826,
   "eyes above Root": 9.498,
   "catch": {
-   "shutter bottom": 2.0,
-   "into the shutter": -0.0,
+   "shutter bottom": 4.1,
+   "into the shutter": 0.0,
    "into the floor": -0.003,
-   "top of him": 5.98,
-   "Right palm to the edge": 0.0,
-   "Right hand reaches under": 0.85,
-   "face to the shutter's near face": 0.7,
-   "eyes": [
-    [
-     1.7200000286102295,
-     -1.159999966621399,
-     4.769999980926514
-    ],
-    [
-     1.2200000286102295,
-     -1.2799999713897705,
-     5.010000228881836
-    ]
-   ],
-   "player's line of sight to the eyes clear of the shutter": [
-    false,
-    false
-   ],
-   "highest the player can see, 1 stud ahead of Root": 0.57
+   "top of him": 9.24,
+   "Right palm to the edge": -0.0,
+   "Right hand reaches under": 0.83,
+   "how much of his head the player sees, %": 0.0,
+   "hip joint above the floor (standing 5.0)": 4.25,
+   "face to the shutter's near face": 0.53
   },
   "struggle": {
-   "shutter bottom": 1.6,
-   "into the shutter": 0.0,
-   "into the floor": 0.004,
-   "top of him": 5.59,
-   "Right palm to the edge": -0.0,
-   "Right hand reaches under": 0.65,
-   "face to the shutter's near face": 0.73,
-   "eyes": [
-    [
-     1.6699999570846558,
-     -1.1200000047683716,
-     4.349999904632568
-    ],
-    [
-     1.190000057220459,
-     -1.2599999904632568,
-     4.619999885559082
-    ]
-   ],
-   "player's line of sight to the eyes clear of the shutter": [
-    false,
-    false
-   ],
-   "highest the player can see, 1 stud ahead of Root": -0.06
-  },
-  "raised": {
-   "shutter bottom": 2.8,
+   "shutter bottom": 4.4,
    "into the shutter": -0.0,
    "into the floor": -0.003,
-   "top of him": 7.0,
+   "top of him": 8.65,
    "Right palm to the edge": 0.0,
-   "Right hand reaches under": 0.88,
-   "face to the shutter's near face": 0.98,
-   "eyes": [
-    [
-     1.5099999904632568,
-     -0.949999988079071,
-     5.710000038146973
-    ],
-    [
-     0.9800000190734863,
-     -1.0700000524520874,
-     5.869999885559082
-    ]
-   ],
-   "player's line of sight to the eyes clear of the shutter": [
-    false,
-    false
-   ],
-   "highest the player can see, 1 stud ahead of Root": 1.83
+   "Right hand reaches under": 0.83,
+   "how much of his head the player sees, %": 0.0,
+   "hip joint above the floor (standing 5.0)": 4.25,
+   "face to the shutter's near face": 0.25
   },
-  "second4": {
-   "shutter bottom": 4.0,
+  "second": {
+   "shutter bottom": 5.4,
    "into the shutter": 0.0,
    "into the floor": -0.003,
-   "top of him": 5.41,
+   "top of him": 8.4,
    "Right palm to the edge": 0.0,
-   "Right hand reaches under": 1.0,
+   "Right hand reaches under": 0.72,
    "Left palm to the edge": -0.0,
-   "Left hand reaches under": 0.97,
-   "face to the shutter's near face": 0.31,
-   "eyes": [
-    [
-     -0.05000000074505806,
-     -1.75,
-     4.039999961853027
-    ],
-    [
-     -0.6100000143051147,
-     -1.7400000095367432,
-     3.950000047683716
-    ]
-   ],
-   "player's line of sight to the eyes clear of the shutter": [
-    false,
-    false
-   ],
-   "highest the player can see, 1 stud ahead of Root": 3.71
+   "Left hand reaches under": 0.73,
+   "how much of his head the player sees, %": 0.0,
+   "hip joint above the floor (standing 5.0)": 4.19,
+   "face to the shutter's near face": 0.19
   },
-  "second5": {
-   "shutter bottom": 5.0,
+  "lift": {
+   "shutter bottom": 6.9,
    "into the shutter": 0.0,
-   "into the floor": 0.01,
-   "top of him": 6.19,
-   "Right palm to the edge": -0.0,
-   "Right hand reaches under": 1.04,
+   "into the floor": -0.003,
+   "top of him": 10.02,
+   "Right palm to the edge": 0.0,
+   "Right hand reaches under": 0.78,
    "Left palm to the edge": -0.0,
-   "Left hand reaches under": 0.99,
-   "face to the shutter's near face": 0.29,
-   "eyes": [
-    [
-     0.10000000149011612,
-     -1.75,
-     4.920000076293945
-    ],
-    [
-     -0.46000000834465027,
-     -1.75,
-     4.900000095367432
-    ]
-   ],
-   "player's line of sight to the eyes clear of the shutter": [
-    true,
-    true
-   ],
-   "highest the player can see, 1 stud ahead of Root": 5.13
+   "Left hand reaches under": 0.79,
+   "how much of his head the player sees, %": 13.8,
+   "hip joint above the floor (standing 5.0)": 4.83,
+   "face to the shutter's near face": 0.64
+  },
+  "open": {
+   "shutter bottom": 8.1,
+   "into the shutter": -0.123,
+   "into the floor": -0.003,
+   "top of him": 9.57,
+   "Right palm to the edge": 0.15,
+   "Right hand reaches under": 0.8,
+   "Left palm to the edge": 0.15,
+   "Left hand reaches under": 0.87,
+   "how much of his head the player sees, %": 82.3,
+   "hip joint above the floor (standing 5.0)": 4.72,
+   "face to the shutter's near face": 0.64
   }
  }
 }
