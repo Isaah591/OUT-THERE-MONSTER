@@ -12,6 +12,76 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## New body: the original's mass with an anatomy (eighth preview, for approval)
+
+The original heavy body (`dread`) is the foundation again, not Approach A. Bones and muscle groups were laid onto its own form, so that weight was added where a body carries it. **This is a sculpt to judge. Nothing has been applied to a game model, and there is no FBX or skeleton for it.** Head, pincers, height and stance are those of the original.
+
+| Picture | Shows |
+|---|---|
+| `renders/anatomy_1_front_and_three_quarter.png` | Original and new body, front and three-quarter |
+| `renders/anatomy_2_side_and_back.png` | The same, side and back |
+| `renders/anatomy_3_shape_in_clay.png` | Both in plain light clay: only the shape |
+| `renders/anatomy_4_outlines.png` | The new outline on top of the original one, four sides |
+| `renders/anatomy_5_hips_and_shoulders.png` | Hips from the side and behind, shoulders and back |
+| `renders/anatomy_6_with_approach_A.png` | Original, Approach A and new body |
+| `renders/anatomy_7_head_unchanged.png` | The approved head on both |
+| `renders/anatomy_8_night.png` | In the forest at night, front and back |
+
+**What the study found**
+
+| | Works | Fails |
+|---|---|---|
+| Original | Full, deep chest; sloping neck into heavy round shoulders; thick limbs | The waist has half the section of the chest, so the chest sits on it like a ball. The seat is a second ball behind the small of the back. The legs are thickest at the knee and flare to the foot like trousers. The upper arms have about half the section of the forearms |
+| Approach A | Readable ribs and collar bones; sloping hips | Its hollows and grooves face the viewer, so it looks starved although it measures heavier than the original. The shoulders look like a coat hanger, the waist is still pinched, and the limbs have upright grooves instead of muscles |
+
+**What changed**
+
+- **Torso.** Low, broad ribs under flesh, a sunken breastbone, a soft arch below the ribs and a slack, heavy belly with slanting folds. No separate stomach muscles. Its left breast has wasted away and lies hollow; the right one is thicker.
+- **Shoulders.** Collar bone, chest, neck and back muscles now run into the upper arm, and the shoulder closes over the joint in three parts. The right shoulder is thicker towards the neck.
+- **Arms.** Muscle at the front and back of the upper arm, a bony elbow, and a forearm that is fullest below the elbow and narrows to the wrist.
+- **Hips and pelvis.** A sloping hip bone instead of a square shelf. The seat is made of slanting slabs that run from the tail bone over the hip into the outside of the thigh, so the two round halves are gone while the hips became heavier. The loin is filled, so the back runs into the thigh in one line.
+- **Legs.** The weight is in the thigh, then a knee with a kneecap and tendon, a calf, a narrower ankle and a foot that is separate from the shin.
+- **Hide.** Drawn tight over these forms. Its wrinkles follow the muscle below, gather across the joints and fade out in between. It is dry, split and lifted at the neck, the shoulders and in drifts elsewhere, as on the head. Fourteen torn areas, those on the feet included, show the dark-red flesh, most of them where the original has them.
+
+**Measured** (cross-section = average area of level slices through that part, change against the original)
+
+| | Width | Depth | Cross-section | Thinnest slice |
+|---|---|---|---|---|
+| Chest | 58 → 63 cm | 54 → 58 cm | +14 % | +7 % |
+| Waist | 41 → 52 cm | 41 → 56 cm | +56 % | +43 % |
+| Hips | 64 → 71 cm | 46 → 60 cm | +27 % | +20 % |
+| Thighs, right / left | 26 → 33 / 26 → 32 cm | 33 → 43 / 28 → 38 cm | +58 / +59 % | +10 / +14 % |
+| Lower legs, right / left | 31 → 33 / 32 → 35 cm | 29 → 36 / 26 → 33 cm | +18 / +17 % | **−11 / −9 %** |
+| Upper arms, right / left | 25 → 32 / 20 → 25 cm | 27 → 34 / 26 → 35 cm | +40 / +27 % | +20 / +17 % |
+| Forearms, right / left | 29 → 34 / 24 → 28 cm | 34 → 38 / 25 → 29 cm | +17 / +19 % | +12 / +3 % |
+
+- **The ankles are the one place that became thinner,** by about a tenth, on purpose: without it calf and foot do not separate and the leg stays a column.
+- Section of the right leg at thigh, knee, calf and ankle: 648, 950, 710, 864 cm² on the original; 1114, 1057, 946, 769 cm² now.
+- Section of the waist against the chest: 0.49 on the original, 0.54 on Approach A, 0.71 now.
+- Volume 696 litres against 515 (+35 %). The body itself grew by 21 %; the rest is hide that is now closed where the original has deep gaps.
+- Height 2.416 m against 2.411 m; the difference is in the soles, the head has not moved.
+- One closed piece, no open edges.
+- Head: 98.5 % of its 92,113 points are at their exact place, with identical colour. Face, jaw and teeth are at most 0.026 mm off. Only the last 12 mm at the neck differ more, where they meet a different body.
+- Pincers: unchanged apart from the wrist, where they join the thicker forearm (middle value 0.00 mm, 95 % within 1.1 mm).
+- The hide is more closed than on the original, with fewer dark-red patches.
+- About 2.2 million triangles, far too heavy for Roblox. The game model comes after approval.
+
+**Rebuild** (from `src/`; needs the sculpt of the fourth preview and `explore_base.npz` in `model/work/`)
+
+```bash
+python pm5_anatomy.py sculpt .0035
+```
+
+```bash
+python pm5_anatomy_skin.py
+```
+
+```bash
+python pm5_anatomy.py finish
+```
+
+Checks: `pm5_explore_check.py head|mesh|size|volume anatomy`. Pictures: `pm5_explore_view.py x_anatomy …`, sheets: `pm5_anatomy_sheets.py`.
+
 ## Four approaches on the original heavy body (exploration, nothing applied yet)
 
 The original heavy body of the fourth preview (`dread`) is still the preferred one, but it is a starting point, not a finished model. This round reshapes that sculpt directly, in four different ways, to choose from. **No approach has been applied to a game model, and there is no FBX or skeleton for any of them.** The slim body and the heavier rebuild were only used to see what had been tried before.
