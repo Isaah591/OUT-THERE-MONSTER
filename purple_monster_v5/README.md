@@ -12,6 +12,69 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## Four approaches on the original heavy body (exploration, nothing applied yet)
+
+The original heavy body of the fourth preview (`dread`) is still the preferred one, but it is a starting point, not a finished model. This round reshapes that sculpt directly, in four different ways, to choose from. **No approach has been applied to a game model, and there is no FBX or skeleton for any of them.** The slim body and the heavier rebuild were only used to see what had been tried before.
+
+Rules for all four: the approved head, the pincers, the standing height and the stance are those of the original; no part of the body was made slimmer to solve a problem of shape.
+
+| Picture | Shows |
+|---|---|
+| `renders/explore_1_front_and_three_quarter.png` | Original and all four approaches, front and three-quarter |
+| `renders/explore_2_side_and_back.png` | The same five, side and back |
+| `renders/explore_3_shape_in_clay.png` | The five in plain light clay: only the shape |
+| `renders/explore_4_hips_and_shoulders.png` | Hips from the side and from behind, shoulders from behind |
+| `renders/explore_5_outlines.png` | Each outline on top of the original one, front, side and back |
+| `renders/explore_6_head_unchanged.png` | The face, all five |
+| `renders/explore_7_night.png` | In the forest at night, front and back |
+| `renders/explore_A_frame.png` … `explore_D_bound.png` | One approach at a time under the original, four sides, larger |
+
+**The approaches**
+
+- **A, Bone.** Broad bones push out from inside. Collar bones run to a hard point at each shoulder, with a hollow under it. Breastbone and ribs stand out, and the hide sinks in between. The ball shape of the glutes is replaced by sloping hip bones, a worn wedge of tail bone and strands that hang from there into the backs of the thighs.
+- **B, Sunken flesh.** The flesh has dried out and sunk in between thick, slanting folds. Deep, uneven hollows sit in the chest, the belly, beside the spine, in the hips and along the limbs, while the outside stays as wide as it was. A fold runs from the small of the back across the pelvis into the left thigh, so the seat no longer has two round halves.
+- **C, Hump.** The outline is out of line. The right shoulder has grown into a hump beside the head, the left one hangs low. The spine bends, the ribs are stove in on the left, and the pelvis is tilted with the right hip bone high.
+- **D, Shrunken tissue.** Dried bands pull towards two old scars, one across the right side of the chest and one over the left loin. They tie shoulders, torso, hips and thighs together and wind down the limbs. The left flank has grown shut from the ribs to the hip.
+
+**Measured** (cross-section = average area of level slices through that part, change against the original)
+
+| | A Bone | B Sunken flesh | C Hump | D Shrunken tissue |
+|---|---|---|---|---|
+| Volume (original 515 litres) | 574 (+11 %) | 570 (+11 %) | 600 (+17 %) | 600 (+17 %) |
+| Chest | +6 % | +11 % | +16 % | +19 % |
+| Waist | +18 % | +24 % | +21 % | +30 % |
+| Hips | +16 % | +6 % | +17 % | +16 % |
+| Thighs, right / left | +15 / +24 % | +18 / +31 % | +24 / +22 % | +29 / +35 % |
+| Shins | +9 / +12 % | +7 / +11 % | +9 / +14 % | +11 / +13 % |
+| Upper arms | +19 / +18 % | +16 / +11 % | +27 / +13 % | +20 / +13 % |
+| Forearms | +18 / +18 % | +11 / +13 % | +16 / +19 % | +13 / +7 % |
+| Height (original 2.411 m) | 2.419 m | 2.419 m | 2.419 m | 2.419 m |
+| Separate pieces / open edges | 1 / 0 | 1 / 0 | 1 / 0 | 1 / 0 |
+
+- All four came out heavier than the original, by 11 to 17 %. No part has a smaller average cross-section. The thinnest single slices are within 1 % of the original or thicker, except in B: one slice of its right thigh is 6 % smaller where a hollow sits, although that thigh as a whole is 18 % larger.
+- The left shoulder of C sits lower than the original's; that is the one place where an outline was taken in on purpose.
+- The hide is more closed than on the original: fewer open dark-red patches on chest, thighs and shins. They can be opened again in whichever approach is chosen.
+- The 8 mm of extra height is in the soles; the head has not moved.
+- Head: 98.5 % of its 92,113 points are at their exact place, with identical colour. Face, jaw and teeth are at most 0.026 mm off. Only the last 12 mm at the neck differ more, where they meet a different body.
+- Pincers: unchanged apart from the wrist, where they join the new forearm (middle value 0.00 mm, 95 % within 0.8 mm).
+- These are sculpts of about 2.2 to 2.3 million triangles for judging the look, far too heavy for Roblox. The game model comes after a choice.
+
+**Rebuild one approach** (from `src/`, KIND is `frame`, `sunk`, `hulk` or `bound`; needs the sculpt of the fourth preview in `model/work/`)
+
+```bash
+python pm5_explore.py KIND ../model/work/q_x_KIND.npz .0035
+```
+
+```bash
+python pm5_skin.py ../model/work/q_x_KIND.npz ../model/work/sk_x_KIND.npz withered
+```
+
+```bash
+python pm5_explore_finish.py KIND
+```
+
+Checks: `pm5_explore_check.py head|mesh|size|volume KIND`. Pictures: `pm5_explore_view.py`, sheets: `pm5_explore_sheets.py`.
+
 ## Heavier body (sixth preview)
 
 The slim body of the fifth preview was rejected: it had lost 28 % of the volume instead of getting better proportions. This pass starts again from the weight of the earlier heavy body and changes shapes and transitions, not size. The head is the approved one. It is still a preview of the high-detail sculpt.
