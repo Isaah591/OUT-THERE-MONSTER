@@ -1,0 +1,84 @@
+{
+ "source": {
+  "file": "purple_monster_v5/model/work/s_x_arms.npz",
+  "md5": "7e09be3c340371f9d85807885c8af07c"
+ },
+ "arrays": {
+  "v": {
+   "file": "approved_sculpt_v.xz",
+   "shape": [
+    1205572,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "4b4d41b73111c081e71afa769fa8f5d2d33d55371d43d9a7d009a6b34e716489",
+   "bytes": 9459348
+  },
+  "f": {
+   "file": "approved_sculpt_f.xz",
+   "shape": [
+    2411988,
+    3
+   ],
+   "dtype": "int32",
+   "sha256": "a75066a55f336f93a609f1409b8923b240354b5a78688f45d947b83d97e0ddf9",
+   "bytes": 6119004
+  },
+  "n": {
+   "file": "approved_sculpt_n.xz",
+   "shape": [
+    1205572,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "3f1d2d49785a722cf464c2891a9490729bdb9a8b70dc7516ddcf02c0a4fb42ec",
+   "bytes": 11819396
+  },
+  "c": {
+   "file": "approved_sculpt_c.xz",
+   "shape": [
+    1205572,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "3ab87796ba1452fd5d3d93cfdc68d3ba49ac0ae72dbe0e97e3b420d8d00102ff",
+   "bytes": 10857692
+  },
+  "r": {
+   "file": "approved_sculpt_r.xz",
+   "shape": [
+    1205572
+   ],
+   "dtype": "float32",
+   "sha256": "61e73eaa472def5da7e37c30a05597b7eb6177db3c288f42de8981acb36c574c",
+   "bytes": 2911820
+  },
+  "micro": {
+   "file": "approved_sculpt_micro.xz",
+   "shape": [
+    1205572
+   ],
+   "dtype": "float32",
+   "sha256": "dbf9ff07cf2e3309ee5e634a18a13ccd59134f0c5ca7b51641462ce908e38eb9",
+   "bytes": 958656
+  },
+  "eye": {
+   "file": "approved_sculpt_eye.xz",
+   "shape": [
+    1205572
+   ],
+   "dtype": "float32",
+   "sha256": "ecaaf5b0760c75a77fb2cb162335dd43a971981caa89e8c2a38bd96d7b0e0613",
+   "bytes": 832
+  },
+  "k": {
+   "file": "approved_sculpt_k.xz",
+   "shape": [
+    1205572
+   ],
+   "dtype": "float32",
+   "sha256": "95fd903af74b2b5fbcdfd7d06ed0ae5a27270ca3aa4a0f12a34659c0e5f0370a",
+   "bytes": 897996
+  }
+ }
+}
