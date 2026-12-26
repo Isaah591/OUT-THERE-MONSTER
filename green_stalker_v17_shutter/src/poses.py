@@ -1,4 +1,4 @@
-"""Key poses for the FAILED shutter close call, fourth version: he intercepts the falling shutter and fights it (blocking, NOT the final animation).
+"""Key poses for the FAILED shutter close call, fifth version: no preparation before the catch, a restrained fight, the throw driven from the legs (blocking, NOT the final animation).
 
     python poses.py <V17 game .blend> <out.blend> [pose,pose]
 
@@ -15,6 +15,7 @@ import scene as C
 
 S = C.SCALE
 ARM, ACTION = "GreenStalkerV17", "ShutterPosePreview"
+TOE = 1.25                                                                # studs from the ankle to the toe of the sole
 CAM = np.array([0, -C.CAM_AHEAD, C.CAM_Z])
 # joint: axes -> (lowest, highest) angle.  The torso, neck and head are kept well inside the clean range of each single axis:
 # used together at their limits they overstretch the skin
@@ -25,48 +26,49 @@ FREE = ["hx", "hy", "hz", "LTx", "LTy", "LTz", "UTx", "UTy", "UTz", "Nx", "Ny", 
        [s + k for s in "RL" for k in ("Ax", "Ay", "Az", "E", "W", "Wy", "Wz", "Gx", "Gy", "Gz", "K")]
 
 # Distances in in-game studs; "ahead" is towards the shutter, x is the creature's left.
-# feet: x, ahead, yaw (toe to the creature's left), height.   palm: x, ahead of the hand's front end.   face: the way the face points
-# hip: x, ahead, height of the pelvis joint (4.996 when he stands).   want: angle -> (value, weight)
-STAND = dict(R=(-1.2, -0.7, 12, 0), L=(1.2, -2.1, 20, 0))                    # before the catch: upright, close behind the doorway
-BRACE = dict(R=(-1.2, -0.7, 12, 0), L=(1.1, -4.0, 35, 0))                    # right foot in front, left leg stretched out behind: planted for the whole fight
+# feet: x, ahead, yaw (toe to the creature's left), height, and how far the heel is raised, in degrees.   palm: x, ahead of the hand's front end.
+# face: the way the face points.   hip: x, ahead, height of the pelvis joint (4.996 when he stands).   want: angle -> (value, weight)
+STAND = dict(R=(-1.2, -0.7, 12, 0), L=(1.2, -2.1, 20, 0))                    # until the hit: upright, close behind the doorway
+BRACE = dict(R=(-1.2, -0.7, 12, 0), L=(1.1, -4.0, 35, 0))                    # its weight has driven the left leg out behind him: planted for the whole fight
 DRIVE = dict(R=(-1.2, -0.7, 12, 0), L=(1.5, -2.4, 20, 0))                    # the left foot comes through with the throw
+FREE_ARM = (3.7, -0.5, 3.2)                                                  # the free arm is held a little away from him, tense, hardly moving
 POSES = {
-    "start":    dict(frame=1, title="Stands behind the doorway", edge=8.1, jaw=0, hip=(0.0, -0.95, 4.98), palm={}, eyes=(0.0, 0.95, 9.5),
+    "start":    dict(frame=1, title="Stands behind the doorway, arms hanging", edge=8.1, jaw=0, hip=(0.0, -0.95, 4.98), palm={}, eyes=(0.0, 0.95, 9.5),
                      feet=STAND, left=(2.5, -1.0, 3.0), right=(-2.5, -0.9, 3.0), face=(0, -1, .08),
                      want=dict(LTy=(4, 3), UTy=(1, 1), LTz=(0, 3), UTz=(0, 2), LTx=(0, 4), UTx=(0, 3))),
-    "coil":     dict(frame=2, title="Arm drawn back while the shutter falls", edge=5.9, jaw=4, hip=(0.1, -1.2, 4.9), palm={}, eyes=(-0.1, 0.8, 9.35),
-                     feet=STAND, left=(2.7, 0.2, 3.6), right=(-2.7, 0.2, 5.6), face=(0, -1, -.1),
-                     want=dict(LTy=(-10, 3), UTy=(-9, 2), LTz=(-3, 3), UTz=(-3, 2), LTx=(3, 4), UTx=(3, 3), RE=(-85, 1))),
-    "catch":    dict(frame=3, title="Intercepts it with one hand", edge=2.0, jaw=5, hip=(-0.1, -2.35, 4.4), tilt=.28,
-                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.4, -2.4, 4.6), face=(.4, -1, -.8),
-                     want=dict(LTy=(28, 3), UTy=(12, 1), LTz=(23, 3), UTz=(9, 2), LTx=(36, 3), UTx=(13, 3), LAz=(20, 1))),
-    "driven":   dict(frame=4, title="Its weight drives him down", edge=1.65, jaw=3, hip=(-0.1, -2.6, 4.1), tilt=.2,
-                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.1, -1.4, 2.8), face=(.4, -1, -.9),
-                     want=dict(LTy=(28, 3), UTy=(12, 1), LTz=(25, 3), UTz=(9, 2), LTx=(40, 3), UTx=(13, 4), LAz=(12, 1))),
-    "up1":      dict(frame=5, title="He forces it up", edge=2.6, jaw=30, hip=(-0.15, -2.2, 4.65), tilt=.28,
-                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.6, -2.8, 5.0), face=(.45, -1, -.4),
-                     want=dict(LTy=(34, 3), UTy=(13, 1), LTz=(16, 3), UTz=(6, 2), LTx=(28, 3), UTx=(3, 4), LAz=(26, 1), LE=(-60, 1))),
-    "down1":    dict(frame=6, title="It pushes back down", edge=2.4, jaw=14, hip=(0.0, -2.55, 4.0), tilt=.24,
-                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.9, -1.6, 3.6), face=(.35, -1, -.95),
-                     want=dict(LTy=(22, 3), UTy=(8, 1), LTz=(24, 3), UTz=(9, 2), LTx=(39, 3), UTx=(17, 4), LAz=(14, 1))),
-    "up2":      dict(frame=7, title="He forces it up again", edge=3.7, jaw=26, hip=(-0.15, -2.0, 4.75), tilt=.28,
-                     feet=BRACE, palm=dict(R=(-1.15, 2.92)), left=(3.2, -1.2, 3.2), face=(.2, -1, -.6),
-                     want=dict(LTy=(28, 3), UTy=(11, 1), LTz=(12, 3), UTz=(5, 2), LTx=(24, 3), UTx=(3, 4), LAz=(16, 1), LE=(-40, 1))),
-    "down2":    dict(frame=8, title="It is winning; the second hand is on its way", edge=3.4, jaw=16, hip=(0.0, -2.35, 4.15), tilt=.28,
-                     feet=BRACE, palm=dict(R=(-1.3, 2.92)), left=(3.0, .9, 2.4), face=(.3, -1, -.85),
-                     want=dict(LTy=(16, 3), UTy=(5, 1), LTz=(14, 3), UTz=(6, 2), LTx=(36, 3), UTx=(16, 4))),
-    "second":   dict(frame=9, title="Second hand grips", edge=3.6, jaw=10, hip=(0.0, -2.2, 4.35), tilt=.28,
-                     feet=BRACE, palm=dict(R=(-1.6, 2.9), L=(1.6, 2.9)), left="palm", face=(.2, -1, -.9),
-                     want=dict(LTy=(8, 3), UTy=(3, 1), LTz=(3, 3), UTz=(0, 2), LTx=(35, 4), UTx=(14, 3))),
-    "lift":     dict(frame=10, title="Throws it up with both arms", edge=5.85, jaw=2, hip=(0.0, -1.3, 4.95), tilt=.15, eyes=(0.0, 1.2, 8.35),
-                     feet=dict(DRIVE, L=(1.4, -3.0, 25, .3)), palm=dict(R=(-1.8, 2.9), L=(1.8, 2.9)), left="palm", face=(0, -1, .05),
-                     want=dict(LTy=(2, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(10, 4), UTx=(3, 3), RE=(-35, .3), LE=(-35, .3))),
-    "peak":     dict(frame=11, title="Full height, head still behind the shutter", edge=7.15, jaw=0, hip=(0.0, -1.0, 5.0), eyes=(0.0, .9, 9.55),
-                     feet=DRIVE, palm=dict(R=(-1.85, 3.0), L=(1.85, 3.0)), left="palm", face=(0, -1, .15),
-                     want=dict(LTy=(0, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(-3, 4), UTx=(-3, 3), RE=(-30, 1), LE=(-30, 1))),
-    "open":     dict(frame=12, title="Fully open: first look at his face", edge=8.1, jaw=38, hip=(0.0, -1.4, 4.92), eyes=(0.0, 1.25, 8.1),
+    "catch":    dict(frame=2, title="Intercepts it with one hand", edge=2.0, jaw=5, hip=(-0.1, -2.1, 4.4), clear=.28, tilt=.28,
+                     feet=STAND, palm=dict(R=(-1.0, 2.95)), left=(3.6, -0.7, 3.4), face=(.35, -1, -.8),
+                     want=dict(LTy=(28, 3), UTy=(12, 1), LTz=(23, 3), UTz=(9, 2), LTx=(36, 3), UTx=(13, 3))),
+    "driven":   dict(frame=3, title="Its weight drives him down", edge=1.65, jaw=3, hip=(-0.1, -2.6, 4.1), clear=.28, tilt=.2,
+                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.7, -0.6, 3.0), face=(.35, -1, -.9),
+                     want=dict(LTy=(28, 3), UTy=(12, 1), LTz=(25, 3), UTz=(9, 2), LTx=(40, 3), UTx=(13, 4))),
+    "up1":      dict(frame=4, title="He forces it up", edge=2.5, jaw=9, hip=(-0.1, -2.4, 4.42), clear=.28, tilt=.28,
+                     feet=dict(BRACE, L=(1.1, -4.0, 35, 0, 5)), palm=dict(R=(-1.0, 2.95)), left=FREE_ARM, face=(.35, -1, -.75),
+                     want=dict(LTy=(28, 3), UTy=(12, 1), LTz=(19, 3), UTz=(7, 2), LTx=(34, 3), UTx=(9, 4), RE=(-6, 1))),
+    "down1":    dict(frame=5, title="It pushes him back down", edge=2.03, jaw=5, hip=(-0.05, -2.55, 4.16), clear=.28, tilt=.24,
+                     feet=BRACE, palm=dict(R=(-1.0, 2.95)), left=(3.7, -0.5, 3.05), face=(.35, -1, -.88),
+                     want=dict(LTy=(27, 3), UTy=(12, 1), LTz=(23, 3), UTz=(9, 2), LTx=(37, 3), UTx=(13, 4))),
+    "up2":      dict(frame=6, title="Gaining ground", edge=3.8, jaw=11, hip=(-0.1, -2.1, 4.72), clear=.28, tilt=.28,
+                     feet=dict(BRACE, L=(1.1, -4.0, 35, 0, 18)), palm=dict(R=(-1.15, 2.92)), left=FREE_ARM, face=(.25, -1, -.65),
+                     want=dict(LTy=(25, 3), UTy=(10, 1), LTz=(11, 3), UTz=(5, 2), LTx=(25, 3), UTx=(6, 4), RE=(-14, 1))),
+    "down2":    dict(frame=7, title="Losing ground, the second hand on its way", edge=3.5, jaw=6, hip=(0.0, -2.35, 4.4), clear=.28, tilt=.28,
+                     feet=dict(BRACE, L=(1.1, -4.0, 35, 0, 10)), palm=dict(R=(-1.35, 2.92)), left=(2.7, 1.2, 2.3), face=(.25, -1, -.8),
+                     want=dict(LTy=(15, 3), UTy=(5, 1), LTz=(9, 3), UTz=(4, 2), LTx=(33, 3), UTx=(12, 4))),
+    "second":   dict(frame=8, title="Second hand grips", edge=3.4, jaw=3, hip=(0.0, -2.3, 4.25), clear=.28, tilt=.28,
+                     feet=dict(BRACE, L=(1.1, -4.0, 35, 0, 10)), palm=dict(R=(-1.6, 2.9), L=(1.6, 2.9)), left="palm", face=(.15, -1, -.85),
+                     want=dict(LTy=(7, 3), UTy=(3, 1), LTz=(3, 3), UTz=(0, 2), LTx=(36, 4), UTx=(13, 3))),
+    "drive":    dict(frame=9, title="Legs and hips drive first, arms still long", edge=4.35, jaw=2, hip=(0.0, -1.75, 4.85), clear=.28, tilt=.25,
+                     feet=dict(BRACE, L=(1.15, -3.85, 33, 0, 22)), palm=dict(R=(-1.7, 2.9), L=(1.7, 2.9)), left="palm", face=(.05, -1, -.5),
+                     want=dict(LTy=(3, 3), UTy=(1, 1), LTz=(1, 3), UTz=(0, 2), LTx=(24, 4), UTx=(9, 3), RE=(-6, .5), LE=(-6, .5))),
+    "lift":     dict(frame=10, title="Back and shoulders follow", edge=5.85, jaw=1, hip=(0.0, -1.1, 5.0), tilt=.15, eyes=(0.0, 1.1, 8.5),
+                     feet=dict(R=(-1.2, -0.7, 12, 0, 6), L=(1.4, -3.0, 25, .3, 25)), palm=dict(R=(-1.8, 2.9), L=(1.8, 2.9)), left="palm", face=(0, -1, .05),
+                     want=dict(LTy=(1, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(5, 4), UTx=(1, 3), RE=(-30, .3), LE=(-30, .3))),
+    "peak":     dict(frame=11, title="Fully stretched, up on his toes", edge=7.15, jaw=0, hip=(0.0, -0.6, 5.15), eyes=(0.0, .7, 9.7),
+                     feet=dict(R=(-1.2, -0.7, 12, 0, 16), L=(1.5, -2.4, 20, 0, 24)), palm=dict(R=(-1.85, 3.0), L=(1.85, 3.0)), left="palm", face=(0, -1, .15),
+                     want=dict(LTy=(0, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(-12, 4), UTx=(-10, 3), RE=(-20, 1), LE=(-20, 1))),
+    "open":     dict(frame=12, title="Fully open, arms driven up straight: first look at his face", edge=8.1, jaw=38, hip=(0.0, -1.1, 4.55), eyes=(0.0, 1.0, 8.3),
                      feet=DRIVE, palm=dict(R=(-1.9, 3.1), L=(1.9, 3.1)), palm_z=dict(R=7.95, L=7.95), left="palm", face=(0, -1, -.4), look=6,
-                     want=dict(LTy=(0, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(10, 3), UTx=(6, 2))),
+                     want=dict(LTy=(0, 3), UTy=(0, 1), LTz=(0, 3), UTz=(0, 2), LTx=(-4, 3), UTx=(-4, 2), RE=(-8, 1), LE=(-8, 1))),
 }
 MAIN = list(POSES)
 # where the solver starts looking
@@ -140,11 +142,11 @@ class Rig:
             put(n + "Hand", rot(v[s + "W"], o * v[s + "Wy"], o * v[s + "Wz"]))
             put(n + "UpperLeg", rot(v[s + "Gx"], o * v[s + "Gy"], o * v[s + "Gz"]))
             put(n + "LowerLeg", rot(v[s + "K"]))
-            yaw = pose["feet"][s][2]
+            yaw, heel = pose["feet"][s][2], (*pose["feet"][s], 0)[4]
             F = W[n + "LowerLeg"] @ self.rel[n + "Foot"]
-            want = rot(z=yaw)[:3, :3] @ self.rest[n + "Foot"][:3, :3]
+            want = (rot(z=yaw) @ rot(x=heel))[:3, :3] @ self.rest[n + "Foot"][:3, :3]
             A = np.eye(4)
-            A[:3, :3] = F[:3, :3].T @ want                               # flat on the ground, whatever the shin does
+            A[:3, :3] = F[:3, :3].T @ want                               # flat on the ground or up on its toe, whatever the shin does
             put(n + "Foot", A)
         aim = CAM
         for e in ("LeftEye", "RightEye"):
@@ -181,7 +183,10 @@ def solve(R, pose, start=None, tol=1e-8):
             q = np.array([(W[n] @ p)[:3] * S for p in R.hand[n[:-4]]])
             r += list((q[:, 2] - pose.get("palm_z", {}).get(s, edge) - pose.get("fix", {}).get(s, 0) + np.array([0, 0, pose.get("tilt", 0)])) * 60) + [(-q[2, 1] - pd) * 12, (q[2, 0] - px) * 3, (q[1, 1] - q[0, 1]) * 1.5]
         for s, n in (("R", "Right"), ("L", "Left")):
-            px, pd, _, pz = pose["feet"][s]
+            px, pd, yaw, pz, heel = (*pose["feet"][s], 0)[:5]
+            t, u, up = math.radians(heel), math.radians(yaw), R.rest[n + "Foot"][2, 3] * S      # the heel rises about the toe, TOE ahead of the ankle
+            fwd = TOE - (TOE * math.cos(t) - up * math.sin(t))
+            px, pd, pz = px + fwd * math.sin(u), pd + fwd * math.cos(u), pz + up * math.cos(t) + TOE * math.sin(t) - up
             a = W[n + "Foot"][:3, 3] * S
             r += list((a - [px, -pd, R.rest[n + "Foot"][2, 3] * S + pz]) * 60)
         eye = (W["LeftEye"][:3, 3] + W["RightEye"][:3, 3]) / 2 * S
@@ -206,7 +211,7 @@ def solve(R, pose, start=None, tol=1e-8):
         part = R.part[R.some]
         r += list(np.minimum(P[:, 2] - .01, 0) * 25)
         head = np.isin(part, ("Head", "Jaw"))
-        m = np.where(head, .2, .06)
+        m = np.where(head, pose.get("clear", .2), .06)
         depth = np.minimum(P[:, 2] - edge, -P[:, 1] - (C.OUTER - m))      # how deep: above the edge AND past the outer face
         r += list(np.maximum(depth, 0) * 60)
         m = np.where(head, .2, .04)
@@ -236,12 +241,15 @@ def solve(R, pose, start=None, tol=1e-8):
 def settle(R, p, start=None, tol=1e-8):
     """solve(), then again until the bumpy palm itself, not its average plane, meets the edge."""
     v, B, W, s = solve(R, p, start, tol)
-    for _ in range(3 if p["palm"] else 0):
-        P, fix = R.skin(W), p.setdefault("fix", {})
+    for i in range(8 if p["palm"] else 0):
+        P, fix, off = R.skin(W), p.setdefault("fix", {}), 0
         for h in p["palm"]:
             m = (R.part == {"R": "Right", "L": "Left"}[h] + "Hand") & (-P[:, 1] > C.OUTER) & (-P[:, 1] < C.INNER)
             if m.any():
-                fix[h] = fix.get(h, 0) + float(p.get("palm_z", {}).get(h, p["edge"]) - P[m, 2].max())
+                d = float(p.get("palm_z", {}).get(h, p["edge"]) - P[m, 2].max())
+                fix[h], off = fix.get(h, 0) + d * (1 if i < 3 else .5), max(off, abs(d))      # by halves, when a bump keeps slipping on and off the edge
+        if i > 2 and off < .005:
+            break
         v, B, W, s = solve(R, p, v, tol)
     return v, B, W, s
 

@@ -3,8 +3,8 @@ import os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 D, out = sys.argv[1:3]
 F = lambda s: ImageFont.load_default(size=s)
-N = [(0, "The shutter falls"), (20, "Last moment: his arm drives down"), (31, "1. THE HIT: he stops it at 2 studs"), (39, "2. One hand against the shutter"), (88, "2. Still fighting as the second hand comes up"),
-     (100, "3. SECOND HAND GRIPS"), (101, "4. Throws it up with both arms"), (109, "5. Fully open: his face"), (116, "Your approved jumpscare")]
+N = [(0, "The shutter falls. Arms at rest"), (29, "1. HE STOPS IT at 2 studs"), (34, "2. Its weight forces him down"), (40, "2. He forces it up"), (54, "2. It pushes him back down"), (63, "2. Slowly gaining ground"),
+     (90, "2. Losing ground, the second hand comes"), (100, "3. SECOND HAND GRIPS"), (101, "4. One explosive heave"), (109, "5. Fully open: his face"), (116, "Your approved jumpscare")]
 fr = len([n for n in os.listdir(D) if n.startswith("side_")])
 w, h = Image.open(f"{D}/side_000.png").size
 top = 70 + h % 2                                                           # the encoder wants an even height

@@ -40,11 +40,14 @@ def main(blend, a, b, out=None):
             p = np.array((ao.matrix_world @ ao.pose.bones[b].matrix).translation)
             d = cam - p
             eyes += T.ray_cast(tuple(p), tuple(d / np.linalg.norm(d)), float(np.linalg.norm(d)) - .01)[0] is None
-        seen = 0
-        for p in P:
-            d = cam - p
-            l = float(np.linalg.norm(d))
-            seen += T.ray_cast(tuple(p), tuple(d / l), l - .01)[0] is None
+
+        def in_view(P):
+            n = 0
+            for p in P:
+                d = cam - p
+                l = float(np.linalg.norm(d))
+                n += T.ray_cast(tuple(p), tuple(d / l), l - .01)[0] is None
+            return round(100 * n / len(P), 1)
         W = {n: np.array((ao.matrix_world @ ao.pose.bones[n].matrix).translation) for n in ("LowerTorso", "Head", "RightHand", "LeftHand", "RightUpperArm", "LeftUpperArm", "UpperTorso")}
         part = {o.name.split("_")[-1]: corners(o, dg) for o in ao.children}
         A = np.concatenate(list(part.values()))
@@ -57,7 +60,7 @@ def main(blend, a, b, out=None):
             V = part[n + "Arm"]
             u = V[np.abs(V[:, 1] + C.SHUTTER_AHEAD) < C.SHUTTER_T / 2]
             hand[n] = dict(under=round(max(float(-V[:, 1].min()) - C.OUTER, 0), 2), gap=round(float(edge - u[:, 2].max()), 3) if len(u) else None, lowest=round(float(V[:, 2].min()), 2))
-        R[f] = dict(hand=hand, clip={k: round(max(float(v), 0), 3) for k, v in clip.items() if v > .02}, eyes_seen=eyes, head_seen=round(100 * seen / len(P), 1), hips=round(float(W["LowerTorso"][2]), 2), head=round(float(W["Head"][2]), 2), edge=round(float(sc.objects["REF_Shutter"].location.z - C.SHUTTER_H / 2), 2),
+        R[f] = dict(hand=hand, clip={k: round(max(float(v), 0), 3) for k, v in clip.items() if v > .02}, eyes_seen=eyes, head_seen=in_view(P), arm_seen=in_view(part["RightArm"][::3]), hips=round(float(W["LowerTorso"][2]), 2), head=round(float(W["Head"][2]), 2), edge=round(float(sc.objects["REF_Shutter"].location.z - C.SHUTTER_H / 2), 2),
                     joints={n: w.round(3).tolist() for n, w in W.items()})
     if out:
         json.dump(R, open(out, "w"))

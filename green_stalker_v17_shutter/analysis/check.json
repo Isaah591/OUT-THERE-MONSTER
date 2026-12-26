@@ -6,90 +6,124 @@
   "shoulders 7.8 and eyes 9.5 studs above Root, within 0.05": true,
   "the shutter is 9.25 x 10.3 x 1.1, 3 studs ahead of Root, and never above 8.1": true,
   "every frame: nothing goes into the shutter, the block, the walls or the floor": true,
-  "catch: his hand never waits: it slides under 1/30 s before the hit at the earliest, still falling as fast as the shutter": true,
-  "catch: 0.1 s before the hit he still stands (hips 4.8 or higher) with his hand above 3.5 studs": true,
+  "catch: no preparation: until 0.05 s before the hit no part of him has moved (0.02 studs), arms hanging": true,
+  "catch: his hand is not under the shutter in any frame before the hit": true,
   "catch: at 2 studs (within 0.1), with the shutter still at full speed": true,
-  "catch: its weight still drives his hand down after the hit, by 0.25 studs or more": true,
-  "fight: it tips one way or the other at least 8 times": true,
-  "fight: no part of him and not the shutter comes to rest, not even for 1/15 s (3 studs/s or more)": true,
+  "fight: weight drives him down, he forces it up, it pushes him down, he gains ground, he loses some": true,
+  "fight: no part of him and not the shutter comes to rest, not even for 1/15 s (1 stud/s or more)": true,
+  "fight: restrained: hips, chest and working shoulder never faster than 12 studs/s (last preview: 18, 17 and 26)": true,
   "the right palm never leaves the edge from the hit to the throw, nor the left from its grip (within 0.05 studs)": true,
   "throw: starts on the very next frame after the grip, never stops, and is open within 0.2 s": true,
+  "throw: legs and back drive it: hips rise 0.9 studs or more, shoulders 1.5 or more": true,
   "the player sees nothing of his head from 0.35 s until the shutter is fully open, then both eyes": true,
   "he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)": true
  },
  "measured": {
   "shoulder joints above Root": 7.826,
   "eyes above Root": 9.498,
-  "CATCH: his arm is first under the shutter, seconds before the hit": 0.033,
+  "CATCH: seconds from his first movement to the hit": 0.05,
+  "CATCH: how much of his right arm the player sees, %, frame by frame (1/60 s) up to the hit": [
+   89.6,
+   84.6,
+   71.6,
+   58.2,
+   33.7,
+   9.6,
+   0.0,
+   0.0,
+   11.1
+  ],
   "CATCH: height, and speed of the shutter at the hit (studs/s)": [
    2.0,
    38.4
   ],
-  "CATCH: hand joint's fastest, studs/s": 65.3,
-  "CATCH: how fast his hand is still falling as it slides under, studs/s": 42.0,
-  "FIGHT: turning points (noticed at, height)": [
-   [
-    0.83,
-    2.65
-   ],
-   [
-    0.92,
-    2.05
-   ],
-   [
-    1.03,
-    2.99
-   ],
-   [
-    1.1,
-    2.47
-   ],
-   [
-    1.22,
-    3.38
-   ],
-   [
-    1.28,
-    2.87
-   ],
-   [
-    1.4,
-    3.81
-   ],
-   [
-    1.47,
-    3.25
-   ],
-   [
-    1.57,
-    4.0
-   ]
+  "CATCH: hand joint's fastest, studs/s": 124.4,
+  "FIGHT: driven down to / he forces it up to / it pushes him down to / he gains to / he has lost to, as the second hand grips": [
+   1.65,
+   2.49,
+   2.01,
+   3.82,
+   3.4
+  ],
+  "FIGHT: the same, seconds": [
+   0.58,
+   0.88,
+   1.03,
+   1.48,
+   1.67
+  ],
+  "FIGHT: his right shoulder's height at the hit and at those five moments": [
+   5.02,
+   4.49,
+   5.47,
+   4.9,
+   6.61,
+   5.95
   ],
   "FIGHT: slowest 1/15 s of each part, studs/s": {
-   "LowerTorso": 3.8,
-   "Head": 7.0,
-   "RightHand": 5.0,
-   "LeftHand": 9.2,
-   "RightUpperArm": 6.7,
-   "LeftUpperArm": 5.2,
-   "UpperTorso": 4.1,
-   "shutter": 3.8
+   "LowerTorso": 1.1,
+   "Head": 2.0,
+   "RightHand": 2.2,
+   "LeftHand": 1.9,
+   "RightUpperArm": 2.4,
+   "LeftUpperArm": 1.7,
+   "UpperTorso": 1.1,
+   "shutter": 1.4
+  },
+  "FIGHT: typical and fastest speed of each part, studs/s": {
+   "LowerTorso": [
+    2.4,
+    9.3
+   ],
+   "Head": [
+    4.2,
+    23.2
+   ],
+   "RightHand": [
+    4.1,
+    9.6
+   ],
+   "LeftHand": [
+    3.4,
+    34.9
+   ],
+   "RightUpperArm": [
+    4.1,
+    8.2
+   ],
+   "LeftUpperArm": [
+    3.5,
+    26.7
+   ],
+   "UpperTorso": [
+    2.5,
+    9.8
+   ],
+   "shutter": [
+    3.0,
+    9.6
+   ]
   },
   "palm to the edge at worst: right from the hit, left from the grip": [
-   0.027,
+   0.015,
    0.0
   ],
   "THROW: seconds, and fastest studs/s": [
    0.15,
    54.0
   ],
+  "THROW: when the shutter is half way, his legs have done this share of their lift": 0.69,
+  "THROW: hips and shoulders rise by, studs": [
+   1.2,
+   1.83
+  ],
   "HEAD: nothing of it seen from .. to, seconds": [
    0.32,
    1.8
   ],
   "lowest hips (standing 5.0), at": [
-   3.67,
-   0.58
+   3.65,
+   0.6
   ]
  }
 }

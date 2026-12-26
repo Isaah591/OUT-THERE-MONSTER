@@ -3,8 +3,8 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont
 D, out = sys.argv[1:3]
 F = lambda s: ImageFont.load_default(size=s)
-M = [(24, "Shutter falling, arm drawn back"), (29, "1/30 s before: hand still coming down"), (31, "THE HIT: stopped at 2 studs"), (35, "Its weight drives him down"), (48, "He forces it up"),
-     (52, "It shoves him back down"), (81, "He gains again"), (97, "Losing ground, second hand coming"), (100, "SECOND HAND GRIPS"), (104, "Exploding upwards"), (107, "Both arms, whole body"), (115, "Fully open: his face")]
+M = [(24, "Shutter falling, arms at rest"), (28, "Still at rest: 1/20 s before"), (31, "THE HIT: stopped at 2 studs"), (36, "Its weight forces him down"), (52, "He forces it up"),
+     (62, "It pushes him back down"), (89, "Slowly gaining ground"), (96, "Losing ground, second hand coming"), (100, "SECOND HAND GRIPS"), (103, "Explodes up from the legs"), (108, "One heave: legs, back, both arms"), (115, "Fully open: his face")]
 if __name__ == "__main__":
     w, h, bar, n = 800, 450, 74, 4
     S = Image.new("RGB", (w * n, (2 * h + bar) * (len(M) // n)), (18, 19, 21))
