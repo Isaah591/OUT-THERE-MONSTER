@@ -12,9 +12,58 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
+## Heavier body (sixth preview)
+
+The slim body of the fifth preview was rejected: it had lost 28 % of the volume instead of getting better proportions. This pass starts again from the weight of the earlier heavy body and changes shapes and transitions, not size. The head is the approved one. It is still a preview of the high-detail sculpt.
+
+| Picture | Shows |
+|---|---|
+| `renders/mass_1_front_and_three_quarter.png` | Heavy body, slim body and new body, front and three-quarter |
+| `renders/mass_2_side_and_back.png` | The same three, side and back |
+| `renders/mass_3_outlines.png` | The new outline on top of the heavy one and on top of the slim one |
+| `renders/mass_4_hips_and_shoulders.png` | Hips from the side and from behind, shoulders and back |
+| `renders/mass_5_shape_in_clay.png` | The three bodies in plain light clay: only the shape |
+| `renders/mass_6_head_unchanged.png` | Face, all three |
+| `renders/mass_7_night.png` | In the forest at night, front, side and back |
+
+Reference for the volume is the body of the fourth preview (`dread`), the last one before the slimming. The V4 model in `purple_monster_v4/` was measured as well: 435 litres, 2.41 m tall.
+
+**What changed**
+
+- **Mass.** 528 litres, slightly more than the heavy body. The slim one had 373.
+- **Shoulders.** A broad ridge of bone runs from the neck to an angular corner, the right one higher. The upper arms are thicker than before.
+- **Torso.** A deep barrel of ribs with a hump behind the neck. Shoulder blades stand under the hide, the spine lies in a channel between two thick cords, and sheets of dried tissue run from the back into the arms.
+- **Waist.** Drawn in below the ribs, as wide as on the heavy body.
+- **Hips and glutes.** As wide as on the heavy body, but the ball shape is gone. Flaring hip bones carry strands that hang straight down into the backs of the thighs, with trenches between them.
+- **Arms and legs.** Full girth, built from thick twisted strands. Elbows, knees and hip joints stand out as bone.
+- **Transitions.** Ribs, tendons and strands cross from one part of the body into the next. The hide is stretched tight over bone and folds in between.
+- **Hide.** The straight torn edge across the back, which looked like the hem of a shirt, is broken up into tatters.
+
+**Measured with `pm5_mass_check.py`**
+
+| | Heavy body | Slim body | New body |
+|---|---|---|---|
+| Volume | 515 l | 373 l | 528 l |
+| Shoulders, width | 103 cm | 105 cm | 114 cm |
+| Rib cage, width at the height of the armpits | 59 cm | 62 cm | 72 cm |
+| Waist, width | 38 cm | 29 cm | 38 cm |
+| Hips, width | 69 cm | 47 cm | 67 cm |
+| Hips, depth from front to back | 46 cm | 28 cm | 40 cm |
+| How far the glutes stand out behind the waist | 12.2 cm | 4.6 cm | 3.7 cm |
+| Upper arm, right | 24 cm | 20 cm | 27 cm |
+| Forearm, right | 32 cm | 25 cm | 31 cm |
+| Standing height | 2.41 m | 2.35 m | 2.35 m |
+| Separate pieces, open edges | | | 1, 0 |
+
+**What stayed the same**
+
+- **Head.** Copied from the approved sculpt and moved as one piece, by the same distance as in the fifth preview, not turned. On the face, jaw and teeth (54,162 points) the largest difference is 0.34 mm. 98.7 % of all 92,113 points of the head are at their exact place. The rest is the lower edge of the neck, which was led over into the new body.
+- **Pincers.** 95 % of their points are within 0.5 mm of the approved ones. The rest is at the wrist, where they meet the arm.
+- **Posture and material.** Forward-leaning stance as in the fifth preview, the same hide and colours.
+
 ## Body refinement (fifth preview)
 
-The head is approved and final. This pass rebuilds everything below it: the body no longer reads as a large teddy bear. It is still a preview of the high-detail sculpt.
+The head is approved and final. This pass rebuilds everything below it: the body no longer reads as a large teddy bear. It is still a preview of the high-detail sculpt. **Not approved: too thin. The sixth preview replaces it.**
 
 | Picture | Shows |
 |---|---|
@@ -244,4 +293,12 @@ python pm5_body_view.py dread front,q34,side,back,q34b,hips,hipb,topb,face,face3
 python pm5_body_view.py body front,q34,side,back,q34b,hips,hipb,topb,face,face34,torch,nside,nback 1000 14
 python pm5_body_view.py dread front,q34,side,back 900 8 1.8 clay  # and the same for body: the shape without the hide
 python pm5_body_sheets.py
+
+python pm5_mass.py ../model/work/q_mass.npz .0035                # heavier body: the sculpt (anatomy and tables here, the method in pm5_mass_base.py)
+python pm5_skin.py ../model/work/q_mass.npz ../model/work/sk_mass.npz withered
+python pm5_mass_finish.py ../model/work/q_mass.npz ../model/work/sk_mass.npz ../model/work/s_mass.npz
+python pm5_mass_check.py head                                    # also: claws, mesh, stand, size, volume
+python pm5_mass_view.py mass front,q34,side,back,hips,hipb,topb,face,face34,torch,nside,nback 1000 14
+python pm5_mass_view.py mass front,q34,side,back 900 8 1.8 clay
+python pm5_mass_sheets.py
 ```
