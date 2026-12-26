@@ -62,7 +62,7 @@ for n in Q.MAIN:
         gap = .2 if n == "open" else .02                                 # thrown open: it is just leaving his hands
         ok[f"{n}: {n2.lower()} palm touches the bottom edge (within {gap} studs)"] = abs(lo[2] - u[:, 2].max()) < gap
     r["how much of his head the player sees, %"], r["hip joint above the floor (standing 5.0)"] = look["head_seen"], look["hips"]
-    if n in ("catch", "struggle", "second"):
+    if n != "open":
         ok[f"{n}: the player sees nothing of his head, jaw or eyes"] = look["head_seen"] == 0
     if n == "open":
         ok["open: the player sees both of his eyes"] = look["eyes_seen"] == 2

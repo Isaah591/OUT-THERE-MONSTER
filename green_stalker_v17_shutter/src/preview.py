@@ -126,6 +126,8 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
         if not out or not views:
             return
     ao.hide_render = True
+    if os.environ.get("RENDER_THREADS"):                                 # several of these side by side
+        sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ["RENDER_THREADS"])
     sc.render.engine, sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces = "CYCLES", int(samples), True, 4
     sc.cycles.transparent_max_bounces = 40
     sc.view_settings.view_transform = "Standard"
@@ -171,7 +173,7 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
             sc.camera = cam
             if inside:
                 sc.camera = free
-                p, t, lens = {"side": ((-26, -1.2, 5.6), (0, -.9, 5.05), 43), "inside": ((-10, 15, 6.5), (0, -1, 3.4), 40)}[v]
+                p, t, lens = {"side": ((-26, -1.2, 5.6), (0, -.9, 5.05), 43), "inside": ((-15, 17, 8.5), (0.2, -1.4, 4.7), 44)}[v]
                 free.location, free.data.lens = p, lens
                 aim(free, t)
             bpy.context.view_layer.update()

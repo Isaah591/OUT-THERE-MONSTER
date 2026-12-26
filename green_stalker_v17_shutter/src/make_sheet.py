@@ -5,9 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from poses import MAIN, POSES
 D, O = sys.argv[1:3]
 F = lambda s: ImageFont.load_default(size=s)
-V = (("player", "What the player sees"), ("side", "Side view, wall cut away"))
-w, h, top, bar = 1280, 720, 60, 56
-S = Image.new("RGB", (w * 2, top + len(MAIN) * (h + bar)), (18, 19, 21))
+V = (("player", "What the player sees"), ("side", "Side view, wall cut away"), ("inside", "From behind him, shutter see-through"))
+w, h, top, bar = 1100, 619, 60, 56
+S = Image.new("RGB", (w * 3, top + len(MAIN) * (h + bar)), (18, 19, 21))
 d = ImageDraw.Draw(S)
 for c, (v, t) in enumerate(V):
     d.text((c * w + 18, 12), t, font=F(32), fill=(235, 235, 230))

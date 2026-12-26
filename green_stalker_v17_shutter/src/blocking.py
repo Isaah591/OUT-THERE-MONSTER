@@ -13,16 +13,18 @@ from mathutils import Matrix
 import scene as C, poses as Q
 
 # frame (30 a second): key pose, or a mix of two
-KEYS = [(0, "start"), (4, "start"), (10, "reach"), (14, "catch"), (18, "sag"), (30, "struggle"), (38, ("sag", "struggle")), (51, "struggle"), (72, "gain"),
-        (79, "second"), (86, "load"), (90, "lift"), (94, "open"), (95, "open")]
-EDGE = Curve([0, 6, 9, 12, 13.5, 14, 18, 30, 38, 51, 72, 79, 86, 88, 90, 93, 95], [8.10, 7.96, 7.39, 5.86, 4.52, 4.1, 3.8, 4.4, 4.0, 4.4, 5.3, 5.4, 5.2, 5.6, 6.9, 8.1, 8.1])
-LAST, JUMP = 95, 7                                                       # the jumpscare goes on from its own frame 7, already past the block above the doorway
-STEP = (57, 67)                                                          # the left foot steps up beside the right one
+KEYS = [(0, "start"), (8, "start"), (12, ("start", "catch")), (15, "catch"), (16, "catch"), (19, "sag"), (24, ("sag", "struggle")), (30, "struggle"), (33, "struggle"),
+        (40, "gain"), (45, "second"), (48, "lift"), (49, "peak"), (50, ("peak", "open")), (52, "open"), (53, "open")]
+CATCH, GRIP = 16, 45                                                     # the right hand stops the shutter; the left hand grips, and the throw starts on the next frame
+EDGE = Curve([0, 6, 9, 12, 13.5, 15, 16, 19, 22, 24, 30, 33, 40, 42.5, 45, 46, 47, 48, 49, 50, 53],
+             [8.10, 7.96, 7.39, 5.86, 4.52, 2.64, 2.0, 1.88, 2.05, 2.0, 2.55, 2.45, 3.5, 3.9, 3.85, 4.2, 4.9, 5.85, 7.0, 8.1, 8.1])
+LAST, JUMP = 53, 7                                                       # the jumpscare goes on from its own frame 7, already past the block above the doorway
+STEPS = [(8, 15, Q.STAND, Q.SIDE), (34, 44, Q.SIDE, Q.SQUARE)]           # the left foot: back to brace him for the catch, then in while the left hand comes up
 
 
 def edge(f):
-    shake = 0.05 * (np.sin(f * 2.3) + .6 * np.sin(f * 3.9 + 1)) if 18 < f < 72 else 0.03 * np.sin(f * 2.7) if 72 <= f < 86 else 0
-    return float(EDGE(f) + shake * min(1, (f - 18) / 4 if f > 18 else 0))
+    shake = 0.04 * (np.sin(f * 2.3) + .6 * np.sin(f * 3.9 + 1)) if CATCH < f < GRIP else 0
+    return float(EDGE(f) + shake * min(1, max(f - CATCH, 0) / 5, max(GRIP - f, 0) / 3))
 
 
 def keys(R, wd, i, n):
@@ -34,20 +36,20 @@ def frame(R, K, f):
     t = [a for a, _ in KEYS]
     at = lambda g: Curve(t, [mix(k, g) for _, k in KEYS])(f)
     v = {k: float(at(lambda n: K[n][k])) for k in Q.FREE}
-    if 18 < f < 88:
+    if CATCH < f < GRIP:
         v["UTx"] += .5 * np.sin(f * 2.3)
         v["UTz"] += .4 * np.sin(f * 3.1)
-    p = dict(edge=edge(f), jaw=float(at(lambda n: Q.POSES[n]["jaw"])), palm={}, palm_z={}, left=None, face=None, hip=None)
-    s = float(np.clip((f - STEP[0]) / (STEP[1] - STEP[0]), 0, 1))
+    p = dict(edge=edge(f), tilt=float(at(lambda n: Q.POSES[n].get("tilt", 0))), jaw=float(at(lambda n: Q.POSES[n]["jaw"])), palm={}, palm_z={}, left=None, face=None, hip=None)
+    t0, t1, a, b = STEPS[0] if f < 25 else STEPS[1]
+    s = float(np.clip((f - t0) / (t1 - t0), 0, 1))
     e = s * s * (3 - 2 * s)
-    a, b = Q.SIDE["L"], Q.SQUARE["L"]
-    p["feet"] = dict(R=Q.SIDE["R"], L=tuple(x + (y - x) * e for x, y in zip(a, b))[:3] + (.4 * np.sin(np.pi * s),))
-    if 10 <= f:                                                          # the right palm waits for the shutter, then stays on it
-        g = lambda n, i: Q.POSES[n]["palm"].get("R", (-1.35, 2.6))[i]
+    p["feet"] = dict(R=Q.SIDE["R"], L=tuple(x + (y - x) * e for x, y in zip(a["L"], b["L"]))[:3] + (.35 * np.sin(np.pi * s),))
+    if 14 <= f:                                                          # the right palm waits for the shutter, then stays on it
+        g = lambda n, i: Q.POSES[n]["palm"].get("R", (-1.0, 2.8))[i]
         p["palm"]["R"] = (float(at(lambda n: g(n, 0))), float(at(lambda n: g(n, 1))))
-        p["palm_z"]["R"] = 3.9 + .2 * (f - 10) / 4 if f < 14 else min(p["edge"], 7.95)
-    if 79 <= f:
-        g = lambda n, i: Q.POSES[n]["palm"].get("L", (1.6, 2.95))[i]
+        p["palm_z"]["R"] = min(2.0 if f < CATCH else p["edge"], 7.95)
+    if GRIP <= f:
+        g = lambda n, i: Q.POSES[n]["palm"].get("L", (1.4, 2.9))[i]
         p["palm"]["L"] = (float(at(lambda n: g(n, 0))), float(at(lambda n: g(n, 1))))
         p["palm_z"]["L"] = min(p["edge"], 7.95)
     p["want"] = {k: (x, 4) for k, x in v.items() if k[0] != "h"}

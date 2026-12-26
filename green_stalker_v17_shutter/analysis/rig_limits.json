@@ -5,30 +5,30 @@
   "part": "clip",
   "problems": [],
   "rigid_max_change_mm": 0.0005,
-  "stretch": 1.443,
-  "squash": 0.627,
-  "turned_over_cm2": 0.0,
-  "cheeks_p99": 1.382,
-  "cheeks_max": 1.615,
-  "cheeks_v17c_p99": 1.323,
-  "cheeks_v17c_max": 1.747,
+  "stretch": 1.537,
+  "squash": 0.574,
+  "turned_over_cm2": 0.61,
+  "cheeks_p99": 1.305,
+  "cheeks_max": 1.491,
+  "cheeks_v17c_p99": 1.258,
+  "cheeks_v17c_max": 1.597,
   "flat_showing_cm2": 0.0,
-  "knuckle_showing_cm2": 3382.9,
+  "knuckle_showing_cm2": 3677.2,
   "inside_share": 0.49,
   "contact_cm": 0.0,
   "roots_cm2": {
-   "LeftArm": 467.7,
-   "RightArm": 809.8,
-   "LeftLeg": 1611.2,
-   "RightLeg": 1534.9
+   "LeftArm": 521.4,
+   "RightArm": 889.0,
+   "LeftLeg": 1548.7,
+   "RightLeg": 1420.6
   },
-  "jaw_in_torso_cm": 0.0,
+  "jaw_in_torso_cm": 0.09,
   "cuts": {
    "left elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 4.23,
-    "inside_cm": 0.9,
-    "inside_share": 0.06
+    "knuckle_showing_cm2": 559.29,
+    "inside_cm": 5.7,
+    "inside_share": 0.34
    },
    "left wrist": {
     "flat_showing_cm2": 0.0,
@@ -38,39 +38,39 @@
    },
    "right elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 0.2,
+    "knuckle_showing_cm2": 1.87,
     "inside_cm": 0.8,
-    "inside_share": 0.04
+    "inside_share": 0.05
    },
    "right wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 754.69,
-    "inside_cm": 8.0,
-    "inside_share": 0.45
+    "knuckle_showing_cm2": 497.05,
+    "inside_cm": 3.8,
+    "inside_share": 0.22
    },
    "left knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 766.82,
-    "inside_cm": 7.6,
-    "inside_share": 0.4
+    "knuckle_showing_cm2": 726.72,
+    "inside_cm": 7.2,
+    "inside_share": 0.39
    },
    "left ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 711.91,
-    "inside_cm": 9.4,
-    "inside_share": 0.45
+    "knuckle_showing_cm2": 710.43,
+    "inside_cm": 9.1,
+    "inside_share": 0.43
    },
    "right knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 802.18,
-    "inside_cm": 9.4,
+    "knuckle_showing_cm2": 786.24,
+    "inside_cm": 9.6,
     "inside_share": 0.49
    },
    "right ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 342.9,
-    "inside_cm": 7.7,
-    "inside_share": 0.41
+    "knuckle_showing_cm2": 395.61,
+    "inside_cm": 6.5,
+    "inside_share": 0.35
    }
   },
   "contact": {
@@ -158,72 +158,72 @@
   "part": "clip",
   "problems": [],
   "rigid_max_change_mm": 0.0005,
-  "stretch": 1.523,
-  "squash": 0.464,
-  "turned_over_cm2": 0.57,
+  "stretch": 1.513,
+  "squash": 0.463,
+  "turned_over_cm2": 0.0,
   "cheeks_p99": 1.99,
   "cheeks_max": 2.601,
   "cheeks_v17c_p99": 1.85,
   "cheeks_v17c_max": 3.004,
   "flat_showing_cm2": 0.0,
-  "knuckle_showing_cm2": 3961.2,
-  "inside_share": 0.45,
+  "knuckle_showing_cm2": 3600.4,
+  "inside_share": 0.49,
   "contact_cm": 0.0,
   "roots_cm2": {
-   "LeftArm": 531.6,
-   "RightArm": 772.8,
-   "LeftLeg": 1574.0,
-   "RightLeg": 1582.2
+   "LeftArm": 570.8,
+   "RightArm": 865.5,
+   "LeftLeg": 1588.9,
+   "RightLeg": 1457.5
   },
-  "jaw_in_torso_cm": 0.52,
+  "jaw_in_torso_cm": 0.84,
   "cuts": {
    "left elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 574.95,
-    "inside_cm": 6.4,
-    "inside_share": 0.38
+    "knuckle_showing_cm2": 666.46,
+    "inside_cm": 7.8,
+    "inside_share": 0.47
    },
    "left wrist": {
     "flat_showing_cm2": 0.0,
     "knuckle_showing_cm2": 0.0,
-    "inside_cm": 0.2,
+    "inside_cm": 0.1,
     "inside_share": 0.01
    },
    "right elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 517.62,
-    "inside_cm": 7.7,
-    "inside_share": 0.42
+    "knuckle_showing_cm2": 1.75,
+    "inside_cm": 0.8,
+    "inside_share": 0.05
    },
    "right wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 428.55,
-    "inside_cm": 2.7,
-    "inside_share": 0.15
+    "knuckle_showing_cm2": 509.88,
+    "inside_cm": 3.9,
+    "inside_share": 0.22
    },
    "left knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 774.76,
-    "inside_cm": 7.8,
-    "inside_share": 0.42
+    "knuckle_showing_cm2": 575.9,
+    "inside_cm": 3.7,
+    "inside_share": 0.2
    },
    "left ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 540.97,
-    "inside_cm": 6.8,
-    "inside_share": 0.32
+    "knuckle_showing_cm2": 626.19,
+    "inside_cm": 8.7,
+    "inside_share": 0.41
    },
    "right knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 767.66,
-    "inside_cm": 8.7,
-    "inside_share": 0.45
+    "knuckle_showing_cm2": 795.06,
+    "inside_cm": 9.4,
+    "inside_share": 0.49
    },
    "right ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 356.71,
-    "inside_cm": 6.5,
-    "inside_share": 0.35
+    "knuckle_showing_cm2": 425.19,
+    "inside_cm": 7.7,
+    "inside_share": 0.41
    }
   },
   "contact": {
@@ -311,72 +311,72 @@
   "part": "clip",
   "problems": [],
   "rigid_max_change_mm": 0.0005,
-  "stretch": 1.308,
-  "squash": 0.717,
-  "turned_over_cm2": 0.0,
-  "cheeks_p99": 1.496,
-  "cheeks_max": 1.802,
-  "cheeks_v17c_p99": 1.422,
-  "cheeks_v17c_max": 1.971,
+  "stretch": 1.329,
+  "squash": 0.723,
+  "turned_over_cm2": 0.1,
+  "cheeks_p99": 1.305,
+  "cheeks_max": 1.491,
+  "cheeks_v17c_p99": 1.258,
+  "cheeks_v17c_max": 1.597,
   "flat_showing_cm2": 0.0,
-  "knuckle_showing_cm2": 3018.1,
+  "knuckle_showing_cm2": 2387.7,
   "inside_share": 0.53,
-  "contact_cm": 2.6,
+  "contact_cm": 3.0,
   "roots_cm2": {
-   "LeftArm": 387.2,
-   "RightArm": 763.7,
-   "LeftLeg": 1552.1,
-   "RightLeg": 1489.4
+   "LeftArm": 366.1,
+   "RightArm": 736.5,
+   "LeftLeg": 1468.4,
+   "RightLeg": 1512.2
   },
   "jaw_in_torso_cm": 0.0,
   "cuts": {
    "left elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 3.48,
+    "knuckle_showing_cm2": 3.91,
     "inside_cm": 0.5,
     "inside_share": 0.03
    },
    "left wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 455.63,
-    "inside_cm": 5.0,
-    "inside_share": 0.29
+    "knuckle_showing_cm2": 226.85,
+    "inside_cm": 2.1,
+    "inside_share": 0.12
    },
    "right elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 161.73,
-    "inside_cm": 2.3,
-    "inside_share": 0.13
+    "knuckle_showing_cm2": 0.06,
+    "inside_cm": 0.5,
+    "inside_share": 0.03
    },
    "right wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 438.81,
-    "inside_cm": 3.1,
-    "inside_share": 0.17
+    "knuckle_showing_cm2": 260.53,
+    "inside_cm": 2.9,
+    "inside_share": 0.16
    },
    "left knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 758.91,
-    "inside_cm": 9.8,
+    "knuckle_showing_cm2": 711.66,
+    "inside_cm": 10.0,
     "inside_share": 0.53
    },
    "left ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 559.49,
-    "inside_cm": 5.8,
-    "inside_share": 0.27
+    "knuckle_showing_cm2": 716.4,
+    "inside_cm": 6.8,
+    "inside_share": 0.32
    },
    "right knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 572.21,
-    "inside_cm": 6.0,
-    "inside_share": 0.31
+    "knuckle_showing_cm2": 350.87,
+    "inside_cm": 4.4,
+    "inside_share": 0.23
    },
    "right ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 67.79,
-    "inside_cm": 2.0,
-    "inside_share": 0.11
+    "knuckle_showing_cm2": 117.44,
+    "inside_cm": 1.9,
+    "inside_share": 0.1
    }
   },
   "contact": {
@@ -402,18 +402,18 @@
    },
    "RightArm": {
     "depth_cm": {
-     "Torso": 2.6,
+     "Torso": 3.0,
      "Head": 0.0,
      "Jaw": 0.0,
      "LeftLeg": 0.0,
      "RightLeg": 0.0,
      "LeftArm": 0.0
     },
-    "deeper_than_rest_cm": 2.6,
+    "deeper_than_rest_cm": 3.0,
     "into": "Torso",
     "body": {
      "into": "Torso",
-     "cm": 2.6
+     "cm": 3.0
     },
     "limbs": {
      "into": "LeftLeg",
@@ -464,72 +464,72 @@
   "part": "clip",
   "problems": [],
   "rigid_max_change_mm": 0.0005,
-  "stretch": 1.323,
-  "squash": 0.479,
+  "stretch": 1.369,
+  "squash": 0.662,
   "turned_over_cm2": 0.0,
-  "cheeks_p99": 2.361,
-  "cheeks_max": 3.198,
-  "cheeks_v17c_p99": 2.172,
-  "cheeks_v17c_max": 3.837,
+  "cheeks_p99": 1.228,
+  "cheeks_max": 1.367,
+  "cheeks_v17c_p99": 1.193,
+  "cheeks_v17c_max": 1.447,
   "flat_showing_cm2": 0.0,
-  "knuckle_showing_cm2": 1651.8,
-  "inside_share": 0.18,
-  "contact_cm": 1.2,
+  "knuckle_showing_cm2": 2358.3,
+  "inside_share": 0.33,
+  "contact_cm": 0.0,
   "roots_cm2": {
-   "LeftArm": 362.2,
-   "RightArm": 744.4,
-   "LeftLeg": 1571.6,
-   "RightLeg": 1465.0
+   "LeftArm": 334.8,
+   "RightArm": 764.1,
+   "LeftLeg": 1553.9,
+   "RightLeg": 1500.8
   },
-  "jaw_in_torso_cm": 1.1,
+  "jaw_in_torso_cm": 0.0,
   "cuts": {
    "left elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 95.09,
-    "inside_cm": 1.7,
-    "inside_share": 0.1
+    "knuckle_showing_cm2": 237.34,
+    "inside_cm": 4.1,
+    "inside_share": 0.24
    },
    "left wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 240.5,
-    "inside_cm": 2.1,
-    "inside_share": 0.12
+    "knuckle_showing_cm2": 34.27,
+    "inside_cm": 1.2,
+    "inside_share": 0.07
    },
    "right elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 334.81,
+    "knuckle_showing_cm2": 246.92,
     "inside_cm": 3.0,
     "inside_share": 0.16
    },
    "right wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 16.51,
-    "inside_cm": 1.9,
-    "inside_share": 0.11
+    "knuckle_showing_cm2": 3.56,
+    "inside_cm": 1.3,
+    "inside_share": 0.07
    },
    "left knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 324.47,
-    "inside_cm": 2.2,
-    "inside_share": 0.12
+    "knuckle_showing_cm2": 535.45,
+    "inside_cm": 3.7,
+    "inside_share": 0.2
    },
    "left ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 412.26,
-    "inside_cm": 3.7,
-    "inside_share": 0.18
+    "knuckle_showing_cm2": 740.59,
+    "inside_cm": 6.9,
+    "inside_share": 0.33
    },
    "right knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 6.52,
-    "inside_cm": 0.9,
-    "inside_share": 0.04
+    "knuckle_showing_cm2": 510.5,
+    "inside_cm": 4.2,
+    "inside_share": 0.22
    },
    "right ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 221.67,
-    "inside_cm": 2.6,
-    "inside_share": 0.14
+    "knuckle_showing_cm2": 49.64,
+    "inside_cm": 2.0,
+    "inside_share": 0.1
    }
   },
   "contact": {
@@ -555,18 +555,18 @@
    },
    "RightArm": {
     "depth_cm": {
-     "Torso": 1.2,
+     "Torso": 0.0,
      "Head": 0.0,
      "Jaw": 0.0,
      "LeftLeg": 0.0,
      "RightLeg": 0.0,
      "LeftArm": 0.0
     },
-    "deeper_than_rest_cm": 1.2,
+    "deeper_than_rest_cm": 0.0,
     "into": "Torso",
     "body": {
      "into": "Torso",
-     "cm": 1.2
+     "cm": 0.0
     },
     "limbs": {
      "into": "LeftLeg",
@@ -617,72 +617,72 @@
   "part": "clip",
   "problems": [],
   "rigid_max_change_mm": 0.0005,
-  "stretch": 1.235,
-  "squash": 0.487,
+  "stretch": 1.131,
+  "squash": 0.542,
   "turned_over_cm2": 0.0,
   "cheeks_p99": 2.435,
   "cheeks_max": 3.315,
   "cheeks_v17c_p99": 2.235,
   "cheeks_v17c_max": 4.026,
   "flat_showing_cm2": 0.0,
-  "knuckle_showing_cm2": 2627.3,
-  "inside_share": 0.31,
+  "knuckle_showing_cm2": 2107.9,
+  "inside_share": 0.27,
   "contact_cm": 0.0,
   "roots_cm2": {
-   "LeftArm": 342.7,
-   "RightArm": 781.1,
-   "LeftLeg": 1595.8,
-   "RightLeg": 1522.9
+   "LeftArm": 361.7,
+   "RightArm": 776.8,
+   "LeftLeg": 1517.3,
+   "RightLeg": 1513.3
   },
-  "jaw_in_torso_cm": 1.66,
+  "jaw_in_torso_cm": 0.37,
   "cuts": {
    "left elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 455.02,
-    "inside_cm": 5.1,
-    "inside_share": 0.31
+    "knuckle_showing_cm2": 418.02,
+    "inside_cm": 4.6,
+    "inside_share": 0.27
    },
    "left wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 152.58,
-    "inside_cm": 3.4,
-    "inside_share": 0.2
+    "knuckle_showing_cm2": 64.92,
+    "inside_cm": 2.4,
+    "inside_share": 0.14
    },
    "right elbow": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 456.76,
-    "inside_cm": 4.2,
-    "inside_share": 0.23
+    "knuckle_showing_cm2": 415.73,
+    "inside_cm": 3.2,
+    "inside_share": 0.17
    },
    "right wrist": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 216.14,
-    "inside_cm": 3.4,
-    "inside_share": 0.19
+    "knuckle_showing_cm2": 98.49,
+    "inside_cm": 2.7,
+    "inside_share": 0.15
    },
    "left knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 547.28,
-    "inside_cm": 3.4,
-    "inside_share": 0.18
+    "knuckle_showing_cm2": 257.12,
+    "inside_cm": 2.4,
+    "inside_share": 0.13
    },
    "left ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 500.31,
-    "inside_cm": 4.0,
-    "inside_share": 0.19
+    "knuckle_showing_cm2": 591.93,
+    "inside_cm": 4.3,
+    "inside_share": 0.21
    },
    "right knee": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 16.16,
-    "inside_cm": 1.1,
+    "knuckle_showing_cm2": 19.92,
+    "inside_cm": 1.2,
     "inside_share": 0.06
    },
    "right ankle": {
     "flat_showing_cm2": 0.0,
-    "knuckle_showing_cm2": 283.01,
-    "inside_cm": 3.0,
-    "inside_share": 0.16
+    "knuckle_showing_cm2": 241.81,
+    "inside_cm": 2.8,
+    "inside_share": 0.15
    }
   },
   "contact": {
