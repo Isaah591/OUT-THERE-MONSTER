@@ -12,7 +12,34 @@ A return to the original concept. The body, head, hands and feet are measured fr
 | `renders/preview_4_details.png` | Hand (earlier version with fingers) and feet |
 | `renders/preview_5_night.png` | At night, lit by a torch |
 
-## Refined original (ninth preview, for approval)
+## Fuller upper arms (tenth preview, for approval)
+
+The refined original of the ninth preview is approved as the foundation. This is one small, local change to it: between shoulder and elbow the arms were noticeably thinner than the forearms, so the **upper arms** got a little more mass. The forearms were not reduced.
+
+| Picture | Shows |
+|---|---|
+| `renders/arms_1_front_three_quarter_side_back.png` | Current refined version and the new arms from the four sides |
+| `renders/arms_2_shape_in_clay.png` | The same in plain light clay |
+| `renders/arms_3_close.png` | Both arms close, front and side |
+| `renders/arms_4_outlines.png` | Where the outline grew |
+| `renders/arms_5_night.png` | Forest at night by torch, front and back |
+
+How: the same points, tears, plates and colours as before; only points between shoulder cap and elbow move, straight outwards from the middle line of the arm. The mass sits mostly at the front (biceps) and at the back (triceps), at different heights and different on the two arms, with no separate muscle shapes. It starts under the shoulder cap and runs out just before the elbow.
+
+| | Right arm | Left arm |
+|---|---|---|
+| Mean width of the upper arm | 20.7 to 23.9 cm (+16 %) | 17.1 to 19.3 cm (+13 %) |
+| Section of the upper arm | 336 to 450 cm2 (+34 %) | 232 to 293 cm2 (+26 %) |
+| Upper arm against the widest place below the elbow | 78 to 91 % | 84 to 94 % |
+| Largest shift of a point | 27 mm | 17 mm |
+
+Exactly unchanged, point for point: head, torso, waist, hips, legs, feet, shoulder caps, elbows, forearms, pincers and claws, and all colours. Whole body: volume +1.1 %; outline front and back +0.7 %, three-quarter +0.8 %, side +0.1 %. The model is still one closed piece, and the arms do not cut into the trunk any more than before.
+
+Honest limits: the two arms stay different, as before, and the left one stays the thinner. From the side view the change is smallest, because the right arm stands in front of the trunk there. This is a sculpt to judge; nothing has been applied to a game model.
+
+To rebuild it (from `src/`, needs the ninth preview's `s_x_refine.npz`): `python pm5_arms.py`, `python pm5_explore_view.py x_arms front,q34,side,back 1000 14`, `python pm5_arms_sheets.py`; checks: `python pm5_arms_check.py same`, `arms`, `mesh`, `cross`.
+
+## Refined original (ninth preview, approved as the foundation)
 
 The new body of the eighth preview was too bulky, rounded and fleshy and is **not taken further**. The original heavy body is the foundation again. This time nothing was laid on it: the original sculpt itself was used, with the same points, tears, plates and colours, and its form was shifted a little from below. What rises is balanced by what sinks beside it, so outline and mass stay the original's. **This is a sculpt to judge. Nothing has been applied to a game model, and there is no FBX or skeleton for it.**
 
