@@ -1,0 +1,130 @@
+{
+ "checks": {
+  "nothing but the skeleton and its movement in the file: no shutter, doorway, block, camera, light or mesh": true,
+  "exactly one animation in it": true,
+  "same 20 bones, names, parents and rest pose as your monster": true,
+  "frames 0 to 178 at 60 a second: 2.967 seconds": true,
+  "every bone is animated except Root, which stays for the game": true,
+  "the file is in your FBX's own size: 1.238 is not baked in": true,
+  "first reader: 8 meshes, same vertices": true,
+  "first reader: every point of the monster, on every frame, is where it was approved (within 0.001 studs)": true,
+  "with the game script's shutter: nothing goes into the shutter, the block or the floor": true,
+  "nothing of him is under the shutter before the hit": true,
+  "the right palm is on the shutter in every frame from the hit, the left from its grip, until they let go": true,
+  "enlarged 1.238 times: shoulders 7.8, eyes 9.5 studs above Root": true,
+  "second reader: 8 meshes, same vertices": true,
+  "second reader: every point of the monster, on every frame, is where it was approved (within 0.001 studs)": true,
+  "Blender project: only the monster (8 meshes, 20 bones, textures inside) and the two clips, 60 a second": true
+ },
+ "measured": {
+  "approved scene: the monster's size, and Root on every frame up to the end": [
+   1.238,
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "frames": [
+   0.0,
+   178.0
+  ],
+  "how far each joint moves (studs, FBX size) and turns (degrees)": {
+   "Root": [
+    0.0,
+    0.0
+   ],
+   "LowerTorso": [
+    1.735,
+    49.2
+   ],
+   "UpperTorso": [
+    1.426,
+    70.5
+   ],
+   "Neck": [
+    2.307,
+    60.9
+   ],
+   "Head": [
+    2.963,
+    63.1
+   ],
+   "Jaw": [
+    3.212,
+    68.0
+   ],
+   "LeftEye": [
+    4.022,
+    23.2
+   ],
+   "RightEye": [
+    4.027,
+    23.1
+   ],
+   "LeftUpperArm": [
+    1.605,
+    141.9
+   ],
+   "LeftLowerArm": [
+    3.106,
+    174.2
+   ],
+   "LeftHand": [
+    5.609,
+    115.7
+   ],
+   "RightUpperArm": [
+    2.696,
+    147.6
+   ],
+   "RightLowerArm": [
+    3.098,
+    172.3
+   ],
+   "RightHand": [
+    5.615,
+    177.8
+   ],
+   "LeftUpperLeg": [
+    1.802,
+    57.0
+   ],
+   "LeftLowerLeg": [
+    1.119,
+    54.3
+   ],
+   "LeftFoot": [
+    1.537,
+    30.3
+   ],
+   "RightUpperLeg": [
+    1.841,
+    58.8
+   ],
+   "RightLowerLeg": [
+    1.053,
+    45.9
+   ],
+   "RightFoot": [
+    0.366,
+    16.0
+   ]
+  },
+  "first reader: furthest any point of the monster is from the approved motion, studs, all 179 frames": 3.5e-05,
+  "furthest any point goes into the shutter / into the block above the door, studs": [
+   0.003,
+   0
+  ],
+  "lowest point of him, studs": -0.0001,
+  "palms to the shutter at worst, studs: right from the hit, left from the grip, to the release": [
+   0.005,
+   0.004
+  ],
+  "in the game's size: shoulders and eyes above Root, studs": [
+   7.83,
+   9.52
+  ],
+  "second reader: furthest any point of the monster is from the approved motion, studs, all 179 frames": 1.7e-05
+ }
+}

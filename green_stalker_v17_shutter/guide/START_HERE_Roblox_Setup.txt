@@ -1,0 +1,156 @@
+GREEN STALKER V17 - SHUTTER CLOSE CALL
+Setup guide for Roblox Studio
+
+
+WHAT IS IN THIS FOLDER
+----------------------
+
+  START_HERE_Roblox_Setup.txt                        this guide
+  Animation/GreenStalkerV17_ShutterA_PlayerWins.fbx  ending A: he loses his grip, the shutter slams shut
+  Animation/GreenStalkerV17_ShutterB_MonsterWins.fbx ending B: second hand, he throws it open, his face
+  Scripts/1_PlayShutter_Simple.lua                   plays each animation once, to test them
+  Scripts/2_ShutterCloseCall_LocalScript.lua         the complete close call: monster, shutter, jumpscare
+  Scripts/ShutterHeights.lua                         how high the shutter is at every moment
+  Blender/GreenStalkerV17_ShutterCloseCall.blend     the Blender project: monster, rig, both animations
+  Preview/                                           how it should look
+
+Each FBX holds the skeleton and the movement: 2.97 seconds, 60 frames per second. There is no mesh, shutter,
+doorway or camera in them, so importing them cannot replace or add anything.
+Your original Green Stalker V17 files, the stalking walk and the jumpscare were not changed.
+
+
+1. BEFORE YOU START
+-------------------
+
+  - Save a copy of your place: File > Save to File As.
+  - The Green Stalker must be in Workspace at the size you gave him: Scale 1.238. The animations are made for that
+    size, but do not contain it. Do not scale anything again.
+  - Do not use Import 3D for these FBX files. They go in through the Animation Editor (part 2).
+
+
+2. IMPORT AND PUBLISH: DO THIS TWICE, ONCE FOR EACH FBX
+-------------------------------------------------------
+
+  1. Open the Avatar tab and click Animation Editor (some versions call it Clip Editor). Then click the
+     Green Stalker in the 3D view. Type a name: ShutterA for the first file, ShutterB for the second.
+     If an animation is already open there, publish or save it first.
+  2. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation".
+  3. Choose the FBX.
+       - If it asks for a rig type, choose Custom.
+       - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
+       - If it mentions the frame rate, choose 60.
+  4. Make sure the Looping button (two circling arrows, next to Play) is OFF.
+     Check this even if you never turned it on: Studio has had a bug that turns it on during import.
+  5. Three dots (...) > Set Animation Priority > Action.
+  6. Press Play in the editor. He stands still for the first half second. That is correct: this is when the
+     shutter falls. Then he catches it.
+  7. Three dots (...) > Publish to Roblox. Set the creator to whoever owns OUT THERE; if a group owns the game,
+     choose that group. Copy the asset ID.
+
+
+3. QUICK TEST: ONLY THE ANIMATIONS
+----------------------------------
+
+  1. In StarterPlayer > StarterPlayerScripts, insert a LocalScript and paste in Scripts/1_PlayShutter_Simple.lua.
+  2. Put in both animation IDs, like this:   "rbxassetid://1234567890"
+  3. Press Play in Studio. K plays ending A, L plays ending B. The shutter does not move in this test.
+  4. When this works, delete this LocalScript. Script 2 replaces it.
+
+
+4. THE COMPLETE CLOSE CALL
+--------------------------
+
+  1. Name your shutter "Shutter" and put it directly in Workspace. It can be a Part, or a Model with every part
+     Anchored. It should be the size you gave me: 9.25 wide, 10.3 high, 1.1 thick.
+  2. In ReplicatedStorage, insert a ModuleScript, name it ShutterHeights and paste in Scripts/ShutterHeights.lua.
+  3. In StarterPlayerScripts, insert a LocalScript and paste in Scripts/2_ShutterCloseCall_LocalScript.lua.
+  4. At the top, put in: both shutter animation IDs, and the ID of your approved jumpscare. If you have a scream,
+     its ID too.
+  5. Put the Green Stalker behind the doorway, about 4 studs from the middle of the shutter. The exact spot does
+     not matter: the script brings him to it.
+  6. Press Play and stand on the other side. K = the player wins. L = the monster wins, then the jumpscare.
+     Compare it with the two videos in Preview.
+
+  The jolt of the camera comes from JumpscareCameraShake, the ModuleScript of your jumpscare package. If it is
+  already in ReplicatedStorage, it is used by itself.
+
+
+5. START IT FROM YOUR GAME
+--------------------------
+
+  1. In ReplicatedStorage, insert a RemoteEvent and name it ShutterCloseCallEvent.
+  2. Let the monster walk to the doorway and stop there. With WalkToTarget_Example.lua: use the shutter as the
+     target and set STOP_DISTANCE to 4. The walk must have stopped before the close call starts.
+  3. In a server Script, where "player" is the one at the lever and playerWins is true or false:
+
+        local shutter = workspace.Shutter
+        shutter:SetAttribute("PlayerWins", playerWins)
+        game.ReplicatedStorage.ShutterCloseCallEvent:FireClient(player)
+
+        task.wait(4)
+        if playerWins then
+            -- shut it for everybody: the script above only moved it on the player's screen
+            shutter:PivotTo(shutter:GetPivot() - Vector3.new(0, 8, 0))
+        end
+
+  When does the game have to know who wins?
+     Both animations are exactly the same until 1.67 seconds after the shutter starts to fall. The script reads
+     the PlayerWins attribute at 1.6 seconds. So you can decide before it starts, or let the player fight for it
+     and set the attribute within the first second and a half.
+
+  Your own script must not move the shutter or the monster while this runs (about 3 seconds, 5 with the
+  jumpscare). The script makes the shutter fall, rise, drop and fly open itself, glued to his hands.
+  When your game is finished, change TEST_KEYS to false.
+
+
+6. TIMES FOR YOUR SOUNDS
+------------------------
+
+  Seconds after the shutter starts to fall. They are also in ShutterHeights.lua, as Heights.HIT and so on.
+
+     0.52   HIT      his hand stops the shutter
+     0.60 to 2.1     he forces it up: groaning metal, growling
+     2.12   SLIP     ending A: his hand slips off
+     2.32   SHUT     ending A: the shutter slams shut
+     2.17   GRIP     ending B: the second hand grips, the throw starts
+     2.47   OPENED   ending B: the shutter slams into the top
+     2.97            ending B: the jumpscare, with your scream
+
+
+7. SPACE HE NEEDS
+-----------------
+
+  On his side of the door: 12.4 studs of free height, because his arms fly up over his head, and 5.5 studs of
+  free floor behind the spot where he stands (3 studs from the middle of the shutter).
+  I assumed a wall 2 studs thick. With a thicker wall, check that he does not touch it.
+
+  Tip: while he pushes, the shutter hides most of him. A camera 2 to 3 studs above the floor sees his arm and
+  legs strain as well. At 4.5 studs the player mostly sees his hand.
+
+
+8. IF SOMETHING LOOKS WRONG
+---------------------------
+
+  His hand is above or below the edge of the shutter
+     The monster is not at scale 1.238 (the script says so in View > Output), another script moves the shutter,
+     or the floor under him is not as high as the floor in the doorway.
+  Limbs twist or point the wrong way
+     Import that animation again and choose "Zeroed Rotations" in step 2.3.
+  Output says "The shutter animations have not loaded"
+     An ID is missing or wrong, or an animation was published to a different owner than the game.
+  Output says "Nobody said who wins"
+     The PlayerWins attribute was not set in time. The player survives in that case.
+  He slides or jumps
+     Another script is still moving him, or playing an animation with a higher priority.
+  Nothing happens when you press K or L
+     It must be a LocalScript in StarterPlayerScripts. Look for red text in View > Output.
+
+
+WHAT WAS CHECKED
+----------------
+
+  Both FBX files were opened again on their own, put on your GreenStalkerV17.fbx and compared with the movement
+  you approved: every point of the monster, on all 179 frames, is in the same place. With the shutter heights
+  above, his palm stays on the shutter from the catch to the slip or the throw, and nothing clips.
+  The scripts were run in a simulated Roblox world. Nothing has been run in Roblox Studio itself, so do the test
+  in part 3 before you build on it.

@@ -1,4 +1,4 @@
-"""ROUGH motion through the key poses for both endings (blocking, NOT the final animation).
+"""The motion through the key poses for both endings (approved; build_final.py makes the final clips from it).
 fail: he gets his second hand on it and throws it open, then the approved jumpscare from its 7th frame.   safe: he loses his grip and it slams shut.
 Both are the same, frame by frame, up to SPLIT.
 
@@ -157,10 +157,10 @@ def build(R, ao, wd, jump, out, e):
     for f in range(N + len(J)):
         if f < N:
             B, y = F[f][1], 0.0
-            shots[f] = dict(edge=F[f][0]["edge"])
+            shots[f] = dict(edge=max(F[f][0]["edge"], C.CLOSED))
         else:                                                            # as 2_FullJumpscare_LocalScript.lua places it for a player standing here
             B, tr = J[f]
-            y = -(C.CAM_AHEAD - 9.5 * Q.S) - tr * Q.S
+            y = -(C.CAM_AHEAD + C.JUMP_BACK - 9.5 * Q.S) - tr * Q.S
             shots[f] = dict(edge=C.OPENING, jump=tr / 4.25)
         ao.location = 0, y, 0
         ao.keyframe_insert("location", frame=f)

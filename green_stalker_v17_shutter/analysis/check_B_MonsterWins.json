@@ -23,6 +23,7 @@
   "throw: the whole body drives it: hips rise 0.9 studs or more, shoulders 1.9 or more": true,
   "throw: both hands finish overhead, wrists 10.5 studs up or more": true,
   "the player sees nothing of his head from before the catch until 1/60 s before the shutter is fully open": true,
+  "jumpscare: from its first frame on he is clear of the block above the door": true,
   "he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)": true
  },
  "measured": {
@@ -112,6 +113,10 @@
   "HEAD: nothing of it seen from .. to, seconds": [
    -0.15,
    1.97
+  ],
+  "JUMPSCARE: frames, and how far any of him goes into the block above the door": [
+   47,
+   0.0
   ],
   "lowest hips (standing 5.0), at": [
    3.89,

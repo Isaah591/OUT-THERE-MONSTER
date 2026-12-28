@@ -12,3 +12,5 @@ OPENING = 8.1
 WALL_T = 2.0                                                     # NOT CONFIRMED: a rough guide, centred on the shutter
 CAM_AHEAD, CAM_Z = SHUTTER_AHEAD + 5.0, 4.5                      # the player: 5 studs from the shutter, eyes at 4.5
 CAM_FOV = 70.0                                                   # vertical, Roblox's default
+CLOSED = 0.1                                                     # the brief's height of the shutter when it is shut
+JUMP_BACK = 1.5                                                  # for the jumpscare, monster and camera stand this much further from the door: he is then clear of the wall, and the picture is the approved one

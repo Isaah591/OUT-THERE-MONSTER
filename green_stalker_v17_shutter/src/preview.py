@@ -96,10 +96,11 @@ def main(blend, out, views, names, size="640x360", samples="6", save=None):
     for f, z in shots.items():
         sh.location.z = z["edge"] + C.SHUTTER_H / 2
         sh.keyframe_insert("location", index=2, frame=f)
-        cam.location.z, cam.data.angle = C.CAM_Z, math.radians(C.CAM_FOV)
+        cam.location.y, cam.location.z, cam.data.angle = -C.CAM_AHEAD, C.CAM_Z, math.radians(C.CAM_FOV)
         aim(cam, (0, -C.SHUTTER_AHEAD, gaze(z["edge"])))
         if "jump" in z:                                                  # the jumpscare script's own camera
             t = z["jump"]
+            cam.location.y = -C.CAM_AHEAD - C.JUMP_BACK
             cam.location.z, cam.data.angle, cam.rotation_euler = 6.1 * C.SCALE, math.radians(70 - 10 * t), (math.radians(90 + 2 - 3.5 * t), 0, 0)
         for o, k in ((cam, "location"), (cam, "rotation_euler"), (cam.data, "lens")):
             o.keyframe_insert(k, frame=f)

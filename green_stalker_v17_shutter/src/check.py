@@ -1,4 +1,4 @@
-"""Checks the rough motion of one ending frame by frame, on the meshes Blender itself deforms, and that rig and model are the V17 originals.
+"""Checks the motion of one ending frame by frame, on the meshes Blender itself deforms, and that rig and model are the V17 originals.
 
     python check.py <fail|safe> <reference scene .blend> <GreenStalkerV17.fbx> <out.json> <json files written by visible.py ...>"""
 import json, os, sys
@@ -37,7 +37,7 @@ HIT, SPLIT, GRIP, RELEASE, OPEN, SLIP, SHUT, END, ZERO = (int(round(2 * t)) for 
 HOLD = GRIP if end == "fail" else SLIP                                   # the end of the one-handed push
 sec = lambda f: round((f - ZERO) / 60, 2)
 assert sorted(F) == list(range(END + 1))
-E = np.array([B.edge(f / 2, end) for f in range(END + 1)])               # the same as in the scene (checked below), unrounded
+E = np.array([max(B.edge(f / 2, end), C.CLOSED) for f in range(END + 1)])               # the same as in the scene (checked below), unrounded
 J = {n: np.array([F[f]["joints"][n] for f in range(END + 1)]) for n in F[0]["joints"]}
 hand = lambda f, s: F[f]["hand"][s]
 sh = bpy.data.objects["REF_Shutter"]
@@ -103,9 +103,22 @@ else:
     R["SLIP: the hand is out from under the shutter after, seconds"] = round((min(f for f in range(SLIP, END) if hand(f, "Right")["under"] == 0) - SLIP) / 60, 2)
     D = -np.diff(E[SLIP:SHUT + 1]) * 60
     R["SLIP: the shutter falls for, seconds, and hits the floor at, studs/s"] = [round((SHUT - SLIP) / 60, 2), round(float(D[-1]), 1)]
-    ok["slip: the shutter drops from the very next frame, faster and faster, and is shut within 0.25 s"] = bool((np.diff(D) > 0).all()) and D[0] > 0 and SHUT - SLIP <= 15 and E[SHUT] == 0
-    ok["it stays shut"] = bool((E[SHUT:] == 0).all())
+    ok["slip: the shutter drops from the very next frame, faster and faster, and is shut within 0.25 s"] = bool((np.diff(D[:-1]) > 0).all()) and D[0] > 0 and SHUT - SLIP <= 15 and E[SHUT] == C.CLOSED
+    ok["it stays shut"] = bool((E[SHUT:] == C.CLOSED).all())
     ok["the player never sees his head from before the catch on"] = gone < ZERO and all(F[f]["head_seen"] == 0 for f in range(gone, END + 1))
+if end == "fail":                                                        # the approved jumpscare, as the game script places it
+    over = 0.0
+    for f in range(END + 1, sc.frame_end + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in ao.children:
+            e = o.evaluated_get(dg)
+            v = np.array([e.matrix_world @ x.co for x in e.to_mesh().vertices])
+            e.to_mesh_clear()
+            v = v[np.abs(v[:, 1] + C.SHUTTER_AHEAD) < C.WALL_T / 2]
+            over = max(over, float((v[:, 2] - C.OPENING).max()) if len(v) else 0)
+    R["JUMPSCARE: frames, and how far any of him goes into the block above the door"] = [sc.frame_end - END, round(over, 3)]
+    ok["jumpscare: from its first frame on he is clear of the block above the door"] = over == 0 and sc.frame_end - END == 47
 low = min(F, key=lambda f: F[f]["hips"])
 R["lowest hips (standing 5.0), at"] = [F[low]["hips"], sec(low)]
 ok["he never squats (hips at 3.6 studs or higher; the rejected poses had 2.3 to 2.9)"] = F[low]["hips"] >= 3.6

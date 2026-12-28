@@ -3,7 +3,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 fail, safe, out = sys.argv[1:4]
 F = lambda s: ImageFont.load_default(size=s)
-ZERO = 28                                                                # frame of his first movement: 0.00 s
+ZERO = 0                                                                 # the clock is the animation's own: 0.00 s is when the shutter starts to fall
 ROWS = [("THE SAME IN BOTH ENDINGS: the catch", fail, [(28, "Arms at rest, not a hint"), (30, "1/60 s before the hit: no hand yet"), (31, "THE HIT: stopped at 2 studs"), (36, "Its whole weight is on one arm")]),
         ("THE SAME IN BOTH ENDINGS: one arm slowly forces it up", fail, [(56, "Pushes from the legs"), (72, "Back and shoulder follow"), (88, "Up again, a little higher"), (104, "Slowly winning")]),
         ("ENDING A: the player wins", safe, [(120, "Still forcing it up, one hand"), (129, "HIS HAND SLIPS OFF"), (135, "Nothing holds it: it drops"), (139, "SLAMMED SHUT")]),
