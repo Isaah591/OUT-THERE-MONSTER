@@ -1,0 +1,100 @@
+{
+ "content": "ca0ca8782ae784415216ff1357afd7728f510cdc21022edb01c31ee2028eeb14",
+ "approved_md5": "7e09be3c340371f9d85807885c8af07c",
+ "arrays": {
+  "v": {
+   "file": "corrected_sculpt_v.xz",
+   "shape": [
+    1190883,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "9195cff5ad8d39ae67b0a2b14803a5329b4d41786f0834d0c713d988428f2b11",
+   "bytes": 1243912
+  },
+  "n": {
+   "file": "corrected_sculpt_n.xz",
+   "shape": [
+    1190883,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "7de0f5065acf0c4ec873a44e9ac87485929a29be589ec7996856729e202ad774",
+   "bytes": 3320588
+  },
+  "c": {
+   "file": "corrected_sculpt_c.xz",
+   "shape": [
+    1190883,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "81728df837885c6f8e02ccc7dfd8c4a6077302b5ff8ce89783601096d5ecdecb",
+   "bytes": 250972
+  },
+  "r": {
+   "file": "corrected_sculpt_r.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "float32",
+   "sha256": "79807ac13e516529490ad3fce16d9122fb380a597d9d34c26a1b1342fe5bdc7b",
+   "bytes": 73860
+  },
+  "micro": {
+   "file": "corrected_sculpt_micro.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "float32",
+   "sha256": "8eb22e154da1533c0a7423000f2eb4c3c1fcad908b087122fcb48cd1ce4aec9f",
+   "bytes": 76708
+  },
+  "k": {
+   "file": "corrected_sculpt_k.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "float32",
+   "sha256": "f7625185e4ed157f2b41129df43abd68a478cfcf878e1a984f2f9c384e2fccbf",
+   "bytes": 824
+  },
+  "eye": {
+   "file": "corrected_sculpt_eye.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "float32",
+   "sha256": "4b7fb7fa159db04fab2d4b4f64d036c78c8cc6ea260145cf04084bbdb733d875",
+   "bytes": 824
+  },
+  "f": {
+   "file": "corrected_sculpt_f.xz",
+   "shape": [
+    2382518,
+    3
+   ],
+   "dtype": "int32",
+   "sha256": "9d1ae98d495c1eb85d89df60eb40496e5cbec794cb7177993cafb514e50cd076",
+   "bytes": 6234552
+  },
+  "src": {
+   "file": "corrected_sculpt_src.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "int64",
+   "sha256": "4144ea7dabf8aa63dc415f19e26d7bb07aabddacfd2c3c29da7879c01ba8d612",
+   "bytes": 7144
+  },
+  "zone": {
+   "file": "corrected_sculpt_zone.xz",
+   "shape": [
+    1190883
+   ],
+   "dtype": "int8",
+   "sha256": "7a31e7a885e7f1d45d0e74eca15d192e932dac2134a1cedf108992351bc5b3fa",
+   "bytes": 4392
+  }
+ }
+}
