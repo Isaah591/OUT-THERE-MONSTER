@@ -1,0 +1,8 @@
+"""what differs from the corrected baseline: python check_same.py BASELINE.npz TEETH.npz"""
+import sys,numpy as np, scipy.spatial
+o,z=np.load(sys.argv[1]),np.load(sys.argv[2]); s=z['src']; k=s>=0; print('baseline points',len(o['v']),'kept',k.sum(),f'= {k.sum()/len(o["v"]):.3%}'); assert len(np.unique(s[k]))==k.sum()
+print('kept points: places identical',np.array_equal(z['v'][k],o['v'][s[k]]),'; colour changed on',(z['c'][k]!=o['c'][s[k]]).any(1).sum(),'dullness on',(z['r'][k]!=o['r'][s[k]]).sum(),'(old tooth roots that are now gum)')
+gone=np.ones(len(o['v']),bool); gone[s[k]]=0; g=o['grid']; print('exchanged patch, grid mm: old from',(g[gone].min(0)*1000).round(),'to',(g[gone].max(0)*1000).round()); new=(s<0)&(z['tooth']<0); print('new gum points',new.sum(),'tooth points',(z['tooth']>=0).sum())
+tz=z['v'][z['tooth']>=0]; d=scipy.spatial.cKDTree(tz).query(z['v'][new])[0]*1000; h=scipy.spatial.cKDTree(tz).query(o['v'][gone])[0]*1000; print('new gum: farthest from a tooth %.1f mm'%d.max()); e=(o['zone']==1); print('points of the three eye sockets',e.sum(),'exchanged',(e&gone).sum()); print('points above the upper lip (z > 2.09)',(g[:,2]>2.09).sum(),'exchanged',(gone&(g[:,2]>2.09)).sum(),'; jaw underside and chin (z < 1.885)',(gone&(g[:,2]<1.885)).sum())
+print('highest and widest points: old',o['v'].min(0).round(4),o['v'].max(0).round(4),'new',z['v'].min(0).round(4),z['v'].max(0).round(4))
+f=z['f']; ed=np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1); _,c=np.unique(ed[:,0].astype(np.int64)*len(z['v'])+ed[:,1],return_counts=True); print('open edges',(c==1).sum(),'edges with more than two sides',(c>2).sum())
