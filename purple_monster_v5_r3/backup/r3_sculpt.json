@@ -1,0 +1,109 @@
+{
+ "content": "c040d20b913964c48361722df2a6cedf5cee6853c9bfa8b08f060409e4fb675a",
+ "corrected_md5": "21eaf68084837b9363bb8be602f12c4f",
+ "arrays": {
+  "v": {
+   "file": "r3_sculpt_v.xz",
+   "shape": [
+    1781406,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "7ad56bde28da2a8cfc211635778e579713e2b3990e1f2326667969265a6b8874",
+   "bytes": 11772924
+  },
+  "n": {
+   "file": "r3_sculpt_n.xz",
+   "shape": [
+    1781406,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "409fcd23aadbb1c4816141d346e1bed9124ccaf5f238a2e7e9f23fd3798392f7",
+   "bytes": 15229320
+  },
+  "c": {
+   "file": "r3_sculpt_c.xz",
+   "shape": [
+    1781406,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "51702f94a340f2d0030e3454d6d48f1f1516243f17b372053e4e103c09ad91e5",
+   "bytes": 14133268
+  },
+  "r": {
+   "file": "r3_sculpt_r.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "float32",
+   "sha256": "a5a650ec0ab5ff4ec744088fff9dc87acaa3f607ab427aabaa65bc481043aa3e",
+   "bytes": 4128320
+  },
+  "micro": {
+   "file": "r3_sculpt_micro.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "float32",
+   "sha256": "c173363f95ceba4cc722f3dbe8d3a493649f057c9751fc0f1c5d80e7db055c16",
+   "bytes": 4276152
+  },
+  "k": {
+   "file": "r3_sculpt_k.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "float32",
+   "sha256": "6980d675104fa641d77c928f198d22a37a386bae52795e7e9eda2a6498b250e4",
+   "bytes": 377708
+  },
+  "eye": {
+   "file": "r3_sculpt_eye.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "float32",
+   "sha256": "13d5fb9e3840ab21b0827db281e4b8106e417ddd537d4d12b7f18b49041e032e",
+   "bytes": 1168
+  },
+  "f": {
+   "file": "r3_sculpt_f.xz",
+   "shape": [
+    3562864,
+    3
+   ],
+   "dtype": "int32",
+   "sha256": "e7209d6aa4094e313908c391d63abd22819b0bf71a6fbb4f0d00bdff796eb4da",
+   "bytes": 5878020
+  },
+  "src": {
+   "file": "r3_sculpt_src.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "int64",
+   "sha256": "e73c807bf5beec4812ed5e9b81c5a9e4c9857979bf0b89662d6badbe3dd90c60",
+   "bytes": 19012
+  },
+  "zone": {
+   "file": "r3_sculpt_zone.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "int8",
+   "sha256": "8ba19ae61562cf94d3ec5118ca2422e55a286b639a404e7226564e357c086f7d",
+   "bytes": 6300
+  },
+  "tooth": {
+   "file": "r3_sculpt_tooth.xz",
+   "shape": [
+    1781406
+   ],
+   "dtype": "bool",
+   "sha256": "20cc8553c0e2b34ea43c62c9c8e88c04a2c0a2ae505405d14dc487ae79fda9a8",
+   "bytes": 1172
+  }
+ }
+}
