@@ -1,0 +1,58 @@
+{
+ "R3": {
+  "mouth": {
+   "seen_from_behind_mm2_average": 0.5,
+   "worst": 5.1,
+   "opens_a_hole_mm2_average": 0.2,
+   "opens_worst": 0.9
+  },
+  "eyes": {
+   "seen_from_behind_mm2_average": 1.0,
+   "worst": 5.0,
+   "opens_a_hole_mm2_average": 0.2,
+   "opens_worst": 0.9
+  },
+  "body": {
+   "seen_from_behind_mm2_average": 11.9,
+   "worst": 27.6,
+   "opens_a_hole_mm2_average": 5.0,
+   "opens_worst": 13.8
+  },
+  "daylight_through_head_mm2": {
+   "-90": 6.8,
+   "-75": 11.8,
+   "-60": 0.5,
+   "60": 0.2,
+   "75": 8.8,
+   "90": 6.8
+  }
+ },
+ "R4": {
+  "mouth": {
+   "seen_from_behind_mm2_average": 1.5,
+   "worst": 3.1,
+   "opens_a_hole_mm2_average": 0.2,
+   "opens_worst": 0.9
+  },
+  "eyes": {
+   "seen_from_behind_mm2_average": 0.3,
+   "worst": 2.2,
+   "opens_a_hole_mm2_average": 0.1,
+   "opens_worst": 0.7
+  },
+  "body": {
+   "seen_from_behind_mm2_average": 26.1,
+   "worst": 69.0,
+   "opens_a_hole_mm2_average": 3.8,
+   "opens_worst": 27.6
+  },
+  "daylight_through_head_mm2": {
+   "-90": 0.8,
+   "-75": 14.5,
+   "-60": 2.5,
+   "60": 0.2,
+   "75": 1.0,
+   "90": 0.8
+  }
+ }
+}

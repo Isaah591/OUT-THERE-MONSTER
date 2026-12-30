@@ -1,0 +1,109 @@
+{
+ "content": "a847de7fa66ab0dbe4f5161e67b4420c2ead6f1fc915d5016f3fd529e11dc3e9",
+ "corrected_md5": "21eaf68084837b9363bb8be602f12c4f",
+ "arrays": {
+  "v": {
+   "file": "r4_sculpt_v.xz",
+   "shape": [
+    2561173,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "3eed2ed87bd6b29671bb3b5783a1337a875b5a3c99edbf2ab711ee79ce41ad4e",
+   "bytes": 18246964
+  },
+  "n": {
+   "file": "r4_sculpt_n.xz",
+   "shape": [
+    2561173,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "e9dd0fcc5036daef4071bc1ce1a679919584fd260f01a023d0a38090e5ec0d9c",
+   "bytes": 24616060
+  },
+  "c": {
+   "file": "r4_sculpt_c.xz",
+   "shape": [
+    2561173,
+    3
+   ],
+   "dtype": "float32",
+   "sha256": "a89cb58a5ce58be07742b7b20f87110c26d5303401424566238c014397f50dda",
+   "bytes": 22834872
+  },
+  "r": {
+   "file": "r4_sculpt_r.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "float32",
+   "sha256": "094a03e5e9444d3b081be4d24f36a9c8a1aa71386749ce0c751cf5226fb77a7d",
+   "bytes": 6727580
+  },
+  "micro": {
+   "file": "r4_sculpt_micro.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "float32",
+   "sha256": "b0b49fab2e64036e032d7678ca32bf58e85bfba6be386f3166115d34b28d3054",
+   "bytes": 7213332
+  },
+  "k": {
+   "file": "r4_sculpt_k.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "float32",
+   "sha256": "9b3c82eb6ee85f92a8c6f76fb6a33582af47a413b7e2903c996acdd63549469a",
+   "bytes": 175572
+  },
+  "eye": {
+   "file": "r4_sculpt_eye.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "float32",
+   "sha256": "30f77028058063a1e416ffab12e9cfbec72a0dbd3a10a5f69ea029c929195c1a",
+   "bytes": 1616
+  },
+  "f": {
+   "file": "r4_sculpt_f.xz",
+   "shape": [
+    5122442,
+    3
+   ],
+   "dtype": "int32",
+   "sha256": "bd992b15862d3f74a133fa504442f1edaba68634d13b3f2d2bac29140e97feac",
+   "bytes": 8191612
+  },
+  "src": {
+   "file": "r4_sculpt_src.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "int64",
+   "sha256": "707faea459128d455bdaac4716be74d172f2f8449cd94670c88789b679d6c1c3",
+   "bytes": 19540
+  },
+  "zone": {
+   "file": "r4_sculpt_zone.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "int8",
+   "sha256": "61a09eb7e290b057b4c60c7dfc97e914f925edd50264b79ad9210797cf595c4c",
+   "bytes": 6800
+  },
+  "tooth": {
+   "file": "r4_sculpt_tooth.xz",
+   "shape": [
+    2561173
+   ],
+   "dtype": "bool",
+   "sha256": "a538df7a2313e7c42cf542101c5c32837c84933aee374bdcabda4ef83519e481",
+   "bytes": 1636
+  }
+ }
+}

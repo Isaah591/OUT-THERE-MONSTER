@@ -1,0 +1,144 @@
+{
+ "parts": {
+  "Head": {
+   "vertices": 9890,
+   "triangles": 19824,
+   "uv_sets": 1,
+   "pieces": 10,
+   "charts": 170,
+   "uv_area_used": 0.608,
+   "folded_area": 0.001,
+   "rays_missed": 0.0024722575943344326,
+   "map_used": 0.6030726432800293,
+   "cap_square_px": 37,
+   "border_points": [
+    400
+   ],
+   "cap_triangles": 524,
+   "outside_share": 0.00022,
+   "outside_mm": 0.55,
+   "outside_area_mm2": 10.7
+  },
+  "Jaw": {
+   "vertices": 5014,
+   "triangles": 10012,
+   "uv_sets": 1,
+   "pieces": 8,
+   "charts": 109,
+   "uv_area_used": 0.576,
+   "folded_area": 0.0002,
+   "rays_missed": 0.002302865052191198,
+   "map_used": 0.5714161396026611,
+   "cap_square_px": 45,
+   "border_points": [
+    426,
+    5
+   ],
+   "cap_triangles": 513,
+   "outside_share": 0.00537,
+   "outside_mm": 2.99,
+   "outside_area_mm2": 190.2
+  },
+  "Torso": {
+   "vertices": 9985,
+   "triangles": 19990,
+   "uv_sets": 1,
+   "pieces": 1,
+   "charts": 91,
+   "uv_area_used": 0.569,
+   "folded_area": 0.0004,
+   "rays_missed": 0.0019640835239054795,
+   "map_used": 0.5646839141845703,
+   "cap_square_px": 61,
+   "border_points": [
+    174,
+    510,
+    192,
+    198,
+    204,
+    5
+   ],
+   "cap_triangles": 1691,
+   "outside_share": 0.00083,
+   "outside_mm": 5.93,
+   "outside_area_mm2": 364.0
+  },
+  "LeftArm": {
+   "vertices": 8858,
+   "triangles": 17736,
+   "uv_sets": 1,
+   "pieces": 1,
+   "charts": 97,
+   "uv_area_used": 0.576,
+   "folded_area": 0.0015,
+   "rays_missed": 0.0019711437548102072,
+   "map_used": 0.5713489055633545,
+   "cap_square_px": 61,
+   "border_points": [
+    204
+   ],
+   "cap_triangles": 236,
+   "outside_share": 0.0,
+   "outside_mm": 0.0,
+   "outside_area_mm2": 0.0
+  },
+  "RightArm": {
+   "vertices": 8854,
+   "triangles": 17716,
+   "uv_sets": 1,
+   "pieces": 1,
+   "charts": 82,
+   "uv_area_used": 0.569,
+   "folded_area": 0.0015,
+   "rays_missed": 0.0018342668153052872,
+   "map_used": 0.5652854442596436,
+   "cap_square_px": 55,
+   "border_points": [
+    174
+   ],
+   "cap_triangles": 216,
+   "outside_share": 0.0,
+   "outside_mm": 0.0,
+   "outside_area_mm2": 0.0
+  },
+  "LeftLeg": {
+   "vertices": 8513,
+   "triangles": 17022,
+   "uv_sets": 1,
+   "pieces": 1,
+   "charts": 70,
+   "uv_area_used": 0.572,
+   "folded_area": 0.0,
+   "rays_missed": 0.0016196527363959647,
+   "map_used": 0.5680201053619385,
+   "cap_square_px": 63,
+   "border_points": [
+    192
+   ],
+   "cap_triangles": 222,
+   "outside_share": 0.0,
+   "outside_mm": 0.0,
+   "outside_area_mm2": 0.0
+  },
+  "RightLeg": {
+   "vertices": 8518,
+   "triangles": 17032,
+   "uv_sets": 1,
+   "pieces": 1,
+   "charts": 70,
+   "uv_area_used": 0.587,
+   "folded_area": 0.0001,
+   "rays_missed": 0.0016834680094133783,
+   "map_used": 0.5830719470977783,
+   "cap_square_px": 59,
+   "border_points": [
+    198
+   ],
+   "cap_triangles": 232,
+   "outside_share": 7e-05,
+   "outside_mm": 0.06,
+   "outside_area_mm2": 0.0
+  }
+ },
+ "triangles": 119332
+}

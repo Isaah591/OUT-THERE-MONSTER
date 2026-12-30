@@ -1,0 +1,202 @@
+{
+ "body 17 0": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 17.9,
+  "creature_mm2": 1941743
+ },
+ "body 17 28": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 29.9,
+  "creature_mm2": 1895052
+ },
+ "body 77 0": {
+  "dark_mm2": 6.0,
+  "skin_coloured_mm2": 17.9,
+  "creature_mm2": 1658772
+ },
+ "body 77 28": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 83.6,
+  "creature_mm2": 1641037
+ },
+ "body 137 0": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 35.8,
+  "creature_mm2": 1831075
+ },
+ "body 137 28": {
+  "dark_mm2": 6.0,
+  "skin_coloured_mm2": 65.7,
+  "creature_mm2": 1753770
+ },
+ "body 197 0": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 47.8,
+  "creature_mm2": 1941737
+ },
+ "body 197 28": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 53.7,
+  "creature_mm2": 1786398
+ },
+ "body 257 0": {
+  "dark_mm2": 6.0,
+  "skin_coloured_mm2": 23.9,
+  "creature_mm2": 1658772
+ },
+ "body 257 28": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 53.7,
+  "creature_mm2": 1657422
+ },
+ "body 317 0": {
+  "dark_mm2": 6.0,
+  "skin_coloured_mm2": 17.9,
+  "creature_mm2": 1831081
+ },
+ "body 317 28": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 41.8,
+  "creature_mm2": 1749775
+ },
+ "head 17 -8": {
+  "dark_mm2": 0.8,
+  "skin_coloured_mm2": 5.9,
+  "creature_mm2": 569883
+ },
+ "head 17 40": {
+  "dark_mm2": 4.2,
+  "skin_coloured_mm2": 42.0,
+  "creature_mm2": 673048
+ },
+ "head 62 -8": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 27.7,
+  "creature_mm2": 376292
+ },
+ "head 62 40": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 64.7,
+  "creature_mm2": 478477
+ },
+ "head 107 -8": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 7.6,
+  "creature_mm2": 386838
+ },
+ "head 107 40": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 17.6,
+  "creature_mm2": 384280
+ },
+ "head 152 -8": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 10.9,
+  "creature_mm2": 539763
+ },
+ "head 152 40": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 17.6,
+  "creature_mm2": 421781
+ },
+ "head 197 -8": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 5.0,
+  "creature_mm2": 613230
+ },
+ "head 197 40": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 42.0,
+  "creature_mm2": 456830
+ },
+ "head 242 -8": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 0.0,
+  "creature_mm2": 411698
+ },
+ "head 242 40": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 38.6,
+  "creature_mm2": 333280
+ },
+ "head 287 -8": {
+  "dark_mm2": 2.5,
+  "skin_coloured_mm2": 26.9,
+  "creature_mm2": 368883
+ },
+ "head 287 40": {
+  "dark_mm2": 2.5,
+  "skin_coloured_mm2": 28.6,
+  "creature_mm2": 404341
+ },
+ "head 332 -8": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 21.8,
+  "creature_mm2": 516841
+ },
+ "head 332 40": {
+  "dark_mm2": 2.5,
+  "skin_coloured_mm2": 12.6,
+  "creature_mm2": 622179
+ },
+ "hips 17 -20": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 4.2,
+  "creature_mm2": 620851
+ },
+ "hips 17 20": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 0.8,
+  "creature_mm2": 630982
+ },
+ "hips 17 50": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 3.4,
+  "creature_mm2": 662986
+ },
+ "hips 107 -20": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 18.5,
+  "creature_mm2": 546785
+ },
+ "hips 107 20": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 18.5,
+  "creature_mm2": 525479
+ },
+ "hips 107 50": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 13.4,
+  "creature_mm2": 591189
+ },
+ "hips 197 -20": {
+  "dark_mm2": 0.8,
+  "skin_coloured_mm2": 43.7,
+  "creature_mm2": 630982
+ },
+ "hips 197 20": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 36.1,
+  "creature_mm2": 620850
+ },
+ "hips 197 50": {
+  "dark_mm2": 3.4,
+  "skin_coloured_mm2": 25.2,
+  "creature_mm2": 659834
+ },
+ "hips 287 -20": {
+  "dark_mm2": 0.0,
+  "skin_coloured_mm2": 0.0,
+  "creature_mm2": 525480
+ },
+ "hips 287 20": {
+  "dark_mm2": 0.8,
+  "skin_coloured_mm2": 0.0,
+  "creature_mm2": 546786
+ },
+ "hips 287 50": {
+  "dark_mm2": 1.7,
+  "skin_coloured_mm2": 42.0,
+  "creature_mm2": 554057
+ }
+}

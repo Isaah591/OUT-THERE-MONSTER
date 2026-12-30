@@ -1,0 +1,69 @@
+[
+ {
+  "check": "same axes and units in all three files",
+  "ok": true
+ },
+ {
+  "check": "all three stand between 8 and 11 studs",
+  "ok": true,
+  "ASTRA R08": 10.304,
+  "Green Stalker V17": 8.406,
+  "Purple Monster V5": 8.609
+ },
+ {
+  "ASTRA R08": {
+   "axes": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": -1,
+    "UnitScaleFactor": 100.0
+   },
+   "height_in_file": 10.304,
+   "height_studs": 10.304,
+   "height_metres": 2.885,
+   "width_studs": 8.44,
+   "depth_studs": 8.84,
+   "triangles": 24484,
+   "parts": 3
+  },
+  "Green Stalker V17": {
+   "axes": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": -1,
+    "UnitScaleFactor": 100.0
+   },
+   "height_in_file": 8.406,
+   "height_studs": 8.406,
+   "height_metres": 2.354,
+   "width_studs": 5.33,
+   "depth_studs": 3.28,
+   "triangles": 110136,
+   "parts": 8
+  },
+  "Purple Monster V5": {
+   "axes": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": -1,
+    "UnitScaleFactor": 100.0
+   },
+   "height_in_file": 8.609,
+   "height_studs": 8.609,
+   "height_metres": 2.411,
+   "width_studs": 5.59,
+   "depth_studs": 4.43,
+   "triangles": 119332,
+   "parts": 7
+  }
+ }
+]
