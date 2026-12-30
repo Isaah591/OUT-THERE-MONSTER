@@ -1,0 +1,6 @@
+# gives head and hands the hide of the body, on copies.      bash build.sh WORKFOLDER      results: H_OVERGROWN.npz, H_LONG.npz in the work folder (not in git: large, and every file can be rebuilt)
+# WORKFOLDER must hold field.npz (../purple_monster_v5_study/build.sh hides) and the two sculpts C_OVERGROWN.npz, C_LONG.npz (../purple_monster_v5_long_teeth/build.sh).      FINE=0: without the finer net, for a quick look
+set -e; HERE=$(cd "$(dirname "$0")"; pwd); P=${P:-$HERE/../bvenv/bin/python}; export PYTHONDONTWRITEBYTECODE=1; cd "$1"
+for k in OVERGROWN LONG; do $P $HERE/src/onehide.py C_$k.npz H_$k.npz; $P $HERE/check.py C_$k.npz H_$k.npz; done
+# the list for pictures.sh, then:  W=PICTURES bash pictures.sh pics.txt;  python sheets.py PICTURES
+: > pics.txt; for q in b:C_OVERGROWN a:H_OVERGROWN; do i=${q%:*}; F=$PWD/${q#*:}.npz; printf '%s\n' "$F day bfront,q34 ${i}_day 1100 32" "$F day side,back ${i}_day 1100 32" "$F day skull,skullq,skullr,nape ${i}_day 760 28" "$F day handR,handRo,handL,handLo ${i}_day 760 28" "$F torch bfront ${i}_torch 1300 40" "$F torch skull,handR,handL ${i}_torch 1000 36" >> pics.txt; done; for q in a:H_OVERGROWN t:H_LONG; do echo "$PWD/${q#*:}.npz torch face ${q%:*}_torch 1000 36" >> pics.txt; done
