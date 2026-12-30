@@ -1,0 +1,4 @@
+# pictures.sh LIST      every line of LIST: SCULPT.npz MODE VIEW,VIEW OUTNAME HEIGHT SAMPLES      four at a time, one core each; same cameras and light for every sculpt
+HERE=$(cd "$(dirname "$0")"; pwd); REPO=$HERE/..; export P=${P:-$REPO/bvenv/bin/python} W=$HERE/work/renders L=$REPO/purple_monster_v5_teeth/src/look_teeth.py GAME=1 THREADS=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1; mkdir -p "$W"
+export VIEWS="front=(0,0,(-.06,0,1.20),2.86);bfront=(0,0,(.0,0,1.20),2.86);q34=(38,4,(-.13,0,1.20),2.86);chest=(12,0,(.0,-.2,1.42),1.0);bback=(-12,6,(.0,-.2,1.55),1.05);thigh=(25,0,(.15,-.1,.62),.9);arm=(60,0,(.45,-.1,1.35),.9);bust=(-14,0,(-.02,-.3,1.80),1.25);face=(0,0,(-.013,-.45,2.09),.62)"
+xargs -P ${JOBS:-4} -L1 bash -c 'timeout 600 $P $L "$0" "$1" "$2" "$W/$3" "$4" "$5" >/dev/null 2>>"$W/errors.log" || echo "failed: $3 $1 $2"' < "$1"; echo pictures done
