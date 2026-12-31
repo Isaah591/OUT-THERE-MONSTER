@@ -1,0 +1,2544 @@
+{
+ "checks": [
+  {
+   "check": "PurpleMonsterV5_Head: triangles <= 20000",
+   "passed": true,
+   "detail": 19824
+  },
+  {
+   "check": "PurpleMonsterV5_Head: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Head: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_Head: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0016,
+     0.0017
+    ],
+    "max": [
+     0.9943,
+     0.9984
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Head: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 2
+  },
+  {
+   "check": "PurpleMonsterV5_Head: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Head: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Jaw",
+    "LeftUpperArm",
+    "Neck"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: triangles <= 20000",
+   "passed": true,
+   "detail": 10012
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0016,
+     0.0016
+    ],
+    "max": [
+     0.9984,
+     0.9984
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Jaw",
+    "LeftUpperArm"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: triangles <= 20000",
+   "passed": true,
+   "detail": 17736
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.002,
+     0.0018
+    ],
+    "max": [
+     0.9983,
+     0.9946
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Jaw",
+    "LeftClaw",
+    "LeftHand",
+    "LeftLowerArm",
+    "LeftUpperArm",
+    "Neck",
+    "UpperTorso"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: triangles <= 20000",
+   "passed": true,
+   "detail": 17022
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0017
+    ],
+    "max": [
+     0.9983,
+     0.9949
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "LeftFoot",
+    "LeftLowerLeg",
+    "LeftUpperLeg",
+    "LowerTorso",
+    "UpperTorso"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: triangles <= 20000",
+   "passed": true,
+   "detail": 17716
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0018
+    ],
+    "max": [
+     0.9983,
+     0.9841
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Neck",
+    "RightClaw",
+    "RightHand",
+    "RightLowerArm",
+    "RightUpperArm",
+    "UpperTorso"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: triangles <= 20000",
+   "passed": true,
+   "detail": 17032
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0018,
+     0.0017
+    ],
+    "max": [
+     0.9983,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "LowerTorso",
+    "RightFoot",
+    "RightLowerLeg",
+    "RightUpperLeg",
+    "UpperTorso"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: triangles <= 20000",
+   "passed": true,
+   "detail": 19990
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0018,
+     0.0017
+    ],
+    "max": [
+     0.9983,
+     0.9874
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Jaw",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "LowerTorso",
+    "Neck",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "UpperTorso"
+   ]
+  },
+  {
+   "check": "skeleton: 20 bones, no leaf bones",
+   "passed": true,
+   "detail": 20
+  },
+  {
+   "check": "skeleton: Root bone at the origin",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "check": "texture PurpleMonsterV5_Head_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 903129,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Head_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 111889,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Head_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1951997,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Head_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 235108,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Jaw_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 729754,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Jaw_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 61300,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Jaw_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1710750,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Jaw_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 211641,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftArm_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 917098,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftArm_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 149399,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftArm_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1909810,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftArm_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 234926,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftLeg_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 931805,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftLeg_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 185069,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftLeg_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1829566,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_LeftLeg_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 225726,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightArm_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 928608,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightArm_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 138090,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightArm_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1882118,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightArm_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 214186,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightLeg_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 945728,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightLeg_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 170899,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightLeg_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1863063,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_RightLeg_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 210429,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Torso_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 939880,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Torso_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 226177,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Torso_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1843266,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture PurpleMonsterV5_Torso_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 209392,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "PurpleMonsterV5_Head: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_Head"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_Jaw: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_Jaw"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_Torso: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_Torso"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_LeftArm: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_LeftArm"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_RightArm: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_RightArm"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_LeftLeg: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_LeftLeg"
+   ]
+  },
+  {
+   "check": "PurpleMonsterV5_RightLeg: one material",
+   "passed": true,
+   "detail": [
+    "PurpleMonsterV5_RightLeg"
+   ]
+  },
+  {
+   "check": "axis system: Y up (Roblox's Blender guide: Z Forward, Y Up)",
+   "passed": true,
+   "detail": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": -1,
+    "UnitScaleFactor": 100.0,
+    "OriginalUnitScaleFactor": 100.0,
+    "TimeMode": 6,
+    "CustomFrameRate": 30.0
+   }
+  },
+  {
+   "check": "facing: in the file's own frame the creature faces -Z (Roblox's front) with Y up",
+   "passed": true,
+   "detail": {
+    "head_from_body": [
+     -0.056,
+     0.0,
+     -0.998
+    ],
+    "head_above_body": 1.465
+   }
+  },
+  {
+   "check": "bind pose: the character file's bind pose is its rest skeleton (all 20 bones)",
+   "passed": true,
+   "detail": {
+    "nodes": 28,
+    "bones_in_bind_pose": 20,
+    "max_diff_from_rest": 2.9818329236874774e-06
+   }
+  },
+  {
+   "check": "animation Idle: same 20 bones, same hierarchy, same rest / bind pose as the character",
+   "passed": true,
+   "detail": {
+    "bones": 20,
+    "max_dT_studs": 0.0,
+    "max_dR_deg": 0.0,
+    "max_dS": 0.0
+   }
+  },
+  {
+   "check": "animation Idle: keys every bone",
+   "passed": true,
+   "detail": 20
+  },
+  {
+   "check": "animation Walk: same 20 bones, same hierarchy, same rest / bind pose as the character",
+   "passed": true,
+   "detail": {
+    "bones": 20,
+    "max_dT_studs": 0.0,
+    "max_dR_deg": 0.0,
+    "max_dS": 0.0
+   }
+  },
+  {
+   "check": "animation Walk: keys every bone",
+   "passed": true,
+   "detail": 20
+  },
+  {
+   "check": "animation Attack: same 20 bones, same hierarchy, same rest / bind pose as the character",
+   "passed": true,
+   "detail": {
+    "bones": 20,
+    "max_dT_studs": 0.0,
+    "max_dR_deg": 0.0,
+    "max_dS": 0.0
+   }
+  },
+  {
+   "check": "animation Attack: keys every bone",
+   "passed": true,
+   "detail": 20
+  },
+  {
+   "check": "material PurpleMonsterV5_Head: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_Head",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_Head_Color.png",
+     "NormalMap": "PurpleMonsterV5_Head_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_Head_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_Head_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_Head"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_Jaw: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_Jaw",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_Jaw_Color.png",
+     "NormalMap": "PurpleMonsterV5_Jaw_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_Jaw_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_Jaw_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_Jaw"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_Torso: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_Torso",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_Torso_Color.png",
+     "NormalMap": "PurpleMonsterV5_Torso_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_Torso_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_Torso_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_Torso"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_LeftArm: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_LeftArm",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_LeftArm_Color.png",
+     "NormalMap": "PurpleMonsterV5_LeftArm_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_LeftArm_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_LeftArm_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_LeftArm"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_RightArm: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_RightArm",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_RightArm_Color.png",
+     "NormalMap": "PurpleMonsterV5_RightArm_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_RightArm_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_RightArm_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_RightArm"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_LeftLeg: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_LeftLeg",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_LeftLeg_Color.png",
+     "NormalMap": "PurpleMonsterV5_LeftLeg_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_LeftLeg_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_LeftLeg_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_LeftLeg"
+    ]
+   }
+  },
+  {
+   "check": "material PurpleMonsterV5_RightLeg: colour, normal, roughness and metalness maps linked on their channels, on mesh PurpleMonsterV5_RightLeg",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "PurpleMonsterV5_RightLeg_Color.png",
+     "NormalMap": "PurpleMonsterV5_RightLeg_Normal.png",
+     "ReflectionFactor": "PurpleMonsterV5_RightLeg_Metalness.png",
+     "ShininessExponent": "PurpleMonsterV5_RightLeg_Roughness.png"
+    },
+    "meshes": [
+     "PurpleMonsterV5_RightLeg"
+    ]
+   }
+  },
+  {
+   "check": "root: Root bone at the origin, pointing straight up (+Y)",
+   "passed": true,
+   "detail": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direction": [
+     -0.0,
+     1.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "check": "root: soles on the ground plane (lowest point at Y = 0)",
+   "passed": true,
+   "detail": 0.0023
+  },
+  {
+   "check": "root: origin under the creature, between its feet",
+   "passed": true,
+   "detail": {
+    "feet_centre_offset_studs": 0.036,
+    "footprint": [
+     [
+      -2.065,
+      -1.532
+     ],
+     [
+      2.26,
+      1.513
+     ]
+    ]
+   }
+  },
+  {
+   "check": "animation Idle: exactly one animation in the file, named Idle",
+   "passed": true,
+   "detail": [
+    "Idle"
+   ]
+  },
+  {
+   "check": "animation Idle: 30 frames per second",
+   "passed": true,
+   "detail": {
+    "TimeMode": 6,
+    "fps": 30.0
+   }
+  },
+  {
+   "check": "animation Walk: exactly one animation in the file, named Walk",
+   "passed": true,
+   "detail": [
+    "Walk"
+   ]
+  },
+  {
+   "check": "animation Walk: 30 frames per second",
+   "passed": true,
+   "detail": {
+    "TimeMode": 6,
+    "fps": 30.0
+   }
+  },
+  {
+   "check": "animation Attack: exactly one animation in the file, named Attack",
+   "passed": true,
+   "detail": [
+    "Attack"
+   ]
+  },
+  {
+   "check": "animation Attack: 30 frames per second",
+   "passed": true,
+   "detail": {
+    "TimeMode": 6,
+    "fps": 30.0
+   }
+  },
+  {
+   "check": "python importer: skeleton matches (names, parents, joint positions)",
+   "passed": true,
+   "detail": {
+    "bones": 20,
+    "head_error_studs": 2.1457672119140625e-06
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_Head geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9890,
+    "triangles": 19824,
+    "pos_err": 3.8669128414881015e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_Jaw geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 5014,
+    "triangles": 10012,
+    "pos_err": 2.886983827110612e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_Torso geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9985,
+    "triangles": 19990,
+    "pos_err": 3.8603342620291414e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_LeftArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8858,
+    "triangles": 17736,
+    "pos_err": 2.8242775149678323e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_RightArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8854,
+    "triangles": 17716,
+    "pos_err": 3.546334018444952e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_LeftLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8513,
+    "triangles": 17022,
+    "pos_err": 1.3841783115253747e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: PurpleMonsterV5_RightLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8518,
+    "triangles": 17032,
+    "pos_err": 1.7660896331900267e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: Idle plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "python importer: Walk plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "python importer: Attack plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "ufbx importer: skeleton matches (names, parents, joint positions)",
+   "passed": true,
+   "detail": {
+    "bones": 20,
+    "head_error_studs": 1.430511474609375e-06
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_Head geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9890,
+    "triangles": 19824,
+    "pos_err": 2.664557333886819e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_Jaw geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 5014,
+    "triangles": 10012,
+    "pos_err": 3.0881073547206483e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_Torso geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9985,
+    "triangles": 19990,
+    "pos_err": 2.940060196188199e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_LeftArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8858,
+    "triangles": 17736,
+    "pos_err": 2.2506370198627224e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_RightArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8854,
+    "triangles": 17716,
+    "pos_err": 4.6732930512050075e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_LeftLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8513,
+    "triangles": 17022,
+    "pos_err": 1.4118726605616416e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: PurpleMonsterV5_RightLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8518,
+    "triangles": 17032,
+    "pos_err": 2.4588813190007386e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: Idle plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "ufbx importer: Walk plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "ufbx importer: Attack plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  }
+ ],
+ "passed": 133,
+ "failed": 0,
+ "importers": {
+  "python": {
+   "importer": "python",
+   "bones": 20,
+   "bone_names_match": true,
+   "hierarchy_match": true,
+   "scale_to_source": 1.0,
+   "bone_head_error_studs": 2.1457672119140625e-06,
+   "root_bone_at_origin": true,
+   "meshes": {
+    "PurpleMonsterV5_Head": {
+     "vertices": 9890,
+     "source_vertices": 9890,
+     "triangles": 19824,
+     "source_triangles": 19824,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Head"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.8669128414881015e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0017
+      ],
+      [
+       0.9943,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 2,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Head",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Head_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_Jaw": {
+     "vertices": 5014,
+     "source_vertices": 5014,
+     "triangles": 10012,
+     "source_triangles": 10012,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Jaw"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.886983827110612e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9984,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Jaw",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Jaw_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_Torso": {
+     "vertices": 9985,
+     "source_vertices": 9985,
+     "triangles": 19990,
+     "source_triangles": 19990,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Torso"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.8603342620291414e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9874
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Torso",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Torso_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_LeftArm": {
+     "vertices": 8858,
+     "source_vertices": 8858,
+     "triangles": 17736,
+     "source_triangles": 17736,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_LeftArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.8242775149678323e-06,
+     "uv_range": [
+      [
+       0.002,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.9946
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_LeftArm",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_LeftArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_RightArm": {
+     "vertices": 8854,
+     "source_vertices": 8854,
+     "triangles": 17716,
+     "source_triangles": 17716,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_RightArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.546334018444952e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.9841
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_RightArm",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_RightArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_LeftLeg": {
+     "vertices": 8513,
+     "source_vertices": 8513,
+     "triangles": 17022,
+     "source_triangles": 17022,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_LeftLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.3841783115253747e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9949
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_LeftLeg",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_RightLeg": {
+     "vertices": 8518,
+     "source_vertices": 8518,
+     "triangles": 17032,
+     "source_triangles": 17032,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_RightLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.7660896331900267e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_RightLeg",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_RightLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "import_seconds": 0.97,
+   "clips": {
+    "Idle": {
+     "file": "export/animations/PurpleMonsterV5_Idle.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      180.0
+     ],
+     "deformation_error_studs": {
+      "0": 0.0,
+      "60": 0.0,
+      "120": 0.0,
+      "180": 0.0
+     },
+     "max_error_studs": 0.0,
+     "max_error_mm": 0.0
+    },
+    "Walk": {
+     "file": "export/animations/PurpleMonsterV5_Walk.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      36.0
+     ],
+     "deformation_error_studs": {
+      "0": 1e-05,
+      "12": 0.0,
+      "24": 1e-05,
+      "36": 1e-05
+     },
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0
+    },
+    "Attack": {
+     "file": "export/animations/PurpleMonsterV5_Attack.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      45.0
+     ],
+     "deformation_error_studs": {
+      "0": 0.0,
+      "15": 1e-05,
+      "30": 1e-05,
+      "45": 0.0
+     },
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0
+    }
+   }
+  },
+  "ufbx": {
+   "importer": "ufbx",
+   "bones": 20,
+   "bone_names_match": true,
+   "hierarchy_match": true,
+   "scale_to_source": 1.0,
+   "bone_head_error_studs": 1.430511474609375e-06,
+   "root_bone_at_origin": true,
+   "meshes": {
+    "PurpleMonsterV5_Head": {
+     "vertices": 9890,
+     "source_vertices": 9890,
+     "triangles": 19824,
+     "source_triangles": 19824,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Head"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.664557333886819e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0017
+      ],
+      [
+       0.9943,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 2,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Head",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Head_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Head_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_Jaw": {
+     "vertices": 5014,
+     "source_vertices": 5014,
+     "triangles": 10012,
+     "source_triangles": 10012,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Jaw"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.0881073547206483e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9984,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Jaw",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Jaw_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Jaw_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_Torso": {
+     "vertices": 9985,
+     "source_vertices": 9985,
+     "triangles": 19990,
+     "source_triangles": 19990,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_Torso"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.940060196188199e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9874
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_Torso",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_Torso_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_Torso_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_LeftArm": {
+     "vertices": 8858,
+     "source_vertices": 8858,
+     "triangles": 17736,
+     "source_triangles": 17736,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_LeftArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.2506370198627224e-06,
+     "uv_range": [
+      [
+       0.002,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.9946
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_LeftArm",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_LeftArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_RightArm": {
+     "vertices": 8854,
+     "source_vertices": 8854,
+     "triangles": 17716,
+     "source_triangles": 17716,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_RightArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 4.6732930512050075e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.9841
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_RightArm",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_RightArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_LeftLeg": {
+     "vertices": 8513,
+     "source_vertices": 8513,
+     "triangles": 17022,
+     "source_triangles": 17022,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_LeftLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.4118726605616416e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9949
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_LeftLeg",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_LeftLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "PurpleMonsterV5_RightLeg": {
+     "vertices": 8518,
+     "source_vertices": 8518,
+     "triangles": 17032,
+     "source_triangles": 17032,
+     "uv_layers": 1,
+     "materials": [
+      "PurpleMonsterV5_RightLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.4588813190007386e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 3,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "PurpleMonsterV5_RightLeg",
+       "images": [
+        {
+         "image": "PurpleMonsterV5_RightLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "PurpleMonsterV5_RightLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "import_seconds": 0.73,
+   "clips": {
+    "Idle": {
+     "file": "export/animations/PurpleMonsterV5_Idle.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      180.0
+     ],
+     "deformation_error_studs": {
+      "0": 0.0,
+      "60": 0.0,
+      "120": 0.0,
+      "180": 0.0
+     },
+     "max_error_studs": 0.0,
+     "max_error_mm": 0.0
+    },
+    "Walk": {
+     "file": "export/animations/PurpleMonsterV5_Walk.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      36.0
+     ],
+     "deformation_error_studs": {
+      "0": 1e-05,
+      "12": 0.0,
+      "24": 1e-05,
+      "36": 1e-05
+     },
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0
+    },
+    "Attack": {
+     "file": "export/animations/PurpleMonsterV5_Attack.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      45.0
+     ],
+     "deformation_error_studs": {
+      "0": 0.0,
+      "15": 1e-05,
+      "30": 1e-05,
+      "45": 0.0
+     },
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0
+    }
+   }
+  }
+ },
+ "placement": {
+  "lowest_point": 0.0023,
+  "highest_point": 8.6115,
+  "root_bone_position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "root_bone_direction": [
+   -0.0,
+   1.0,
+   -0.0
+  ],
+  "feet_centre_offset_from_origin": 0.036,
+  "footprint_min": [
+   -2.065,
+   -1.532
+  ],
+  "footprint_max": [
+   2.26,
+   1.513
+  ]
+ },
+ "bytes": {
+  "export/PurpleMonsterV5.fbx": 33567756,
+  "export/animations/PurpleMonsterV5_Idle.fbx": 371212,
+  "export/animations/PurpleMonsterV5_Walk.fbx": 188108,
+  "export/animations/PurpleMonsterV5_Attack.fbx": 201884
+ }
+}

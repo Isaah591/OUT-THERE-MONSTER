@@ -1,0 +1,762 @@
+<roblox version="4">
+	<Item class="Folder" referent="RBX0">
+		<Properties>
+			<string name="Name">PurpleMonsterV5_Studio</string>
+		</Properties>
+		<Item class="ModuleScript" referent="RBX1">
+			<Properties>
+				<string name="Name">PM5Check</string>
+				<ProtectedString name="Source"><![CDATA[-- PM5Check - checks the Purple Monster V5 import inside Roblox Studio.
+--
+-- Command Bar (one line):
+--     require(game.ServerStorage.PurpleMonsterV5_Studio.PM5Check).report()
+--
+-- It looks at the seven MeshParts, their textures, the 20 bones, and the clips you have saved in the Animation Editor.
+-- It only reads and prints; it changes nothing in the model. Everything printed is also kept in the ModuleScript
+-- ServerStorage.PM5_Results, to copy and send back.
+
+local PM5 = {}
+
+-- The model's own numbers, in studs, as Roblox should see them: X = its right, Y = up, -Z = the way it faces.
+-- (written by src/m_studio.py from the exported files)
+local PARTS = {
+	Head = { size = Vector3.new(1.2472, 1.8668, 1.6011), at = Vector3.new(-0.0045, 7.6781, -1.1517) },
+	Jaw = { size = Vector3.new(0.8381, 0.6737, 0.9503), at = Vector3.new(-0.1121, 6.7502, -1.0629) },
+	Torso = { size = Vector3.new(2.6646, 4.2354, 2.2626), at = Vector3.new(0.1782, 5.9079, 0.0212) },
+	LeftArm = { size = Vector3.new(1.8950, 5.4191, 3.4647), at = Vector3.new(-1.7204, 5.0217, -1.1717) },
+	RightArm = { size = Vector3.new(1.9875, 4.9929, 3.5846), at = Vector3.new(1.9274, 5.2137, -1.1228) },
+	LeftLeg = { size = Vector3.new(1.8023, 5.2987, 2.1027), at = Vector3.new(-1.1643, 2.6756, 0.4616) },
+	RightLeg = { size = Vector3.new(2.0815, 5.2718, 2.7239), at = Vector3.new(1.2189, 2.6382, -0.1703) },
+}
+local HEIGHT, TRIANGLES = 8.609, 119332
+-- every bone, parents first: its parent and where its joint is
+local ORDER = { "Root", "LowerTorso", "UpperTorso", "Neck", "Head", "Jaw", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftClaw", "RightUpperArm", "RightLowerArm", "RightHand", "RightClaw", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot" }
+local BONES = {
+	Root = { at = Vector3.new(0.0000, 0.0000, 0.0000) },
+	LowerTorso = { parent = "Root", at = Vector3.new(0.0179, 4.5357, 0.3929) },
+	UpperTorso = { parent = "LowerTorso", at = Vector3.new(0.0429, 5.3571, 0.2500) },
+	Neck = { parent = "UpperTorso", at = Vector3.new(0.0357, 7.2500, -0.1071) },
+	Head = { parent = "Neck", at = Vector3.new(-0.0357, 7.5357, -0.6071) },
+	Jaw = { parent = "Head", at = Vector3.new(-0.1071, 7.0893, -0.7679) },
+	LeftUpperArm = { parent = "UpperTorso", at = Vector3.new(-1.2143, 7.3214, -0.0536) },
+	LeftLowerArm = { parent = "LeftUpperArm", at = Vector3.new(-1.7857, 5.2857, -0.8393) },
+	LeftHand = { parent = "LeftLowerArm", at = Vector3.new(-2.1000, 4.1607, -1.7321) },
+	LeftClaw = { parent = "LeftHand", at = Vector3.new(-1.7857, 3.5714, -2.3214) },
+	RightUpperArm = { parent = "UpperTorso", at = Vector3.new(1.4821, 7.2857, -0.0179) },
+	RightLowerArm = { parent = "RightUpperArm", at = Vector3.new(2.1143, 5.2143, -0.1786) },
+	RightHand = { parent = "RightLowerArm", at = Vector3.new(2.3429, 4.3214, -1.1071) },
+	RightClaw = { parent = "RightHand", at = Vector3.new(1.8929, 3.8929, -2.1429) },
+	LeftUpperLeg = { parent = "LowerTorso", at = Vector3.new(-0.6964, 4.5357, 0.4107) },
+	LeftLowerLeg = { parent = "LeftUpperLeg", at = Vector3.new(-0.8571, 2.5000, 0.1786) },
+	LeftFoot = { parent = "LeftLowerLeg", at = Vector3.new(-1.0357, 1.0714, 0.4464) },
+	RightUpperLeg = { parent = "LowerTorso", at = Vector3.new(0.8036, 4.5000, 0.4107) },
+	RightLowerLeg = { parent = "RightUpperLeg", at = Vector3.new(1.0179, 2.5000, -0.0536) },
+	RightFoot = { parent = "RightLowerLeg", at = Vector3.new(1.3571, 1.0714, -0.2500) },
+}
+-- the clips: a few moments of each, with how far every bone has turned from the standing pose (axis times degrees) and the shift of the pelvis
+local CLIPS = {
+	{
+		name = "Idle", seconds = 6, loop = true, priority = "Idle",
+		moments = {
+			{ t = 0.0000, move = Vector3.new(0.0000, -0.1143, 0.0000), turn = { LowerTorso = Vector3.new(-0.50, 0.01, -0.00), UpperTorso = Vector3.new(-0.50, 0.01, -0.00), Neck = Vector3.new(-0.50, 0.01, -0.00), Head = Vector3.new(-0.51, 0.01, -0.00), Jaw = Vector3.new(-0.55, 0.02, 0.00), LeftUpperArm = Vector3.new(-1.45, 0.26, 0.07), LeftLowerArm = Vector3.new(-1.36, 0.24, 0.05), LeftHand = Vector3.new(-1.42, 0.25, 0.06), LeftClaw = Vector3.new(-1.42, 0.25, 0.06), RightUpperArm = Vector3.new(-1.45, -0.27, -0.01), RightLowerArm = Vector3.new(-1.37, -0.26, 0.00), RightHand = Vector3.new(-1.43, -0.26, 0.00), RightClaw = Vector3.new(-1.43, -0.26, 0.00), LeftUpperLeg = Vector3.new(5.88, -0.48, -0.06), LeftLowerLeg = Vector3.new(-8.35, 1.26, -0.36), LeftFoot = Vector3.new(-0.00, -0.00, -0.00), RightUpperLeg = Vector3.new(10.47, 1.08, 0.63), RightLowerLeg = Vector3.new(-13.27, -4.49, -0.42), RightFoot = Vector3.new(0.00, -0.00, 0.00) } },
+			{ t = 1.3333, move = Vector3.new(-0.0563, -0.0786, 0.0000), turn = { LowerTorso = Vector3.new(0.55, 1.30, -1.03), UpperTorso = Vector3.new(3.95, 3.73, -0.39), Neck = Vector3.new(1.34, 6.42, -3.12), Head = Vector3.new(-1.70, 12.93, -3.11), Jaw = Vector3.new(-6.09, 13.38, -2.19), LeftUpperArm = Vector3.new(4.36, 4.55, -2.67), LeftLowerArm = Vector3.new(7.25, 3.99, -3.20), LeftHand = Vector3.new(5.29, 4.23, -2.96), LeftClaw = Vector3.new(5.29, 4.23, -2.96), RightUpperArm = Vector3.new(4.21, 3.57, 1.60), RightLowerArm = Vector3.new(6.67, 3.89, 1.85), RightHand = Vector3.new(4.67, 3.84, 1.88), RightClaw = Vector3.new(4.15, 11.37, -9.37), LeftUpperLeg = Vector3.new(3.87, 0.84, 0.87), LeftLowerLeg = Vector3.new(-4.59, 1.80, 0.77), LeftFoot = Vector3.new(-0.00, 0.00, 0.00), RightUpperLeg = Vector3.new(8.42, 1.62, 1.52), RightLowerLeg = Vector3.new(-11.65, -3.29, 0.80), RightFoot = Vector3.new(-0.00, -0.00, 0.00) } },
+			{ t = 2.6667, move = Vector3.new(-0.0195, -0.1119, 0.0000), turn = { LowerTorso = Vector3.new(-0.42, 0.47, -0.36), UpperTorso = Vector3.new(-0.16, -3.37, 0.81), Neck = Vector3.new(1.63, -10.38, 5.07), Head = Vector3.new(4.97, -25.11, -1.56), Jaw = Vector3.new(10.20, -25.55, -0.92), LeftUpperArm = Vector3.new(-0.95, -3.08, 0.58), LeftLowerArm = Vector3.new(-0.32, -3.18, 0.52), LeftHand = Vector3.new(-0.74, -3.14, 0.54), LeftClaw = Vector3.new(-0.74, -3.14, 0.54), RightUpperArm = Vector3.new(-0.98, -3.64, 1.01), RightLowerArm = Vector3.new(-0.46, -3.57, 1.09), RightHand = Vector3.new(-0.89, -3.58, 1.07), RightClaw = Vector3.new(-0.82, -2.07, -1.43), LeftUpperLeg = Vector3.new(5.76, -0.07, 0.25), LeftLowerLeg = Vector3.new(-7.86, 1.56, 0.01), LeftFoot = Vector3.new(0.00, 0.00, 0.00), RightUpperLeg = Vector3.new(10.34, 1.38, 1.00), RightLowerLeg = Vector3.new(-13.44, -4.29, 0.01), RightFoot = Vector3.new(0.00, 0.00, 0.00) } },
+			{ t = 3.6667, move = Vector3.new(0.0367, -0.0922, 0.0000), turn = { LowerTorso = Vector3.new(0.09, -0.86, 0.67), UpperTorso = Vector3.new(2.21, -4.76, 0.71), Neck = Vector3.new(3.10, -11.58, 4.74), Head = Vector3.new(5.75, -25.55, -1.66), Jaw = Vector3.new(4.18, -25.41, -1.86), LeftUpperArm = Vector3.new(1.99, -4.25, -0.36), LeftLowerArm = Vector3.new(2.98, -4.42, -0.46), LeftHand = Vector3.new(2.31, -4.36, -0.43), LeftClaw = Vector3.new(2.81, -0.55, -13.47), RightUpperArm = Vector3.new(1.77, -4.98, 1.66), RightLowerArm = Vector3.new(2.59, -4.87, 1.80), RightHand = Vector3.new(1.92, -4.89, 1.76), RightClaw = Vector3.new(1.90, -5.41, 2.58), LeftUpperLeg = Vector3.new(4.71, -1.10, -0.63), LeftLowerLeg = Vector3.new(-7.29, 0.43, -0.95), LeftFoot = Vector3.new(-0.00, -0.00, 0.00), RightUpperLeg = Vector3.new(9.15, 0.29, -0.22), RightLowerLeg = Vector3.new(-11.00, -4.29, -1.18), RightFoot = Vector3.new(-0.00, 0.00, -0.00) } },
+			{ t = 5.0000, move = Vector3.new(0.0495, -0.0907, 0.0000), turn = { LowerTorso = Vector3.new(0.13, -1.16, 0.91), UpperTorso = Vector3.new(2.39, -3.20, 0.30), Neck = Vector3.new(2.45, -6.42, 2.39), Head = Vector3.new(3.14, -13.08, -0.28), Jaw = Vector3.new(-0.26, -12.82, -0.34), LeftUpperArm = Vector3.new(2.57, -2.54, -1.40), LeftLowerArm = Vector3.new(5.09, -3.00, -1.69), LeftHand = Vector3.new(3.38, -2.81, -1.60), LeftClaw = Vector3.new(3.38, -2.81, -1.60), RightUpperArm = Vector3.new(2.26, -3.38, 1.80), RightLowerArm = Vector3.new(4.36, -3.09, 2.14), RightHand = Vector3.new(2.65, -3.14, 2.06), RightClaw = Vector3.new(2.65, -3.14, 2.06), LeftUpperLeg = Vector3.new(4.62, -1.34, -0.83), LeftLowerLeg = Vector3.new(-7.37, 0.21, -1.18), LeftFoot = Vector3.new(-0.00, 0.00, 0.00), RightUpperLeg = Vector3.new(9.02, 0.07, -0.48), RightLowerLeg = Vector3.new(-10.63, -4.35, -1.44), RightFoot = Vector3.new(0.00, 0.00, -0.00) } },
+		},
+	},
+	{
+		name = "Walk", seconds = 1.2, loop = true, priority = "Movement",
+		moments = {
+			{ t = 0.0000, move = Vector3.new(0.0161, -0.2014, 0.0433), turn = { LowerTorso = Vector3.new(-4.58, -6.32, 0.36), UpperTorso = Vector3.new(-11.99, 2.25, -0.46), Neck = Vector3.new(-4.85, 1.51, -0.39), Head = Vector3.new(5.35, -3.08, -1.16), Jaw = Vector3.new(0.94, -2.73, -0.84), LeftUpperArm = Vector3.new(-23.93, 7.40, -4.68), LeftLowerArm = Vector3.new(-21.32, 6.76, -5.10), LeftHand = Vector3.new(-22.28, 6.91, -4.99), LeftClaw = Vector3.new(-22.01, 6.56, 0.03), RightUpperArm = Vector3.new(5.03, 8.65, 6.34), RightLowerArm = Vector3.new(17.31, 10.75, 7.04), RightHand = Vector3.new(20.24, 10.97, 6.82), RightClaw = Vector3.new(19.54, 14.95, 2.32), LeftUpperLeg = Vector3.new(25.91, -8.73, 0.30), LeftLowerLeg = Vector3.new(3.62, -5.83, -1.27), LeftFoot = Vector3.new(10.88, -1.60, 0.15), RightUpperLeg = Vector3.new(-9.05, -6.99, 0.88), RightLowerLeg = Vector3.new(-41.90, -14.92, -1.62), RightFoot = Vector3.new(-1.93, -0.20, -0.05) } },
+			{ t = 0.3000, move = Vector3.new(-0.1276, -0.1028, -0.0433), turn = { LowerTorso = Vector3.new(-3.64, -0.34, 2.62), UpperTorso = Vector3.new(-12.29, 1.75, -0.81), Neck = Vector3.new(-3.29, 2.85, -0.95), Head = Vector3.new(10.52, 4.88, 0.66), Jaw = Vector3.new(2.98, 5.32, 1.74), LeftUpperArm = Vector3.new(-12.54, 2.62, -3.79), LeftLowerArm = Vector3.new(-7.98, 1.61, -4.42), LeftHand = Vector3.new(-12.26, 2.22, -4.06), LeftClaw = Vector3.new(-12.10, 0.51, 6.83), RightUpperArm = Vector3.new(-0.28, 6.67, 8.72), RightLowerArm = Vector3.new(12.85, 9.27, 9.59), RightHand = Vector3.new(19.73, 9.91, 9.15), RightClaw = Vector3.new(19.73, 9.91, 9.15), LeftUpperLeg = Vector3.new(7.36, -0.94, 3.20), LeftLowerLeg = Vector3.new(-10.87, 0.78, 2.75), LeftFoot = Vector3.new(0.00, -0.00, 0.00), RightUpperLeg = Vector3.new(-17.07, -2.79, 4.62), RightLowerLeg = Vector3.new(-53.31, -13.03, 3.73), RightFoot = Vector3.new(-18.35, -1.91, -0.50) } },
+			{ t = 0.6000, move = Vector3.new(-0.0161, -0.2465, 0.0433), turn = { LowerTorso = Vector3.new(-4.20, 6.58, -0.40), UpperTorso = Vector3.new(-11.54, -2.04, 0.41), Neck = Vector3.new(-4.71, -0.60, -1.26), Head = Vector3.new(5.32, 4.40, -0.82), Jaw = Vector3.new(2.52, 4.61, -0.44), LeftUpperArm = Vector3.new(8.19, -6.50, -4.98), LeftLowerArm = Vector3.new(25.06, -9.95, -6.51), LeftHand = Vector3.new(30.00, -10.65, -6.58), LeftClaw = Vector3.new(29.44, -13.17, -2.21), RightUpperArm = Vector3.new(-13.49, -2.55, 9.03), RightLowerArm = Vector3.new(-10.06, -1.80, 9.48), RightHand = Vector3.new(-9.00, -1.70, 9.51), RightClaw = Vector3.new(-9.16, 1.02, 4.16), LeftUpperLeg = Vector3.new(-3.54, 6.51, -0.13), LeftLowerLeg = Vector3.new(-28.28, 9.43, 0.62), LeftFoot = Vector3.new(-11.78, 1.73, -0.16), RightUpperLeg = Vector3.new(20.03, 8.92, 2.82), RightLowerLeg = Vector3.new(-9.48, 1.29, 2.87), RightFoot = Vector3.new(2.55, 0.27, 0.07) } },
+			{ t = 0.9000, move = Vector3.new(0.1276, -0.1921, -0.0433), turn = { LowerTorso = Vector3.new(-3.58, 0.56, -2.66), UpperTorso = Vector3.new(-12.21, -1.60, 0.80), Neck = Vector3.new(-3.35, -1.81, -1.10), Head = Vector3.new(10.46, -3.34, -3.17), Jaw = Vector3.new(5.40, -2.86, -2.80), LeftUpperArm = Vector3.new(-4.27, -2.23, -6.41), LeftLowerArm = Vector3.new(10.56, -5.68, -8.00), LeftHand = Vector3.new(18.78, -7.02, -8.31), LeftClaw = Vector3.new(18.86, -6.60, -9.23), RightUpperArm = Vector3.new(-9.17, -0.27, 6.91), RightLowerArm = Vector3.new(-6.63, 0.23, 7.21), RightHand = Vector3.new(-9.53, 0.01, 7.18), RightClaw = Vector3.new(-9.87, 5.40, -3.55), LeftUpperLeg = Vector3.new(1.38, 0.09, -3.85), LeftLowerLeg = Vector3.new(-41.74, 6.77, -4.54), LeftFoot = Vector3.new(-9.52, 1.40, -0.13), RightUpperLeg = Vector3.new(11.15, 1.66, -1.57), RightLowerLeg = Vector3.new(-31.58, -7.51, -3.16), RightFoot = Vector3.new(0.00, 0.00, 0.00) } },
+		},
+	},
+	{
+		name = "Attack", seconds = 1.5, loop = false, priority = "Action",
+		moments = {
+			{ t = 0.1667, move = Vector3.new(0.0259, -0.2163, 0.1122), turn = { LowerTorso = Vector3.new(1.99, -2.59, 0.50), UpperTorso = Vector3.new(7.70, -6.42, 0.29), Neck = Vector3.new(9.49, -6.30, 0.21), Head = Vector3.new(14.20, -6.98, -1.74), Jaw = Vector3.new(16.87, -7.20, -1.85), LeftUpperArm = Vector3.new(4.00, 3.89, -16.99), LeftLowerArm = Vector3.new(28.12, -4.04, -21.16), LeftHand = Vector3.new(22.82, -2.61, -20.71), LeftClaw = Vector3.new(21.25, -10.32, -4.87), RightUpperArm = Vector3.new(3.75, -10.85, 21.24), RightLowerArm = Vector3.new(23.71, -4.39, 25.78), RightHand = Vector3.new(19.33, -5.41, 25.45), RightClaw = Vector3.new(17.56, 6.63, 11.38), LeftUpperLeg = Vector3.new(11.52, -3.23, -0.47), LeftLowerLeg = Vector3.new(-13.72, 0.03, -1.43), LeftFoot = Vector3.new(-0.00, -0.00, 0.00), RightUpperLeg = Vector3.new(16.75, -0.92, 0.38), RightLowerLeg = Vector3.new(-14.39, -7.95, -1.91), RightFoot = Vector3.new(-0.00, -0.00, -0.00) } },
+			{ t = 0.4667, move = Vector3.new(0.0714, -0.3464, 0.2500), turn = { LowerTorso = Vector3.new(5.31, -6.02, 1.34), UpperTorso = Vector3.new(18.30, -13.35, 4.92), Neck = Vector3.new(23.14, -12.78, 5.02), Head = Vector3.new(35.51, -13.78, 0.51), Jaw = Vector3.new(19.54, -12.89, 0.40), LeftUpperArm = Vector3.new(11.60, 13.43, -28.71), LeftLowerArm = Vector3.new(60.81, -9.47, -41.53), LeftHand = Vector3.new(46.98, -3.30, -39.74), LeftClaw = Vector3.new(36.35, -32.61, 0.55), RightUpperArm = Vector3.new(7.83, -27.37, 47.09), RightLowerArm = Vector3.new(46.01, -2.54, 61.74), RightHand = Vector3.new(34.38, -9.39, 60.00), RightClaw = Vector3.new(19.97, 25.88, 23.80), LeftUpperLeg = Vector3.new(34.84, -8.27, -1.88), LeftLowerLeg = Vector3.new(-12.56, -1.06, -4.31), LeftFoot = Vector3.new(-13.76, 2.02, -0.19), RightUpperLeg = Vector3.new(24.09, -3.54, -0.22), RightLowerLeg = Vector3.new(-14.19, -11.58, -4.37), RightFoot = Vector3.new(-0.81, -0.08, -0.02) } },
+			{ t = 0.6000, move = Vector3.new(-0.0714, -0.2750, -1.5000), turn = { LowerTorso = Vector3.new(-11.63, 5.34, -0.41), UpperTorso = Vector3.new(-29.61, 10.73, 2.81), Neck = Vector3.new(-19.34, 11.21, 0.56), Head = Vector3.new(2.75, 13.65, 0.15), Jaw = Vector3.new(-12.93, 14.68, 3.57), LeftUpperArm = Vector3.new(18.85, -4.52, -10.84), LeftLowerArm = Vector3.new(28.59, -6.92, -12.09), LeftHand = Vector3.new(42.29, -9.51, -12.72), LeftClaw = Vector3.new(39.95, -19.59, 1.29), RightUpperArm = Vector3.new(22.42, 31.31, 1.99), RightLowerArm = Vector3.new(22.50, 31.32, 1.98), RightHand = Vector3.new(34.18, 31.72, -1.10), RightClaw = Vector3.new(30.77, 42.90, -10.78), LeftUpperLeg = Vector3.new(25.54, 3.12, 1.07), LeftLowerLeg = Vector3.new(-0.67, 5.96, 1.85), LeftFoot = Vector3.new(5.40, -0.79, 0.07), RightUpperLeg = Vector3.new(-3.09, 6.00, 2.34), RightLowerLeg = Vector3.new(-53.31, -7.28, 3.54), RightFoot = Vector3.new(-10.94, -1.14, -0.30) } },
+			{ t = 0.8000, move = Vector3.new(-0.0578, -0.3079, -1.5354), turn = { LowerTorso = Vector3.new(-11.23, -2.67, 0.17), UpperTorso = Vector3.new(-22.94, 11.74, -7.53), Neck = Vector3.new(-16.26, 12.23, -11.84), Head = Vector3.new(-15.25, 20.50, -6.57), Jaw = Vector3.new(-3.09, 18.52, -9.78), LeftUpperArm = Vector3.new(22.66, -4.71, -15.51), LeftLowerArm = Vector3.new(49.29, -12.36, -18.97), LeftHand = Vector3.new(65.59, -16.35, -19.37), LeftClaw = Vector3.new(68.55, -3.34, -30.90), RightUpperArm = Vector3.new(28.22, 24.93, -9.34), RightLowerArm = Vector3.new(42.47, 25.14, -10.30), RightHand = Vector3.new(56.92, 24.13, -13.42), RightClaw = Vector3.new(58.01, 3.63, -1.83), LeftUpperLeg = Vector3.new(24.19, -5.35, 0.61), LeftLowerLeg = Vector3.new(-1.77, -2.15, -0.53), LeftFoot = Vector3.new(0.00, 0.00, 0.00), RightUpperLeg = Vector3.new(0.03, -1.56, 3.83), RightLowerLeg = Vector3.new(-51.75, -15.36, 1.16), RightFoot = Vector3.new(-10.59, -1.10, -0.29) } },
+			{ t = 1.0667, move = Vector3.new(-0.0295, -0.2601, -1.0802), turn = { LowerTorso = Vector3.new(-5.32, 2.13, -0.28), UpperTorso = Vector3.new(-16.86, -3.26, 4.27), Neck = Vector3.new(-12.26, -3.44, 5.51), Head = Vector3.new(-8.33, -8.30, 2.15), Jaw = Vector3.new(-0.53, -8.76, 2.02), LeftUpperArm = Vector3.new(14.73, -10.24, -2.48), LeftLowerArm = Vector3.new(47.08, -15.77, -4.64), LeftHand = Vector3.new(55.58, -16.78, -4.48), LeftClaw = Vector3.new(57.60, -5.58, -16.33), RightUpperArm = Vector3.new(14.20, 10.35, 11.37), RightLowerArm = Vector3.new(32.87, 14.22, 12.33), RightHand = Vector3.new(39.79, 15.08, 11.64), RightClaw = Vector3.new(42.85, -1.72, 24.71), LeftUpperLeg = Vector3.new(29.97, -0.34, 0.67), LeftLowerLeg = Vector3.new(16.30, 1.26, 0.75), LeftFoot = Vector3.new(-11.54, 1.70, -0.16), RightUpperLeg = Vector3.new(4.10, 2.80, 2.33), RightLowerLeg = Vector3.new(-45.27, -9.82, 1.37), RightFoot = Vector3.new(-6.84, -0.71, -0.18) } },
+		},
+	},
+}
+local MAPS = { "ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap" }
+
+local lines, bad, soft
+
+local function say(verdict, text)
+	local s = "[PM5] " .. verdict .. "  " .. text
+	table.insert(lines, s)
+	if verdict == "FAIL" then
+		bad += 1
+	elseif verdict == "WARN" then
+		soft += 1
+	end
+	if verdict == "FAIL" or verdict == "WARN" then
+		warn(s)
+	else
+		print(s)
+	end
+end
+
+local function v3(v)
+	return string.format("%.2f x %.2f x %.2f", v.X, v.Y, v.Z)
+end
+
+local function get(inst, prop)
+	local ok, v = pcall(function()
+		return inst[prop]
+	end)
+	return if ok then v else nil
+end
+
+local function hasMap(sa, name)
+	local v = get(sa, name)
+	if typeof(v) == "string" and v ~= "" then
+		return true
+	end
+	local c = get(sa, name .. "Content")
+	local uri = c and get(c, "Uri")
+	return typeof(uri) == "string" and uri ~= ""
+end
+
+local function short(name) -- "PurpleMonsterV5_LeftArm" -> "LeftArm"; Studio may add a number at the end
+	for part in PARTS do
+		if name == "PurpleMonsterV5_" .. part or name:match("^PurpleMonsterV5_" .. part .. "%d*$") then
+			return part
+		end
+	end
+	return nil
+end
+
+local function find()
+	local best, most = nil, 0
+	for _, m in workspace:GetDescendants() do
+		if m:IsA("Model") then
+			local n = 0
+			for _, c in m:GetDescendants() do
+				if c:IsA("MeshPart") and short(c.Name) then
+					n += 1
+				end
+			end
+			local b = m:FindFirstChild("LowerTorso", true)
+			if n > 0 and b and b:IsA("Bone") then -- R5 without a skeleton may stand in the same place
+				n += 0.5
+			end
+			if n > most or (n == most and n > 0 and best and m:IsDescendantOf(best)) then
+				best, most = m, n
+			end
+		end
+	end
+	return best
+end
+
+PM5.find = find
+
+local function finish()
+	local s = string.format("===== report: %d passed, %d warnings, %d failed =====", #lines - bad - soft - PM5.infos, soft, bad)
+	print("[PM5] " .. s)
+	table.insert(lines, s)
+	pcall(function()
+		local store = game:GetService("ServerStorage")
+		local old = store:FindFirstChild("PM5_Results")
+		local out = old or Instance.new("ModuleScript")
+		out.Name = "PM5_Results"
+		out.Source = "--[[\n" .. table.concat(lines, "\n") .. "\n]]\nreturn nil\n"
+		out.Parent = store
+	end)
+	return bad == 0, lines
+end
+
+local function info(text)
+	PM5.infos += 1
+	say("INFO", text)
+end
+
+local function turned(cf) -- degrees, 0 to 180
+	local _, a = cf:ToAxisAngle()
+	a = math.abs(a) % (2 * math.pi)
+	return math.deg(if a > math.pi then 2 * math.pi - a else a)
+end
+
+-- how a saved animation is read: the two readers of the Green Stalker's kit, unchanged
+local function ksEvaluator(ks)
+	local tracks = {}
+	local kfs = {}
+	for _, k in ks:GetChildren() do
+		if k:IsA("Keyframe") then
+			table.insert(kfs, k)
+		end
+	end
+	table.sort(kfs, function(a, b)
+		return a.Time < b.Time
+	end)
+	local tmax = 0
+	for _, kf in kfs do
+		tmax = math.max(tmax, kf.Time)
+		for _, p in kf:GetDescendants() do
+			if p:IsA("Pose") and p.Weight > 0 then
+				local tr = tracks[p.Name]
+				if not tr then
+					tr = { times = {}, cfs = {} }
+					tracks[p.Name] = tr
+				end
+				table.insert(tr.times, kf.Time)
+				table.insert(tr.cfs, p.CFrame)
+			end
+		end
+	end
+	local function at(tr, t)
+		local times, n = tr.times, #tr.times
+		if t <= times[1] then
+			return tr.cfs[1]
+		end
+		if t >= times[n] then
+			return tr.cfs[n]
+		end
+		local lo, hi = 1, n
+		while hi - lo > 1 do
+			local mid = (lo + hi) // 2
+			if times[mid] <= t then
+				lo = mid
+			else
+				hi = mid
+			end
+		end
+		local a, b = times[lo], times[hi]
+		local u = b > a and (t - a) / (b - a) or 0
+		return tr.cfs[lo]:Lerp(tr.cfs[hi], u)
+	end
+	return {
+		kind = "KeyframeSequence",
+		count = #kfs,
+		length = math.max(tmax, get(ks, "Length") or 0),
+		tracks = tracks,
+		sample = function(t)
+			local out = {}
+			for name, tr in tracks do
+				out[name] = at(tr, t)
+			end
+			return out
+		end,
+	}
+end
+
+local function curveEvaluator(ca)
+	local tracks = {}
+	local tmax = get(ca, "Length") or 0
+	for _, f in ca:GetDescendants() do
+		if f:IsA("Folder") and BONES[f.Name] then
+			local pos, rot = f:FindFirstChild("Position"), f:FindFirstChild("Rotation")
+			if (pos and pos:IsA("Vector3Curve")) or (rot and (rot:IsA("RotationCurve") or rot:IsA("EulerRotationCurve"))) then
+				tracks[f.Name] = { pos = pos, rot = rot }
+				local l = rot and get(rot, "Length")
+				if typeof(l) == "number" then
+					tmax = math.max(tmax, l)
+				end
+			end
+		end
+	end
+	if tmax <= 0 then
+		for _, tr in tracks do
+			for _, curve in { tr.pos, tr.rot } do
+				pcall(function()
+					for _, c in curve:GetDescendants() do
+						if c:IsA("FloatCurve") or c:IsA("RotationCurve") then
+							for _, key in c:GetKeys() do
+								tmax = math.max(tmax, key.Time)
+							end
+						end
+					end
+					if curve:IsA("RotationCurve") then
+						for _, key in curve:GetKeys() do
+							tmax = math.max(tmax, key.Time)
+						end
+					end
+				end)
+			end
+		end
+	end
+	local function at(tr, t)
+		local p = Vector3.zero
+		if tr.pos and tr.pos:IsA("Vector3Curve") then
+			local v = tr.pos:GetValueAtTime(t)
+			if v then
+				p = Vector3.new(v[1] or 0, v[2] or 0, v[3] or 0)
+			end
+		end
+		local r = CFrame.identity
+		if tr.rot then
+			if tr.rot:IsA("RotationCurve") then
+				r = tr.rot:GetValueAtTime(t) or CFrame.identity
+			elseif tr.rot:IsA("EulerRotationCurve") then
+				r = tr.rot:GetRotationAtTime(t)
+			end
+		end
+		return CFrame.new(p) * r
+	end
+	return {
+		kind = "CurveAnimation",
+		count = 0,
+		length = tmax,
+		tracks = tracks,
+		sample = function(t)
+			local out = {}
+			for name, tr in tracks do
+				out[name] = at(tr, t)
+			end
+			return out
+		end,
+	}
+end
+
+function PM5.saved(name)
+	local saves = game:GetService("ServerStorage"):FindFirstChild("RBX_ANIMSAVES")
+	local exact, loose = nil, nil
+	for _, d in if saves then saves:GetDescendants() else {} do
+		if d:IsA("KeyframeSequence") or d:IsA("CurveAnimation") then
+			local n = d.Name:lower()
+			if n == name:lower() or n == ("PurpleMonsterV5_" .. name):lower() then
+				exact = exact or d
+			elseif n:find("purplemonster", 1, true) and n:find(name:lower(), 1, true) then
+				loose = loose or d
+			end
+		end
+	end
+	return exact or loose
+end
+PM5.clipList = CLIPS
+
+local function checkBones(model, k)
+	local bones, n, missing, wrong = {}, 0, {}, {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Bone") and BONES[d.Name] and not bones[d.Name] then
+			bones[d.Name] = d
+		end
+	end
+	for _, name in ORDER do
+		local b = bones[name]
+		if not b then
+			table.insert(missing, name)
+			continue
+		end
+		n += 1
+		local up = BONES[name].parent
+		if up and bones[up] and b.Parent ~= bones[up] then
+			table.insert(wrong, name)
+		end
+	end
+	if n == 0 then
+		say("FAIL", "no bones: import again with Rig Type set to Custom, and choose PurpleMonsterV5.fbx (not the older ..._Static.fbx)")
+		return nil
+	elseif #missing == 1 and missing[1] == "Root" then
+		say("FAIL", "the bone Root is missing - import again with Keep Zero Influence Bones on")
+	elseif #missing > 0 then
+		say("FAIL", "missing bones: " .. table.concat(missing, ", "))
+	else
+		say("PASS", "all 20 bones are there")
+	end
+	if #wrong > 0 then
+		say("FAIL", "bones under the wrong parent: " .. table.concat(wrong, ", "))
+	elseif #missing == 0 then
+		say("PASS", "every bone hangs under the right parent")
+	end
+
+	-- where every joint is, from the bones' own numbers (a pose being edited does not count)
+	local rest = {}
+	for _, name in ORDER do
+		local b = bones[name]
+		if b then
+			local p = b.Parent
+			rest[name] = (if p:IsA("Bone") and rest[p.Name] then rest[p.Name] elseif p:IsA("BasePart") then p.CFrame else CFrame.identity) * b.CFrame
+		end
+	end
+	if not (rest.LeftUpperArm and rest.RightUpperArm and rest.LowerTorso) then
+		return nil
+	end
+	local got = rest.RightUpperArm.Position - rest.LeftUpperArm.Position
+	local plan = BONES.RightUpperArm.at - BONES.LeftUpperArm.at
+	local turn = CFrame.Angles(0, math.atan2(-got.Z, got.X) - math.atan2(-plan.Z, plan.X), 0)
+	local far, farName = 0, ""
+	for name, r in rest do
+		local want = turn:VectorToWorldSpace(BONES[name].at - BONES.LowerTorso.at) * k
+		local d = (r.Position - rest.LowerTorso.Position - want).Magnitude / k
+		if d > far then
+			far, farName = d, name
+		end
+	end
+	if far < 0.03 then
+		say("PASS", "every joint is where it was built")
+	else
+		say("FAIL", string.format("the joint of %s is %.2f studs from its place", farName, far))
+	end
+	return { bones = bones, rest = rest, turn = turn }
+end
+
+local function checkClip(c, rig, k)
+	local inst = PM5.saved(c.name)
+	if not inst then
+		info(c.name .. ": not saved yet (Animation Editor > Import > From FBX Animation)")
+		return
+	end
+	local ok, ev = pcall(if inst:IsA("CurveAnimation") then curveEvaluator else ksEvaluator, inst)
+	if not ok or next(ev.tracks) == nil then
+		say("WARN", c.name .. ": could not be read, so it was not compared - judge it by eye")
+		return
+	end
+	if math.abs(ev.length - c.seconds) > 0.05 then
+		say("FAIL", string.format("%s: %.2f seconds long instead of %.2f", c.name, ev.length, c.seconds))
+	end
+	local lost = {}
+	for _, name in ORDER do
+		if name ~= "Root" and not ev.tracks[name] then
+			table.insert(lost, name)
+		end
+	end
+	if #lost > 0 then
+		say("FAIL", c.name .. ": no movement for " .. table.concat(lost, ", "))
+	end
+	local worst, where, shift = 0, "", 0
+	for _, m in c.moments do
+		local T, posed = ev.sample(m.t), {}
+		for _, name in ORDER do
+			local b = rig.bones[name]
+			if b then
+				local p = b.Parent
+				posed[name] = (if p:IsA("Bone") and posed[p.Name] then posed[p.Name] elseif p:IsA("BasePart") then p.CFrame else CFrame.identity) * b.CFrame * (T[name] or CFrame.identity)
+				local v = m.turn[name] or Vector3.zero
+				local want = if v.Magnitude > 0.001 then CFrame.fromAxisAngle(rig.turn:VectorToWorldSpace(v.Unit), math.rad(v.Magnitude)) else CFrame.identity
+				local d = turned(posed[name].Rotation * rig.rest[name].Rotation:Inverse() * want:Inverse())
+				if d > worst then
+					worst, where = d, string.format("%s at %.2f s", name, m.t)
+				end
+			end
+		end
+		shift = math.max(shift, ((posed.LowerTorso.Position - rig.rest.LowerTorso.Position) / k - rig.turn:VectorToWorldSpace(m.move)).Magnitude)
+	end
+	if worst < 2 and shift < 0.05 then
+		say("PASS", c.name .. ": moves exactly as exported")
+	elseif worst >= 2 then
+		say("FAIL", string.format("%s: %s is turned %.0f degrees wrong - import the clip again with the other choice (Imported Rig / Zeroed Rotations)", c.name, where, worst))
+	else
+		say("FAIL", string.format("%s: the pelvis is %.2f studs from its place - import the clip again with this model selected", c.name, shift))
+	end
+	local loop = get(inst, "Loop")
+	if loop ~= nil and loop ~= c.loop then
+		say("WARN", c.name .. ": Looping is " .. (if loop then "on, should be off" else "off, should be on"))
+	end
+end
+
+function PM5.report(model)
+	lines, bad, soft = {}, 0, 0
+	PM5.infos = 0
+	model = model or find()
+	if not model then
+		say("FAIL", "no imported Purple Monster in the Workspace (a Model holding MeshParts called PurpleMonsterV5_...)")
+		return finish()
+	end
+	info("checking " .. model:GetFullName())
+
+	-- 1. the seven MeshParts
+	local found, extra = {}, {}
+	for _, c in model:GetDescendants() do
+		if c:IsA("BasePart") then
+			local s = short(c.Name)
+			if s and c:IsA("MeshPart") and not found[s] then
+				found[s] = c
+			else
+				table.insert(extra, c.Name)
+			end
+		end
+	end
+	local missing, n = {}, 0
+	for s in PARTS do
+		if found[s] then
+			n += 1
+		else
+			table.insert(missing, s)
+		end
+	end
+	table.sort(missing)
+	if n == 7 then
+		say("PASS", "all 7 MeshParts are there")
+	else
+		say("FAIL", "missing: " .. table.concat(missing, ", ") .. " - import again with Merge Meshes off")
+	end
+	if #extra > 0 then
+		info("other parts in the model: " .. table.concat(extra, ", "))
+	end
+
+	-- 2. size: every part against its own planned size, whichever way the model is turned
+	local k, kn, worst, worstName = 0, 0, 0, ""
+	for s, p in found do
+		k += p.Size.Magnitude / PARTS[s].size.Magnitude
+		kn += 1
+	end
+	if kn == 0 then
+		return finish()
+	end
+	k /= kn
+	for s, p in found do
+		local d = (p.Size / k - PARTS[s].size).Magnitude
+		if d > worst then
+			worst, worstName = d, s
+		end
+	end
+	if math.abs(k - 1) < 0.005 then
+		say("PASS", string.format("scale is right: about %.2f studs tall (planned %.2f)", HEIGHT * k, HEIGHT))
+	else
+		local why = "set Scale Unit to Stud and import again"
+		if math.abs(k - 0.28) < 0.02 or math.abs(k - 3.571) < 0.1 then
+			why = "it was read as metres; " .. why
+		elseif k < 0.05 or k > 20 then
+			why = "it was read as centimetres; " .. why
+		end
+		say("FAIL", string.format("scale is %.3f times the planned size (%.2f studs tall instead of %.2f): %s", k, HEIGHT * k, HEIGHT, why))
+	end
+	if worst < 0.03 then
+		say("PASS", "every part has its planned proportions")
+	else
+		say("FAIL", string.format("%s is %s studs instead of %s", worstName, v3(found[worstName].Size / k), v3(PARTS[worstName].size)))
+	end
+
+	-- 3. places: upright, facing, not mirrored, parts where they belong
+	if n == 7 then
+		local mid, want = Vector3.zero, Vector3.zero
+		for s, p in found do
+			mid += p.CFrame.Position / 7
+			want += PARTS[s].at / 7
+		end
+		local function at(s)
+			return (found[s].CFrame.Position - mid) / k
+		end
+		local up = (at("Head") - (at("LeftLeg") + at("RightLeg")) / 2).Unit
+		local right = (at("RightLeg") + at("RightArm") - at("LeftLeg") - at("LeftArm")).Unit
+		local flatHead = at("Jaw") - at("Torso")
+		local face = right:Cross(-up) -- the way it looks if it is not mirrored
+		if up.Y > 0.9 then
+			say("PASS", "it stands upright")
+		else
+			say("FAIL", "it does not stand upright - import again with World Up set to Top, World Forward set to Front")
+		end
+		if face:Dot(flatHead) > 0 then
+			say("PASS", "left and right are correct")
+		else
+			face = -face
+			say("FAIL", "left and right are swapped (mirrored)")
+		end
+		if face.Z < -0.9 then
+			say("PASS", "it faces the front (-Z)")
+		else
+			say("WARN", string.format("it does not face -Z but (%.1f, %.1f): fine if you turned it, otherwise set World Forward to Front", face.X, face.Z))
+		end
+		-- turn the plan the same way, then compare every part's place
+		local z = -Vector3.new(face.X, 0, face.Z).Unit
+		local turn = CFrame.fromMatrix(Vector3.zero, Vector3.yAxis:Cross(z), Vector3.yAxis, z)
+		local far, farName = 0, ""
+		for s in found do
+			local d = (at(s) - turn:VectorToWorldSpace(PARTS[s].at - want)).Magnitude
+			if d > far then
+				far, farName = d, s
+			end
+		end
+		-- the way it faces is only estimated from the parts, so a few hundredths of a stud are normal
+		if far < 0.35 then
+			say("PASS", "every part is in its place")
+		else
+			say("FAIL", string.format("%s is %.2f studs from its place - was a part moved on its own? Undo, or import again", farName, far))
+		end
+	end
+
+	-- 4. the textures
+	local ok = 0
+	for s, p in found do
+		local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+		if sa then
+			local miss = {}
+			for _, m in MAPS do
+				if not hasMap(sa, m) then
+					table.insert(miss, m)
+				end
+			end
+			if #miss == 0 then
+				ok += 1
+			else
+				say("FAIL", s .. ": its SurfaceAppearance has no " .. table.concat(miss, ", ") .. " - set it from textures/PurpleMonsterV5_" .. s .. "_...png")
+			end
+		else
+			say("FAIL", s .. ": no SurfaceAppearance - add one with the four PurpleMonsterV5_" .. s .. "_...png maps")
+		end
+	end
+	if ok == 7 then
+		say("PASS", "all 7 parts have their colour, normal, roughness and metalness maps")
+	end
+	-- a tint on the SurfaceAppearance would change the approved colour
+	local tinted = {}
+	for s, p in found do
+		local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+		local c = sa and get(sa, "Color")
+		if c and (c.R < 0.99 or c.G < 0.99 or c.B < 0.99) then
+			table.insert(tinted, s)
+		end
+	end
+	if #tinted == 0 then
+		say("PASS", "no tint on the textures")
+	else
+		table.sort(tinted)
+		say("WARN", "SurfaceAppearance.Color is not white on: " .. table.concat(tinted, ", ") .. " - set it to 255, 255, 255 for the approved colour")
+	end
+
+	-- 5. the skeleton, 6. the clips
+	local rig = checkBones(model, k)
+	if rig then
+		for _, c in CLIPS do
+			checkClip(c, rig, k)
+		end
+		local holder = model:FindFirstChildWhichIsA("AnimationController", true) or model:FindFirstChildWhichIsA("Humanoid", true)
+		if not holder or not holder:FindFirstChildWhichIsA("Animator") then
+			info("no Animator in the model yet: add an AnimationController to it, and an Animator inside that")
+		end
+	end
+	info(string.format("the file holds %d triangles in 7 parts", TRIANGLES))
+	info("Lighting: Technology " .. tostring(get(game:GetService("Lighting"), "Technology")) .. ", Brightness " .. tostring(get(game:GetService("Lighting"), "Brightness")) .. ", Ambient " .. tostring(get(game:GetService("Lighting"), "Ambient")) .. ", OutdoorAmbient " .. tostring(get(game:GetService("Lighting"), "OutdoorAmbient")))
+	return finish()
+end
+
+return PM5
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX2">
+			<Properties>
+				<string name="Name">PM5ClipTest</string>
+				<ProtectedString name="Source"><![CDATA[-- PM5ClipTest - plays the Purple Monster's three clips on the imported model, to watch them in Studio.
+--
+--   1. Drag this Script from ServerStorage.PurpleMonsterV5_Studio into ServerScriptService.
+--   2. Press Run (F8), not Play: the temporary IDs of saved clips are made on the server.
+--   3. Watch the creature. The Output names each clip as it plays (about 20 seconds in all).
+--   4. Press Stop, then drag the Script back, so that it never runs in the game.
+--
+-- It plays the published animations if their IDs are filled in below, otherwise the clips saved by the Animation Editor.
+-- It changes nothing in the place: the tracks stop at the end and the bones return to rest.
+
+local IDS = {
+	Idle = "", -- e.g. "rbxassetid://1234567890", once the clip is published
+	Walk = "",
+	Attack = "",
+}
+
+if not game:GetService("RunService"):IsStudio() then
+	return -- a Studio test only
+end
+local KIT = game:GetService("ServerStorage"):FindFirstChild("PurpleMonsterV5_Studio") or script.Parent
+local PM5 = require(KIT:WaitForChild("PM5Check", 5))
+
+local function say(s)
+	print("[PM5 clips] " .. s)
+end
+
+local model
+for _ = 1, 50 do
+	model = PM5.find()
+	if model then
+		break
+	end
+	task.wait(0.2)
+end
+if not model then
+	warn("[PM5 clips] no Purple Monster with a skeleton in the Workspace")
+	return
+end
+local holder = model:FindFirstChildWhichIsA("AnimationController", true) or model:FindFirstChildWhichIsA("Humanoid", true)
+if not holder then
+	holder = Instance.new("AnimationController")
+	holder.Parent = model
+end
+local animator = holder:FindFirstChildOfClass("Animator")
+if not animator then
+	animator = Instance.new("Animator")
+	animator.Parent = holder
+end
+say("playing on " .. model:GetFullName())
+
+local tracks = {}
+for _, c in PM5.clipList do
+	local id = IDS[c.name]
+	if not id or id == "" then
+		id = nil
+		local inst = PM5.saved(c.name)
+		if inst then
+			local ok, res = pcall(function()
+				if inst:IsA("CurveAnimation") then
+					return game:GetService("AnimationClipProvider"):RegisterAnimationClip(inst)
+				end
+				return game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(inst)
+			end)
+			if ok then
+				id = res
+			else
+				warn("[PM5 clips] " .. c.name .. ": the saved clip could not be used: " .. tostring(res))
+			end
+		end
+	end
+	if not id then
+		warn("[PM5 clips] " .. c.name .. ": no ID above and no saved clip - skipped")
+		continue
+	end
+	local anim = Instance.new("Animation")
+	anim.Name = "PurpleMonsterV5_" .. c.name
+	anim.AnimationId = id
+	local ok, track = pcall(function()
+		return animator:LoadAnimation(anim)
+	end)
+	if not ok then
+		warn("[PM5 clips] " .. c.name .. ": did not load (" .. tostring(track) .. ")")
+		continue
+	end
+	track.Priority = Enum.AnimationPriority[c.priority]
+	track.Looped = c.loop
+	local t0 = os.clock()
+	while track.Length == 0 and os.clock() - t0 < 10 do
+		task.wait(0.1)
+	end
+	if track.Length == 0 then
+		warn("[PM5 clips] " .. c.name .. ": its length is still 0 after 10 seconds - it did not load")
+		continue
+	end
+	tracks[c.name] = track
+end
+
+if tracks.Idle then
+	say("Idle, 6 seconds: laboured breathing, the head listens, then jerks round; the pincers clack")
+	tracks.Idle:Play(0.2)
+	task.wait(6)
+end
+if tracks.Walk then
+	say("Walk, five times: a heavy limp, on the spot")
+	tracks.Walk:Play(0.25)
+	task.wait(6)
+	tracks.Walk:Stop(0.3)
+	task.wait(0.6)
+end
+if tracks.Attack then
+	for i = 1, 2 do
+		say(string.format("Attack %d of 2: rears back, lunges, both pincers snap shut at %.2f s", i, 0.60))
+		tracks.Attack:Play(0.1)
+		task.wait(2.6)
+	end
+end
+for _, t in tracks do
+	t:Stop(0.3)
+end
+say("done. Press Stop, then drag PM5ClipTest back into ServerStorage.PurpleMonsterV5_Studio")
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>
