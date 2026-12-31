@@ -1,0 +1,32 @@
+[
+ {
+  "check": "7 meshes: points, faces, normals and texture coordinates identical to R4, to the last bit",
+  "ok": true
+ },
+ {
+  "check": "tangents, recalculated by every export, equal up to rounding",
+  "ok": true,
+  "largest_difference": 2.384185791015625e-07
+ },
+ {
+  "check": "size, place and orientation of all parts identical",
+  "ok": true
+ },
+ {
+  "check": "material settings identical",
+  "ok": true
+ },
+ {
+  "check": "maps linked in the same way",
+  "ok": true
+ },
+ {
+  "check": "only the 7 colour and 7 metalness maps differ",
+  "ok": true,
+  "changed": 14
+ },
+ {
+  "check": "all 28 maps in the file are the ones in textures/",
+  "ok": true
+ }
+]
