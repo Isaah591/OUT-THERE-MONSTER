@@ -4,11 +4,11 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import m_clips as C  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); F = ROOT + '/model/work/film'; font = lambda n, b=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), n); INK, SOFT, BG = (232, 230, 236), (164, 160, 174), (17, 16, 20)
-SIDE = dict(Idle=[('torch', 'front')], Walk=[('clear', 'q34'), ('torch', 'front')], Attack=[('clear', 'q34r'), ('torch', 'front')]); WHAT = dict(clear='bright test light, only to judge the movement', torch='my night scene with a torch, not Roblox'); mem = {}
+SIDE = dict(Idle=[('torch', 'front')], Walk=[('clear', 'q34'), ('torch', 'front')], Attack=[('clear', 'wide'), ('torch', 'front')]); WHAT = dict(clear='bright test light, only to judge the movement', torch='my night scene with a torch, not Roblox'); mem = {}
 
 
 def pic(clip, light, view, f):
-    k = (clip, light, view, f)
+    f = f // 2 * 2 if clip == 'Idle' else f; k = (clip, light, view, f)          # Idle is slow: drawn at 15 pictures per second, the others at 30
     if k not in mem: mem[k] = Image.open(f'{F}/{clip}_{light}_{view}/{f:04d}.png').convert('RGB')
     return mem[k]
 
@@ -28,7 +28,7 @@ def film():
 
 
 def sheet():
-    w, h = 344, 373; rows = [('Idle', 'torch', 'front', (0, 45, 80, 88, 120, 150), '6 seconds, loops. Laboured breathing; the blind head listens, then jerks round; the pincers clack.'), ('Walk', 'clear', 'q34', (0, 6, 12, 18, 24, 30), '1.2 seconds, loops. A heavy limp: the right foot comes down late and drags low.'), ('Attack', 'clear', 'q34r', (0, 8, 13, 18, 24, 34), '1.5 seconds, once. Rears back with the mouth open, lunges a step, both pincers snap shut at 0.60 s, bites, steps back.'), ('Attack', 'torch', 'front', (0, 8, 13, 18, 24, 34), 'The same moments from the front, in my night scene.')]; o = Image.new('RGB', (w * 6 + 40, 92 + (h + 74) * len(rows)), BG); d = ImageDraw.Draw(o); d.text((20, 14), 'Purple Monster V5: idle, walk and attack', INK, font(30, True)); d.text((20, 56), 'The approved model and skeleton, unchanged. The bright light is only there to judge the movement; it is much brighter than the game.', SOFT, font(17)); y = 92
+    w, h = 344, 373; rows = [('Idle', 'torch', 'front', (0, 40, 78, 86, 110, 150), '6 seconds, loops. Laboured breathing; the blind head listens, then jerks round; the pincers clack.'), ('Walk', 'clear', 'q34', (0, 6, 12, 18, 24, 30), '1.2 seconds, loops. A heavy limp: the right foot comes down late and drags low.'), ('Attack', 'clear', 'wide', (0, 8, 13, 18, 24, 34), '1.5 seconds, once. Rears back with the mouth open, lunges a step, both pincers snap shut at 0.60 s, bites, steps back.'), ('Attack', 'torch', 'front', (0, 8, 13, 18, 24, 34), 'The same moments from the front, in my night scene.')]; o = Image.new('RGB', (w * 6 + 40, 92 + (h + 74) * len(rows)), BG); d = ImageDraw.Draw(o); d.text((20, 14), 'Purple Monster V5: idle, walk and attack', INK, font(30, True)); d.text((20, 56), 'The approved model and skeleton, unchanged. The bright light is only there to judge the movement; it is much brighter than the game.', SOFT, font(17)); y = 92
     for c, l, v, fs, t in rows:
         d.text((20, y + 8), c, INK, font(21, True)); d.text((112, y + 12), t, SOFT, font(16))
         for i, f in enumerate(fs): o.paste(pic(c, l, v, f).resize((w - 6, h - 6), Image.LANCZOS), (20 + i * w, y + 40)); d.text((28 + i * w, y + 44), f'{f / C.FPS:.2f} s', INK, font(14))

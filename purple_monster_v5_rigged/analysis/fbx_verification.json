@@ -1858,7 +1858,7 @@
      ]
     }
    },
-   "import_seconds": 0.97,
+   "import_seconds": 0.93,
    "clips": {
     "Idle": {
      "file": "export/animations/PurpleMonsterV5_Idle.fbx",
@@ -2459,7 +2459,7 @@
      ]
     }
    },
-   "import_seconds": 0.73,
+   "import_seconds": 0.69,
    "clips": {
     "Idle": {
      "file": "export/animations/PurpleMonsterV5_Idle.fbx",
