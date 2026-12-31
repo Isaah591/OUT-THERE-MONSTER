@@ -1,0 +1,262 @@
+{
+ "B": {
+  "Head": {
+   "mean_srgb": [
+    33,
+    20,
+    37
+   ],
+   "reflects_percent": 0.96,
+   "metalness_mean": 0.0
+  },
+  "Jaw": {
+   "mean_srgb": [
+    40,
+    25,
+    35
+   ],
+   "reflects_percent": 1.25,
+   "metalness_mean": 0.0
+  },
+  "Torso": {
+   "mean_srgb": [
+    26,
+    13,
+    39
+   ],
+   "reflects_percent": 0.65,
+   "metalness_mean": 0.0
+  },
+  "LeftArm": {
+   "mean_srgb": [
+    26,
+    14,
+    41
+   ],
+   "reflects_percent": 0.68,
+   "metalness_mean": 0.0
+  },
+  "RightArm": {
+   "mean_srgb": [
+    26,
+    14,
+    41
+   ],
+   "reflects_percent": 0.69,
+   "metalness_mean": 0.0
+  },
+  "LeftLeg": {
+   "mean_srgb": [
+    27,
+    13,
+    39
+   ],
+   "reflects_percent": 0.68,
+   "metalness_mean": 0.0
+  },
+  "RightLeg": {
+   "mean_srgb": [
+    27,
+    14,
+    41
+   ],
+   "reflects_percent": 0.69,
+   "metalness_mean": 0.0
+  }
+ },
+ "C": {
+  "Head": {
+   "mean_srgb": [
+    51,
+    37,
+    53
+   ],
+   "reflects_percent": 2.26,
+   "metalness_mean": 0.083
+  },
+  "Jaw": {
+   "mean_srgb": [
+    59,
+    43,
+    52
+   ],
+   "reflects_percent": 2.89,
+   "metalness_mean": 0.018
+  },
+  "Torso": {
+   "mean_srgb": [
+    39,
+    27,
+    55
+   ],
+   "reflects_percent": 1.49,
+   "metalness_mean": 0.072
+  },
+  "LeftArm": {
+   "mean_srgb": [
+    41,
+    29,
+    59
+   ],
+   "reflects_percent": 1.65,
+   "metalness_mean": 0.039
+  },
+  "RightArm": {
+   "mean_srgb": [
+    42,
+    29,
+    60
+   ],
+   "reflects_percent": 1.68,
+   "metalness_mean": 0.036
+  },
+  "LeftLeg": {
+   "mean_srgb": [
+    42,
+    28,
+    56
+   ],
+   "reflects_percent": 1.6,
+   "metalness_mean": 0.064
+  },
+  "RightLeg": {
+   "mean_srgb": [
+    42,
+    28,
+    58
+   ],
+   "reflects_percent": 1.65,
+   "metalness_mean": 0.048
+  }
+ },
+ "D": {
+  "Head": {
+   "mean_srgb": [
+    66,
+    50,
+    71
+   ],
+   "reflects_percent": 3.85,
+   "metalness_mean": 0.084
+  },
+  "Jaw": {
+   "mean_srgb": [
+    74,
+    55,
+    68
+   ],
+   "reflects_percent": 4.67,
+   "metalness_mean": 0.04
+  },
+  "Torso": {
+   "mean_srgb": [
+    57,
+    43,
+    75
+   ],
+   "reflects_percent": 3.09,
+   "metalness_mean": 0.067
+  },
+  "LeftArm": {
+   "mean_srgb": [
+    60,
+    45,
+    80
+   ],
+   "reflects_percent": 3.42,
+   "metalness_mean": 0.036
+  },
+  "RightArm": {
+   "mean_srgb": [
+    60,
+    45,
+    81
+   ],
+   "reflects_percent": 3.48,
+   "metalness_mean": 0.033
+  },
+  "LeftLeg": {
+   "mean_srgb": [
+    61,
+    44,
+    77
+   ],
+   "reflects_percent": 3.32,
+   "metalness_mean": 0.059
+  },
+  "RightLeg": {
+   "mean_srgb": [
+    60,
+    45,
+    80
+   ],
+   "reflects_percent": 3.42,
+   "metalness_mean": 0.044
+  }
+ },
+ "E": {
+  "Head": {
+   "mean_srgb": [
+    69,
+    50,
+    70
+   ],
+   "reflects_percent": 4.01,
+   "metalness_mean": 0.081
+  },
+  "Jaw": {
+   "mean_srgb": [
+    78,
+    56,
+    68
+   ],
+   "reflects_percent": 4.84,
+   "metalness_mean": 0.04
+  },
+  "Torso": {
+   "mean_srgb": [
+    63,
+    43,
+    74
+   ],
+   "reflects_percent": 3.3,
+   "metalness_mean": 0.059
+  },
+  "LeftArm": {
+   "mean_srgb": [
+    65,
+    46,
+    79
+   ],
+   "reflects_percent": 3.65,
+   "metalness_mean": 0.03
+  },
+  "RightArm": {
+   "mean_srgb": [
+    66,
+    46,
+    80
+   ],
+   "reflects_percent": 3.72,
+   "metalness_mean": 0.028
+  },
+  "LeftLeg": {
+   "mean_srgb": [
+    66,
+    45,
+    76
+   ],
+   "reflects_percent": 3.56,
+   "metalness_mean": 0.052
+  },
+  "RightLeg": {
+   "mean_srgb": [
+    66,
+    46,
+    78
+   ],
+   "reflects_percent": 3.65,
+   "metalness_mean": 0.038
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "passed": 24,
+ "failed": 0,
+ "tests": {
+  "C": {
+   "changed": [
+    "PurpleMonsterV5_Head_Color.png",
+    "PurpleMonsterV5_Head_Metalness.png",
+    "PurpleMonsterV5_Jaw_Color.png",
+    "PurpleMonsterV5_Jaw_Metalness.png",
+    "PurpleMonsterV5_LeftArm_Color.png",
+    "PurpleMonsterV5_LeftArm_Metalness.png",
+    "PurpleMonsterV5_LeftLeg_Color.png",
+    "PurpleMonsterV5_LeftLeg_Metalness.png",
+    "PurpleMonsterV5_RightArm_Color.png",
+    "PurpleMonsterV5_RightArm_Metalness.png",
+    "PurpleMonsterV5_RightLeg_Color.png",
+    "PurpleMonsterV5_RightLeg_Metalness.png",
+    "PurpleMonsterV5_Torso_Color.png",
+    "PurpleMonsterV5_Torso_Metalness.png"
+   ]
+  },
+  "D": {
+   "changed": [
+    "PurpleMonsterV5_Head_Color.png",
+    "PurpleMonsterV5_Head_Metalness.png",
+    "PurpleMonsterV5_Jaw_Color.png",
+    "PurpleMonsterV5_Jaw_Metalness.png",
+    "PurpleMonsterV5_LeftArm_Color.png",
+    "PurpleMonsterV5_LeftArm_Metalness.png",
+    "PurpleMonsterV5_LeftLeg_Color.png",
+    "PurpleMonsterV5_LeftLeg_Metalness.png",
+    "PurpleMonsterV5_RightArm_Color.png",
+    "PurpleMonsterV5_RightArm_Metalness.png",
+    "PurpleMonsterV5_RightLeg_Color.png",
+    "PurpleMonsterV5_RightLeg_Metalness.png",
+    "PurpleMonsterV5_Torso_Color.png",
+    "PurpleMonsterV5_Torso_Metalness.png"
+   ]
+  },
+  "E": {
+   "changed": [
+    "PurpleMonsterV5_Head_Color.png",
+    "PurpleMonsterV5_Head_Metalness.png",
+    "PurpleMonsterV5_Jaw_Color.png",
+    "PurpleMonsterV5_Jaw_Metalness.png",
+    "PurpleMonsterV5_LeftArm_Color.png",
+    "PurpleMonsterV5_LeftArm_Metalness.png",
+    "PurpleMonsterV5_LeftLeg_Color.png",
+    "PurpleMonsterV5_LeftLeg_Metalness.png",
+    "PurpleMonsterV5_RightArm_Color.png",
+    "PurpleMonsterV5_RightArm_Metalness.png",
+    "PurpleMonsterV5_RightLeg_Color.png",
+    "PurpleMonsterV5_RightLeg_Metalness.png",
+    "PurpleMonsterV5_Torso_Color.png",
+    "PurpleMonsterV5_Torso_Metalness.png"
+   ]
+  }
+ }
+}

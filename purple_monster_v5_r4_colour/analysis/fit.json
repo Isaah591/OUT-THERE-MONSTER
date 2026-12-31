@@ -1,0 +1,189 @@
+{
+ "approved night picture": {
+  "screen": [
+   63,
+   50,
+   74
+  ],
+  "hue": 274,
+  "saturation": 0.32,
+  "light": 0.0383,
+  "tones": 24
+ },
+ "R4 x 4.8 (as my pictures did)": {
+  "screen": [
+   60,
+   49,
+   74
+  ],
+  "hue": 267,
+  "saturation": 0.34,
+  "light": 0.0363,
+  "tones": 24
+ },
+ "r4 torch": {
+  "screen": [
+   24,
+   19,
+   32
+  ],
+  "hue": 267,
+  "saturation": 0.41,
+  "light": 0.0076,
+  "tones": 13
+ },
+ "B torch": {
+  "screen": [
+   36,
+   30,
+   44
+  ],
+  "hue": 266,
+  "saturation": 0.31,
+  "light": 0.015,
+  "tones": 10
+ },
+ "C torch": {
+  "screen": [
+   46,
+   37,
+   57
+  ],
+  "hue": 266,
+  "saturation": 0.34,
+  "light": 0.0221,
+  "tones": 21
+ },
+ "D torch": {
+  "screen": [
+   59,
+   48,
+   74
+  ],
+  "hue": 266,
+  "saturation": 0.35,
+  "light": 0.0351,
+  "tones": 31
+ },
+ "E torch": {
+  "screen": [
+   63,
+   48,
+   73
+  ],
+  "hue": 277,
+  "saturation": 0.34,
+  "light": 0.0369,
+  "tones": 31
+ },
+ "r4 dim": {
+  "screen": [
+   11,
+   8,
+   18
+  ],
+  "hue": 257,
+  "saturation": 0.55,
+  "light": 0.0029,
+  "tones": 10
+ },
+ "B dim": {
+  "screen": [
+   19,
+   16,
+   27
+  ],
+  "hue": 256,
+  "saturation": 0.41,
+  "light": 0.0058,
+  "tones": 11
+ },
+ "C dim": {
+  "screen": [
+   25,
+   21,
+   37
+  ],
+  "hue": 257,
+  "saturation": 0.43,
+  "light": 0.0088,
+  "tones": 18
+ },
+ "D dim": {
+  "screen": [
+   34,
+   28,
+   49
+  ],
+  "hue": 257,
+  "saturation": 0.42,
+  "light": 0.0141,
+  "tones": 24
+ },
+ "E dim": {
+  "screen": [
+   37,
+   29,
+   48
+  ],
+  "hue": 266,
+  "saturation": 0.41,
+  "light": 0.0148,
+  "tones": 25
+ },
+ "r4 moon": {
+  "screen": [
+   5,
+   4,
+   11
+  ],
+  "hue": 245,
+  "saturation": 0.65,
+  "light": 0.0014,
+  "tones": 8
+ },
+ "B moon": {
+  "screen": [
+   9,
+   8,
+   18
+  ],
+  "hue": 243,
+  "saturation": 0.55,
+  "light": 0.0028,
+  "tones": 13
+ },
+ "C moon": {
+  "screen": [
+   13,
+   12,
+   26
+  ],
+  "hue": 246,
+  "saturation": 0.54,
+  "light": 0.0043,
+  "tones": 20
+ },
+ "D moon": {
+  "screen": [
+   20,
+   18,
+   37
+  ],
+  "hue": 247,
+  "saturation": 0.51,
+  "light": 0.0071,
+  "tones": 27
+ },
+ "E moon": {
+  "screen": [
+   22,
+   18,
+   36
+  ],
+  "hue": 253,
+  "saturation": 0.5,
+  "light": 0.0074,
+  "tones": 27
+ }
+}
