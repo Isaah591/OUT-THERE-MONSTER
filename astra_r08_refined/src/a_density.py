@@ -1,0 +1,10 @@
+"""How finely each monster is textured in the game: texture pixels per stud on the surface, triangles, MeshParts.    python a_density.py -> analysis/density.json"""
+import json, os, sys
+import numpy as np, bpy
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); F = dict(astra=('experimental_02/export/ASTRA_R08.fbx', 10.30), green=('green_stalker_v17_final/export/GreenStalkerV17.fbx', 8.406), purple=('purple_monster_v5_r5/export/PurpleMonsterV5_R5_Static.fbx', 8.611)); out = {}
+for n, (p, studs) in F.items():
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=f'{R}/{p}'); obs = [o for o in bpy.data.objects if o.type == 'MESH']; bpy.context.view_layer.update(); z = [(o.matrix_world @ v.co).z for o in obs for v in o.data.vertices]; k = studs / (max(z) - min(z)); parts = {}
+    for o in obs:
+        me = o.data; me.calc_loop_triangles(); M = np.array(o.matrix_world)[:3, :3]; v = np.zeros(len(me.vertices) * 3); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3) @ M.T * k; t = np.zeros(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get('vertices', t); l = np.zeros(len(t), int); me.loop_triangles.foreach_get('loops', l); u = np.zeros(len(me.loops) * 2); me.uv_layers[0].data.foreach_get('uv', u); u = u.reshape(-1, 2)[l].reshape(-1, 3, 2); w = v[t].reshape(-1, 3, 3); A = np.linalg.norm(np.cross(w[:, 1] - w[:, 0], w[:, 2] - w[:, 0]), axis=1) / 2; a, b = u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]; U = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / 2; ok = (A > 1e-9) & (U > 1e-12); d = np.sqrt(U[ok] / A[ok]) * 1024; i = np.argsort(d); c = np.cumsum(A[ok][i]); parts[o.name] = dict(triangles=len(A), square_studs=round(float(A.sum()), 1), pixels_per_stud=round(float(d[i][np.searchsorted(c, c[-1] / 2)]), 1))
+    out[n] = dict(triangles=sum(p['triangles'] for p in parts.values()), textured_parts=len([1 for p in parts.values() if p['triangles'] > 300]), parts=parts); print(n, out[n]['triangles'], {a: b['pixels_per_stud'] for a, b in parts.items()})
+json.dump(out, open(f'{R}/astra_r08_refined/analysis/density.json', 'w'), indent=1)

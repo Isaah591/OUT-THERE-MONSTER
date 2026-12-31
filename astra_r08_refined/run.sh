@@ -1,0 +1,3 @@
+# from the painted parts to pictures:  bash run.sh HEIGHT SAMPLES LIGHT VIEW...
+set -e; cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1 NAME=new THREADS=${THREADS:-4}
+H=$1; S=$2; L=$3; shift 3; ../bvenv/bin/python src/a_view.py $PWD/work/astra_r08_refined.blend $L $H $S "$@" 2>&1 | grep "rror" || true

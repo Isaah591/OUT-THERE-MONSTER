@@ -1,0 +1,68 @@
+{
+ "outline shared with the original": {
+  "front": 0.926,
+  "q34": 0.951,
+  "side": 0.933,
+  "back": 0.93,
+  "q34r": 0.964,
+  "back34": 0.964
+ },
+ "teeth": {
+  "number": 67,
+  "original": 67,
+  "tips_moved_at_most_mm": 0.0,
+  "length_against_original": [
+   1.0,
+   1.0
+  ]
+ },
+ "rods": {
+  "number": 15,
+  "original": 15,
+  "thickness_against_original": [
+   0.95,
+   1.07
+  ]
+ },
+ "attached": {
+  "teeth": {
+   "pieces": 67,
+   "held_by_the_body": 67,
+   "loose": 0
+  },
+  "rods": {
+   "pieces": 15,
+   "held_by_the_body": 15,
+   "loose": 0
+  },
+  "spine": {
+   "pieces": 8,
+   "held_by_the_body": 8,
+   "loose": 0
+  },
+  "shards": {
+   "pieces": 827,
+   "held_by_the_body": 827,
+   "loose": 0
+  },
+  "sinew": {
+   "pieces": 462,
+   "held_by_the_body": 427,
+   "loose": 0
+  },
+  "cable": {
+   "pieces": 126,
+   "held_by_the_body": 126,
+   "loose": 0
+  }
+ },
+ "open edges in the skin": {
+  "body": 0,
+  "head": 0
+ },
+ "skin pieces": {
+  "body": 1,
+  "head": 1
+ },
+ "original folder unchanged": true
+}

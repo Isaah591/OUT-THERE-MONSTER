@@ -1,0 +1,110 @@
+{
+ "astra": {
+  "triangles": 24484,
+  "textured_parts": 2,
+  "parts": {
+   "ASTRA_R08_Body": {
+    "triangles": 13386,
+    "square_studs": 228.2,
+    "pixels_per_stud": 54.8
+   },
+   "ASTRA_R08_Eyes": {
+    "triangles": 16,
+    "square_studs": 0.0,
+    "pixels_per_stud": 5783.0
+   },
+   "ASTRA_R08_Head": {
+    "triangles": 11082,
+    "square_studs": 104.5,
+    "pixels_per_stud": 90.4
+   }
+  }
+ },
+ "green": {
+  "triangles": 110136,
+  "textured_parts": 7,
+  "parts": {
+   "GreenStalkerV17_Eyes": {
+    "triangles": 192,
+    "square_studs": 0.0,
+    "pixels_per_stud": 20971.6
+   },
+   "GreenStalkerV17_Head": {
+    "triangles": 18892,
+    "square_studs": 12.6,
+    "pixels_per_stud": 165.5
+   },
+   "GreenStalkerV17_Jaw": {
+    "triangles": 15896,
+    "square_studs": 7.2,
+    "pixels_per_stud": 237.1
+   },
+   "GreenStalkerV17_LeftArm": {
+    "triangles": 16864,
+    "square_studs": 41.1,
+    "pixels_per_stud": 102.5
+   },
+   "GreenStalkerV17_LeftLeg": {
+    "triangles": 17270,
+    "square_studs": 46.7,
+    "pixels_per_stud": 97.9
+   },
+   "GreenStalkerV17_RightArm": {
+    "triangles": 14792,
+    "square_studs": 40.7,
+    "pixels_per_stud": 105.7
+   },
+   "GreenStalkerV17_RightLeg": {
+    "triangles": 16632,
+    "square_studs": 47.4,
+    "pixels_per_stud": 94.5
+   },
+   "GreenStalkerV17_Torso": {
+    "triangles": 9598,
+    "square_studs": 42.9,
+    "pixels_per_stud": 97.6
+   }
+  }
+ },
+ "purple": {
+  "triangles": 119332,
+  "textured_parts": 7,
+  "parts": {
+   "PurpleMonsterV5_Head": {
+    "triangles": 19824,
+    "square_studs": 9.0,
+    "pixels_per_stud": 275.6
+   },
+   "PurpleMonsterV5_Jaw": {
+    "triangles": 10012,
+    "square_studs": 2.7,
+    "pixels_per_stud": 478.5
+   },
+   "PurpleMonsterV5_LeftArm": {
+    "triangles": 17736,
+    "square_studs": 17.8,
+    "pixels_per_stud": 191.5
+   },
+   "PurpleMonsterV5_LeftLeg": {
+    "triangles": 17022,
+    "square_studs": 23.9,
+    "pixels_per_stud": 163.8
+   },
+   "PurpleMonsterV5_RightArm": {
+    "triangles": 17716,
+    "square_studs": 22.1,
+    "pixels_per_stud": 169.1
+   },
+   "PurpleMonsterV5_RightLeg": {
+    "triangles": 17032,
+    "square_studs": 25.0,
+    "pixels_per_stud": 162.7
+   },
+   "PurpleMonsterV5_Torso": {
+    "triangles": 19990,
+    "square_studs": 30.9,
+    "pixels_per_stud": 158.4
+   }
+  }
+ }
+}
