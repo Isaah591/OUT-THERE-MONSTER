@@ -1,4 +1,4 @@
-# Purple Monster V5: shutter close call (version 2, waiting for approval)
+# Purple Monster V5: shutter close call (version 2, approved)
 
 Two one-shot animations for the metal shutter, in the same format as the Green Stalker's. **The shutter moves exactly the same**: `scripts/ShutterHeights.lua` is a byte-identical copy, and the poses are solved against it. Both endings share the catch and the slide, frame by frame.
 
