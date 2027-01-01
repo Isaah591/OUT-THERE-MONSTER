@@ -2,7 +2,44 @@
 
 A more frightening, better finished version of the same monster. The original in `experimental_02/` is untouched and stays the backup. Nothing here is a game model yet: this is the high-detail sculpt for approval; the Roblox model (parts, textures, his existing skeleton and clips) would be rebuilt from it afterwards.
 
-## Pictures
+## Second round: the legs, and the proportions he has in the game
+
+Asked for after the first round: refined legs, with the proportions of the in-game picture.
+
+**What was wrong in round 1.** The layered plates added up to 3 cm on every side and ran round the corners, and the joints were blended over 5 cm. The outline check (93–96 % shared) did not show it, but his thighs had become about a fifth wider than in the game, the shins about 15 %, the long upper arm 18 %, the short forearm 12 %. Hard, separate blocks had turned into round trunks with lumps for toes.
+
+**How the proportions were found.** The camera of the in-game picture was worked out from the arm's rods and his toes. His legs and arm stand there as in the model file; only back, neck and jaw are posed differently. So the in-game model itself is the measure: `src/a_limbs.py` compares every part with it, station by station.
+
+| Width against the in-game model (across / front to back, middle value) | Round 1 | Now |
+|---|---|---|
+| right thigh | 1.24 / 1.08 | 0.99 / 0.93 |
+| right shin | 1.14 / 1.11 | 0.98 / 0.99 |
+| right foot | 0.99 / 1.05 | 0.95 / 0.99 |
+| left thigh | 1.19 / 1.15 | 1.02 / 0.96 |
+| left shin | 1.15 / 1.08 | 0.99 / 0.96 |
+| left foot | 1.02 / 1.09 | 0.97 / 1.02 |
+| long arm, upper | 1.18 / 1.12 | 1.04 / 1.05 |
+| long arm, lower | 1.06 / 1.07 | 1.02 / 1.03 |
+| short arm, upper | 1.00 / 1.08 | 0.99 / 1.02 |
+| short arm, lower | 1.12 / 1.03 | 1.03 / 1.02 |
+| torso | 1.03 / 1.04 | 1.03 / 1.04 |
+| neck | 1.07 / 1.04 | 1.07 / 1.05 |
+| skull | 0.99 / 0.97 | 0.99 / 0.97 |
+
+**What the new legs are.** Thigh, knee, shin, heel, foot and four toes are separate blocks again, each with flat faces and hard edges. The knee sits over the thigh like a collar with a broken rim; an uneven gap runs along every joint; frayed tendons and corroded cables hold the blocks together behind the knees and over the heels; worn pivot bolts sit on the outside of knees and ankles; the gaps between the toes run on into the foot, and every toe carries a broken iron nail. Plates stay on their own face of their own block. The crotch is a block with a torn edge again. Joints, pose, stride and the difference between the two legs are the original's.
+
+Head, teeth, mouth and rods are built as in round 1. Because the plates are laid at random over a new form, single sheets on his torso and arms lie differently than in round 1.
+
+| Sheet | Shows |
+|---|---|
+| `renders/round2_1_legs.png` | the legs: in the game, first round, new |
+| `renders/round2_2_all_sides.png` | front, three-quarter, side, back: in the game and new |
+| `renders/round2_3_ingame_camera.png` | both with the camera of the in-game picture, by torch |
+| `renders/round2_4_night.png` | all four sides by torch |
+
+Round 1 as it was delivered: commit `dffb245`.
+
+## Pictures of the first round
 
 | Sheet | Shows |
 |---|---|
@@ -22,15 +59,15 @@ A more frightening, better finished version of the same monster. The original in
 6. The large back had no focus at all.
 7. In the game most of the rest is lost: 24,484 triangles and about 55 texture pixels per stud on his body, against 158–192 on the Purple Monster's body and limbs (`analysis/density.json`).
 
-## What stayed (measured, `analysis/checks.json`)
+## What stayed (measured on the second round, `analysis/checks.json`)
 
 | | |
 |---|---|
 | Teeth | all 67, every tip in the same place, the same length and direction; only the surface is new |
-| Rods | all 15, same places, directions and thickness (95–107 %); each sticks out as far as before (101–109 %; the one in the middle of the back 142 %, because the plate round it has split open), `analysis/rods.json` |
+| Rods | all 15, same places, directions and thickness (95–107 %); each sticks out as far as before (101–113 %; the one in the middle of the back 133 %, because the plate round it has split open), `analysis/rods.json` |
 | Outline | 93–96 % shared with the original in six views |
 | Mouth, eye sockets, pupils, pose, joints, the very long arm | built from the original's own numbers |
-| Loose parts | none: every sinew, cable, sheet and rivet is held by the body or by a sinew that is; the skin has no open edges; no wound on the body or arms breaks through its wall (`analysis/wounds.json`) |
+| Loose parts | none: every sinew, cable, sheet and rivet is held by the body or by a sinew that is; the skin has no open edges; no wound on the body or arms breaks through its wall (`analysis/wounds.json`; the few points flagged there lie on the rims) |
 
 ## What changed
 
@@ -51,4 +88,4 @@ A more frightening, better finished version of the same monster. The original in
 
 ## Rebuilding
 
-`src/r_form.py`, `src/r_headform.py`, `all.sh` (skin, parts, colour, Blender file in the git-ignored `work/`), `final.sh game|high|new`, `src/a_sheets.py`, `src/a_check.py`, `src/a_rods.py`, `src/a_wounds.py`. `all.sh`, `src/a_rods.py` and `src/a_wounds.py` need the `embreex` package (`EMBREE=folder bash all.sh` if it is not installed in `bvenv`). The Blender file is about 290 MB, above GitHub's limit, so it is rebuilt by these scripts and not stored here.
+`src/r_form.py`, `src/r_headform.py`, `all.sh` (skin, parts, colour, Blender file in the git-ignored `work/`), `final.sh game|high|new` (first round), `final2.sh` (second round), `src/a_sheets.py`, `src/a_limbs.py`, `src/a_check.py`, `src/a_rods.py`, `src/a_wounds.py`. `all.sh`, `src/a_rods.py` and `src/a_wounds.py` need the `embreex` package (`EMBREE=folder bash all.sh` if it is not installed in `bvenv`). The Blender file is about 290 MB, above GitHub's limit, so it is rebuilt by these scripts and not stored here.

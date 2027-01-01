@@ -18,9 +18,9 @@
  {
   "where": "body",
   "wound": 2,
-  "thinnest_mm": 229,
+  "thinnest_mm": 222,
   "deepest_mm": 62,
-  "points": 11311,
+  "points": 11142,
   "breaking_through": 0
  },
  {
@@ -58,169 +58,169 @@
  {
   "where": "body",
   "wound": 7,
-  "thinnest_mm": 211,
-  "deepest_mm": 46,
-  "points": 3444,
+  "thinnest_mm": 187,
+  "deepest_mm": 47,
+  "points": 4293,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 8,
-  "thinnest_mm": 320,
+  "thinnest_mm": 270,
   "deepest_mm": 40,
-  "points": 1913,
+  "points": 1923,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 9,
-  "thinnest_mm": 214,
+  "thinnest_mm": 188,
   "deepest_mm": 59,
-  "points": 8011,
+  "points": 8780,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 10,
-  "thinnest_mm": 354,
+  "thinnest_mm": 256,
   "deepest_mm": 62,
-  "points": 8930,
+  "points": 9494,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 11,
-  "thinnest_mm": 53,
+  "thinnest_mm": 50,
   "deepest_mm": 48,
-  "points": 3816,
+  "points": 3898,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 12,
-  "thinnest_mm": 225,
+  "thinnest_mm": 201,
   "deepest_mm": 63,
-  "points": 9793,
+  "points": 9901,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 13,
-  "thinnest_mm": 49,
-  "deepest_mm": 26,
-  "points": 1002,
+  "thinnest_mm": 46,
+  "deepest_mm": 25,
+  "points": 1076,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 14,
-  "thinnest_mm": 204,
-  "deepest_mm": 47,
-  "points": 3055,
+  "thinnest_mm": 180,
+  "deepest_mm": 45,
+  "points": 2976,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 15,
-  "thinnest_mm": 29,
-  "deepest_mm": 37,
-  "points": 24857,
-  "breaking_through": 0
+  "thinnest_mm": 28,
+  "deepest_mm": 36,
+  "points": 24443,
+  "breaking_through": 3
  },
  {
   "where": "body",
   "wound": 16,
-  "thinnest_mm": 241,
-  "deepest_mm": 38,
-  "points": 3205,
+  "thinnest_mm": 225,
+  "deepest_mm": 40,
+  "points": 3418,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 17,
-  "thinnest_mm": 233,
-  "deepest_mm": 38,
-  "points": 2011,
+  "thinnest_mm": 219,
+  "deepest_mm": 37,
+  "points": 2003,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 18,
-  "thinnest_mm": 240,
+  "thinnest_mm": 226,
   "deepest_mm": 32,
-  "points": 1706,
+  "points": 1723,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 19,
-  "thinnest_mm": 200,
+  "thinnest_mm": 183,
   "deepest_mm": 25,
-  "points": 1079,
+  "points": 1073,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 20,
-  "thinnest_mm": 38,
+  "thinnest_mm": 37,
   "deepest_mm": 38,
-  "points": 9398,
+  "points": 9823,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 21,
-  "thinnest_mm": 238,
+  "thinnest_mm": 185,
   "deepest_mm": 51,
-  "points": 2897,
+  "points": 2923,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 22,
-  "thinnest_mm": 189,
+  "thinnest_mm": 180,
   "deepest_mm": 39,
-  "points": 1678,
+  "points": 1837,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 23,
-  "thinnest_mm": 258,
+  "thinnest_mm": 251,
   "deepest_mm": 44,
-  "points": 3005,
+  "points": 2991,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 24,
-  "thinnest_mm": 132,
-  "deepest_mm": 28,
-  "points": 1056,
+  "thinnest_mm": 189,
+  "deepest_mm": 29,
+  "points": 1023,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 25,
-  "thinnest_mm": 245,
-  "deepest_mm": 35,
-  "points": 1635,
+  "thinnest_mm": 237,
+  "deepest_mm": 36,
+  "points": 1560,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 26,
-  "thinnest_mm": 245,
-  "deepest_mm": 51,
-  "points": 2516,
+  "thinnest_mm": 74,
+  "deepest_mm": 49,
+  "points": 2873,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 27,
-  "thinnest_mm": 214,
-  "deepest_mm": 43,
-  "points": 2012,
+  "thinnest_mm": 183,
+  "deepest_mm": 45,
+  "points": 1995,
   "breaking_through": 0
  },
  {
@@ -228,31 +228,31 @@
   "wound": 28,
   "thinnest_mm": 249,
   "deepest_mm": 45,
-  "points": 2501,
+  "points": 2478,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 29,
-  "thinnest_mm": 239,
-  "deepest_mm": 40,
-  "points": 1729,
+  "thinnest_mm": 230,
+  "deepest_mm": 39,
+  "points": 1670,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 30,
-  "thinnest_mm": 232,
+  "thinnest_mm": 227,
   "deepest_mm": 31,
-  "points": 967,
+  "points": 969,
   "breaking_through": 0
  },
  {
   "where": "body",
   "wound": 31,
-  "thinnest_mm": 218,
-  "deepest_mm": 28,
-  "points": 738,
+  "thinnest_mm": 213,
+  "deepest_mm": 27,
+  "points": 756,
   "breaking_through": 0
  },
  {

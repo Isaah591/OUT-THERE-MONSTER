@@ -16,7 +16,7 @@ def outline(rng, a, b):
 
 class Skin:
     def __init__(s, V, N, grain, seed):
-        s.V, s.N, s.rng = V, N, np.random.default_rng(seed); s.g = R.units(grain - (grain * N).sum(1)[:, None] * N); s.H = np.zeros(len(V), np.float32); s.edge = np.full(len(V), .05, np.float32); s.tone = np.zeros(len(V), np.float32); s.layer = np.zeros(len(V), np.float32); s.T = cKDTree(V); s.keep = np.ones(len(V), np.float32); s.jag = R.fbm(V, 34, 3, 201); s.jag2 = R.noise(V, 95, 202); s.n = 0; s.id = np.zeros(len(V), np.int32); s.rivets = []
+        s.V, s.N, s.rng = V, N, np.random.default_rng(seed); s.g = R.units(grain - (grain * N).sum(1)[:, None] * N); s.H = np.zeros(len(V), np.float32); s.edge = np.full(len(V), .05, np.float32); s.tone = np.zeros(len(V), np.float32); s.layer = np.zeros(len(V), np.float32); s.T = cKDTree(V); s.keep = np.ones(len(V), np.float32); s.jag = R.fbm(V, 34, 3, 201); s.jag2 = R.noise(V, 95, 202); s.n = 0; s.id = np.zeros(len(V), np.int32); s.rivets = []; s.block = None
 
     def seeds(s, dens, d):
         """points at least d apart, thinned by dens (0..1 per vertex)"""
@@ -32,12 +32,15 @@ class Skin:
         for i in ids:
             a = size[0] * rng.uniform(.62, 1.35); b = size[1] * rng.uniform(.62, 1.35); c, n0 = s.V[i], s.N[i]; near = np.array(s.T.query_ball_point(c, max(a, b) * 1.25)); near = near[s.N[near] @ n0 > .15]
             if len(near) < 12: continue
+            bl = s.block is not None and s.block[i]
+            if s.block is not None: near = near[(s.block[near] == bl) & ((s.N[near] @ n0 > .80) if bl else True)]          # the blocks of the legs: a plate stays on its own face of its own block
+            if len(near) < 12: continue
             n = R.unit(s.N[near].mean(0)); d = s.V[near] - c; h = d @ n; ok = np.abs(h) < .55 * max(a, b); near, d, h = near[ok], d[ok], h[ok]; u = R.unit(s.g[i] - (s.g[i] @ n) * n); an = rng.normal(0, spin) if rng.random() < .8 else rng.uniform(0, 3.14); w = np.cross(n, u); u, w = u * np.cos(an) + w * np.sin(an), w * np.cos(an) - u * np.sin(an); x, y = d @ u, d @ w; D, r = outline(rng, a, b); e = (np.outer(x, D[:, 0]) + np.outer(y, D[:, 1]) - r).max(1)
             for _ in range(rng.integers(0, 3)): k = rng.uniform(0, 6.28); q = np.array([np.cos(k) * a, np.sin(k) * b]) * rng.uniform(.75, 1.0); e = np.maximum(e, min(a, b) * rng.uniform(.18, .42) - np.hypot(x - q[0], y - q[1]))   # bites
             e = e + ragged * min(a, b) * .055 * s.jag[near] + .0012 * s.jag2[near]; ins = e < .0025
             if ins.sum() < 8: continue
             core = near[e < 0] if (e < 0).any() else near[ins]; H0 = np.percentile(s.H[core], rng.uniform(45, 78)); mean = h[e < 0].mean() if (e < 0).any() else 0; flat = stiff * np.clip(mean - h, -.010, .022); f = np.clip(-e / (min(a, b) * .8), 0, 1); t = thick * rng.uniform(.7, 1.35); tilt = (x * rng.normal(0, 1) + y * rng.normal(0, 1)) * .045; curl = lift * rng.uniform(.2, 1.6) * np.clip(1 - f * 2.2, 0, 1) ** 2 * R.step(-.1, .7, R.noise(s.V[near], 9, 210 + s.n % 40)); dent = .0045 * R.noise(s.V[near], 8.5, 260 + s.n % 40)
-            top = np.minimum(H0 + t + flat + tilt + curl + dent, cap + .006 * np.sin(s.n * 1.7)); m = R.step(.0018, -.0018, e); new = s.H[near] * (1 - m) + top * m; up = (new > s.H[near] + .0004) & ins; k = near[up]; s.H[k] = new[up]; s.edge[k] = np.maximum(-e[up], 0); s.tone[k] = rng.random(); s.layer[k] += 1; s.id[k] = s.n + 1
+            top = np.minimum(H0 + t + flat * (.35 if bl else 1) + tilt * (.5 if bl else 1) + curl + dent * (.5 if bl else 1), (.013 + .004 * np.sin(s.n * 1.7)) if bl else cap + .006 * np.sin(s.n * 1.7)); m = R.step(.0018, -.0018, e); new = s.H[near] * (1 - m) + top * m; up = (new > s.H[near] + .0004) & ins; k = near[up]; s.H[k] = new[up]; s.edge[k] = np.maximum(-e[up], 0); s.tone[k] = rng.random(); s.layer[k] += 1; s.id[k] = s.n + 1
             if rng.random() < rivet:
                 for q in rng.permutation(4)[:rng.integers(1, 3)]:
                     if q >= len(D): continue
@@ -65,19 +68,22 @@ def run(name):
     for _ in range(3): N = R.units(S @ N).astype(np.float32)
     s = Skin(V, N, z['grain'], 5 if name == 'body' else 6); W = [w for w in I['wounds'] if (w['part'] in I['headparts']) == (name == 'head')] + I['new_' + name]; wd, who = wound_field(V, N, W); hosts = [r for r in I['rods'] if (r['host'] == 'skull') == (name == 'head')]; J = I['joints']
     joint = np.min([np.linalg.norm(V - J[k], axis=1) - r for k, r in (('knee_R', .13), ('knee_L', .13), ('ankle_R', .13), ('ankle_L', .13), ('elbow_R', .14), ('elbow_L', .13), ('shoulder_R', .17), ('shoulder_L', .17), ('hip_R', .16), ('hip_L', .16))], axis=0); busy = np.maximum(R.step(.05, -.05, joint), R.step(-.09, -.01, wd)); quiet = 1 - busy; sc = z['scale'] if 'scale' in z else np.ones(len(V)); k = 1.0 if name == 'body' else .62; no = z['noplate'] if 'noplate' in z else np.zeros(len(V)); ok = (wd < .012) & (no < .5); print('fields', round(time.time() - t0, 1), flush=True)
+    leg = np.zeros(len(V)); toe = leg
+    if 'block' in z: s.block = z['block']; leg = (s.block > 0).astype(float); toe = z['toe'].astype(float); busy = busy * (1 - .85 * leg)
     # the metal under the sheets: scabbed, pitted
     sp = np.full(len(V), 9.); front = np.zeros(len(V))
     if name == 'head': import head as HD; hl = (V - HD.HEAD['origin']) @ np.stack(HD.frame(), 1) / HD.HEAD['scale'] ** 2; front = R.step(.34, .22, hl[:, 1]) * R.step(-.09, -.05, hl[:, 2])          # the mask of the face: its own heavy slabs stay clear
-    s.H += (1 - .65 * front) * (.0022 * R.fbm(V, 24, 3, 401) - .0035 * R.step(.45, .8, R.noise(V, 60, 402))); foot = R.step(.34, .20, V[:, 2]) * (np.minimum(np.linalg.norm(V[:, :2] - J['ankle_R'][:2], axis=1), np.linalg.norm(V[:, :2] - J['ankle_L'][:2], axis=1)) < .62) if name == 'body' else np.zeros(len(V)); rel = 1 - .45 * foot if name == 'body' else np.full(len(V), .72); few = 1 if name == 'body' else .30
+    s.H += (1 - .65 * front) * (.0022 * R.fbm(V, 24, 3, 401) - .0035 * R.step(.45, .8, R.noise(V, 60, 402))); foot = R.step(.34, .20, V[:, 2]) * (np.minimum(np.linalg.norm(V[:, :2] - J['ankle_R'][:2], axis=1), np.linalg.norm(V[:, :2] - J['ankle_L'][:2], axis=1)) < .62) if name == 'body' else np.zeros(len(V)); foot = foot * (1 - leg); rel = 1 - .45 * foot if name == 'body' else np.full(len(V), .72); few = 1 if name == 'body' else .30
     L = lambda dens, d, size, th, st, li, ra, **q: s.lay(s.seeds(dens * ok, d * k), (size[0] * k, size[1] * k), th * (k ** .5), st, li * k, ra, **q); patch = R.step(-.05, .35, R.fbm(V, 2.6, 2, 403))
-    L((1 - .8 * foot) * (1 - .75 * front), .165, (.205, .135), .0072, .88, .012, .7, spin=.12, rivet=.80 if name == 'body' else .30); print('big', s.n, round(time.time() - t0, 1), flush=True)
-    L((.10 + .5 * patch + .2 * busy) * .30 * few * (1 - .7 * front), .105, (.100, .062), .0056, .6, .014, .8, rivet=.18); print('middle', s.n, round(time.time() - t0, 1), flush=True)
-    L((.02 + .16 * patch + .55 * busy) * .13 * few * (1 - .6 * front) + .3 * foot, .046, (.042, .026), .0040, .45, .010, 1.0, spin=.6); print('small', s.n, round(time.time() - t0, 1), flush=True); s.H *= rel
+    if leg.any(): L(leg * (1 - toe), .080, (.105, .078), .0062, .93, .007, .75, spin=.10, rivet=.42); L(toe * .8, .05, (.05, .03), .0035, .9, .003, .8, spin=.1); print('legs', s.n, flush=True)
+    L((1 - .8 * foot) * (1 - .75 * front) * (1 - leg), .165, (.205, .135), .0072, .88, .012, .7, spin=.12, rivet=.80 if name == 'body' else .30); print('big', s.n, round(time.time() - t0, 1), flush=True)
+    L((.10 + .5 * patch + .2 * busy) * .30 * few * (1 - .7 * front) * (1 - .5 * leg) * (1 - toe), .105, (.100, .062), .0056, .6, .014, .8, rivet=.18); print('middle', s.n, round(time.time() - t0, 1), flush=True)
+    L((.02 + .16 * patch + .55 * busy) * .13 * few * (1 - .6 * front) * (1 - .5 * leg) * (1 - toe) + .3 * foot, .046, (.042, .026), .0040, .45, .010, 1.0, spin=.6); print('small', s.n, round(time.time() - t0, 1), flush=True); s.H *= rel
     H, edge = s.H, s.edge
     # corrosion: holes eaten through, mostly in from the edges, and pits
-    cell = R.noise(V, 21, 404) + .5 * R.noise(V, 47, 405); hole = R.step(.86, .97, cell) * (no < .5) * (1 - foot) * (1 - .8 * front); H = H - .020 * hole; edge = np.where((hole > .05) & (hole < .6), 0, edge); H = H - .0022 * R.step(.25, .8, R.noise(V, 85, 406)) * (1 - hole)
+    cell = R.noise(V, 21, 404) + .5 * R.noise(V, 47, 405); hole = R.step(.86, .97, cell) * (no < .5) * (1 - foot) * (1 - toe) * (1 - .8 * front); H = H - .020 * hole; edge = np.where((hole > .05) & (hole < .6), 0, edge); H = H - .0022 * R.step(.25, .8, R.noise(V, 85, 406)) * (1 - hole)
     # wounds: the plate is pushed out round the opening and curls back; inside, a deep bed
-    n1 = R.noise(V, 26, 407); rim = np.exp(-np.maximum(-wd, 0) / .020) * (wd < .002); H = H + rim * (.011 + .013 * n1) * k * rel; crack = R.step(.86, .97, np.abs(np.sin(np.arctan2(*[((V - np.array([w['c'] for w in W])[who]) * a).sum(1) for a in (np.cross(np.array([w['n'] for w in W]), np.array([w['a'] for w in W]))[who], np.array([w['a'] for w in W])[who])]) * 3.5 + 2 * n1))) * np.exp(-np.maximum(-wd, 0) / .035) * (wd < 0); H = H - .012 * crack * k
+    n1 = R.noise(V, 26, 407); rim = np.exp(-np.maximum(-wd, 0) / .020) * (wd < .002); H = H + rim * (.011 + .013 * n1) * k * rel * (1 - .55 * leg); crack = R.step(.86, .97, np.abs(np.sin(np.arctan2(*[((V - np.array([w['c'] for w in W])[who]) * a).sum(1) for a in (np.cross(np.array([w['n'] for w in W]), np.array([w['a'] for w in W]))[who], np.array([w['a'] for w in W])[who])]) * 3.5 + 2 * n1))) * np.exp(-np.maximum(-wd, 0) / .035) * (wd < 0); H = H - .012 * crack * k
     dpw = np.array([.058 if 'spine' in w else min(.052, .6 * min(w['L'], w['W'])) for w in W]); behind = metal_behind(V, N, Q, wd > -.002)
     for i in range(len(W)): k = (who == i) & (wd > .004); dpw[i] = min(dpw[i], max(np.percentile(behind[k], 10) - .016, .012)) if k.any() else dpw[i]          # never deeper than the wall it is cut into
     dp = dpw[who]; inside = R.step(.0, .016, wd); bed = -dp * R.step(-.004, .045, wd) - .006 + .0045 * R.fbm(V, 40, 2, 408); bed = np.maximum(bed, -np.maximum(behind - .012, .004)); H = np.where(wd > -.001, H * (1 - inside) + bed * inside, H); edge = np.where((wd < .003) & (wd > -.006), np.minimum(edge, np.abs(wd)), edge); flesh = inside.copy()

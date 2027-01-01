@@ -47,7 +47,7 @@ def hold(P, both=True):
     P = np.array(P, float); V, N, T = HOLD['V'], HOLD['N'], HOLD['T']
     for e, d in ((0, 1), (-1, -1))[:2 if both else 1]:
         g, i = T.query(P[e])
-        if g > .004: q = V[i] - N[i] * .007; P[e + d] = P[e + d] + (q - P[e]) * .45; P[e] = q
+        if g > .004: q = V[i] - N[i] * .0105; P[e + d] = P[e + d] + (q - P[e]) * .45; P[e] = q
     return P
 
 
@@ -68,6 +68,11 @@ def spine(I, S, B):
     for i, (c, u, n, T, k) in enumerate(ends):
         for sd in (-1, 1): a = c + u * sd * .060 * k - n * .010; b = c + u * sd * rg.uniform(.082, .10) + T * rg.uniform(-.03, .03); j = S.U.query(b)[1]; b = S.V[j] - S.N[j] * .012; strand(B, np.linspace(a, b, 5) + rg.normal(0, .003, (5, 3)), rg.uniform(.004, .008), rg, wet=rg.random())
         if i: q = ends[i - 1]; [strand(B, np.linspace(c + u * s * .030 - n * .004, q[0] + q[1] * s * .030 - q[2] * .004, 5) + n * .004 * np.sin(np.linspace(0, np.pi, 5))[:, None], rg.uniform(.005, .009), rg, wet=rg.random()) for s in (-1, 1)]
+    # the pivots: a washer and a worn, six-sided bolt head on the outside of every knee and ankle
+    J = I['joints']
+    for sd, x in (('R', -1), ('L', 1)):
+        for jt, up, r in (('knee_', (0, 0, -.045), .040), ('ankle_', (0, 0, -.055), .031)):
+            q = J[jt + sd] + np.array(up) + X * x * .30; k = S.U.query(q)[1]; m = np.flatnonzero((np.linalg.norm(S.V - (S.V[k]), axis=1) < .05)); n = R.unit(S.N[m].mean(0)); n = R.unit(n + .6 * X * x); u = R.unit(np.cross(n, (.1, .2, 1))); M = np.array([u, np.cross(n, u), n]); G = R.Grid((-.07, -.07, -.05), (.07, .07, .05), .0030, .05); P = G.pts(G.box(np.full(3, -1), np.full(3, 1))); rho = np.hypot(P[..., 0], P[..., 1]); an = np.arctan2(P[..., 1], P[..., 0]); a6 = (an + rg.uniform(0, 1)) % (np.pi / 3) - np.pi / 6; f = .0016 * R.fbm(P + ord(sd) % 7 + r * 90, 60, 2, 840) + .0022 * R.step(.2, .7, R.noise(P + r * 50, 45, 841)); w = np.maximum(rho - r * (1 - .10 * R.step(.2, .6, R.noise(P + r * 9, 24, 842))), np.abs(P[..., 2] + .012) - .018); h = np.maximum(rho * np.cos(a6) - r * .56, np.abs(P[..., 2]) - .0195 + .003 * R.noise(P, 30, 843)); G.D = (R.smin(w, h, .003) + f).astype(np.float32); V, Q = R.nets(G.D, G.lo, .0030); V, Q, _ = R.largest(V, Q); out.add(S.V[m].mean(0) + n * .004 + V @ M, Q, tone=rg.random())
     save('spine', out)
 
 
@@ -103,16 +108,29 @@ def hangings(I, S, B, C):
     def clear(P):                                               # no strap in front of a rod: the rods stay readable
         q = np.concatenate([P[:-1] + (P[1:] - P[:-1]) * f for f in np.linspace(0, 1, 6)])
         return min(np.linalg.norm((q - r['base'] - np.outer(np.clip((q - r['base']) @ R.unit(r['dir']), 0, r['L'] + .05), R.unit(r['dir']))) * (1, .25, 1), axis=1).min() for r in I['rods']) > .075
-    def rope(a, b, sag, r, kind='s', wob=.012, **k):
+    def rope(a, b, sag, r, kind='s', wob=.012, out=None, **k):
         a, b = near(a), near(b)
         if np.linalg.norm(b - a) < .09: return
         t = np.linspace(0, 1, 9)[:, None]; P = a + (b - a) * t + np.array([0, 0, -1]) * sag * 4 * t * (1 - t) + rg.normal(0, wob, 3) * np.sin(np.pi * t) + rg.normal(0, wob * .6, 3) * np.sin(2 * np.pi * t)
+        if out is not None:                                     # on the legs: a tendon runs free from end to end, never half buried in the plate
+            for _ in range(20):
+                i = S.U.query(P[2:-2])[1]; h = ((P[2:-2] - S.V[i]) * S.N[i]).sum(1)
+                if h.min() > r * .10: break
+                P[1:-1] += (out * .0025) * np.sin(np.pi * t[1:-1]) ** .7
+            else: return
+            if kind == 's' and clear(P):                        # a frayed bundle drawn tight, not one smooth cord
+                sx = R.unit(np.cross(P[-1] - P[0], out))
+                for _ in range(rg.integers(3, 6)): o = rg.normal(0, r * .75, 2); q = P + np.outer(np.sin(np.pi * t[:, 0] * rg.uniform(.7, 1.3) + rg.uniform(-.6, .6)), sx * o[0] + out * abs(o[1]) * .4) + np.outer(1 - 2 * t[:, 0], sx * rg.normal(0, r * .7)); strand(B, q, r * rg.uniform(.28, .55), rg, 7, wet=rg.uniform(0, .5), fibre=.3)
+                return
         if clear(P): (strand(B, P, r, rg, wet=rg.random(), **k) if kind == 's' else cable(C, P, r, rg))
     for i in range(9):                                          # armpit of the long arm: overstretched straps
         u = np.clip(i / 8 + rg.normal(0, .05), 0, 1); a = np.array([-.40, -.60 + .10 * np.sin(i * 2.1), 2.10 - .42 * u ** 1.3]) + rg.normal(0, .02, 3); b = J['shoulder_R'] + (J['elbow_R'] - J['shoulder_R']) * (.10 + .50 * u) + np.array([.10, .03 * np.sin(i * 1.7), 0]); rope(a, b, .010 + .03 * rg.random(), rg.uniform(.006, .014), 's' if i not in (3, 6) else 'c') if i not in (3, 6) else rope(a, b, .03, .0068, 'c')
     for i in range(5): u = i / 4; a = np.array([.36, -.66 + .22 * u, 1.99 - .16 * u]); b = J['shoulder_L'] + (J['elbow_L'] - J['shoulder_L']) * (.25 + .4 * u) + np.array([-.09, .02, 0]); rope(a, b, .012, rg.uniform(.006, .011))
-    for sd, h, k in ((-1, 'hip_R', 'knee_R'), (1, 'hip_L', 'knee_L')):                # from the torn hem down the thighs
-        for i in range(5): an = -2.6 + i * .55 + rg.normal(0, .1); d = np.array([np.cos(an) * .9, np.sin(an), 0]); a = J[h] + d * .20 + np.array([0, 0, -.02]); b = J[h] + (J[k] - J[h]) * rg.uniform(.30, .52) + d * .10; rope(a, b, -.012, rg.uniform(.005, .010), 's' if i % 4 else 'c', .006) if i % 4 else rope(a, b, -.008, .006, 'c', .006)
+    for sd in 'RL':                                              # the open joints of the legs: hamstrings behind the knee, the tendon and a cable over the heel
+        hp, kn, an = J['hip_' + sd], J['knee_' + sd], J['ankle_' + sd]; td = R.unit((J['toe_' + sd] - an) * (1, 1, 0)); sx = np.cross((0, 0, 1), td); up, dn = R.unit(hp - kn), R.unit(an - kn)
+        for i, o in enumerate((-.075, -.025, .03, .08)): rope(kn + up * rg.uniform(.15, .20) - td * .16 + sx * o, kn + dn * rg.uniform(.10, .15) - td * .22 + sx * (o + rg.normal(0, .012)), -.006, rg.uniform(.007, .012), 's' if i != 2 else 'c', .005, out=-td)
+        for i, o in enumerate((-.045, .0, .045)): rope(an - dn * rg.uniform(.10, .14) - td * .18 + sx * o, an + np.array([0, 0, -.06]) - td * .15 + sx * o * 1.1, -.004, rg.uniform(.008, .013) if i != 1 else .0068, 's' if i != 1 else 'c', .004, out=-td)
+        for i, o in enumerate((-.06, .01, .07)): rope(hp + np.array([0, 0, -.03]) + td * .20 + sx * o, kn + up * rg.uniform(.17, .24) + td * .14 + sx * (o + rg.normal(0, .02)), -.01, rg.uniform(.005, .009), 's', .006, out=td + np.array([0, 0, .5]))
     for i in range(7): x = -.26 + .52 * i / 6; a = np.array([x, -.52 + .1 * rg.normal(), 1.25]); l = rg.uniform(.05, .17); P = near(a, .01) + np.outer(np.linspace(0, 1, 6), [rg.normal(0, .015), rg.normal(0, .015), -l]) + rg.normal(0, .004, (6, 3)) * np.linspace(0, 1, 6)[:, None]; strand(B, P, rg.uniform(.004, .008), rg, wet=1.)
     e = J['hand_R']; T = R.unit(J['hand_R'] - J['forearm_R']); u = R.unit(X - (X @ T) * T); v = np.cross(T, u)
     for i in range(15): a = rg.uniform(0, 6.28); q = rg.uniform(.2, .95) ** .5; o = (u * np.cos(a) * .10 + v * np.sin(a) * .13) * q; l = rg.uniform(.10, .29); P = np.array([e - T * .30 + o * .8, e - T * .2 + o, e - T * (.30 - l) + o * .9 + rg.normal(0, .012, 3), e - T * (.30 - l) + o * .8 + T * .02 + np.array([0, 0, -.018]) + rg.normal(0, .012, 3)]); P[:, 2] = np.maximum(P[:, 2], .02); P = hold(P, False); (cable(C, P, .0075, rg, True) if i % 5 == 0 else strand(B, P, rg.uniform(.007, .016), rg, wet=rg.random()))
@@ -153,6 +171,8 @@ def shards(I, S, name, B):
         for j in pick(up & (V[:, 2] > 2.12), 24, .085): P.append((j, np.array([np.sign(V[j, 0]) * .8, rg.uniform(-.2, .9), .2]), rg.uniform(.07, .165), rg.uniform(.35, .85)))
         for j in pick((N @ bk > .6) & (np.abs(V[:, 0] - .02) < .30) & (V[:, 2] > 1.35), 30, .11): P.append((j, np.array([rg.normal(0, .5), .2, rg.uniform(.2, 1)]), rg.uniform(.06, .14), rg.uniform(.3, .8)))
         for j in pick((np.abs(V[:, 2] - 1.30) < .035) & (np.abs(V[:, 0]) < .45) & (V[:, 1] > -.6) & (V[:, 1] < .32) & (np.abs(N[:, 2]) < .5), 46, .040): P.append((j, np.array([0, 0, -1.]) + N[j] * .25, rg.uniform(.045, .115), rg.uniform(-.15, .35)))
+        zb = V[(np.abs(V[:, 0] - .04) < .05) & (np.abs(V[:, 1] + .02) < .10)][:, 2].min(); cr = (np.abs(V[:, 0] - .04) < .12) & (np.abs(V[:, 1]) < .22) & (V[:, 2] < zb + .07)
+        for j in pick(cr & (np.abs(N[:, 2]) < .6), 14, .034): P.append((j, np.array([0, 0, -1.]) + N[j] * .2, rg.uniform(.035, .080), rg.uniform(-.1, .3)))          # the torn lower edge of the crotch block
         for h, f, r in (('hand_R', 'forearm_R', .26), ('hand_L', 'forearm_L', .22)):
             T = R.unit(J[h] - J[f]); q = (V - J[h]) @ T
             for j in pick((np.abs(q + .03) < .02) & (hollow(h) < r) & (np.abs(N @ T) < .5), 30, .030): P.append((j, T, rg.uniform(.04, .085), rg.uniform(-.1, .45)))
@@ -162,7 +182,7 @@ def shards(I, S, name, B):
         for j in pick((hl[:, 2] > .26) & (wd < -.03), 30, .055): P.append((j, np.array([rg.normal(0, .5), 1, .3]), rg.uniform(.022, .05), rg.uniform(.25, .7)))
         for j in pick((hl[:, 2] < -.12) & (wd < -.02) & (np.abs(N[:, 1]) < .8), 22, .06): P.append((j, np.array([0, rg.uniform(.2, 1), -1]), rg.uniform(.02, .045), rg.uniform(.2, .6)))
     if name == 'body':
-        for c, d, w in I['toes']: P.append((S.U.query(c)[1], d, rg.uniform(.058, .078), -rg.uniform(.30, .60), w * rg.uniform(.85, 1.02)))      # a broken, overgrown nail of iron on every toe
+        for c, d, w in I['toes']: P.append((S.U.query(c)[1], d, rg.uniform(.046, .066), -rg.uniform(.10, .30), w * rg.uniform(.82, .95)))      # a broken, overgrown nail of iron on every toe
     for j, out, ln, lift, *wide in P:
         n = N[j]; t = R.unit(out - (out @ n) * n + rg.normal(0, .15, 3) * k); t = R.unit(t - (t @ n) * n); b = np.cross(n, t); w = wide[0] if wide else ln * rg.uniform(.55, 1.15); nu, nv = 9, 9; u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(-1, 1, nv), indexing='ij'); sl = rg.uniform(-.45, .45); end = np.interp(v[0], np.linspace(-1, 1, 5), np.clip(rg.uniform(.45, 1.1, 5), 0, 1.1)); x = u * end[None] * ln * k; y = (v * (1 - .45 * u ** 1.4 * rg.uniform(.3, 1.3)) + sl * u) * w * .5 * k; ang = lift * (1.2 * u + .6 * u * u); z = np.cumsum(np.r_[np.zeros((1, nv)), np.diff(x, axis=0) * np.sin(ang[1:])], 0); xx = np.cumsum(np.r_[np.zeros((1, nv)), np.diff(x, axis=0) * np.cos(ang[1:])], 0); z += .10 * ln * k * R.noise(np.stack([x * 30, y * 30, np.full_like(x, j % 97)], -1), 1, 800) * u - .10 * w * k * lift * v ** 2 * u; root = V[j] - n * .010 - t * .012; p = root + xx[..., None] * t + y[..., None] * b + (z + .006 * k)[..., None] * n; th = rg.uniform(.0024, .0040) * (k ** .5) * (2.2 if wide else 1); q = p - n * th * (1 - .4 * u[..., None]); A = np.concatenate([p.reshape(-1, 3), q.reshape(-1, 3)]); m = nu * nv; i = (np.arange(nu - 1)[:, None] * nv + np.arange(nv - 1)[None]).ravel(); F = [np.stack([i, i + nv, i + nv + 1, i + 1], 1), np.stack([i, i + 1, i + nv + 1, i + nv], 1) + m]; ring = np.r_[np.arange(nv), np.arange(1, nu) * nv + nv - 1, (nu - 1) * nv + np.arange(nv - 2, -1, -1), np.arange(nu - 2, 0, -1) * nv]; r2 = np.roll(ring, -1); F.append(np.stack([ring, r2, r2 + m, ring + m], 1)); e = np.minimum(np.minimum((1 - u) * ln * .9, (1 - np.abs(v)) * w * .5), 1).ravel(); B.add(A, np.concatenate(F), edge=np.r_[e, e], tone=rg.random(), under=np.r_[np.zeros(m), np.ones(m)])
     z = np.load(f'{W}skin_{name}.npz'); rr = .0098 if name == 'body' else .0056        # rivets, half eaten

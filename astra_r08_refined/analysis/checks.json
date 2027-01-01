@@ -1,11 +1,11 @@
 {
  "outline shared with the original": {
-  "front": 0.926,
-  "q34": 0.951,
-  "side": 0.933,
-  "back": 0.93,
-  "q34r": 0.964,
-  "back34": 0.964
+  "front": 0.927,
+  "q34": 0.939,
+  "side": 0.935,
+  "back": 0.932,
+  "q34r": 0.957,
+  "back34": 0.954
  },
  "teeth": {
   "number": 67,
@@ -36,23 +36,23 @@
    "loose": 0
   },
   "spine": {
-   "pieces": 8,
-   "held_by_the_body": 8,
+   "pieces": 12,
+   "held_by_the_body": 12,
    "loose": 0
   },
   "shards": {
-   "pieces": 827,
-   "held_by_the_body": 827,
+   "pieces": 900,
+   "held_by_the_body": 900,
    "loose": 0
   },
   "sinew": {
-   "pieces": 462,
-   "held_by_the_body": 427,
+   "pieces": 503,
+   "held_by_the_body": 466,
    "loose": 0
   },
   "cable": {
-   "pieces": 126,
-   "held_by_the_body": 126,
+   "pieces": 120,
+   "held_by_the_body": 120,
    "loose": 0
   }
  },
