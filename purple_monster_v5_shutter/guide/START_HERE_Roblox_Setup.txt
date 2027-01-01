@@ -2,6 +2,13 @@ PURPLE MONSTER V5 - SHUTTER CLOSE CALL
 Setup guide for Roblox Studio
 
 
+THIS IS VERSION 2. DID YOU ALREADY SET UP VERSION 1?
+---------------------------------------------------
+
+  Only the two animations are new. Import and publish both FBX files again (part 2) and put the two new IDs into
+  your script. The scripts and ShutterHeights.lua are the same as in version 1.
+
+
 WHAT IS IN THIS FOLDER
 ----------------------
 
@@ -116,8 +123,8 @@ doorway or camera in them, so importing them cannot replace or add anything.
   Seconds after the shutter starts to fall. The shutter's times are the same as for the Green Stalker, and they are
   in ShutterHeights.lua, as Heights.HIT and so on.
 
-     0.52   HIT      his right claw hooks the shutter, on the player's left
-     0.70 to 2.1     the claw scrapes along the edge to the other side: screeching metal
+     0.52   HIT      his right arm crosses his body, the claw hooks the shutter on the player's right
+     0.70 to 2.1     the claw scrapes along the edge to the player's left: screeching metal
      2.12   SLIP     ending A: the claw loses its grip
      2.32   SHUT     ending A: the shutter slams shut
      2.17   GRIP     ending B: the second claw grips, the throw starts
@@ -155,7 +162,7 @@ WHAT WAS CHECKED
 ----------------
 
   Both FBX files were opened again on their own, put on your PurpleMonsterV5.fbx and compared with the movement in the
-  preview: every point of the monster, on all 179 frames, is in the same place. With the shutter heights above, his
-  claw stays on the shutter from the hit until it lets go, and nothing clips.
+  preview: every point of the monster, on all 179 frames, is in the same place. With the shutter heights above, the
+  door sits inside his claw from the hit until it lets go, and nothing clips.
   The scripts were run in a simulated Roblox world. Nothing has been run in Roblox Studio itself, so do the test
   in part 3 before you build on it.

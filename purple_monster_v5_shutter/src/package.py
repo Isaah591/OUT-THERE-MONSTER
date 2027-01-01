@@ -1,7 +1,7 @@
-"""python package.py      builds the download PurpleMonsterV5_ShutterCloseCall_V1.zip"""
+"""python package.py      builds the download PurpleMonsterV5_ShutterCloseCall_V2.zip"""
 import os, zipfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP = "PurpleMonsterV5_ShutterCloseCall_V1"
+TOP = "PurpleMonsterV5_ShutterCloseCall_V2"
 FILES = {
     "START_HERE_Roblox_Setup.txt": "guide/START_HERE_Roblox_Setup.txt",
     "Animation/PurpleMonsterV5_ShutterA_PlayerWins.fbx": "PurpleMonsterV5_ShutterA_PlayerWins.fbx",

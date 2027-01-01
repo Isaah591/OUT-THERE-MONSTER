@@ -2,9 +2,12 @@
  "checks": {
   "every frame: nothing goes into the shutter, the wall, the block above or the floor (within 0.04 studs)": true,
   "no arm or leg goes into another part of him (within 0.06 studs)": true,
-  "the right arm carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
+  "the right claw carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
   "he does not move at all before 0.467 s, and his claw is not under the shutter before the hit at 0.517 s": true,
-  "it hooks on at the player's left and only ever slides to the right, never stopping and never going back": true,
+  "it hooks on at HIS LEFT (the player's right) and only ever slides to his right, never stopping and never going back": true,
+  "his right arm crosses his body: at the hit the right hand is on the left side of his own hips": true,
+  "the door sits in the RIGHT CLAW from the hit until it lets go: claw in front, short claw behind, hand and wrist on his side": true,
+  "the door sits in the LEFT CLAW in the same way until the throw": true,
   "the player sees nothing of his head from the hit until the shutter leaves his hands": true,
   "the left claw arrives exactly at 2.167 s, not before, and carries the edge until the shutter leaves (within 0.05 studs)": true,
   "no squat: the hips stay above 70 % of their standing height (the approved Green Stalker: 72 %)": true,
@@ -12,59 +15,79 @@
  },
  "measured": {
   "deepest anything goes into the shutter / the wall, block and sides (taken as 2 studs thick) / the floor, studs in the game": [
-   0.002,
+   0.0,
    0.0,
    -0.003
   ],
-  "arm or leg inside another part of him, studs at size 1, frame": {},
-  "right claw to the edge at worst, from the hit until it lets go, studs": 0.018,
-  "the claw on the player's side of the door: from .. to, studs from the middle (- = the player's left)": [
-   -3.8,
-   1.06
+  "arm or leg inside another part of him, studs at size 1, frame": {
+   "Left forearm+claws in LeftLeg": [
+    0.047,
+    128
+   ]
+  },
+  "right claw to the edge at worst, from the hit until it lets go, studs": 0.0,
+  "the claw on the player's side of the door: from .. to, studs from the middle (+ = his left = the player's right)": [
+   3.46,
+   -2.22
   ],
   "sliding speed, studs/s: slowest, typical, fastest": [
-   0.37,
-   3.34,
-   4.06
+   0.19,
+   3.98,
+   4.88
   ],
+  "at the hit: the wrist of the right arm is this far on his left side, from the middle of his hips, studs": 1.94,
   "how far the claw stands up in front of the door, studs, at 0.52 / 0.8 / 1 / 1.33 / 1.67 / 2 s": [
-   0.06,
-   0.73,
-   0.88,
-   1.05,
-   1.11,
-   1.13
+   0.64,
+   0.56,
+   0.58,
+   0.61,
+   0.61,
+   0.63
+  ],
+  "Right grip at worst, studs: wrist behind the door, forearm behind the door, claw point above the edge in front, short claw above the edge behind, room between claw and the door's front": [
+   1.14,
+   0.81,
+   0.56,
+   0.07,
+   0.07
+  ],
+  "Left grip at worst, studs: wrist behind the door, forearm behind the door, claw point above the edge in front, short claw above the edge behind, room between claw and the door's front": [
+   1.2,
+   1.15,
+   0.42,
+   0.51,
+   0.07
   ],
   "first moment anything of his head can be seen after the hit, seconds": 2.4,
   "left claw to the edge at worst, from its grip until it lets go, studs": 0.0,
-  "free height he needs, studs": 12.28,
+  "free height he needs, studs": 12.22,
   "hips, studs: standing, lowest (frame), share": [
    5.19,
-   4.34,
-   87,
+   4.31,
+   45,
    0.75
   ],
   "chest speed in the struggle, studs/s: calmest 1/10 s, fastest frame": [
-   0.43,
-   1.76
+   0.37,
+   2.32
   ],
   "biggest turn in one frame outside the strike, degrees, bone, frame": [
    [
-    27.3,
-    "RightLowerArm",
-    152
-   ],
-   [
-    26.8,
+    24.3,
     "RightLowerArm",
     153
    ],
    [
-    26.4,
-    "RightUpperArm",
-    152
+    23.2,
+    "LeftClaw",
+    116
+   ],
+   [
+    21.8,
+    "LeftClaw",
+    115
    ]
   ],
-  "floor he needs behind Root, studs": 5.11
+  "floor he needs behind Root, studs": 4.53
  }
 }

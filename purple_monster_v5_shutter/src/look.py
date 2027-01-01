@@ -6,6 +6,7 @@ player  what the player sees: 5 studs from the shutter, eyes at 4.5            l
 ghost   the player's camera, the shutter see-through                          side    from his right, the wall cut away
 Frames after 178 of ending B are the approved jumpscare, from the moment his face is where the close call left it (JUMP), as the game script plays it.
 
+hook, claw  close to his right claw: along the door, and from the player's side (hook2, claw2: his left one)
 inside  from his side of the door, three-quarter                              left    from his left, the wall cut away
 """
 import math, os, pickle, sys
@@ -76,7 +77,7 @@ def scene(view):
             g = box(col, "REF_Slat", (-w, y - .003, i * .7 - .035), (w, y + .003, i * .7 + .035), dark)
             g.parent = sh
             g.matrix_parent_inverse = Matrix.Translation(-sh.location)
-    cut = view in ("side", "left", "inside")
+    cut = view in ("side", "left", "inside", "hook", "hook2")
     x1 = w if cut else 14
     for y, z in ((-4, y0 - .02), (y1 + .02, -2)):
         box(col, "REF_Overhead", (-x1, y, OPENING), (x1, z, 19), wall)
@@ -96,7 +97,7 @@ def scene(view):
         bg[0].default_value, bg[1].default_value = (.45, .47, .5, 1), .8
         k = -1 if view == "left" else 1
         light(col, "SUN", 3.0, rot=(48, -30 * k, -40 * k)), light(col, "SUN", 1.6, rot=(65, 20 * k, 60 * k)), light(col, "SUN", 1.6, rot=(60, 0, 165))
-        p, t, lens = {"side": ((-27, -1.2, 5.6), (0, .2, 4.9), 38), "left": ((27, -1.2, 5.6), (0, .2, 4.9), 38), "inside": ((-15, 17, 8.5), (0, -.6, 4.2), 42)}[view]
+        p, t, lens = {"side": ((-27, -1.2, 5.6), (0, .2, 4.9), 38), "left": ((27, -1.2, 5.6), (0, .2, 4.9), 38), "inside": ((-15, 17, 8.5), (0, -.6, 4.2), 42), "hook": ((9, -3, 2), (0, -3, 2), 70), "hook2": ((9, -3, 2), (0, -3, 2), 70)}[view]
         cam.location, cam.data.sensor_fit, cam.data.lens = p, "HORIZONTAL", lens
         aim(cam, t)
     else:
@@ -153,7 +154,12 @@ if __name__ == "__main__":
             put(ao, B, K.pose(f, end, B, hooks)[0])
             ao.location.y = 0
         sh.location.z = z + H / 2
-        if jump and view == "player":
+        if view[:4] in ("hook", "claw"):                                       # close to the right claw: along the door, or from the player's side
+            x, z = K.pose(min(f, K.LAST), end, B, hooks)[0]["LeftHand" if view[4:] else "RightHand"][0, 3] * K.S, K.HEIGHT[end][min(f, K.LAST)]
+            cam.location = (x + 9, -3.6, z + .6) if view[:4] == "hook" else (x - 1.5, -8.6, z + 1.6)
+            cam.data.sensor_fit, cam.data.lens = "HORIZONTAL", 60 if view[:4] == "hook" else 45
+            aim(cam, (x, -3, z - .1))
+        elif jump and view == "player":
             up, side, roll = (math.radians(a) for a in J.jolt(t))
             cam.location.z, cam.data.angle = J.CAM_Z * K.S, math.radians(J.FOV[0] + (J.FOV[1] - J.FOV[0]) * J.share(t))
             cam.rotation_euler = (Matrix.Rotation(math.radians(90) + up, 3, "X") @ Matrix.Rotation(side, 3, "Y") @ Matrix.Rotation(roll, 3, "Z")).to_euler()

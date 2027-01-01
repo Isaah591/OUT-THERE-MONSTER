@@ -1,8 +1,8 @@
-# Purple Monster V5: shutter close call (version 1, waiting for approval)
+# Purple Monster V5: shutter close call (version 2, waiting for approval)
 
 Two one-shot animations for the metal shutter, in the same format as the Green Stalker's. **The shutter moves exactly the same**: `scripts/ShutterHeights.lua` is a byte-identical copy, and the poses are solved against it. Both endings share the catch and the slide, frame by frame.
 
-**To use them, download `PurpleMonsterV5_ShutterCloseCall_V1.zip` and open `START_HERE_Roblox_Setup.txt` in it.**
+**To use them, download `PurpleMonsterV5_ShutterCloseCall_V2.zip` and open `START_HERE_Roblox_Setup.txt` in it.**
 
 | file | what it is |
 |---|---|
@@ -11,19 +11,25 @@ Two one-shot animations for the metal shutter, in the same format as the Green S
 | `scripts/` | a simple test, the complete close call, and the shutter's heights |
 | `preview/` | both endings, normal speed twice, then slowed down 4 times; a storyboard |
 
+## Version 2
+
+* He holds the door with the claw itself, not with the wrist. The grip was searched for on the real mesh, for each hand on its own, because his two claws are not quite the same shape.
+* The right arm crosses his body, hooks the door on his left and drags it across to his right.
+* The shutter's movement, the times, the scripts and the jumpscare are unchanged.
+
 ## Timing
 
 | Time | Bottom edge | Both endings |
 |---|---|---|
 | 0.00 to 0.47 s | 8.1 to 3.9 | The shutter falls. He stands completely still |
-| **0.52 s** | **2.0** | **The hit**: his right claw hooks the edge 3.8 studs left of the middle, seen from the player |
-| 0.60 to 0.80 s | 1.9 | The long claw turns up in front of the shutter |
-| 0.70 to 2.1 s | 1.9 to 3.1 | It slides along the edge to the other side, 3 to 4 studs a second, never stopping and never going back, while he forces the shutter up |
+| **0.52 s** | **2.0** | **The hit**: his right arm crosses his body and the claw hooks the edge on his left, 3.5 studs right of the middle seen from the player |
+| from 0.52 s | | The door sits inside the claw: the long claw in front, the short one behind, hand and wrist on his side |
+| 0.70 to 2.1 s | 1.9 to 3.1 | He drags it across to his right side, 3 to 5 studs a second, never stopping and never going back, while he forces the shutter up. In ending B it slows down as the second claw comes |
 | 1.60 s | | The script asks who wins. The two clips are the same until frame 100, 1.67 s |
 
 | Time | Bottom edge | Ending |
 |---|---|---|
-| **2.12 s** | 3.1 | **A: the claw loses its grip**, 1.7 studs right of the middle |
+| **2.12 s** | 3.1 | **A: the claw loses its grip**, 3.3 studs left of the middle seen from the player |
 | **2.32 s** | **0.1** | **A: slammed shut**. He rears back and stands behind it |
 | **2.17 s** | 3.2 | **B: the second claw grips**, and the throw starts on the next frame |
 | 2.40 s | 6.2 | B: the shutter leaves his claws; the first moment his head can be seen |
@@ -46,6 +52,6 @@ Two one-shot animations for the metal shutter, in the same format as the Green S
 
 ## Checked
 
-* `src/check.py`, every frame on the real mesh: nothing goes into the shutter, the wall, the block above, the floor or himself; the claw stays on the edge within 0.02 studs; he does not move before 0.467 s; the head stays hidden until the shutter leaves his claws (B) or for good (A); no joint flips.
+* `src/check.py`, every frame on the real mesh: nothing goes into the shutter, the wall, the block above, the floor or himself; the door sits inside the claw on every frame until he lets go, with the wrist more than 1.1 studs behind it; the claw only ever moves to his right; he does not move before 0.467 s; the head stays hidden until the shutter leaves his claws (B) or for good (A); no joint flips.
 * `src/final_check.py`: both FBX files on the original model through two FBX readers, every point, every frame (`analysis/`).
 * The scripts in a stand-in for Roblox, at 30, 60 and 144 frames a second. **Not tested in Roblox Studio**, which cannot run where this was made.

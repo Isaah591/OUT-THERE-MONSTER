@@ -82,7 +82,7 @@ def gap(s, f):
 off = K.SLIP if end == "safe" else K.RELEASE
 g = [abs(gap("Right", f)) for f in range(K.HIT, off + 1)]
 R["right claw to the edge at worst, from the hit until it lets go, studs"] = round(float(max(g)), 3)
-ok["the right arm carries the edge on every frame from the hit until it lets go (within 0.05 studs)"] = max(g) < .05
+ok["the right claw carries the edge on every frame from the hit until it lets go (within 0.05 studs)"] = max(g) < .05
 moved = max(np.linalg.norm(p[K.STRIKE] - p[0], axis=-1) for p in P.values())
 ok["he does not move at all before 0.467 s, and his claw is not under the shutter before the hit at 0.517 s"] = moved < 1e-3 and all(gap("Right", f) == 9 or gap("Right", f) > .1 for f in range(K.HIT))
 tip = np.array([v[np.argmin(v[:, 1]), 0] for v in V["RightArm"]])
@@ -90,12 +90,30 @@ reach = V["RightArm"]
 claw = P["RightClaw"][:, 0]
 mid = np.array([v[v[:, 1] < front, 0].mean() if (v[:, 1] < front).any() else np.nan for v in reach])
 stop = off if end == "safe" else K.GRIP
-R["the claw on the player's side of the door: from .. to, studs from the middle (- = the player's left)"] = [round(float(mid[K.HIT]), 2), round(float(mid[stop]), 2)]
-slide = np.diff(mid[K.LOW + 4:stop + 1]) * 60
+R["the claw on the player's side of the door: from .. to, studs from the middle (+ = his left = the player's right)"] = [round(float(mid[K.HIT]), 2), round(float(mid[stop]), 2)]
+slide = -np.diff(mid[K.LOW + 4:stop + 1]) * 60
 R["sliding speed, studs/s: slowest, typical, fastest"] = [round(float(x), 2) for x in (slide.min(), np.median(slide), slide.max())]
-ok["it hooks on at the player's left and only ever slides to the right, never stopping and never going back"] = mid[K.HIT] < -2.5 and mid[stop] > (1.2 if end == "safe" else .6) and slide.min() > 0
+ok["it hooks on at HIS LEFT (the player's right) and only ever slides to his right, never stopping and never going back"] = mid[K.HIT] > 2.9 and mid[stop] < (-2.9 if end == "safe" else -2) and slide.min() > 0
+R["at the hit: the wrist of the right arm is this far on his left side, from the middle of his hips, studs"] = round(float(P["RightHand"][K.HIT, 0] - P["LowerTorso"][K.HIT, 0]), 2)
+ok["his right arm crosses his body: at the hit the right hand is on the left side of his own hips"] = P["RightHand"][K.HIT, 0] > P["LowerTorso"][K.HIT, 0] + .3
 over = [float(v[(v[:, 1] < front), 2].max() - E[f]) if (v[:, 1] < front).any() else 0 for f, v in enumerate(reach)]
 R["how far the claw stands up in front of the door, studs, at 0.52 / 0.8 / 1 / 1.33 / 1.67 / 2 s"] = [round(over[f], 2) for f in (31, 48, 60, 80, 100, 120)]
+
+
+def held(s, a, b):
+    """the claw and nothing else holds the door: wrist behind it, no forearm under it, the point up in front of it, the short claw up behind it"""
+    v, n = V[s + "Arm"], dom[s + "Arm"]
+    wrist = min(P[s + "Hand"][f, 1] - back for f in range(a, b))
+    arm = min(v[f][n == s + "LowerArm", 1].min() - back for f in range(a, b))
+    up = [min((lambda u: u[:, 2].max() - E[f] if len(u) else -9)(w[c]) for f in range(a, b) for w in [v[f]] for c in [m(w)]) for m in (lambda w: w[:, 1] < front, lambda w: (w[:, 1] > back) & (n == s + "Claw"))]
+    touch = max(float((front - v[f][(v[f][:, 1] < front) & (v[f][:, 2] > E[f]), 1].max())) for f in range(a, b))
+    R[f"{s} grip at worst, studs: wrist behind the door, forearm behind the door, claw point above the edge in front, short claw above the edge behind, room between claw and the door's front"] = [round(float(x), 2) for x in (wrist, arm, *up, touch)]
+    return wrist > .8 and arm > 0 and up[0] > .3 and up[1] > 0 and touch < .1
+
+
+ok["the door sits in the RIGHT CLAW from the hit until it lets go: claw in front, short claw behind, hand and wrist on his side"] = held("Right", K.HIT, off)
+if end == "fail":
+    ok["the door sits in the LEFT CLAW in the same way until the throw"] = held("Left", K.GRIP, K.RELEASE)
 seen = []
 for f in range(K.LAST + 1):
     v = np.concatenate([V["Head"][f], V["Jaw"][f]])

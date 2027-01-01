@@ -45,42 +45,52 @@ def table(shared, safe, fail):
 
 # ---------------------------------------------------------------- the body
 # hips: sideways (+ his left), ahead, height
-hips = table([(0, -.02, -1.80, 4.08), (STRIKE, -.02, -1.80, 4.08), (30, -.28, -2.38, 3.74), (HIT, -.42, -2.40, 3.56), (LOW, -.55, -2.37, 3.42), (44, -.55, -2.35, 3.45), (60, -.40, -2.35, 3.46), (80, -.10, -2.28, 3.43), (SPLIT, .20, -2.16, 3.47)],
-             [(114, .38, -2.08, 3.48), (SLIP, .52, -2.02, 3.55), (132, .50, -2.10, 3.66), (SHUT, .36, -2.48, 3.74), (148, .18, -2.66, 3.94), (162, .10, -2.46, 4.05), (LAST, .08, -2.42, 4.04)],
-             [(114, .42, -2.08, 3.49), (GRIP, .62, -2.10, 3.42), (136, .62, -2.08, 3.66), (140, .58, -1.93, 3.94), (RELEASE, .50, -1.72, 4.24), (149, .36, -1.74, 4.34), (157, .18, -2.22, 4.20), (166, .08, -2.12, 3.90), (173, .05, -1.72, 3.86), (LAST, .02, -1.22, 3.78)])
+hips = table([(0, -.02, -1.8, 4.08), (STRIKE, -.02, -1.8, 4.08), (30, .48, -2.26, 3.66), (HIT, .74, -2.18, 3.45), (LOW, .72, -2.1, 3.44), (46, .72, -2.11, 3.42), (60, .51, -2.13, 3.44), (80, .16, -2.25, 3.47), (SPLIT, -.07, -2.34, 3.5)],
+             [(114, -.33, -2.34, 3.55), (SLIP, -.45, -2.18, 3.55), (132, -.47, -2.22, 3.66), (SHUT, -.34, -2.5, 3.76), (OPEN, -.18, -2.66, 3.94), (162, -.1, -2.46, 4.05), (LAST, -.08, -2.42, 4.04)],
+             [(114, -.12, -2.42, 3.48), (GRIP, -.2, -2.45, 3.45), (136, -.14, -2.3, 3.62), (140, -.06, -2, 3.94), (RELEASE, -.03, -1.74, 4.24), (149, 0, -1.74, 4.34), (157, .05, -2.22, 4.2), (166, .06, -2.12, 3.9), (173, .05, -1.72, 3.86), (LAST, .02, -1.22, 3.78)])
 # pitch (+ forward), yaw (+ to his left), roll (+ leans to his left)
-pelvis = table([(0, 7, 0, 0), (STRIKE, 7, 0, 0), (HIT, 37, 9, -6), (LOW, 36, 12, -8), (44, 36, 12, -7.5), (60, 38, 13.5, -5), (80, 36, 14.5, -2), (SPLIT, 33.5, 15, 1)],
-               [(SLIP, 31, 13.5, 4), (132, 30, 11, 3), (SHUT, 22, 5, 1), (149, 11, 2, 0), (LAST, 9, 1, 0)],
-               [(GRIP, 37, 8, 4), (136, 31, 7, 3), (RELEASE, 11, 4, 1), (149, 5, 2, 0), (156, 8, 1, 0), (165, 25, 0, 0), (LAST, 30, 0, 0)])
-chest = table([(0, 20, -3, 1), (STRIKE, 20, -3, 1), (HIT, 33.5, 23, -16), (LOW, 34, 22, -17), (44, 36.5, 25, -17.5), (56, 39, 27, -16), (80, 38, 29, -9.5), (SPLIT, 36, 29, -5)],
-              [(114, 35.5, 29, 0), (SLIP, 36.5, 30, 3), (132, 30, 22, 2), (SHUT, 20, 2, -4), (149, 16, -5, -2), (LAST, 19, -3, 1)],
-              [(114, 35, 27, 0), (GRIP, 38, 15, 9), (136, 30, 12, 7), (RELEASE, 9, 5, 2), (149, 3, 2, 0), (156, 10, 1, 0), (165, 31, 0, 0), (LAST, 34, 0, 0)])
+pelvis = table([(0, 7, 0, 0), (STRIKE, 7, 0, 0), (HIT, 46, 16.5, 10), (LOW, 46.5, 15.5, 8), (46, 45, 17, 7.5), (60, 41, 13, 6), (80, 37.5, 8, 2.5), (SPLIT, 36, 3, 1.5)],
+               [(114, 34.5, -3, -4), (SLIP, 34.5, -10, -6.5), (132, 30, -9, -4), (SHUT, 22, -5, -1), (149, 11, -2, 0), (LAST, 9, -1, 0)],
+               [(114, 36.5, -1, -2), (GRIP, 35, -4, 0), (136, 31, -1, 1), (RELEASE, 11, -1, 0), (149, 5, 0, 0), (156, 8, 0, 0), (165, 25, 0, 0), (LAST, 30, 0, 0)])
+chest = table([(0, 20, -3, 1), (STRIKE, 20, -3, 1), (HIT, 33.5, 31, 12), (LOW, 36.5, 33, 12), (46, 35, 31, 9.5), (60, 33, 24.5, 8), (80, 30.5, 17.5, 5), (SPLIT, 28, 8, 2)],
+              [(114, 27.5, 3, -6), (SLIP, 27, -3, -10), (132, 27, -8, -5), (SHUT, 20, -2, 1), (149, 16, 3, 2), (LAST, 19, 2, -1)],
+              [(114, 29, 5, 0), (GRIP, 38, 0, 1), (136, 29, 0, -3), (RELEASE, 9, 0, 0), (149, 3, 0, 0), (156, 10, 0, 0), (165, 31, 0, 0), (LAST, 34, 0, 0)])
 # the head, in the world: he is blind, so it does not look; an ear goes to the metal and follows the scraping
-head = table([(0, 8, -6, -4), (STRIKE, 8, -6, -4), (HIT, 41, -28, -6.5), (LOW, 42, -30, -8), (60, 41, -29, -9), (80, 41.5, -12.5, -2.5), (SPLIT, 39.5, 8, 3)],
-             [(SLIP, 38, 24, 8), (132, 30, 18, 6), (SHUT, 14, 6, 0), (149, 8, -3, -4), (LAST, 9, -8, -6)],
-             [(GRIP, 49, 18, 5), (136, 48, 14, 4), (142, 52, 8, 2), (146, 24, 3, 0), (151, -6, 0, 0), (157, 4, 0, 0), (165, 10, -4, 3), (LAST, -4, -10, 4)])
+head = table([(0, 8, -6, -4), (STRIKE, 8, -6, -4), (HIT, 43, 26, 8), (LOW, 43.5, 26.5, 8), (60, 41.5, 22, 7.5), (80, 42, 13, 1), (SPLIT, 44.5, 7, 2)],
+             [(114, 46, -8, -1), (SLIP, 38.5, -19.5, -6), (132, 31, -16, -5), (SHUT, 14, -5, 0), (149, 8, 4, 3), (LAST, 9, 7, 5)],
+             [(114, 48, 0, 1), (GRIP, 43, -3, -3), (136, 49, -5, -3), (142, 52, -3, 0), (146, 24, -1, 0), (151, -6, 0, 0), (157, 4, 0, 0), (165, 10, -4, 3), (LAST, -4, -10, 4)])
 jaw = table([(0, 4), (STRIKE, 4), (HIT, 20), (LOW, 26), (60, 22), (80, 25), (SPLIT, 24)], [(SLIP, 29), (132, 40), (SHUT, 22), (155, 12), (LAST, 9)], [(GRIP, 32), (RELEASE, 46), (156, 40), (168, 44), (LAST, 52)])
 # flex, out, in, elbow, wrist, thumb claw: when an arm is not on the shutter
 REST = dict(Left=(4, -4, 8, 8, 3, -6), Right=(6, -4, 7, 7, -3, -4))
 free = {"Right": table([(0, *REST["Right"]), (STRIKE, *REST["Right"]), (29, 10, 10, 0, 10, -3, -4), (HIT, 10, 16, 0, 12, 0, 0)], [(SLIP, 30, 8, 2, 30, 4, 10), (133, 26, 12, 0, 40, 6, 12), (SHUT, 20, 13, 0, 34, 2, 4), (155, 8, 1, 5, 16, -2, -3), (LAST, 6, -3, 7, 9, -3, -4)],
                        [(RELEASE, 120, 14, 0, 40, -6, -10), (151, 158, 18, 4, 40, -14, -22), (159, 140, 20, 2, 56, -12, -20), (168, 78, 22, 0, 62, -2, -14), (LAST, 62, 18, 2, 58, 2, -14)]),
-        "Left": table([(0, *REST["Left"]), (STRIKE, *REST["Left"]), (HIT, 30, 8, 2, 22, 6, 4), (LOW, 38, 12, 0, 30, 10, 10), (60, 34, 12, 0, 34, 12, 10), (SPLIT, 30, 10, 2, 38, 12, 8)],
-                      [(SLIP, 28, 10, 2, 40, 12, 8), (134, 8, 14, 0, 44, 10, 10), (SHUT, 0, 12, 2, 34, 8, 4), (155, 2, 2, 6, 16, 3, -4), (LAST, 4, -3, 8, 10, 3, -6)],
-                      [(REACH, 30, 10, 2, 42, 12, 8), (GRIP, 40, 12, 0, 40, 4, 0), (RELEASE, 112, 16, 0, 40, -6, -10), (151, 150, 20, 4, 42, -14, -22), (159, 132, 22, 2, 58, -12, -20), (168, 74, 24, 0, 62, -2, -14), (LAST, 58, 20, 2, 58, 2, -14)])}
+        "Left": table([(0, *REST["Left"]), (STRIKE, *REST["Left"]), (HIT, 30, 8, 2, 22, 6, 4), (LOW, 34, 12, 0, 30, 10, 10), (60, 26, 12, 0, 34, 12, 10), (80, 14, 9, 0, 38, 12, 8), (SPLIT, 12, 7, 2, 42, 12, 8)],
+                      [(112, -6, 14, 3, 35, 4, 10), (SLIP, -6, 11, 0, 40, 12, 12), (134, -8, 15, 0, 50, 14, 8), (SHUT, -6, 11, 2, 34, 8, 4), (155, 2, 2, 6, 16, 3, -4), (LAST, 4, -3, 8, 10, 3, -6)],
+                      [(REACH, 20, 10, 2, 44, 12, 8), (GRIP, 40, 12, 0, 40, 4, 0), (RELEASE, 112, 16, 0, 40, -6, -10), (151, 150, 20, 4, 42, -14, -22), (159, 132, 22, 2, 58, -12, -20), (168, 74, 24, 0, 62, -2, -14), (LAST, 58, 20, 2, 58, 2, -14)])}
 
 # ---------------------------------------------------------------- the claws on the shutter
-# the way a garage door is grabbed: palm up, the whole hand under the edge, and the long claw rises in front of it on the player's side.
-# where its point is (+ = his left, the player's right); how far the fingers point below level, how far they point to his left, how far the palm is turned up (90 = all the way);
-# and how far the wrist stays behind the shutter's back
-hook = {"Right": table([(HIT, -2.75, -12, -4, 84, .05), (LOW, -2.66, -18, 2, 85, .00), (46, -2.30, -33, 13, 88, -.13), (56, -1.88, -38, 18, 90, -.20), (80, -.66, -43, 21, 90, -.31), (SPLIT, .38, -46, 21, 90, -.34)],
-                       [(114, 1.14, -46, 23, 90, -.36), (SLIP, 1.80, -46, 25, 90, -.36)],
-                       [(114, .88, -46, 22, 90, -.36), (GRIP, 1.25, -46, 20, 90, -.36), (136, 1.05, -38, 14, 89, -.28), (RELEASE, .40, -4, 2, 88, .02)]),
-        "Left": table([(0, 2.75, -40, -8, 88, -.3)], [(LAST, 2.75, -40, -8, 88, -.3)], [(GRIP, 2.75, -40, -8, 88, -.3), (136, 2.72, -34, -6, 88, -.24), (RELEASE, 2.40, -4, -2, 88, .02)])}
+# the door sits INSIDE the claw: the long claw goes under the edge and its point comes up in front, on the player's side; the short claw stands up behind it.
+# The hand and the wrist stay on his side.  The claw is just wide enough for the door (found by search on the real mesh), so these angles hardly change along the way.
+# where its point is (+ = his left, the player's right); how far the claw points below level; how far it points to his left; how far the palm is turned up (90 = all the way);
+# how far the wrist stays behind the shutter's back; how wide the short claw is open
+CLAW = (-31, 109, .90, 101)
+LEFT = dict(down=-13, lean=103, behind=.97)                               # his left claw is a little shorter and flatter on the model, so it holds the door a little differently
+grip = lambda f, x, yaw, down=CLAW[0], lean=CLAW[1], behind=CLAW[2], short=CLAW[3]: (f, x, down, yaw, lean, behind, short)
+hook = {"Right": table([grip(HIT, 2.75, 15, short=122), grip(LOW, 2.70, 15), grip(44, 2.40, 15), grip(SPLIT, -.86, -2)],
+                       [grip(SLIP, -2.60, -12)],
+                       [grip(114, -1.36, -6), grip(GRIP, -1.72, -8), grip(136, -1.72, -6), grip(RELEASE, -1.60, -2, down=-30, behind=.94, short=95)]),
+        "Left": table([grip(0, 1.72, 10, **LEFT)], [grip(LAST, 1.72, 10, **LEFT)],
+                      [grip(REACH, 1.72, 10, **LEFT, short=116), grip(GRIP, 1.72, 10, **LEFT, short=108), grip(134, 1.72, 9, **LEFT, short=90), grip(RELEASE, 1.60, 2, down=-16, lean=102, behind=.94, short=95)])}
 # the hands through the air: wrist sideways, ahead, height (None: as it was on the shutter), fingers below level, fingers to his left, palm
-AIR = {("Right", "safe"): [(SLIP,), (129, 1.29, 2.07, 1.62, -13, 24, 87), (131, 1.14, 1.45, 1.57, 15, 13, 70), (133, .77, .84, 1.74, 39, -6, 53), (135, .95, .77, 2.43, 69, -10, 39), (137, -.13, 1.43, 3.13, 98, 16, 64), (SHUT, -1.34, .88, 3.22, 84, -33, -3), (143, -1.80, .01, 3.24, 79, -12, -31)],      # between his knees, then out over the right one
-       ("Right", "fail"): [(RELEASE,), (146, -.45, 1.45, 5.02, -9, 2, 87), (148, -1.00, .75, 5.10, -12, 2, 86), (150, -1.75, -.12, 5.20, -18, 2, 82), (152, -2.45, -.80, 5.80, -42, 2, 74), (155, -2.95, -.85, 7.25, -70, 0, 62), (158, -3.00, -.85, 7.50, -74, -2, 45), (162, -3.10, -.90, 6.75, -58, -2, 12), (166, -3.00, -.68, 5.40, -24, 2, -22), (171, -2.45, .95, 4.60, -2, 8, -48), (LAST, -1.86, 3.50, 4.38, 2, 10, -62)],
-       ("Left", "fail"): [(RELEASE,), (146, 2.15, 1.45, 5.02, -9, -2, 87), (148, 2.30, .75, 5.10, -12, -2, 86), (150, 2.55, .00, 5.25, -20, -2, 82), (152, 2.85, -.62, 5.90, -44, -2, 74), (155, 3.10, -.85, 7.15, -70, 0, 62), (158, 3.12, -.85, 7.40, -74, 2, 45), (162, 3.18, -.90, 6.65, -58, 2, 12), (166, 3.05, -.50, 5.40, -24, -2, -22), (171, 2.50, .95, 4.50, 0, -8, -48), (LAST, 1.90, 3.40, 4.34, 3, -10, -62)]}
-COME = [(REACH, None), (115, 2.20, .05, 2.05, 60, -4, -50), (121, 2.40, .85, 1.55, 30, -6, 30), (127, 2.45, 1.75, 1.50, -12, -8, 76)]      # the second claw: from his side, low behind the shutter, up under the edge
+AIR = {("Right", "safe"): [(SLIP,), (129, -2.16, .92, 1.62, -6, -12, 104, 80), (131, -2.22, .48, 1.62, 16, -12, 92, 60), (134, -2.34, -.05, 2.20, 48, -10, 55, 40), (SHUT, -2.38, -.30, 2.85, 70, -6, 10, 30), (143, -2.34, -.45, 3.10, 80, -4, -20, 20)],
+       ("Right", "fail"): [(RELEASE,), (146, -1.75, .55, 4.82, -5, -2, 100, 90), (148, -2.05, .10, 5.15, -14, -2, 92, 70), (150, -2.45, -.35, 5.35, -24, -2, 84, 45), (152, -2.75, -.75, 5.95, -44, 0, 74, 40), (155, -3.02, -.85, 7.20, -70, 0, 62, 40), (158, -3.05, -.85, 7.45, -74, -2, 45, 40), (162, -3.12, -.90, 6.70, -58, -2, 12, 40), (166, -3.00, -.60, 5.40, -24, 2, -22, 40), (171, -2.45, .95, 4.55, -1, 8, -48, 40), (LAST, -1.86, 3.50, 4.38, 2, 10, -62, 40)],
+       ("Left", "fail"): [(RELEASE,), (146, 1.75, .55, 4.80, -5, 2, 100, 90), (148, 2.05, .10, 5.15, -14, 2, 92, 70), (150, 2.48, -.33, 5.38, -25, 2, 84, 45), (152, 2.82, -.70, 6.00, -45, 0, 74, 40), (155, 3.10, -.85, 7.15, -70, 0, 62, 40), (158, 3.12, -.85, 7.40, -74, 2, 45, 40), (162, 3.18, -.90, 6.65, -58, 2, 12, 40), (166, 3.05, -.50, 5.40, -24, -2, -22, 40), (171, 2.50, .95, 4.50, 0, -8, -48, 40), (LAST, 1.90, 3.40, 4.34, 3, -10, -62, 40)]}
+COME = [(REACH, None), (115, 2.05, .22, 2.10, 50, 2, 0, 60), (121, 1.82, .68, 1.50, 24, 6, 62, 105), (126, 1.50, .95, 1.36, -8, 8, 100, 122)]      # the second claw: from his side, low behind the shutter, up under the edge
+
+
+def about(k, deg):
+    a, K = np.radians(deg), np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
 
 
 class Hook:
@@ -120,22 +130,22 @@ class Hook:
         return np.array([x - (D @ self.tip)[0], BACK + behind, z - p[under, 2].max()])
 
 
-# ---------------------------------------------------------------- the feet: ankle sideways, ahead, yaw.  The right one stands all the time, the left one is thrown back by the blow
+# ---------------------------------------------------------------- the feet: ankle sideways, ahead, yaw.  The left one stands all the time, the right one is thrown back by the blow
 def feet(f, e, body):
-    c = {"Right": (body.sole("Right", -1.12, -.95, 0, -8), 0, -8)}
-    x0, a0, x1, a1 = .92, -1.55, 1.22, -3.05
+    c = {"Left": (body.sole("Left", 1.12, -.95, 0, 8), 0, 8)}
+    x0, a0, x1, a1 = -1.02, -1.55, -1.34, -3.05
     u = np.clip((f - HIT) / 13, 0, 1)
     g = u * (2 - u)
     x, a, lift, tip = x0 + (x1 - x0) * g, a0 + (a1 - a0) * g, .16 * np.sin(np.pi * u), 16 * smooth(u)
     if e == "fail":
-        t0, t1, x2, a2 = 137, 153, .98, -1.75
+        t0, t1, x2, a2 = 137, 153, -1.06, -1.75
     else:
-        t0, t1, x2, a2 = 143, 164, 1.0, -2.25
+        t0, t1, x2, a2 = 143, 164, -1.06, -2.25
     u = np.clip((f - t0) / (t1 - t0), 0, 1)
     if u > 0:
         g = smooth(u)
         x, a, lift, tip = x1 + (x2 - x1) * g, a1 + (a2 - a1) * g, .34 * np.sin(np.pi * u) ** 1.2, 16 + (0 - 16) * smooth(u * 1.1)
-    c["Left"] = (body.sole("Left", x, a, tip, 10, lift), tip, 10)
+    c["Right"] = (body.sole("Right", x, a, tip, -10, lift), tip, -10)
     return c
 
 
@@ -179,13 +189,14 @@ def controls(f, e, body):
 
 
 def on_edge(s, f, e, hooks):
-    x, down, yaw, lean, behind = hook[s](f, e)
+    x, down, yaw, lean, behind, short = hook[s](f, e)
     D = hooks[s].turned(s, down, yaw, lean)
-    return hooks[s].wrist(D, thumb(s, D), x, behind, edge(f, e)), (down, yaw, lean)
+    return hooks[s].wrist(D, thumb(s, D, hooks, short), x, behind, edge(f, e)), (down, yaw, lean, short)
 
 
-def thumb(s, D):
-    return D @ R("y", -OUT[s] * 12)                                      # the short claw stands a little open
+def thumb(s, D, hooks, a):
+    """the short claw, opened by `a` degrees away from the long one"""
+    return D @ about(hooks[s].base[:, 1], -OUT[s] * a)
 
 
 _air = {}
@@ -198,12 +209,12 @@ def goal(s, f, e, hooks, M):
         if "come" not in _air:
             p, a = on_edge(s, GRIP, e, hooks)
             w0 = M["at reach"]
-            k = [(REACH, *w0, 70, 0, -80)] + COME[1:] + [(GRIP, p[0], -p[1], p[2], *a)]
+            k = [(REACH, *w0, 70, 0, -80, 10)] + COME[1:] + [(GRIP, p[0], -p[1], p[2], *a)]
             _air["come"] = line(k)
         v = _air["come"](f)
     elif f <= off:
         p, a = on_edge(s, max(f, HIT), e, hooks)
-        return p, hooks[s].turned(s, *a)
+        return p, hooks[s].turned(s, *a[:3]), a[3]
     else:
         if (s, e) not in _air:
             keys = []
@@ -212,7 +223,7 @@ def goal(s, f, e, hooks, M):
                 keys.append((off - j, p[0], -p[1], p[2], *a))
             _air[s, e] = line(keys + AIR[s, e][1:])
         v = _air[s, e](f)
-    return np.array([v[0], -v[1], v[2]]), hooks[s].turned(s, *v[3:])
+    return np.array([v[0], -v[1], v[2]]), hooks[s].turned(s, *v[3:6]), v[6]
 
 
 def pose(f, e, body, hooks):
@@ -228,18 +239,18 @@ def pose(f, e, body, hooks):
         if s == "Left" and "come" not in _air:
             q = body.pose(controls(REACH, e, body))[0][s + "Hand"][:3, 3]
             at0["at reach"] = (q[0], -q[1], q[2])
-        to, D2 = goal(s, f, e, hooks, at0)
+        to, D2, short = goal(s, f, e, hooks, at0)
         free = {s + b: M[s + b] for b in ("UpperArm", "LowerArm", "Hand", "Claw")}
         on = (HIT if s == "Right" else GRIP) <= f <= (SLIP if e == "safe" else RELEASE)
         for _ in range(5 if on else 1):                                  # on the shutter: until the skin itself touches the edge
             M.update(free)
-            arms[s] = reach(s, f, e, body, M, to, D2, w)
+            arms[s] = reach(s, f, e, body, M, to, D2, w, thumb(s, D2, hooks, short))
             if on:
                 to = to + [0, 0, hooks[s].gap(M, edge(f, e))]
     return M, legs, arms
 
 
-def reach(s, f, e, body, M, to, D2, w):
+def reach(s, f, e, body, M, to, D2, w, D3):
     """two bones and a hinge: brings the wrist to `to` with the hand turned by D2, and blends from the free arm by w.  Returns how stretched the arm is"""
     names = [s + b for b in ("UpperArm", "LowerArm", "Hand", "Claw")]
     o = OUT[s]
@@ -256,7 +267,7 @@ def reach(s, f, e, body, M, to, D2, w):
     E = P + u * k + pole / np.linalg.norm(pole) * np.sqrt(max(l1 * l1 - k * k, 0))
     Wr = P + u * L
     n, n0 = np.cross(E - P, Wr - E), np.cross(el - sh, wr - el)
-    D = [frame_of(E - P, n) @ frame_of(el - sh, n0).T, frame_of(Wr - E, n) @ frame_of(wr - el, n0).T, D2, thumb(s, D2)]
+    D = [frame_of(E - P, n) @ frame_of(el - sh, n0).T, frame_of(Wr - E, n) @ frame_of(wr - el, n0).T, D2, D3]
     up = M["UpperTorso"][:3, :3] @ body.rest["UpperTorso"][:3, :3].T
     old = [M[n][:3, :3] @ body.rest[n][:3, :3].T for n in names]
     q, pos, pa, pb = up, P, up, up

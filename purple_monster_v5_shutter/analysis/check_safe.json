@@ -2,9 +2,11 @@
  "checks": {
   "every frame: nothing goes into the shutter, the wall, the block above or the floor (within 0.04 studs)": true,
   "no arm or leg goes into another part of him (within 0.06 studs)": true,
-  "the right arm carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
+  "the right claw carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
   "he does not move at all before 0.467 s, and his claw is not under the shutter before the hit at 0.517 s": true,
-  "it hooks on at the player's left and only ever slides to the right, never stopping and never going back": true,
+  "it hooks on at HIS LEFT (the player's right) and only ever slides to his right, never stopping and never going back": true,
+  "his right arm crosses his body: at the hit the right hand is on the left side of his own hips": true,
+  "the door sits in the RIGHT CLAW from the hit until it lets go: claw in front, short claw behind, hand and wrist on his side": true,
   "the player never sees his head from the hit on": true,
   "the left hand never comes near the shutter": true,
   "no squat: the hips stay above 70 % of their standing height (the approved Green Stalker: 72 %)": true,
@@ -17,56 +19,68 @@
    -0.003
   ],
   "arm or leg inside another part of him, studs at size 1, frame": {
-   "Right forearm+claws in RightLeg": [
-    0.015,
-    136
+   "Left forearm+claws in LeftLeg": [
+    0.006,
+    28
+   ],
+   "Right forearm+claws in LeftLeg": [
+    0.032,
+    40
    ]
   },
   "right claw to the edge at worst, from the hit until it lets go, studs": 0.0,
-  "the claw on the player's side of the door: from .. to, studs from the middle (- = the player's left)": [
-   -3.8,
-   1.72
+  "the claw on the player's side of the door: from .. to, studs from the middle (+ = his left = the player's right)": [
+   3.46,
+   -3.33
   ],
   "sliding speed, studs/s: slowest, typical, fastest": [
-   2.11,
-   3.99,
-   4.11
+   3.29,
+   4.75,
+   5.13
   ],
+  "at the hit: the wrist of the right arm is this far on his left side, from the middle of his hips, studs": 1.94,
   "how far the claw stands up in front of the door, studs, at 0.52 / 0.8 / 1 / 1.33 / 1.67 / 2 s": [
-   0.06,
-   0.73,
-   0.88,
-   1.05,
-   1.11,
-   1.13
+   0.64,
+   0.56,
+   0.58,
+   0.61,
+   0.61,
+   0.7
+  ],
+  "Right grip at worst, studs: wrist behind the door, forearm behind the door, claw point above the edge in front, short claw above the edge behind, room between claw and the door's front": [
+   1.14,
+   0.81,
+   0.56,
+   0.07,
+   0.07
   ],
   "hips, studs: standing, lowest (frame), share": [
    5.19,
-   4.34,
-   87,
+   4.31,
+   45,
    0.75
   ],
   "chest speed in the struggle, studs/s: calmest 1/10 s, fastest frame": [
-   0.43,
-   1.76
+   0.54,
+   2.63
   ],
   "biggest turn in one frame outside the strike, degrees, bone, frame": [
    [
-    20.4,
-    "RightHand",
-    129
-   ],
-   [
-    20.4,
+    28.4,
     "RightClaw",
     129
    ],
    [
-    20.1,
-    "RightLowerArm",
-    136
+    23.3,
+    "RightClaw",
+    133
+   ],
+   [
+    22.5,
+    "RightClaw",
+    132
    ]
   ],
-  "floor he needs behind Root, studs": 5.11
+  "floor he needs behind Root, studs": 4.53
  }
 }
