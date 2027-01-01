@@ -68,7 +68,7 @@ for how in ("first reader", "second reader"):
     R[f"{how}: furthest any point is from the Blender project, studs, all {LAST + 1} frames"] = round(worst, 6)
     ok[f"{how}: every point of him is where it should be, on every frame (within 0.001 studs)"] = worst < 1e-3
     ok[f"{how}: nothing goes into the floor"] = low > -.005
-    ok[f"{how}: it ends in its last pose, not back at the start"] = max(float(np.abs(a - b).max()) for a, b in zip(*ends)) > 1
+    ok[f"{how}: it ends in its last pose, not back at the start"] = max(float(np.abs(a - b).max()) for a, b in zip(*ends)) > (1 if CLIP.startswith("ShutterB") else .2)      # in ending A he ends up standing again, a little further back
 for k, v in ok.items():
     print("PASS" if v else "FAIL", k)
 for k, v in R.items():
