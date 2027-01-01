@@ -1,0 +1,182 @@
+[
+ {
+  "rod": 0,
+  "base": [
+   0.22,
+   -0.47,
+   2.47
+  ],
+  "length_mm": 400,
+  "out_original_mm": 403,
+  "out_refined_mm": 408,
+  "share": 1.01
+ },
+ {
+  "rod": 1,
+  "base": [
+   0.08,
+   -0.21,
+   2.25
+  ],
+  "length_mm": 270,
+  "out_original_mm": 272,
+  "out_refined_mm": 276,
+  "share": 1.01
+ },
+ {
+  "rod": 2,
+  "base": [
+   0.02,
+   0.06,
+   1.72
+  ],
+  "length_mm": 250,
+  "out_original_mm": 186,
+  "out_refined_mm": 270,
+  "share": 1.45
+ },
+ {
+  "rod": 3,
+  "base": [
+   -0.39,
+   -0.46,
+   1.88
+  ],
+  "length_mm": 250,
+  "out_original_mm": 250,
+  "out_refined_mm": 262,
+  "share": 1.05
+ },
+ {
+  "rod": 4,
+  "base": [
+   -0.36,
+   -0.29,
+   1.62
+  ],
+  "length_mm": 270,
+  "out_original_mm": 255,
+  "out_refined_mm": 281,
+  "share": 1.1
+ },
+ {
+  "rod": 5,
+  "base": [
+   -0.96,
+   -0.98,
+   1.41
+  ],
+  "length_mm": 280,
+  "out_original_mm": 244,
+  "out_refined_mm": 247,
+  "share": 1.01
+ },
+ {
+  "rod": 6,
+  "base": [
+   -1.22,
+   -1.25,
+   0.73
+  ],
+  "length_mm": 310,
+  "out_original_mm": 313,
+  "out_refined_mm": 324,
+  "share": 1.03
+ },
+ {
+  "rod": 7,
+  "base": [
+   -1.19,
+   -1.35,
+   0.38
+  ],
+  "length_mm": 130,
+  "out_original_mm": 114,
+  "out_refined_mm": 117,
+  "share": 1.03
+ },
+ {
+  "rod": 8,
+  "base": [
+   -0.99,
+   -1.2,
+   0.18
+  ],
+  "length_mm": 150,
+  "out_original_mm": 119,
+  "out_refined_mm": 149,
+  "share": 1.25
+ },
+ {
+  "rod": 9,
+  "base": [
+   0.68,
+   -0.63,
+   1.92
+  ],
+  "length_mm": 220,
+  "out_original_mm": 191,
+  "out_refined_mm": 220,
+  "share": 1.15
+ },
+ {
+  "rod": 10,
+  "base": [
+   0.5,
+   0.32,
+   0.71
+  ],
+  "length_mm": 190,
+  "out_original_mm": 168,
+  "out_refined_mm": 173,
+  "share": 1.03
+ },
+ {
+  "rod": 11,
+  "base": [
+   -0.33,
+   -0.27,
+   0.56
+  ],
+  "length_mm": 100,
+  "out_original_mm": 73,
+  "out_refined_mm": 82,
+  "share": 1.13
+ },
+ {
+  "rod": 12,
+  "base": [
+   -0.27,
+   -1.46,
+   2.64
+  ],
+  "length_mm": 130,
+  "out_original_mm": 85,
+  "out_refined_mm": 116,
+  "share": 1.36
+ },
+ {
+  "rod": 13,
+  "base": [
+   0.09,
+   -1.11,
+   2.73
+  ],
+  "length_mm": 170,
+  "out_original_mm": 136,
+  "out_refined_mm": 165,
+  "share": 1.21
+ },
+ {
+  "rod": 14,
+  "base": [
+   0.22,
+   -1.33,
+   2.68
+  ],
+  "length_mm": 140,
+  "out_original_mm": 94,
+  "out_refined_mm": 113,
+  "share": 1.2
+ }
+]
