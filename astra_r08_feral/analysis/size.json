@@ -1,0 +1,99 @@
+{
+ "head, metres across / front to back / high": {
+  "game": [
+   0.504,
+   0.626,
+   0.828
+  ],
+  "new": [
+   0.52,
+   0.642,
+   0.839
+  ],
+  "share": [
+   1.032,
+   1.026,
+   1.013
+  ]
+ },
+ "height without the head, metres": {
+  "game": 2.674,
+  "new": 2.682
+ },
+ "parts, share of the game (across, front to back), middle of seven places": {
+  "right thigh": [
+   1.49,
+   1.59
+  ],
+  "right shin": [
+   1.21,
+   1.53
+  ],
+  "right foot": [
+   1.05,
+   1.1
+  ],
+  "left thigh": [
+   1.38,
+   1.54
+  ],
+  "left shin": [
+   1.07,
+   1.37
+  ],
+  "left foot": [
+   1.05,
+   1.22
+  ],
+  "long arm, upper": [
+   1.95,
+   1.52
+  ],
+  "long arm, lower": [
+   1.28,
+   0.93
+  ],
+  "short arm, upper": [
+   1.61,
+   1.45
+  ],
+  "short arm, lower": [
+   1.21,
+   0.87
+  ],
+  "torso": [
+   1.24,
+   1.45
+  ]
+ },
+ "width in metres (game, new)": {
+  "shoulders": [
+   1.52,
+   1.86
+  ],
+  "trunk and arms": [
+   2.01,
+   2.32
+  ],
+  "legs and arm ends": [
+   2.29,
+   1.96
+  ]
+ },
+ "arm, shoulder joint to its farthest point, metres": {
+  "long": {
+   "game": 2.44,
+   "new_without_claws": 2.4,
+   "new": 2.66
+  },
+  "short": {
+   "game": 1.4,
+   "new_without_claws": 1.22,
+   "new": 1.33
+  },
+  "long against short": {
+   "game": 1.74,
+   "new": 2.0
+  }
+ }
+}

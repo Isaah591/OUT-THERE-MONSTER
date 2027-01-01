@@ -1,0 +1,39 @@
+{
+ "open_edges": {
+  "body": 0,
+  "head": 0
+ },
+ "pieces": {
+  "body": 1,
+  "head": 1
+ },
+ "head_to_body_mm": 0.2,
+ "attached": {
+  "teeth": {
+   "pieces": 69,
+   "not_held": 0
+  },
+  "rods": {
+   "pieces": 15,
+   "not_held": 0
+  },
+  "claws": {
+   "pieces": 45,
+   "not_held": 0
+  },
+  "sinew": {
+   "pieces": 114,
+   "not_held": 0
+  }
+ },
+ "lowest_point_mm": {
+  "skin_body": 1.0,
+  "claws": 1.5
+ },
+ "older versions unchanged": {
+  "experimental_02": true,
+  "experimental_01": true,
+  "astra_r08_refined": true,
+  "astra_r08_r3": true
+ }
+}

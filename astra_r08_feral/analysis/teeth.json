@@ -1,0 +1,16 @@
+{
+ "number": {
+  "game": 67,
+  "new": 69
+ },
+ "middle_length_mm": {
+  "game": 216,
+  "new": 245
+ },
+ "longest_mm": {
+  "game": 291,
+  "new": 408
+ },
+ "longest_to_shortest_each_at_least_the_games": 1.041,
+ "closest_tooth_to_an_eye_mm": 36.7
+}
