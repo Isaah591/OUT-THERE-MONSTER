@@ -1,0 +1,5 @@
+# every picture of the sheets, 900 high (the game's own pictures and round 2's come from ../astra_r08_feral_r2/work/view, same cameras and lights):  bash final.sh
+cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1 THREADS=2; rm -f work/final.done; B=$PWD/work/astra_r08_feral_r3.blend; V="../bvenv/bin/python src/g_view.py"; L=$PWD/../astra_r08_feral_r2/work/astra_r08_feral_r2.blend
+( HEADV=A NAME=new $V $B day 900 9 face head profile front side back neck34 mouth;  HEADV=A NAME=new $V $B night 900 9 face head profile q34;  HEADV=B NAME=B $V $B day 900 9 face head profile q34 side;  HEADV=B NAME=B $V $B night 900 9 face ) > work/f1.log 2>&1 &
+( HEADV=A NAME=new $V $B day 900 9 q34 headr neckL neckR nape;  HEADV=A NAME=new $V $B night 900 9 front side back gameL gameR;  HEADV=C NAME=C $V $B day 900 9 face head profile q34 side;  HEADV=C NAME=C $V $B night 900 9 face;  NAME=last $V $L day 900 9 neck34 neckL neckR nape headr ) > work/f2.log 2>&1 &
+wait; grep -h "rror" work/f?.log; echo done > work/final.done

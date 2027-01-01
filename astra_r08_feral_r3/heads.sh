@@ -1,0 +1,2 @@
+# only the heads, then the Blender file again:  bash heads.sh [HEADSTEP]
+cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1; P="../bvenv/bin/python -u"; for n in A B C; do ( $P src/g_head.py $n ${1:-.0039} && $P src/g_teeth.py $n && $P src/g_rods.py head $n && $P src/g_skin.py head_$n ) > work/hd_$n.log 2>&1 & done; wait; grep -h "rror" work/hd_?.log; grep -h "size\|pieces\|^teeth" work/hd_?.log; $P src/g_build.py A,B,C > work/s3.log 2>&1; grep -h "rror" work/s3.log; tail -n 1 work/s3.log

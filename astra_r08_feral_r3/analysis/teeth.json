@@ -1,0 +1,40 @@
+{
+ "game": {
+  "number": 67,
+  "middle_mm": 216,
+  "longest_mm": 291,
+  "over_20_cm": 41,
+  "over_25_cm": 12,
+  "over_30_cm": 0
+ },
+ "A": {
+  "number": 75,
+  "middle_mm": 193,
+  "shortest_mm": 74,
+  "longest_mm": 366,
+  "over_20_cm": 33,
+  "over_25_cm": 16,
+  "over_30_cm": 6,
+  "closest_tooth_to_an_eye_mm": 30.3
+ },
+ "B": {
+  "number": 75,
+  "middle_mm": 188,
+  "shortest_mm": 72,
+  "longest_mm": 356,
+  "over_20_cm": 31,
+  "over_25_cm": 13,
+  "over_30_cm": 5,
+  "closest_tooth_to_an_eye_mm": 43.7
+ },
+ "C": {
+  "number": 75,
+  "middle_mm": 190,
+  "shortest_mm": 73,
+  "longest_mm": 360,
+  "over_20_cm": 32,
+  "over_25_cm": 13,
+  "over_30_cm": 5,
+  "closest_tooth_to_an_eye_mm": 26.0
+ }
+}

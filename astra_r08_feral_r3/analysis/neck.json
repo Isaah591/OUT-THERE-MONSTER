@@ -1,0 +1,96 @@
+{
+ "game": [
+  {
+   "high_cm": 57,
+   "wide_cm": 78,
+   "round_cm": 71
+  },
+  {
+   "high_cm": 55,
+   "wide_cm": 72,
+   "round_cm": 67
+  },
+  {
+   "high_cm": 53,
+   "wide_cm": 45,
+   "round_cm": 53
+  },
+  {
+   "high_cm": 50,
+   "wide_cm": 45,
+   "round_cm": 52
+  }
+ ],
+ "last_version": [
+  {
+   "high_cm": 69,
+   "wide_cm": 79,
+   "round_cm": 75
+  },
+  {
+   "high_cm": 63,
+   "wide_cm": 76,
+   "round_cm": 67
+  },
+  {
+   "high_cm": 65,
+   "wide_cm": 74,
+   "round_cm": 66
+  },
+  {
+   "high_cm": 66,
+   "wide_cm": 53,
+   "round_cm": 60
+  }
+ ],
+ "new": [
+  {
+   "high_cm": 85,
+   "wide_cm": 79,
+   "round_cm": 83
+  },
+  {
+   "high_cm": 83,
+   "wide_cm": 77,
+   "round_cm": 78
+  },
+  {
+   "high_cm": 84,
+   "wide_cm": 73,
+   "round_cm": 74
+  },
+  {
+   "high_cm": 80,
+   "wide_cm": 55,
+   "round_cm": 67
+  }
+ ],
+ "places that differ from the last version by more than 4 mm": {
+  "box": [
+   [
+    -0.51,
+    -1.31,
+    1.61
+   ],
+   [
+    0.49,
+    -0.14,
+    2.71
+   ]
+  ],
+  "share_inside_neck_and_shoulder_line": 0.8442,
+  "rest_box": [
+   [
+    -0.51,
+    -0.84,
+    1.61
+   ],
+   [
+    0.49,
+    -0.14,
+    2.64
+   ]
+  ],
+  "share_of_the_body_that_differs": 0.144
+ }
+}
