@@ -1,0 +1,72 @@
+{
+ "checks": {
+  "every frame: nothing goes into the shutter, the wall, the block above or the floor (within 0.04 studs)": true,
+  "no arm or leg goes into another part of him (within 0.06 studs)": true,
+  "the right arm carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
+  "he does not move at all before 0.467 s, and his claw is not under the shutter before the hit at 0.517 s": true,
+  "it hooks on at the player's left and only ever slides to the right, never stopping and never going back": true,
+  "the player never sees his head from the hit on": true,
+  "the left hand never comes near the shutter": true,
+  "no squat: the hips stay above 70 % of their standing height (the approved Green Stalker: 72 %)": true,
+  "no joint flips (no more than 45 degrees in one frame outside the strike)": true
+ },
+ "measured": {
+  "deepest anything goes into the shutter / the wall, block and sides (taken as 2 studs thick) / the floor, studs in the game": [
+   0.0,
+   0.0,
+   -0.003
+  ],
+  "arm or leg inside another part of him, studs at size 1, frame": {
+   "Right forearm+claws in RightLeg": [
+    0.015,
+    136
+   ]
+  },
+  "right claw to the edge at worst, from the hit until it lets go, studs": 0.0,
+  "the claw on the player's side of the door: from .. to, studs from the middle (- = the player's left)": [
+   -3.8,
+   1.72
+  ],
+  "sliding speed, studs/s: slowest, typical, fastest": [
+   2.11,
+   3.99,
+   4.11
+  ],
+  "how far the claw stands up in front of the door, studs, at 0.52 / 0.8 / 1 / 1.33 / 1.67 / 2 s": [
+   0.06,
+   0.73,
+   0.88,
+   1.05,
+   1.11,
+   1.13
+  ],
+  "hips, studs: standing, lowest (frame), share": [
+   5.19,
+   4.34,
+   87,
+   0.75
+  ],
+  "chest speed in the struggle, studs/s: calmest 1/10 s, fastest frame": [
+   0.43,
+   1.76
+  ],
+  "biggest turn in one frame outside the strike, degrees, bone, frame": [
+   [
+    20.4,
+    "RightHand",
+    129
+   ],
+   [
+    20.4,
+    "RightClaw",
+    129
+   ],
+   [
+    20.1,
+    "RightLowerArm",
+    136
+   ]
+  ],
+  "floor he needs behind Root, studs": 5.11
+ }
+}

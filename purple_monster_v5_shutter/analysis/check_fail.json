@@ -1,0 +1,70 @@
+{
+ "checks": {
+  "every frame: nothing goes into the shutter, the wall, the block above or the floor (within 0.04 studs)": true,
+  "no arm or leg goes into another part of him (within 0.06 studs)": true,
+  "the right arm carries the edge on every frame from the hit until it lets go (within 0.05 studs)": true,
+  "he does not move at all before 0.467 s, and his claw is not under the shutter before the hit at 0.517 s": true,
+  "it hooks on at the player's left and only ever slides to the right, never stopping and never going back": true,
+  "the player sees nothing of his head from the hit until the shutter leaves his hands": true,
+  "the left claw arrives exactly at 2.167 s, not before, and carries the edge until the shutter leaves (within 0.05 studs)": true,
+  "no squat: the hips stay above 70 % of their standing height (the approved Green Stalker: 72 %)": true,
+  "no joint flips (no more than 45 degrees in one frame outside the strike)": true
+ },
+ "measured": {
+  "deepest anything goes into the shutter / the wall, block and sides (taken as 2 studs thick) / the floor, studs in the game": [
+   0.002,
+   0.0,
+   -0.003
+  ],
+  "arm or leg inside another part of him, studs at size 1, frame": {},
+  "right claw to the edge at worst, from the hit until it lets go, studs": 0.018,
+  "the claw on the player's side of the door: from .. to, studs from the middle (- = the player's left)": [
+   -3.8,
+   1.06
+  ],
+  "sliding speed, studs/s: slowest, typical, fastest": [
+   0.37,
+   3.34,
+   4.06
+  ],
+  "how far the claw stands up in front of the door, studs, at 0.52 / 0.8 / 1 / 1.33 / 1.67 / 2 s": [
+   0.06,
+   0.73,
+   0.88,
+   1.05,
+   1.11,
+   1.13
+  ],
+  "first moment anything of his head can be seen after the hit, seconds": 2.4,
+  "left claw to the edge at worst, from its grip until it lets go, studs": 0.0,
+  "free height he needs, studs": 12.28,
+  "hips, studs: standing, lowest (frame), share": [
+   5.19,
+   4.34,
+   87,
+   0.75
+  ],
+  "chest speed in the struggle, studs/s: calmest 1/10 s, fastest frame": [
+   0.43,
+   1.76
+  ],
+  "biggest turn in one frame outside the strike, degrees, bone, frame": [
+   [
+    27.3,
+    "RightLowerArm",
+    152
+   ],
+   [
+    26.8,
+    "RightLowerArm",
+    153
+   ],
+   [
+    26.4,
+    "RightUpperArm",
+    152
+   ]
+  ],
+  "floor he needs behind Root, studs": 5.11
+ }
+}
