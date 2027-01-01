@@ -1,0 +1,30 @@
+{
+ "game": {
+  "number": 67,
+  "middle_mm": 216,
+  "longest_mm": 291,
+  "over_20_cm": 41,
+  "over_25_cm": 12,
+  "over_30_cm": 0
+ },
+ "last_version": {
+  "number": 75,
+  "middle_mm": 190,
+  "shortest_mm": 73,
+  "longest_mm": 360,
+  "over_20_cm": 32,
+  "over_25_cm": 13,
+  "over_30_cm": 5,
+  "closest_tooth_to_an_eye_mm": 26.0
+ },
+ "new": {
+  "number": 24,
+  "middle_mm": 202,
+  "shortest_mm": 90,
+  "longest_mm": 396,
+  "over_20_cm": 12,
+  "over_25_cm": 8,
+  "over_30_cm": 5,
+  "closest_tooth_to_an_eye_mm": 34.0
+ }
+}

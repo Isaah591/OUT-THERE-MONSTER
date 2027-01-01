@@ -1,0 +1,24 @@
+{
+ "differs_by_more_than_a_tenth_of_a_millimetre": {
+  "points": 49675,
+  "box": [
+   [
+    0.532,
+    -1.186,
+    0.999
+   ],
+   [
+    0.845,
+    -0.774,
+    1.463
+   ]
+  ],
+  "outside_the_short_forearm": 0
+ },
+ "claw_points_on_the_short_arm": {
+  "last_version": 11890,
+  "new": 0
+ },
+ "other_claws_moved_mm": 0.0,
+ "rods_moved_mm": 0.0
+}

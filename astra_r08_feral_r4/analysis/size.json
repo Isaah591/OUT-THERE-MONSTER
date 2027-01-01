@@ -1,0 +1,140 @@
+{
+ "head, metres across / front to back / high": {
+  "game": [
+   0.504,
+   0.626,
+   0.828
+  ],
+  "last_version": [
+   0.46,
+   0.578,
+   0.778
+  ],
+  "C": {
+   "size": [
+    0.448,
+    0.569,
+    0.772
+   ],
+   "share_of_the_games": [
+    0.889,
+    0.909,
+    0.933
+   ]
+  }
+ },
+ "height without the head, metres": {
+  "game": 2.674,
+  "new": 2.673
+ },
+ "parts, share of the game (across, front to back), middle of seven places": {
+  "right thigh": [
+   1.29,
+   1.38
+  ],
+  "right shin": [
+   0.9,
+   1.28
+  ],
+  "right foot": [
+   0.94,
+   0.99
+  ],
+  "left thigh": [
+   1.07,
+   1.38
+  ],
+  "left shin": [
+   0.84,
+   1.2
+  ],
+  "left foot": [
+   1.07,
+   1.25
+  ],
+  "long arm, upper": [
+   1.15,
+   1.16
+  ],
+  "long arm, lower": [
+   0.88,
+   0.72
+  ],
+  "short arm, upper": [
+   0.95,
+   1.24
+  ],
+  "short arm, lower": [
+   0.91,
+   0.78
+  ],
+  "torso": [
+   1.02,
+   1.21
+  ]
+ },
+ "width in metres (game, new)": {
+  "shoulders": [
+   1.52,
+   1.45
+  ],
+  "trunk and arms": [
+   2.01,
+   2.08
+  ],
+  "legs and arm ends": [
+   2.29,
+   1.86
+  ]
+ },
+ "arm, shoulder joint to its farthest point, metres": {
+  "long": {
+   "game": 2.44,
+   "last_version": 2.54,
+   "new_without_claws": 2.36,
+   "claw_points": 17694,
+   "new": 2.54
+  },
+  "short": {
+   "game": 1.4,
+   "last_version": 1.34,
+   "new_without_claws": 1.19,
+   "claw_points": 0,
+   "new": 1.19
+  },
+  "long against short": {
+   "game": 1.74,
+   "last_version": 1.9,
+   "new": 2.13
+  }
+ },
+ "space he needs with claws, teeth and rods, metres": {
+  "new": {
+   "wide": 2.37,
+   "deep": 2.38,
+   "high": 2.81
+  },
+  "last_version": {
+   "wide": 2.37,
+   "deep": 2.38,
+   "high": 2.81
+  }
+ },
+ "space the body needs, metres": {
+  "game": {
+   "wide": 2.38,
+   "deep": 2.39,
+   "high": 2.79
+  },
+  "new": {
+   "wide": 2.18,
+   "deep": 2.28,
+   "high": 2.71
+  },
+  "last_version": {
+   "wide": 2.18,
+   "deep": 2.28,
+   "high": 2.71
+  }
+ }
+}
