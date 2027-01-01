@@ -1,0 +1,120 @@
+PURPLE MONSTER V5 - BLIND WALK AND FLASH SPRINT
+Setup guide for Roblox Studio
+
+
+WHAT IS IN THIS FOLDER
+----------------------
+
+  START_HERE_Roblox_Setup.txt                       this guide
+  Animation/PurpleMonsterV5_BlindWalk.fbx           phase 1: the slow blind walk. LOOPS, 6 seconds
+  Animation/PurpleMonsterV5_FlashLaunch_LeftFoot.fbx    the explosion out of the walk, 0.95 seconds, plays ONCE
+  Animation/PurpleMonsterV5_FlashLaunch_RightFoot.fbx   the same, for when he is standing on his right foot
+  Animation/PurpleMonsterV5_AggressiveSprint.fbx    phase 2: the sprint. LOOPS, 1.2 seconds
+  Scripts/PurpleMonster_LocalScript.lua             walks him to the door, and makes him charge when he is flashed
+  Blender/PurpleMonsterV5_Movement.blend            the Blender project: your monster, his rig, all four animations
+  Preview/                                          how it should look
+
+Why two launches: the flash can hit him at any moment of the walk. The script picks the one for the foot he is
+standing on at that moment, so his legs never have to jump into place.
+
+The FBX files hold only the skeleton and the movement. There is no mesh in them, so importing them cannot change
+your monster. His body, face, eyes, textures and rig were not touched.
+
+
+1. BEFORE YOU START
+-------------------
+
+  - Save a copy of your place: File > Save to File As.
+  - The purple monster must be in Workspace at the size you gave him: Scale 1.271. Do not scale anything again. The
+    animations are made for his body at any size; the script reads his real size and sets his speed to match.
+  - Do not use Import 3D for these FBX files. They go in through the Animation Editor (part 2).
+
+
+2. IMPORT AND PUBLISH: DO THIS FOUR TIMES, ONCE FOR EACH FBX
+------------------------------------------------------------
+
+  1. Open the Avatar tab and click Animation Editor (some versions call it Clip Editor). Then click the purple
+     monster in the 3D view. Type a name, for example BlindWalk.
+     If an animation is already open there, publish or save it first.
+  2. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation".
+  3. Choose the FBX.
+       - If it asks for a rig type, choose Custom.
+       - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
+       - If it mentions the frame rate, choose 60.
+  4. The Looping button (two circling arrows, next to Play) and the priority (three dots > Set Animation Priority):
+
+         BlindWalk                 Looping ON      Movement
+         FlashLaunch_LeftFoot      Looping OFF     Action
+         FlashLaunch_RightFoot     Looping OFF     Action
+         AggressiveSprint          Looping ON      Action
+
+     The script sets these again by itself, so a mistake here does no harm.
+  5. Press Play in the editor. He walks or runs on the spot. That is correct: the script moves him forward.
+  6. Three dots (...) > Publish to Roblox. Set the creator to whoever owns OUT THERE; if a group owns the game,
+     choose that group. Copy the asset ID.
+
+
+3. PUT IT IN YOUR GAME
+----------------------
+
+  1. Stand the monster where his walk begins, with his feet on the floor. His name in Workspace must be
+     PurpleMonsterV5 (or change MONSTER_NAME at the top of the script).
+  2. Put a Part at the player's door, at the same floor level, and name it PlayerDoor. It can be invisible
+     (Transparency 1, CanCollide off). He goes straight to it, so there must be no wall in between.
+     At your size he needs a way about 9 studs wide and 10 studs high.
+  3. In StarterPlayer > StarterPlayerScripts, insert a LocalScript and paste in PurpleMonster_LocalScript.lua.
+  4. At the top, put in the four animation IDs, like this:   "rbxassetid://1234567890"
+  5. Press Play.   G = he starts to walk.   H = the flash hits him.
+     Try H at different moments. Compare it with the videos in Preview.
+
+
+4. CONNECT IT TO YOUR FLASH
+---------------------------
+
+The script makes two events in ReplicatedStorage when the game runs. Fire them from your own LocalScripts:
+
+     -- he starts his walk
+     game:GetService("ReplicatedStorage"):WaitForChild("PurpleMonsterWalk"):Fire()
+
+     -- the player has flashed him through the door
+     game:GetService("ReplicatedStorage"):WaitForChild("PurpleMonsterFlashed"):Fire()
+
+Put the second line in the script of your flash, at the place where it has found out that the light hits the purple
+monster. If he is not walking at that moment, nothing happens.
+
+If a server Script decides this, create a RemoteEvent with the same name in ReplicatedStorage yourself. The script
+then listens to that one, and your server Script uses :FireClient(player) or :FireAllClients().
+
+What happens at the door (an attack, a jumpscare, a sound) goes into the function called "arrived" near the top of
+the script. Its value "flashed" tells you whether he came charging or walked all the way.
+
+When everything works, change TEST_KEYS to false.
+
+
+5. SETTINGS AT THE TOP OF THE SCRIPT
+------------------------------------
+
+  STOP_DISTANCE    how far in front of the door part he stops, in studs. In the sprint his claws reach about 8 studs
+                   ahead of him, so 9 keeps them just out of the door. Smaller = his claws come through it.
+  WALK_PACE        1 = 1.14 studs per second at your size. 30 studs then take about 26 seconds.
+  SPRINT_PACE      1 = 20.3 studs per second at your size. A normal Roblox player runs 16.
+                   The steps speed up and slow down together with the movement, so his feet do not slide.
+  START_BY_ITSELF  true = he starts to walk as soon as the game has loaded.
+
+
+6. IF SOMETHING IS WRONG
+------------------------
+
+  - Nothing moves, and the Output window shows a warning: an animation ID is missing, or the animation belongs to
+    somebody other than the owner of the game.
+  - "The monster has no bone named ...": MONSTER_NAME points to another model, or a bone was renamed.
+  - He walks on the spot and does not come closer: the script is not in StarterPlayerScripts, or another script
+    moves him back. Only one script may move him.
+  - His feet slide: another script moves him as well, or you play the animations with your own script. Then move
+    him at 0.9 studs per second in the walk and 16 in the sprint, both times his scale (1.271).
+  - His feet are in the floor or above it: stand the monster on the floor before you press Play. The script keeps
+    the height he has at the start.
+
+
+This was checked in Blender and with a simulated copy of Roblox's animation system. It has not been run in Roblox
+Studio itself, because I cannot open Studio. If something looks different there, tell me what you see.
