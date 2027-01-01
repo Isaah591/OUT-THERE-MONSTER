@@ -1,0 +1,29 @@
+{
+ "same_file_as_round_5": {
+  "skin_body": true,
+  "skin_stump": true,
+  "claws": true,
+  "rods": true,
+  "sinew": true
+ },
+ "neck_points_moved": 9932,
+ "of": 1438833,
+ "moved_mm": {
+  "middle": 50.9,
+  "most": 118.6
+ },
+ "box": [
+  [
+   -0.25,
+   -1.25,
+   2.0399999618530273
+  ],
+  [
+   0.15000000596046448,
+   -1.0700000524520874,
+   2.509999990463257
+  ]
+ ],
+ "seen_in_round_5_from_more_than_a_tenth_of_all_directions": 156,
+ "seen_from_none": 8291
+}

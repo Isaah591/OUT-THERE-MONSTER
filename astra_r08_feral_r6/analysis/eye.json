@@ -1,0 +1,18 @@
+{
+ "eyeballs": 1,
+ "every_point_and_mark_identical": {
+  "V": true,
+  "Q": true,
+  "mat": true,
+  "ang": true,
+  "id": true,
+  "pol": true
+ },
+ "material_same_code": true,
+ "skull_within_7_cm_of_the_eye_from_round_4s": [
+  {
+   "middle_mm": 1.8,
+   "nineteen_of_twenty_within_mm": 5.1
+  }
+ ]
+}

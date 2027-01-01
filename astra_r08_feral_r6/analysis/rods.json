@@ -1,0 +1,112 @@
+{
+ "game": {
+  "number": 15,
+  "in_the_head_out_mm": [
+   64,
+   102,
+   70
+  ]
+ },
+ "C": {
+  "number": 15,
+  "rods": [
+   {
+    "rod": 0,
+    "where": "body",
+    "out_game_mm": 403,
+    "out_new_mm": 379,
+    "share": 0.94
+   },
+   {
+    "rod": 1,
+    "where": "body",
+    "out_game_mm": 272,
+    "out_new_mm": 325,
+    "share": 1.19
+   },
+   {
+    "rod": 2,
+    "where": "body",
+    "out_game_mm": 186,
+    "out_new_mm": 197,
+    "share": 1.06
+   },
+   {
+    "rod": 3,
+    "where": "body",
+    "out_game_mm": 250,
+    "out_new_mm": 308,
+    "share": 1.23
+   },
+   {
+    "rod": 4,
+    "where": "body",
+    "out_game_mm": 255,
+    "out_new_mm": 295,
+    "share": 1.16
+   },
+   {
+    "rod": 5,
+    "where": "body",
+    "out_game_mm": 244,
+    "out_new_mm": 276,
+    "share": 1.13
+   },
+   {
+    "rod": 6,
+    "where": "body",
+    "out_game_mm": 313,
+    "out_new_mm": 359,
+    "share": 1.15
+   },
+   {
+    "rod": 7,
+    "where": "body",
+    "out_game_mm": 114,
+    "out_new_mm": 123,
+    "share": 1.08
+   },
+   {
+    "rod": 8,
+    "where": "body",
+    "out_game_mm": 119,
+    "out_new_mm": 132,
+    "share": 1.1
+   },
+   {
+    "rod": 9,
+    "where": "body",
+    "out_game_mm": 191,
+    "out_new_mm": 209,
+    "share": 1.09
+   },
+   {
+    "rod": 10,
+    "where": "body",
+    "out_game_mm": 168,
+    "out_new_mm": 169,
+    "share": 1.01
+   },
+   {
+    "rod": 11,
+    "where": "body",
+    "out_game_mm": 73,
+    "out_new_mm": 79,
+    "share": 1.08
+   },
+   {
+    "where": "head",
+    "out_new_mm": 154
+   },
+   {
+    "where": "head",
+    "out_new_mm": 116
+   },
+   {
+    "where": "head",
+    "out_new_mm": 118
+   }
+  ]
+ },
+ "each_body_rod_has_one": true
+}

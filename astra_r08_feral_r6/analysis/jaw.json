@@ -1,0 +1,1423 @@
+{
+ "angles": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  13.0,
+  14.0,
+  15.0,
+  16.0,
+  17.0,
+  18.0,
+  19.0,
+  20.0,
+  21.0,
+  22.0,
+  23.0,
+  24.0,
+  25.0,
+  26.0,
+  27.0,
+  28.0,
+  29.0,
+  30.0,
+  31.0,
+  32.0,
+  33.0,
+  34.0,
+  35.0,
+  36.0,
+  37.0,
+  38.0,
+  39.0,
+  40.0,
+  41.0,
+  42.0,
+  43.0
+ ],
+ "triangles_that_cut_at_any_angle": {
+  "upper_lower": 0,
+  "upper_upper": 0,
+  "lower_lower": 0,
+  "TeethUpper|HeadJaw": 0,
+  "TeethUpper|HeadMuscles": 0,
+  "TeethUpper|HeadRods": 0,
+  "TeethUpper|Eyes": 0,
+  "TeethUpper|Body": 0,
+  "TeethLower|HeadSkull": 0,
+  "TeethLower|HeadMuscles": 0,
+  "TeethLower|HeadRods": 0,
+  "TeethLower|Eyes": 0,
+  "TeethLower|Body": 0,
+  "HeadJaw|HeadSkull": 0,
+  "HeadJaw|HeadRods": 0,
+  "HeadJaw|Eyes": 0
+ },
+ "narrowest": {
+  "upper_to_lower_teeth": {
+   "mm": 8.1,
+   "at": 0.0
+  },
+  "upper_teeth_to_jaw": {
+   "mm": 1.8,
+   "at": 0.0
+  },
+  "lower_teeth_to_skull": {
+   "mm": 1.9,
+   "at": 0.0
+  }
+ },
+ "joint_gap_mm_right_left": [
+  [
+   2.7,
+   3.9
+  ],
+  [
+   4.3,
+   4.9
+  ]
+ ],
+ "rigid_parts_change_mm_at_most": 0.0007,
+ "upper_teeth_move_mm": 0.0,
+ "muscle_edges_98_of_100_between": [
+  0.81,
+  1.22
+ ],
+ "muscle_triangles_folded_at_most": 106,
+ "neck_edges_98_of_100_between": [
+  0.91,
+  1.45
+ ],
+ "table": [
+  {
+   "angle": 0.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 8.1,
+   "gap_upper_teeth_jaw_mm": 1.8,
+   "gap_lower_teeth_skull_mm": 1.9,
+   "joint_gap_mm": [
+    2.7,
+    4.4
+   ],
+   "muscle_edges": [
+    0.13,
+    0.57,
+    0.81,
+    1.0,
+    1.22,
+    1.6,
+    2.64
+   ],
+   "muscle_turned_over": 106,
+   "neck_edges": [
+    0.65,
+    0.84,
+    0.97,
+    1.0,
+    1.45,
+    1.98,
+    5.63
+   ]
+  },
+  {
+   "angle": 1.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 8.7,
+   "gap_upper_teeth_jaw_mm": 4.1,
+   "gap_lower_teeth_skull_mm": 2.3,
+   "joint_gap_mm": [
+    2.8,
+    4.5
+   ],
+   "muscle_edges": [
+    0.11,
+    0.58,
+    0.82,
+    1.0,
+    1.21,
+    1.58,
+    2.6
+   ],
+   "muscle_turned_over": 100,
+   "neck_edges": [
+    0.66,
+    0.85,
+    0.97,
+    1.0,
+    1.43,
+    1.95,
+    5.49
+   ]
+  },
+  {
+   "angle": 2.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 9.4,
+   "gap_upper_teeth_jaw_mm": 5.6,
+   "gap_lower_teeth_skull_mm": 2.6,
+   "joint_gap_mm": [
+    2.8,
+    4.6
+   ],
+   "muscle_edges": [
+    0.09,
+    0.58,
+    0.82,
+    1.0,
+    1.2,
+    1.56,
+    2.55
+   ],
+   "muscle_turned_over": 92,
+   "neck_edges": [
+    0.66,
+    0.85,
+    0.97,
+    1.0,
+    1.42,
+    1.92,
+    5.34
+   ]
+  },
+  {
+   "angle": 3.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.2,
+   "gap_upper_teeth_jaw_mm": 7.5,
+   "gap_lower_teeth_skull_mm": 2.8,
+   "joint_gap_mm": [
+    2.8,
+    4.7
+   ],
+   "muscle_edges": [
+    0.09,
+    0.59,
+    0.83,
+    1.0,
+    1.2,
+    1.54,
+    2.5
+   ],
+   "muscle_turned_over": 80,
+   "neck_edges": [
+    0.67,
+    0.85,
+    0.97,
+    1.0,
+    1.4,
+    1.89,
+    5.17
+   ]
+  },
+  {
+   "angle": 4.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.8,
+   "gap_upper_teeth_jaw_mm": 9.9,
+   "gap_lower_teeth_skull_mm": 3.0,
+   "joint_gap_mm": [
+    2.9,
+    4.7
+   ],
+   "muscle_edges": [
+    0.09,
+    0.6,
+    0.83,
+    1.0,
+    1.19,
+    1.52,
+    2.45
+   ],
+   "muscle_turned_over": 72,
+   "neck_edges": [
+    0.68,
+    0.86,
+    0.97,
+    1.0,
+    1.39,
+    1.86,
+    5.02
+   ]
+  },
+  {
+   "angle": 5.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.8,
+   "gap_upper_teeth_jaw_mm": 12.8,
+   "gap_lower_teeth_skull_mm": 3.2,
+   "joint_gap_mm": [
+    3.0,
+    4.6
+   ],
+   "muscle_edges": [
+    0.11,
+    0.61,
+    0.84,
+    1.0,
+    1.18,
+    1.5,
+    2.4
+   ],
+   "muscle_turned_over": 66,
+   "neck_edges": [
+    0.69,
+    0.86,
+    0.97,
+    1.0,
+    1.37,
+    1.83,
+    4.88
+   ]
+  },
+  {
+   "angle": 6.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.5,
+   "gap_upper_teeth_jaw_mm": 16.0,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.2,
+    4.6
+   ],
+   "muscle_edges": [
+    0.1,
+    0.62,
+    0.84,
+    1.0,
+    1.17,
+    1.48,
+    2.35
+   ],
+   "muscle_turned_over": 63,
+   "neck_edges": [
+    0.69,
+    0.87,
+    0.97,
+    1.0,
+    1.36,
+    1.8,
+    4.72
+   ]
+  },
+  {
+   "angle": 7.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.8,
+   "gap_upper_teeth_jaw_mm": 16.4,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.3,
+    4.6
+   ],
+   "muscle_edges": [
+    0.08,
+    0.63,
+    0.85,
+    1.0,
+    1.17,
+    1.46,
+    2.3
+   ],
+   "muscle_turned_over": 54,
+   "neck_edges": [
+    0.7,
+    0.87,
+    0.97,
+    1.0,
+    1.35,
+    1.77,
+    4.56
+   ]
+  },
+  {
+   "angle": 8.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.0,
+   "gap_upper_teeth_jaw_mm": 16.7,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.4,
+    4.7
+   ],
+   "muscle_edges": [
+    0.07,
+    0.64,
+    0.85,
+    1.0,
+    1.16,
+    1.44,
+    2.26
+   ],
+   "muscle_turned_over": 42,
+   "neck_edges": [
+    0.7,
+    0.87,
+    0.97,
+    1.0,
+    1.33,
+    1.74,
+    4.42
+   ]
+  },
+  {
+   "angle": 9.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.1,
+   "gap_upper_teeth_jaw_mm": 17.0,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.5,
+    4.8
+   ],
+   "muscle_edges": [
+    0.08,
+    0.65,
+    0.86,
+    1.0,
+    1.15,
+    1.42,
+    2.21
+   ],
+   "muscle_turned_over": 37,
+   "neck_edges": [
+    0.71,
+    0.88,
+    0.97,
+    1.0,
+    1.32,
+    1.71,
+    4.26
+   ]
+  },
+  {
+   "angle": 10.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.5,
+   "gap_upper_teeth_jaw_mm": 17.3,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.5,
+    4.7
+   ],
+   "muscle_edges": [
+    0.11,
+    0.66,
+    0.86,
+    1.0,
+    1.15,
+    1.4,
+    2.16
+   ],
+   "muscle_turned_over": 33,
+   "neck_edges": [
+    0.71,
+    0.88,
+    0.98,
+    1.0,
+    1.3,
+    1.68,
+    4.1
+   ]
+  },
+  {
+   "angle": 11.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.3,
+   "gap_upper_teeth_jaw_mm": 17.6,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.5,
+    4.7
+   ],
+   "muscle_edges": [
+    0.14,
+    0.67,
+    0.87,
+    1.0,
+    1.14,
+    1.38,
+    2.11
+   ],
+   "muscle_turned_over": 30,
+   "neck_edges": [
+    0.72,
+    0.88,
+    0.98,
+    1.0,
+    1.29,
+    1.65,
+    3.95
+   ]
+  },
+  {
+   "angle": 12.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.5,
+   "gap_upper_teeth_jaw_mm": 18.0,
+   "gap_lower_teeth_skull_mm": 3.1,
+   "joint_gap_mm": [
+    3.6,
+    4.7
+   ],
+   "muscle_edges": [
+    0.13,
+    0.69,
+    0.88,
+    1.0,
+    1.13,
+    1.37,
+    2.06
+   ],
+   "muscle_turned_over": 24,
+   "neck_edges": [
+    0.73,
+    0.89,
+    0.98,
+    1.0,
+    1.28,
+    1.62,
+    3.8
+   ]
+  },
+  {
+   "angle": 13.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.4,
+   "gap_upper_teeth_jaw_mm": 18.5,
+   "gap_lower_teeth_skull_mm": 3.2,
+   "joint_gap_mm": [
+    3.6,
+    4.8
+   ],
+   "muscle_edges": [
+    0.11,
+    0.7,
+    0.88,
+    1.0,
+    1.13,
+    1.35,
+    2.01
+   ],
+   "muscle_turned_over": 19,
+   "neck_edges": [
+    0.74,
+    0.89,
+    0.98,
+    1.0,
+    1.26,
+    1.59,
+    3.65
+   ]
+  },
+  {
+   "angle": 14.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.5,
+   "gap_upper_teeth_jaw_mm": 18.9,
+   "gap_lower_teeth_skull_mm": 3.2,
+   "joint_gap_mm": [
+    3.7,
+    4.9
+   ],
+   "muscle_edges": [
+    0.07,
+    0.71,
+    0.89,
+    1.0,
+    1.12,
+    1.33,
+    1.96
+   ],
+   "muscle_turned_over": 16,
+   "neck_edges": [
+    0.74,
+    0.9,
+    0.98,
+    1.0,
+    1.25,
+    1.56,
+    3.49
+   ]
+  },
+  {
+   "angle": 15.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.9,
+   "gap_upper_teeth_jaw_mm": 19.4,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.8,
+    4.8
+   ],
+   "muscle_edges": [
+    0.05,
+    0.72,
+    0.89,
+    1.0,
+    1.11,
+    1.32,
+    1.91
+   ],
+   "muscle_turned_over": 10,
+   "neck_edges": [
+    0.75,
+    0.9,
+    0.98,
+    1.0,
+    1.24,
+    1.53,
+    3.34
+   ]
+  },
+  {
+   "angle": 16.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 12.0,
+   "gap_upper_teeth_jaw_mm": 20.0,
+   "gap_lower_teeth_skull_mm": 3.1,
+   "joint_gap_mm": [
+    3.9,
+    4.7
+   ],
+   "muscle_edges": [
+    0.08,
+    0.73,
+    0.9,
+    1.0,
+    1.11,
+    1.3,
+    1.86
+   ],
+   "muscle_turned_over": 8,
+   "neck_edges": [
+    0.76,
+    0.9,
+    0.98,
+    1.0,
+    1.22,
+    1.5,
+    3.18
+   ]
+  },
+  {
+   "angle": 17.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.7,
+   "gap_upper_teeth_jaw_mm": 20.5,
+   "gap_lower_teeth_skull_mm": 3.1,
+   "joint_gap_mm": [
+    3.9,
+    4.6
+   ],
+   "muscle_edges": [
+    0.09,
+    0.74,
+    0.9,
+    1.0,
+    1.1,
+    1.28,
+    1.81
+   ],
+   "muscle_turned_over": 4,
+   "neck_edges": [
+    0.77,
+    0.91,
+    0.98,
+    1.0,
+    1.21,
+    1.47,
+    3.03
+   ]
+  },
+  {
+   "angle": 18.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.9,
+   "gap_upper_teeth_jaw_mm": 21.1,
+   "gap_lower_teeth_skull_mm": 3.1,
+   "joint_gap_mm": [
+    3.9,
+    4.5
+   ],
+   "muscle_edges": [
+    0.05,
+    0.76,
+    0.91,
+    1.0,
+    1.09,
+    1.26,
+    1.76
+   ],
+   "muscle_turned_over": 4,
+   "neck_edges": [
+    0.78,
+    0.91,
+    0.98,
+    1.0,
+    1.2,
+    1.44,
+    2.88
+   ]
+  },
+  {
+   "angle": 19.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.6,
+   "gap_upper_teeth_jaw_mm": 21.7,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.9,
+    4.4
+   ],
+   "muscle_edges": [
+    0.07,
+    0.77,
+    0.91,
+    1.0,
+    1.09,
+    1.25,
+    1.71
+   ],
+   "muscle_turned_over": 1,
+   "neck_edges": [
+    0.8,
+    0.92,
+    0.98,
+    1.0,
+    1.18,
+    1.41,
+    2.73
+   ]
+  },
+  {
+   "angle": 20.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.3,
+   "gap_upper_teeth_jaw_mm": 22.3,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.9,
+    4.5
+   ],
+   "muscle_edges": [
+    0.13,
+    0.79,
+    0.92,
+    1.0,
+    1.08,
+    1.23,
+    1.66
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.81,
+    0.92,
+    0.98,
+    1.0,
+    1.17,
+    1.38,
+    2.59
+   ]
+  },
+  {
+   "angle": 21.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.2,
+   "gap_upper_teeth_jaw_mm": 22.7,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.9,
+    4.5
+   ],
+   "muscle_edges": [
+    0.19,
+    0.8,
+    0.92,
+    1.0,
+    1.07,
+    1.21,
+    1.61
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.82,
+    0.93,
+    0.98,
+    1.0,
+    1.16,
+    1.36,
+    2.44
+   ]
+  },
+  {
+   "angle": 22.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.5,
+   "gap_upper_teeth_jaw_mm": 22.7,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.9,
+    4.6
+   ],
+   "muscle_edges": [
+    0.25,
+    0.81,
+    0.93,
+    1.0,
+    1.07,
+    1.19,
+    1.56
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.83,
+    0.93,
+    0.98,
+    1.0,
+    1.14,
+    1.33,
+    2.29
+   ]
+  },
+  {
+   "angle": 23.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 11.4,
+   "gap_upper_teeth_jaw_mm": 22.7,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.9,
+    4.8
+   ],
+   "muscle_edges": [
+    0.31,
+    0.83,
+    0.94,
+    1.0,
+    1.06,
+    1.17,
+    1.52
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.84,
+    0.94,
+    0.99,
+    1.0,
+    1.13,
+    1.3,
+    2.14
+   ]
+  },
+  {
+   "angle": 24.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.9,
+   "gap_upper_teeth_jaw_mm": 22.8,
+   "gap_lower_teeth_skull_mm": 3.5,
+   "joint_gap_mm": [
+    3.8,
+    4.8
+   ],
+   "muscle_edges": [
+    0.37,
+    0.84,
+    0.94,
+    1.0,
+    1.06,
+    1.16,
+    1.47
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.86,
+    0.94,
+    0.99,
+    1.0,
+    1.12,
+    1.27,
+    2.0
+   ]
+  },
+  {
+   "angle": 25.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.3,
+   "gap_upper_teeth_jaw_mm": 22.8,
+   "gap_lower_teeth_skull_mm": 3.5,
+   "joint_gap_mm": [
+    3.8,
+    4.7
+   ],
+   "muscle_edges": [
+    0.44,
+    0.86,
+    0.95,
+    1.0,
+    1.05,
+    1.14,
+    1.42
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.86,
+    0.95,
+    0.99,
+    1.0,
+    1.11,
+    1.24,
+    1.87
+   ]
+  },
+  {
+   "angle": 26.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 10.8,
+   "gap_upper_teeth_jaw_mm": 22.9,
+   "gap_lower_teeth_skull_mm": 3.4,
+   "joint_gap_mm": [
+    3.8,
+    4.6
+   ],
+   "muscle_edges": [
+    0.5,
+    0.87,
+    0.95,
+    1.0,
+    1.04,
+    1.12,
+    1.37
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.86,
+    0.95,
+    0.99,
+    1.0,
+    1.09,
+    1.21,
+    1.73
+   ]
+  },
+  {
+   "angle": 27.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 12.3,
+   "gap_upper_teeth_jaw_mm": 22.9,
+   "gap_lower_teeth_skull_mm": 3.5,
+   "joint_gap_mm": [
+    3.7,
+    4.6
+   ],
+   "muscle_edges": [
+    0.56,
+    0.89,
+    0.96,
+    1.0,
+    1.04,
+    1.11,
+    1.32
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.85,
+    0.96,
+    0.99,
+    1.0,
+    1.08,
+    1.19,
+    1.61
+   ]
+  },
+  {
+   "angle": 28.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.8,
+   "gap_upper_teeth_jaw_mm": 23.0,
+   "gap_lower_teeth_skull_mm": 3.1,
+   "joint_gap_mm": [
+    3.7,
+    4.7
+   ],
+   "muscle_edges": [
+    0.62,
+    0.9,
+    0.96,
+    1.0,
+    1.03,
+    1.09,
+    1.27
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.86,
+    0.96,
+    0.99,
+    1.0,
+    1.07,
+    1.16,
+    1.47
+   ]
+  },
+  {
+   "angle": 29.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.7,
+   "gap_upper_teeth_jaw_mm": 23.0,
+   "gap_lower_teeth_skull_mm": 3.3,
+   "joint_gap_mm": [
+    3.7,
+    4.8
+   ],
+   "muscle_edges": [
+    0.69,
+    0.92,
+    0.97,
+    1.0,
+    1.03,
+    1.07,
+    1.23
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.87,
+    0.97,
+    0.99,
+    1.0,
+    1.06,
+    1.13,
+    1.37
+   ]
+  },
+  {
+   "angle": 30.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.7,
+   "gap_upper_teeth_jaw_mm": 23.1,
+   "gap_lower_teeth_skull_mm": 4.2,
+   "joint_gap_mm": [
+    3.8,
+    4.9
+   ],
+   "muscle_edges": [
+    0.75,
+    0.94,
+    0.98,
+    1.0,
+    1.02,
+    1.06,
+    1.18
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.89,
+    0.97,
+    0.99,
+    1.0,
+    1.04,
+    1.1,
+    1.26
+   ]
+  },
+  {
+   "angle": 31.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.7,
+   "gap_upper_teeth_jaw_mm": 23.1,
+   "gap_lower_teeth_skull_mm": 5.1,
+   "joint_gap_mm": [
+    3.8,
+    4.8
+   ],
+   "muscle_edges": [
+    0.81,
+    0.95,
+    0.98,
+    1.0,
+    1.02,
+    1.04,
+    1.13
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.91,
+    0.98,
+    1.0,
+    1.0,
+    1.03,
+    1.08,
+    1.17
+   ]
+  },
+  {
+   "angle": 32.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.6,
+   "gap_upper_teeth_jaw_mm": 23.2,
+   "gap_lower_teeth_skull_mm": 6.0,
+   "joint_gap_mm": [
+    3.7,
+    4.7
+   ],
+   "muscle_edges": [
+    0.88,
+    0.97,
+    0.99,
+    1.0,
+    1.01,
+    1.03,
+    1.09
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.93,
+    0.99,
+    1.0,
+    1.0,
+    1.02,
+    1.05,
+    1.11
+   ]
+  },
+  {
+   "angle": 33.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.6,
+   "gap_upper_teeth_jaw_mm": 23.2,
+   "gap_lower_teeth_skull_mm": 7.2,
+   "joint_gap_mm": [
+    3.7,
+    4.7
+   ],
+   "muscle_edges": [
+    0.94,
+    0.98,
+    0.99,
+    1.0,
+    1.01,
+    1.01,
+    1.04
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.96,
+    0.99,
+    1.0,
+    1.0,
+    1.01,
+    1.03,
+    1.06
+   ]
+  },
+  {
+   "angle": 34.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.6,
+   "gap_upper_teeth_jaw_mm": 23.2,
+   "gap_lower_teeth_skull_mm": 8.8,
+   "joint_gap_mm": [
+    3.7,
+    4.7
+   ],
+   "muscle_edges": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "angle": 35.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.6,
+   "gap_upper_teeth_jaw_mm": 23.3,
+   "gap_lower_teeth_skull_mm": 10.5,
+   "joint_gap_mm": [
+    3.7,
+    4.7
+   ],
+   "muscle_edges": [
+    0.96,
+    0.99,
+    0.99,
+    1.0,
+    1.01,
+    1.02,
+    1.06
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.95,
+    0.97,
+    0.99,
+    1.0,
+    1.0,
+    1.01,
+    1.04
+   ]
+  },
+  {
+   "angle": 36.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.5,
+   "gap_upper_teeth_jaw_mm": 23.3,
+   "gap_lower_teeth_skull_mm": 12.3,
+   "joint_gap_mm": [
+    3.6,
+    4.7
+   ],
+   "muscle_edges": [
+    0.91,
+    0.97,
+    0.99,
+    1.0,
+    1.01,
+    1.03,
+    1.12
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.89,
+    0.95,
+    0.98,
+    1.0,
+    1.0,
+    1.01,
+    1.08
+   ]
+  },
+  {
+   "angle": 37.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.4,
+   "gap_upper_teeth_jaw_mm": 23.3,
+   "gap_lower_teeth_skull_mm": 14.1,
+   "joint_gap_mm": [
+    3.5,
+    4.6
+   ],
+   "muscle_edges": [
+    0.87,
+    0.96,
+    0.98,
+    1.0,
+    1.02,
+    1.05,
+    1.19
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.84,
+    0.93,
+    0.97,
+    1.0,
+    1.01,
+    1.02,
+    1.13
+   ]
+  },
+  {
+   "angle": 38.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.4,
+   "gap_upper_teeth_jaw_mm": 23.3,
+   "gap_lower_teeth_skull_mm": 15.1,
+   "joint_gap_mm": [
+    3.5,
+    4.5
+   ],
+   "muscle_edges": [
+    0.83,
+    0.95,
+    0.98,
+    1.0,
+    1.02,
+    1.07,
+    1.25
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.79,
+    0.9,
+    0.96,
+    1.0,
+    1.01,
+    1.03,
+    1.18
+   ]
+  },
+  {
+   "angle": 39.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.4,
+   "gap_upper_teeth_jaw_mm": 23.4,
+   "gap_lower_teeth_skull_mm": 15.8,
+   "joint_gap_mm": [
+    3.5,
+    4.4
+   ],
+   "muscle_edges": [
+    0.8,
+    0.93,
+    0.97,
+    1.0,
+    1.03,
+    1.08,
+    1.31
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.74,
+    0.88,
+    0.95,
+    1.0,
+    1.01,
+    1.04,
+    1.23
+   ]
+  },
+  {
+   "angle": 40.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.3,
+   "gap_upper_teeth_jaw_mm": 23.4,
+   "gap_lower_teeth_skull_mm": 16.4,
+   "joint_gap_mm": [
+    3.4,
+    4.4
+   ],
+   "muscle_edges": [
+    0.76,
+    0.92,
+    0.97,
+    1.0,
+    1.04,
+    1.1,
+    1.37
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.69,
+    0.85,
+    0.94,
+    1.0,
+    1.01,
+    1.04,
+    1.31
+   ]
+  },
+  {
+   "angle": 41.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.3,
+   "gap_upper_teeth_jaw_mm": 23.5,
+   "gap_lower_teeth_skull_mm": 17.0,
+   "joint_gap_mm": [
+    3.3,
+    4.4
+   ],
+   "muscle_edges": [
+    0.73,
+    0.91,
+    0.96,
+    1.0,
+    1.04,
+    1.12,
+    1.43
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.65,
+    0.83,
+    0.93,
+    1.0,
+    1.01,
+    1.05,
+    1.42
+   ]
+  },
+  {
+   "angle": 42.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.2,
+   "gap_upper_teeth_jaw_mm": 23.5,
+   "gap_lower_teeth_skull_mm": 17.7,
+   "joint_gap_mm": [
+    3.2,
+    4.3
+   ],
+   "muscle_edges": [
+    0.7,
+    0.9,
+    0.96,
+    1.0,
+    1.05,
+    1.13,
+    1.5
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.6,
+    0.81,
+    0.92,
+    1.0,
+    1.02,
+    1.06,
+    1.54
+   ]
+  },
+  {
+   "angle": 43.0,
+   "upper_lower": 0,
+   "gap_teeth_mm": 13.2,
+   "gap_upper_teeth_jaw_mm": 23.5,
+   "gap_lower_teeth_skull_mm": 18.5,
+   "joint_gap_mm": [
+    3.0,
+    4.3
+   ],
+   "muscle_edges": [
+    0.67,
+    0.89,
+    0.95,
+    1.0,
+    1.06,
+    1.15,
+    1.56
+   ],
+   "muscle_turned_over": 0,
+   "neck_edges": [
+    0.55,
+    0.79,
+    0.91,
+    1.0,
+    1.02,
+    1.07,
+    1.66
+   ]
+  }
+ ]
+}

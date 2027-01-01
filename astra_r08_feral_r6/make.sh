@@ -1,0 +1,3 @@
+# the head in its three parts, the neck's share in the movement, one Blender file with the jaw bone:  bash make.sh [HEADSTEP]      (body, stump, claws, rods and sinews are round 5's own files)
+cd "$(dirname "$0")"; mkdir -p work/view analysis renders; export PYTHONDONTWRITEBYTECODE=1; P="../bvenv/bin/python -u"; for f in skin_body skin_stump claws rods sinew; do [ -e work/$f.npz ] || ln -s ../../astra_r08_feral_r5/work/$f.npz work/$f.npz; done
+( $P src/g_head.py C ${1:-.0039} && { $P src/g_teeth.py C & $P src/g_rods.py head C & for k in U L S; do $P src/g_skin.py head_$k & done; wait; } && $P src/g_neck.py && BLEND=astra_r08_feral_r6 $P src/g_build.py ) > work/make.log 2>&1; grep "rror\|pieces\|neck:\|built\|^teeth" work/make.log
