@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 D, out = sys.argv[1:3]
 F = lambda s: ImageFont.load_default(size=s)
 ROWS = [("THE SAME IN BOTH ENDINGS: the catch", "safe", [(28, "Standing still, not a hint"), (30, "1/60 s before the hit"), (31, "HIS RIGHT CLAW HOOKS IT, on the left"), (44, "The claw turns up, over the edge")]),
-        ("THE SAME IN BOTH ENDINGS: the claw slides to the other side and forces it up", "safe", [(56, "It starts to slide"), (70, "Slowly, without stopping"), (84, "Past the middle soon"), (100, "The shutter keeps rising")]),
+        ("THE SAME IN BOTH ENDINGS: the claw slides to the other side and forces it up", "safe", [(56, "It starts to slide"), (70, "Slowly, without stopping"), (84, "Getting to the middle"), (100, "The shutter keeps rising")]),
         ("ENDING A: the player wins", "safe", [(122, "Almost at the other side"), (129, "HIS CLAW LOSES ITS GRIP"), (135, "Nothing holds it: it drops"), (139, "SLAMMED SHUT")]),
         ("ENDING B: the monster wins", "fail", [(116, "Still sliding, second claw comes"), (130, "SECOND CLAW GRIPS"), (138, "EXPLODES: legs, hips, back"), (144, "Leaves his hands")]),
         ("ENDING B: the throw and his face", "fail", [(148, "Fully open"), (156, "Arms overhead"), (170, "He comes down into the opening"), (178, "His face: the jumpscare goes on from here")])]

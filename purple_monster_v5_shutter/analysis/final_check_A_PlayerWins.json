@@ -8,10 +8,10 @@
   "in your FBX's own size: 1.271 is not baked in": true,
   "first reader: every point of him is where it should be, on every frame (within 0.001 studs)": true,
   "first reader: nothing goes into the floor": true,
-  "first reader: it ends in its last pose, not back at the start": false,
+  "first reader: it ends in its last pose, not back at the start": true,
   "second reader: every point of him is where it should be, on every frame (within 0.001 studs)": true,
   "second reader: nothing goes into the floor": true,
-  "second reader: it ends in its last pose, not back at the start": false
+  "second reader: it ends in its last pose, not back at the start": true
  },
  "measured": {
   "frames": [
