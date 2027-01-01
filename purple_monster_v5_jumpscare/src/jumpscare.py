@@ -59,11 +59,34 @@ pelvis = line([(0, 29, 0, 0), (.14, 32, 0, 0), (.30, 27, 0, 0), (1.1, 27, 0, 0)]
 chest = line([(0, 28, 0, 0), (.14, 26, 0, 0), (.27, 20, 0, 0), (.34, 27, 0, 0), (.40, 24, 0, 0), (.50, 25.5, 0, 0), (.54, 23.5, 0, 0), (.64, 25.5, 0, 0), (.74, 24, 0, 0), (.95, 25, 0, 0), (1.04, 22, 0, 0), (1.1, 21, 0, 0)])
 # he is blind: the face does not look at anyone, it is simply pushed in.  One hard tick of the head, like an animal that listens, and it stays there
 head = line([(0, 2, -10, 0), (.14, -8, -14, 0), (.26, -12, -14, 0), (.34, -4, -14, 0), (.42, -6, -14, 0), (.575, -5.5, -14, 0), (.615, -4, -16, 9.5), (.66, -5, -15.5, 8), (.80, -4.5, -15.5, 8.6), (.95, -5, -15.5, 8), (1.03, -10, -14, 4), (1.1, -12, -14, 3)])
-jaw = line([(0, 20), (.12, 26), (.22, 40), (.28, 54), (.36, 58), (.41, 40), (.45, 57), (.52, 54), (.57, 57), (.605, 34), (.64, 56), (.72, 52), (.755, 58), (.80, 43), (.83, 57), (.93, 55), (.965, 46), (1.03, 62), (1.1, 64)])
+jaw = line([(0, 20), (.12, 26), (.22, 40), (.28, 54), (.34, 58), (.383, 58), (13 / 30, 36), (.467, 57), (15 / 30, 48), (.517, 57), (16 / 30, 48), (.567, 57), (18 / 30, 32), (19 / 30, 57), (.667, 56), (21 / 30, 42), (.733, 59), (.767, 55), (24 / 30, 37), (25 / 30, 57), (26 / 30, 50), (27 / 30, 59), (28 / 30, 56), (29 / 30, 35), (30 / 30, 58), (31 / 30, 62), (1.05, 57), (32 / 30, 63), (1.1, 64)])
 # the hands, seen from the camera: to the side, in front of it, above it.  They close in once, together, and stay at the edges of the picture
 hand = {"Left": line([(0, 1.7, 1.3, -.3), (.18, 1.60, 1.5, -.25), (.26, 1.85, 1.75, -.25), (.33, 1.90, 1.90, -.30), (.60, 1.88, 1.88, -.30), (.63, 1.80, 1.82, -.28), (.95, 1.80, 1.80, -.28), (1.04, 1.93, 1.72, -.30), (1.1, 1.95, 1.70, -.30)]),
         "Right": line([(0, 1.8, 1.3, -.3), (.18, 1.80, 1.5, -.25), (.26, 2.10, 1.75, -.25), (.33, 2.16, 1.90, -.32), (.60, 2.14, 1.88, -.32), (.63, 2.05, 1.82, -.30), (.95, 2.05, 1.80, -.30), (1.04, 2.20, 1.72, -.32), (1.1, 2.22, 1.70, -.32)])}
 grip = line([(0, 0), (.24, 0), (.33, 1), (.40, .88), (.60, .92), (.63, 1.12), (.80, 1.05), (.95, 1.08), (1.04, 1.25), (1.1, 1.28)])
+
+
+# the head, violently: jerks that hit within one frame and ring out, at uneven moments and never the same way twice, with a fast tremble between them.
+# when (in 1/30 s, so that an import at 30 frames a second keeps every one): nod (+ = down), turn, tilt in degrees, and how far he is thrown at the
+# camera in studs.  The bites of `jaw` fall on the forward ones
+JERKS = [(10, -7, 1, -3, .00), (13, 8, 0, 4, .10), (15, -5, -2, -5, -.02), (16, 5, 1, -4, .04), (18, 9, 1, 6, .12), (19, -4, -1, -2, .00), (21, 5, 2, -7, .05), (24, 8, -1, 5, .11), (25, -6, 1, 3, -.02), (27, -4, -2, -6, .03), (29, 9, 0, 3, .10), (31, -7, 1, -5, .03)]
+RING, FADE = 12.0, .055                                                  # swings a second, seconds to die away
+JERK, TREMBLE = np.array([.4, .8, .9, .4]), np.array([.8, .6, 1.8, .01])  # how much of it he gets: about twice the head movement of the Green Stalker V6
+tremble = line([(0, 0), (.25, 0), (.30, 1), (.40, .8), (.53, .45), (.60, 1), (.68, .6), (.76, .5), (.82, 1), (.90, .7), (1.0, 1.1), (1.1, 1.2)])
+_noise = np.random.default_rng(11).uniform(-1, 1, (64, 4))
+
+
+def shake(t):
+    """nod, turn, tilt, throw: added to the head (and the throw to the body)"""
+    out = np.zeros(4)
+    for at, *size in JERKS:
+        u = t - at / 30 + 1 / FPS
+        if u > 0:
+            v = max(u - 1 / FPS, 0)
+            out += np.array(size) * min(u * FPS, 1) * np.exp(-v / FADE) * np.cos(2 * np.pi * RING * v)
+    k = max(t, 0) * 30                                                   # a new direction thirty times a second
+    i = int(k + 1e-6)
+    return JERK * out + tremble(t) * TREMBLE * (_noise[i] * (1 - k + i) + _noise[i + 1] * (k - i))
 
 
 ROLLED = {"Left": 40, "Right": -20}                                     # his hands are not mirror images: each one shows its long hooked claw this way
@@ -123,6 +146,11 @@ def pose(t, body):
     want = np.array([0, cam[1] + gap(t), cam[2] - below(t)])
     d = (want - f) * smooth((t - .06) / .19)
     c["hips"] = c["hips"] + np.array([d[0], -d[1], d[2]])
+    # the jerks come on top: the head is thrown about on its neck, the body only a little
+    nod, yaw, tilt, throw = shake(t)
+    c["head"] = c["head"] + np.array([nod, yaw, tilt])
+    c["chest"] = c["chest"] + np.array([.12 * nod, 0, 0])
+    c["hips"] = c["hips"] + np.array([0, throw, 0])
     M, legs = body.pose(c)
     arms = {}
     for s in SIDES:
