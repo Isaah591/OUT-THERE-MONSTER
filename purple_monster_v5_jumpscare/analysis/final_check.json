@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "Blender project: only the monster (7 meshes, 20 bones, textures inside) and this one clip, 60 a second": true,
+  "nothing but the skeleton and one movement in the file": true,
+  "the same 20 bones, names, parents and rest pose as your monster": true,
+  "the right length, 60 frames a second": true,
+  "every bone moves except Root, which stays for the game": true,
+  "in your FBX's own size: 1.271 is not baked in": true,
+  "first reader: every point of him is where it should be, on every frame (within 0.001 studs)": true,
+  "first reader: nothing goes into the floor": true,
+  "first reader: it ends in the face, not back at the start": true,
+  "second reader: every point of him is where it should be, on every frame (within 0.001 studs)": true,
+  "second reader: nothing goes into the floor": true,
+  "second reader: it ends in the face, not back at the start": true
+ },
+ "measured": {
+  "frames": [
+   0.0,
+   66.0
+  ],
+  "seconds": 1.1,
+  "first reader: furthest any point is from the Blender project, studs, all 67 frames": 1.1e-05,
+  "second reader: furthest any point is from the Blender project, studs, all 67 frames": 1.4e-05
+ }
+}

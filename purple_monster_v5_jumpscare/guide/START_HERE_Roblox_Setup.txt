@@ -1,0 +1,99 @@
+PURPLE MONSTER V5 - JUMPSCARE
+Setup guide for Roblox Studio
+
+
+WHAT IS IN THIS FOLDER
+----------------------
+
+  START_HERE_Roblox_Setup.txt                  this guide
+  Animation/PurpleMonsterV5_Jumpscare.fbx      the jumpscare. Plays ONCE, 1.1 seconds, 60 frames a second
+  Scripts/PurpleJumpscare_LocalScript.lua      plays the whole attack: monster, camera, light, scream, black screen
+  Blender/PurpleMonsterV5_Jumpscare.blend      the Blender project: your monster, his rig and this animation
+  Preview/                                     how it should look
+
+What happens, in seconds:
+
+  0.00 - 0.08   he is still in his charge: it starts with a moment of his sprint
+  0.08 - 0.26   the lunge: straight at the camera, both arms together, one claw past each side of the player's head
+  0.26 - 0.35   the face hits
+  0.35 - 0.98   he holds the player between his claws, his open mouth in their face, biting in small uneven jerks
+  0.98 - 1.10   he pushes in once more, mouth wide open. Cut to black
+
+The FBX holds only the skeleton and the movement. There is no mesh in it, so importing it cannot change your monster.
+
+
+1. IMPORT AND PUBLISH THE ANIMATION
+-----------------------------------
+
+  1. Save a copy of your place: File > Save to File As.
+  2. Open the Avatar tab and click Animation Editor (some versions call it Clip Editor). Click the purple monster in
+     the 3D view and type a name, for example PurpleJumpscare.
+  3. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation". Choose
+     PurpleMonsterV5_Jumpscare.fbx. Do not use Import 3D for it.
+       - If it asks for a rig type, choose Custom.
+       - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
+       - If it mentions the frame rate, choose 60.
+  4. Looping button OFF. Three dots > Set Animation Priority > Action. (The script sets both again by itself.)
+  5. Press Play in the editor. He lunges on the spot and ends in the attack pose. That is correct: the script moves
+     him at the player.
+  6. Three dots (...) > Publish to Roblox. Set the creator to whoever owns OUT THERE; if a group owns the game,
+     choose that group. Copy the asset ID.
+
+
+2. PUT IT IN YOUR GAME
+----------------------
+
+  1. Copy your finished purple monster (the one at Scale 1.271) into ReplicatedStorage. Keep the name PurpleMonsterV5.
+     The one in Workspace stays where it is.
+  2. In StarterPlayer > StarterPlayerScripts, insert a LocalScript and paste in PurpleJumpscare_LocalScript.lua.
+  3. At the top, put in the animation ID, like this:   "rbxassetid://1234567890"
+     Put the ID of your scream in SCREAM_ID. There is no sound in this package.
+  4. Press Play, then press J. Compare it with Preview/1_PlayersView.mp4.
+
+
+3. START IT WHEN HE REACHES THE DOOR
+------------------------------------
+
+The movement script (PurpleMonster_LocalScript.lua) has a function called "arrived" near the top. Put this line in it,
+in place of the print line under "if flashed then":
+
+     game:GetService("ReplicatedStorage"):WaitForChild("PurpleMonsterJumpscare"):Fire()
+
+Now his charge ends in the jumpscare. Put the same line under "else" if he should also
+attack when he finds the door without being flashed.
+
+Any other LocalScript can start it with the same line. If a server Script should start it, create a RemoteEvent named
+PurpleMonsterJumpscare in ReplicatedStorage yourself and use :FireClient(player). A LocalScript can then no longer
+start it with :Fire().
+
+What comes after the black screen (game over, respawn) goes into the function "finished" near the top of the
+jumpscare script.
+
+
+4. GOOD TO KNOW
+---------------
+
+  - The script uses the copy from ReplicatedStorage and hides the real monster, the player's own body and, if you
+    list it in ALSO_HIDE, a closed door. Afterwards it puts everything back as it was. Only this player sees it.
+  - The camera is turned towards the part named PlayerDoor, so he comes from the door even if the player looks away.
+  - He starts about 15 studs in front of the player. A wall or a closed door closer than that hides the first moments.
+    That is what ALSO_HIDE is for, for example:   local ALSO_HIDE = { "Shutter" }
+  - The player stands still during the attack.
+  - SHAKE is the camera jolt when the face hits. 0 switches it off.
+  - LIGHT is a light on his face, so a dark room does not hide it. Lower it if he looks too bright, 0 switches it off.
+  - When everything works, change TEST_KEY to nil.
+
+
+5. IF SOMETHING IS WRONG
+------------------------
+
+  - Nothing happens, and the Output window shows a warning: the animation ID is missing, or the animation belongs to
+    somebody other than the owner of the game.
+  - The script waits for ever: there is no PurpleMonsterV5 in ReplicatedStorage.
+  - He stands stiff in front of the camera: the ID belongs to another animation, or a bone was renamed.
+  - The face is too high, too low or too far away: the camera is moved by another script at the same time. Only this
+    script may move it during the attack.
+
+
+This was checked in Blender and with a simulated copy of Roblox's animation system. It has not been run in Roblox
+Studio itself, because I cannot open Studio. If something looks different there, tell me what you see.

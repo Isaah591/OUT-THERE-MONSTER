@@ -1,0 +1,147 @@
+{
+ "frames": 66,
+ "seconds": 1.1,
+ "model travels (studs, size 1), camera in front of Root at the start and at the end": [
+  6.104,
+  12.104,
+  6.0
+ ],
+ "arm or leg inside something else, studs, frame": {},
+ "lowest point, studs": 0.002,
+ "legs most stretched, most bent": [
+  0.782,
+  0.283
+ ],
+ "nearest thing in the picture, studs size 1 (Roblox cuts off below 0.39), frame": [
+  [
+   0.71,
+   "RightArm",
+   14
+  ]
+ ],
+ "face: nearest point to the camera per frame": [
+  8.44,
+  8.16,
+  7.87,
+  7.59,
+  7.31,
+  7.04,
+  6.77,
+  6.48,
+  6.18,
+  5.85,
+  5.48,
+  5.07,
+  4.63,
+  4.1,
+  3.48,
+  2.89,
+  2.41,
+  2.0,
+  1.71,
+  1.51,
+  1.38,
+  1.38,
+  1.43,
+  1.46,
+  1.43,
+  1.4,
+  1.41,
+  1.42,
+  1.43,
+  1.43,
+  1.4,
+  1.36,
+  1.36,
+  1.37,
+  1.38,
+  1.38,
+  1.36,
+  1.32,
+  1.28,
+  1.28,
+  1.29,
+  1.3,
+  1.31,
+  1.32,
+  1.32,
+  1.3,
+  1.29,
+  1.27,
+  1.27,
+  1.27,
+  1.29,
+  1.3,
+  1.3,
+  1.29,
+  1.27,
+  1.26,
+  1.24,
+  1.24,
+  1.24,
+  1.25,
+  1.21,
+  1.14,
+  1.07,
+  1.0,
+  0.95,
+  0.92,
+  0.9
+ ],
+ "face never draws back by more than, studs": 0.074,
+ "face in the picture from 0.35 s on: top, bottom (1 = the edge), left, right": [
+  [
+   1.14,
+   1.68
+  ],
+  [
+   -1.06,
+   -0.82
+  ],
+  [
+   -0.66,
+   -0.45
+  ],
+  [
+   0.61,
+   0.89
+  ]
+ ],
+ "head sideways, studs, whole clip": [
+  -0.189,
+  0.337
+ ],
+ "biggest turn in one frame, degrees, bone, frame": [
+  [
+   28.1,
+   "LeftLowerArm",
+   15
+  ],
+  [
+   20.9,
+   "RightLowerLeg",
+   8
+  ],
+  [
+   20.2,
+   "RightLowerLeg",
+   7
+  ],
+  [
+   19.8,
+   "LeftUpperArm",
+   15
+  ],
+  [
+   17.4,
+   "RightLowerLeg",
+   9
+  ],
+  [
+   16.8,
+   "RightLowerArm",
+   16
+  ]
+ ],
+ "first frame against the sprint at 0.07 s: largest difference, studs": 0.0
+}
