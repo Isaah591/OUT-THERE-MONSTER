@@ -1,0 +1,2 @@
+# the body with the cut arm (rods are the same as before; its straps of sinew too, without those of the hand that is gone):  bash body.sh [STEP]
+cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1; P="../bvenv/bin/python -u"; O=../astra_r08_feral_r4/work; cp $O/rods.npz $O/sinew.npz work/; ( $P src/g_form.py ${1:-.0064} && $P src/g_stump.py && $P src/g_skin.py stump && $P src/g_claws.py && $P src/g_skin.py body && $P src/g_rods.py trim ) > work/b.log 2>&1; grep -h "rror" work/b.log; tail -n 2 work/b.log

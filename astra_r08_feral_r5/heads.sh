@@ -1,0 +1,2 @@
+# the head with each of the two eyes (C: clouded, B: ember; everything else the same):  bash heads.sh [STEP]
+cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1; P="../bvenv/bin/python -u"; for k in C B; do ( $P src/g_head.py $k ${1:-.0039} && $P src/g_teeth.py $k && $P src/g_rods.py head $k && $P src/g_skin.py head_$k ) > work/hd_$k.log 2>&1 & done; wait; grep -h "rror" work/hd_?.log; grep -h "size\|^teeth" work/hd_?.log
