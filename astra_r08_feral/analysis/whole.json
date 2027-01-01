@@ -8,6 +8,15 @@
   "head": 1
  },
  "head_to_body_mm": 0.2,
+ "neck muscles, gap to the head minus own radius, mm": [
+  -31.7,
+  -32.4,
+  -15.4,
+  -22.4,
+  -28.9,
+  -38.7,
+  -36.2
+ ],
  "attached": {
   "teeth": {
    "pieces": 69,
@@ -18,11 +27,11 @@
    "not_held": 0
   },
   "claws": {
-   "pieces": 45,
+   "pieces": 47,
    "not_held": 0
   },
   "sinew": {
-   "pieces": 114,
+   "pieces": 160,
    "not_held": 0
   }
  },

@@ -67,6 +67,7 @@ def whole():
     """nothing loose, nothing open, nothing older changed"""
     S = {k: np.load(f'{W}skin_{k}.npz') for k in ('body', 'head')}; T = cKDTree(np.concatenate([s['V'] for s in S.values()])); o = dict(open_edges={k: opened(s['Q']) for k, s in S.items()}, pieces={k: int(pieces(s['V'], s['Q'])[0]) for k, s in S.items()}, head_to_body_mm=round(1000 * float(cKDTree(S['body']['V']).query(S['head']['V'], workers=-1)[0].min()), 1)); far = {}
     for f in ('teeth', 'rods', 'claws', 'sinew'): z = np.load(f'{W}{f}.npz'); k, l = pieces(z['V'], z['Q']); e = T.query(z['V'], workers=-1)[0]; m = np.full(k, 9.); np.minimum.at(m, l, e); far[f] = dict(pieces=int(k), not_held=int((m > .008).sum())); [print('loose', f, i, z['V'][l == i].mean(0).round(3), (m[i] * 1000).round(1), 'mm') for i in np.flatnonzero(m > .008)[:12]]
+    hd = cKDTree(np.load(W + 'form_head.npz')['V']); o['neck muscles, gap to the head minus own radius, mm'] = [round(1000 * (float(hd.query(q['P'][0])[0]) - 1.22 * q['r']), 1) for q in G.C[:7]]
     o['attached'] = far; o['lowest_point_mm'] = {f: round(1000 * float(np.load(f'{W}{f}.npz')['V'][:, 2].min()), 1) for f in ('skin_body', 'claws')}; same = lambda c, f: subprocess.run(['git', '-C', REPO, 'diff', '--quiet', c, '--', f]).returncode == 0; o['older versions unchanged'] = {f: same(c, f) for f, c in (('experimental_02', '8c4dab3'), ('experimental_01', '487f64a'), ('astra_r08_refined', '709a143'), ('astra_r08_r3', '89711e5'))}; return o
 
 

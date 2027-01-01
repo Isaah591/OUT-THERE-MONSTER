@@ -51,4 +51,10 @@ def sinew():
     V, Q, a = B.get(); np.savez(W + 'sinew.npz', V=V, Q=Q, mat=np.full(len(V), 1, np.int8), **a); print('straps', n)
 
 
-if __name__ == '__main__': rods(); sinew()
+def trim():
+    """after the relief of the skin is known: drops straps that no longer touch it"""
+    from scipy import sparse as SP
+    z = np.load(W + 'sinew.npz'); d = {k: z[k] for k in z.files}; V, Q = d['V'], d['Q']; i = Q[:, :3].ravel(); j = Q[:, 1:].ravel(); n, l = SP.csgraph.connected_components(SP.coo_matrix((np.ones(len(i), np.int8), (i, j)), shape=(len(V),) * 2), directed=False); m = np.full(n, 9.); np.minimum.at(m, l, cKDTree(np.load(W + 'skin_body.npz')['V']).query(V, workers=-1)[0]); ok = (m < .006)[l]; r = np.cumsum(ok) - 1; d = {k: (r[Q[ok[Q[:, 0]]]] if k == 'Q' else v[ok] if len(v) == len(V) else v) for k, v in d.items()}; np.savez(W + 'sinew.npz', **d); print('straps kept', int((m < .006).sum()), 'of', n)
+
+
+if __name__ == '__main__': trim() if 'trim' in sys.argv else (rods(), sinew())
