@@ -1,12 +1,12 @@
-"""python package.py      builds the download PurpleMonsterV5_Jumpscare_V3_Final.zip"""
+"""python package.py      builds the download PurpleMonsterV5_Jumpscare_V4_Final.zip"""
 import os, zipfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP = "PurpleMonsterV5_Jumpscare_V3_Final"
+TOP = "PurpleMonsterV5_Jumpscare_V4_Final"
 FILES = {
     "START_HERE_Roblox_Setup.txt": "guide/START_HERE_Roblox_Setup.txt",
-    "Animation/PurpleMonsterV5_Jumpscare_V3.fbx": "PurpleMonsterV5_Jumpscare_V3.fbx",
+    "Animation/PurpleMonsterV5_Jumpscare_V4.fbx": "PurpleMonsterV5_Jumpscare_V4.fbx",
     "Scripts/PurpleJumpscare_LocalScript.lua": "scripts/PurpleJumpscare_LocalScript.lua",
-    "Blender/PurpleMonsterV5_Jumpscare_V3.blend": "PurpleMonsterV5_Jumpscare_V3.blend",
+    "Blender/PurpleMonsterV5_Jumpscare_V4.blend": "PurpleMonsterV5_Jumpscare_V4.blend",
     "Preview/1_PlayersView.mp4": "preview/1_PlayersView.mp4",
     "Preview/2_SideView.mp4": "preview/2_SideView.mp4",
     "Preview/3_FrameByFrame.png": "preview/3_FrameByFrame.png"}

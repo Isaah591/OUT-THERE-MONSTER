@@ -1,11 +1,11 @@
-"""python make_video.py <frames folder> <preview folder>      puts the frames from look.py together (player 0-66, shake 18-32, lead 1-36, side 0-66)"""
+"""python make_video.py <frames folder> <preview folder>      puts the frames from look.py together (player 0-90, shake 18-32, lead 1-36, side 0-90)"""
 import math, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont
 import jumpscare as J
 N, SLOW = round(J.T * J.FPS), 6
 F = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s)
-BEATS = [(0, "still charging"), (J.RUSH, "the lunge"), (J.IMPACT, "the face hits"), (.35, "in your face"), (.98, "the last bite")]
+BEATS = [(0, "still charging"), (J.RUSH, "the lunge"), (J.IMPACT, "the face hits"), (.35, "in your face"), (1.38, "the last bite")]
 stage = lambda f: [n for a, n in BEATS if f / J.FPS >= a - 1e-6][-1]
 
 

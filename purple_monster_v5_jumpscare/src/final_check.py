@@ -6,7 +6,7 @@ import json, os, sys
 import numpy as np
 import bpy, addon_utils
 char, CLIP, clip, project, out = sys.argv[1:6]
-LAST = {"PurpleJumpscare": 66}[CLIP]
+LAST = {"PurpleJumpscare": 90}[CLIP]
 ARM, FPS = "PurpleMonsterV5", 60
 unit = lambda m: m[..., :3, :3] / np.linalg.norm(m[..., :3, :3], axis=-2, keepdims=True)
 parts = lambda ao: sorted((o for o in bpy.data.objects if o.type == "MESH" and o.find_armature() is ao), key=lambda o: o.name)

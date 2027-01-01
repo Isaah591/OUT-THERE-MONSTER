@@ -1,4 +1,4 @@
-PURPLE MONSTER V5 - JUMPSCARE, VERSION 3
+PURPLE MONSTER V5 - JUMPSCARE, VERSION 4
 Setup guide for Roblox Studio
 
 
@@ -6,9 +6,9 @@ WHAT IS IN THIS FOLDER
 ----------------------
 
   START_HERE_Roblox_Setup.txt                  this guide
-  Animation/PurpleMonsterV5_Jumpscare_V3.fbx   the jumpscare. Plays ONCE, 1.1 seconds, 60 frames a second
+  Animation/PurpleMonsterV5_Jumpscare_V4.fbx   the jumpscare. Plays ONCE, 1.5 seconds, 60 frames a second
   Scripts/PurpleJumpscare_LocalScript.lua      plays the whole attack: monster, camera, light, scream, black screen
-  Blender/PurpleMonsterV5_Jumpscare_V3.blend   the Blender project: your monster, his rig and this animation
+  Blender/PurpleMonsterV5_Jumpscare_V4.blend   the Blender project: your monster, his rig and this animation
   Preview/                                     how it should look
 
 What happens, in seconds:
@@ -16,11 +16,11 @@ What happens, in seconds:
   0.00 - 0.08   he is still in his charge: it starts with a moment of his sprint
   0.08 - 0.26   the lunge: straight at the camera, both arms together, one claw past each side of the player's head
   0.26 - 0.35   the face hits
-  0.35 - 0.98   he holds the player between his claws. His head jerks, tilts and trembles, and he bites at their face
-  0.98 - 1.10   he pushes in once more, mouth wide open. Cut to black
+  0.35 - 1.38   he holds the player between his claws. His head jerks, tilts and trembles, and he bites at their face
+  1.38 - 1.50   he pushes in once more, mouth wide open. Cut to black
 
-Already using version 1 or 2? Only the animation is new. Import and publish the new FBX (part 1) and put its ID in
-the script. The script, the length and the timing are the same.
+Already using an earlier version? Only the animation is new. Import and publish the new FBX (part 1) and put its ID in
+the script. The script is the same. It reads the length from the animation.
 
 The FBX holds only the skeleton and the movement. There is no mesh in it, so importing it cannot change your monster.
 
@@ -32,7 +32,7 @@ The FBX holds only the skeleton and the movement. There is no mesh in it, so imp
   2. Open the Avatar tab and click Animation Editor (some versions call it Clip Editor). Click the purple monster in
      the 3D view and type a name, for example PurpleJumpscare.
   3. Click the three dots (...) > Import > From File. Some versions call it "From FBX Animation". Choose
-     PurpleMonsterV5_Jumpscare_V3.fbx. Do not use Import 3D for it.
+     PurpleMonsterV5_Jumpscare_V4.fbx. Do not use Import 3D for it.
        - If it asks for a rig type, choose Custom.
        - If it offers "Imported Rig" or "Zeroed Rotations", choose Imported Rig.
        - If it mentions the frame rate, choose 60.

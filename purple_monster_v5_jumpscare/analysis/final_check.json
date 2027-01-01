@@ -16,10 +16,10 @@
  "measured": {
   "frames": [
    0.0,
-   66.0
+   90.0
   ],
-  "seconds": 1.1,
-  "first reader: furthest any point is from the Blender project, studs, all 67 frames": 1.1e-05,
-  "second reader: furthest any point is from the Blender project, studs, all 67 frames": 1.4e-05
+  "seconds": 1.5,
+  "first reader: furthest any point is from the Blender project, studs, all 91 frames": 1.1e-05,
+  "second reader: furthest any point is from the Blender project, studs, all 91 frames": 1.4e-05
  }
 }

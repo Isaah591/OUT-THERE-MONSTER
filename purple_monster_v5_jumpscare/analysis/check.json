@@ -1,6 +1,6 @@
 {
- "frames": 66,
- "seconds": 1.1,
+ "frames": 90,
+ "seconds": 1.5,
  "model travels (studs, size 1), camera in front of Root at the start and at the end": [
   6.104,
   12.104,
@@ -14,9 +14,9 @@
  ],
  "nearest thing in the picture, studs size 1 (Roblox cuts off below 0.39), frame": [
   [
-   0.64,
+   0.65,
    "Head",
-   66
+   90
   ]
  ],
  "face: nearest point to the camera per frame": [
@@ -78,21 +78,45 @@
   0.89,
   0.87,
   0.87,
-  0.84,
   0.87,
   0.88,
-  0.84,
-  0.77,
-  0.73,
-  0.7,
+  0.88,
+  0.88,
+  0.87,
+  0.9,
+  0.9,
+  0.88,
+  0.86,
+  0.86,
+  0.87,
+  0.88,
+  0.88,
+  0.88,
+  0.87,
+  0.88,
+  0.88,
+  0.87,
+  0.85,
+  0.85,
+  0.85,
+  0.86,
+  0.86,
+  0.86,
+  0.82,
+  0.85,
+  0.86,
+  0.82,
+  0.76,
+  0.72,
+  0.69,
   0.67,
-  0.64
+  0.65
  ],
- "face never draws back by more than, studs": 0.059,
+ "face never draws back by more than, studs": 0.06,
  "face in the picture from 0.35 s on: top, bottom (1 = the edge), left, right": [
   [
    1.37,
-   2.01
+   1.98
   ],
   [
    -1.39,
