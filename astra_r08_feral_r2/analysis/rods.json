@@ -1,0 +1,129 @@
+{
+ "number": {
+  "game": 15,
+  "new": 15
+ },
+ "each_game_rod_has_one": true,
+ "rods": [
+  {
+   "rod": 0,
+   "on_head": false,
+   "apart_cm": 5.2,
+   "out_game_mm": 403,
+   "out_new_mm": 411,
+   "share": 1.02
+  },
+  {
+   "rod": 1,
+   "on_head": false,
+   "apart_cm": 3.0,
+   "out_game_mm": 272,
+   "out_new_mm": 325,
+   "share": 1.19
+  },
+  {
+   "rod": 2,
+   "on_head": false,
+   "apart_cm": 5.8,
+   "out_game_mm": 186,
+   "out_new_mm": 197,
+   "share": 1.06
+  },
+  {
+   "rod": 3,
+   "on_head": false,
+   "apart_cm": 9.9,
+   "out_game_mm": 250,
+   "out_new_mm": 308,
+   "share": 1.23
+  },
+  {
+   "rod": 4,
+   "on_head": false,
+   "apart_cm": 11.1,
+   "out_game_mm": 255,
+   "out_new_mm": 295,
+   "share": 1.16
+  },
+  {
+   "rod": 5,
+   "on_head": false,
+   "apart_cm": 3.0,
+   "out_game_mm": 244,
+   "out_new_mm": 276,
+   "share": 1.13
+  },
+  {
+   "rod": 6,
+   "on_head": false,
+   "apart_cm": 6.9,
+   "out_game_mm": 313,
+   "out_new_mm": 359,
+   "share": 1.15
+  },
+  {
+   "rod": 7,
+   "on_head": false,
+   "apart_cm": 5.7,
+   "out_game_mm": 114,
+   "out_new_mm": 123,
+   "share": 1.08
+  },
+  {
+   "rod": 8,
+   "on_head": false,
+   "apart_cm": 14.7,
+   "out_game_mm": 119,
+   "out_new_mm": 132,
+   "share": 1.1
+  },
+  {
+   "rod": 9,
+   "on_head": false,
+   "apart_cm": 9.2,
+   "out_game_mm": 191,
+   "out_new_mm": 209,
+   "share": 1.09
+  },
+  {
+   "rod": 10,
+   "on_head": false,
+   "apart_cm": 1.8,
+   "out_game_mm": 168,
+   "out_new_mm": 169,
+   "share": 1.01
+  },
+  {
+   "rod": 11,
+   "on_head": false,
+   "apart_cm": 3.0,
+   "out_game_mm": 73,
+   "out_new_mm": 79,
+   "share": 1.08
+  },
+  {
+   "rod": 12,
+   "on_head": true,
+   "apart_cm": 0.1,
+   "out_game_mm": 64,
+   "out_new_mm": 92,
+   "share": 1.43
+  },
+  {
+   "rod": 13,
+   "on_head": true,
+   "apart_cm": 0.0,
+   "out_game_mm": 102,
+   "out_new_mm": 129,
+   "share": 1.27
+  },
+  {
+   "rod": 14,
+   "on_head": true,
+   "apart_cm": 0.0,
+   "out_game_mm": 70,
+   "out_new_mm": 97,
+   "share": 1.38
+  }
+ ]
+}

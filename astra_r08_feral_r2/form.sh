@@ -1,0 +1,2 @@
+# body, head and teeth at a given fineness:  bash form.sh BODYSTEP HEADSTEP
+cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1; P="../bvenv/bin/python -u"; $P src/g_form.py $1 > work/b.log 2>&1 & ($P src/g_head.py $2 && $P src/g_teeth.py) > work/hd.log 2>&1 & wait; $P src/g_rods.py > work/rod.log 2>&1; $P src/g_claws.py >> work/rod.log 2>&1; grep -h "rror" work/rod.log work/b.log work/hd.log; tail -n 1 work/b.log; tail -n 1 work/hd.log

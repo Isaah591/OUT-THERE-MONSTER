@@ -1,0 +1,47 @@
+{
+ "torso_cm": {
+  "game": 75,
+  "last_version": 84,
+  "new": 75
+ },
+ "long_upper_cm": {
+  "game": 33,
+  "last_version": 50,
+  "new": 37
+ },
+ "long_lower_cm": {
+  "game": 38,
+  "last_version": 47,
+  "new": 39
+ },
+ "short_upper_cm": {
+  "game": 33,
+  "last_version": 51,
+  "new": 42
+ },
+ "short_lower_cm": {
+  "game": 36,
+  "last_version": 40,
+  "new": 35
+ },
+ "thigh_right_cm": {
+  "game": 27,
+  "last_version": 44,
+  "new": 34
+ },
+ "thigh_left_cm": {
+  "game": 28,
+  "last_version": 45,
+  "new": 34
+ },
+ "shin_right_cm": {
+  "game": 31,
+  "last_version": 39,
+  "new": 31
+ },
+ "shin_left_cm": {
+  "game": 31,
+  "last_version": 36,
+  "new": 30
+ }
+}

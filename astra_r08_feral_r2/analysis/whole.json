@@ -1,0 +1,49 @@
+{
+ "open_edges": {
+  "body": 0,
+  "head": 0
+ },
+ "pieces": {
+  "body": 1,
+  "head": 1
+ },
+ "head_to_body_mm": 0.3,
+ "neck muscles, gap to the head minus own radius, mm": [
+  -2.6,
+  -4.4,
+  -25.0,
+  -24.7,
+  -7.8,
+  -34.2,
+  -27.3
+ ],
+ "attached": {
+  "teeth": {
+   "pieces": 67,
+   "not_held": 0
+  },
+  "rods": {
+   "pieces": 15,
+   "not_held": 0
+  },
+  "claws": {
+   "pieces": 48,
+   "not_held": 0
+  },
+  "sinew": {
+   "pieces": 129,
+   "not_held": 0
+  }
+ },
+ "lowest_point_mm": {
+  "skin_body": 1.0,
+  "claws": 1.5
+ },
+ "older versions unchanged": {
+  "experimental_02": true,
+  "experimental_01": true,
+  "astra_r08_refined": true,
+  "astra_r08_r3": true,
+  "astra_r08_feral": true
+ }
+}
