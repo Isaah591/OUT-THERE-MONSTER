@@ -1,11 +1,11 @@
 {
  "outline shared with the original": {
-  "front": 0.92,
-  "q34": 0.938,
-  "side": 0.92,
-  "back": 0.916,
-  "q34r": 0.953,
-  "back34": 0.955
+  "front": 0.915,
+  "q34": 0.935,
+  "side": 0.917,
+  "back": 0.912,
+  "q34r": 0.951,
+  "back34": 0.952
  },
  "teeth": {
   "number": 67,
@@ -41,8 +41,8 @@
    "loose": 0
   },
   "sinew": {
-   "pieces": 338,
-   "held_by_the_body": 335,
+   "pieces": 320,
+   "held_by_the_body": 317,
    "loose": 0
   }
  },

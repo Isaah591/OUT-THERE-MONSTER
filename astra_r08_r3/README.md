@@ -21,8 +21,8 @@ The same monster, worked over from head to toe. Nothing here replaces anything: 
 - **Torso and waist:** rib relief on the flanks, a heavier waist, a broken plate over the lower back instead of a straight hem.
 - **Legs and feet:** haunches that carry the trunk, blunt jutting knees, calves, tendons behind knee and heel, open seams where he bends, broad feet with four worn toes, no two alike, with split iron nails.
 - **Head:** the same blocks, sockets and mouth line; large plates instead of many small ones, the old wounds opened down to the cheek muscle, torn iron round the rods. Gums are one worn, receding ridge instead of beads.
-- **Teeth:** shape unchanged. Only the colour is new: older, streaked lengthwise, rotten brown at the root.
-- **Rust:** large plates with their own flat face, age and seams; rust that lifts off in layers near wounds, rods and seams, with quiet iron between; black, rusted and bleached stretches; old blood soaked into the iron round each wound; no polished metal.
+- **Teeth:** shape unchanged. Only the colour is new: old ivory streaked along its length instead of spotted, rotten brown at the root.
+- **Rust:** large plates with their own flat face, age and seams; rust that lifts off in layers near wounds, rods and seams, with quiet iron between; black, rusted and bleached stretches; old blood soaked into the iron round each wound; pits and eaten-through holes; no polished metal.
 - **Removed:** bolts, rivets, cables and the triangular spikes of the previous version. They were my additions, not part of the original design.
 
 ## What stayed (measured, `analysis/`)
@@ -30,9 +30,9 @@ The same monster, worked over from head to toe. Nothing here replaces anything: 
 | | |
 |---|---|
 | Teeth | all 67; every tip in the same place, length unchanged |
-| Rods | all 15; same places, directions and thickness (95–107 % of the original). Each sticks out at least as far as before: 101–121 % for twelve of them, 125 % at the long arm's end, 136 % for one on the skull, 145 % for the one low on the back, because the plate round them has burst open |
+| Rods | all 15; same places, directions and thickness (95–107 % of the original). Each sticks out at least as far as before: 101–118 % for ten of them, 125–128 % for three, 141 % for one on the skull, 149 % for the one low on the back, because the plate round them has burst open. To keep that, the tips moved outwards along their own line by about 1 cm, on three bars by 2–5 cm |
 | Arms | same joints as the original: 2.34 m from shoulder joint to end on the long arm, 1.27 m on the short one |
-| Outline | 92–96 % shared with the original in six views. The differences are mostly the muscle under the arms, the shoulder blades and the kneecaps |
+| Outline | 91–95 % shared with the original in six views. The differences are mostly the muscle under the arms, the shoulder blades and the kneecaps |
 | Loose parts | none |
 | Surface | no open edges; body and head are one closed piece each |
 
@@ -40,18 +40,19 @@ Size of each part against the model in the game (across / front to back, middle 
 
 | Part | Share |
 |---|---|
-| torso | 1.00 / 1.04 |
-| long arm, upper | 1.15 / 1.05 |
-| long arm, lower | 1.01 / 1.02 |
-| short arm, upper | 0.98 / 1.12 |
-| short arm, lower | 1.06 / 1.07 |
-| right thigh | 1.14 / 1.08 |
-| right shin | 1.02 / 1.17 |
-| left thigh | 1.08 / 1.11 |
-| left shin | 1.07 / 1.08 |
-| feet | 1.00–1.01 / 0.98–1.03 |
+| torso | 1.00 / 1.03 |
+| long arm, upper | 1.14 / 1.04 |
+| long arm, lower | 1.00 / 1.01 |
+| short arm, upper | 0.95 / 1.13 |
+| short arm, lower | 1.05 / 1.05 |
+| right thigh | 1.12 / 1.06 |
+| right shin | 0.99 / 1.14 |
+| left thigh | 1.07 / 1.11 |
+| left shin | 1.05 / 1.05 |
+| right foot | 0.99 / 0.94 |
+| left foot | 0.97 / 0.99 |
 
-So he is nowhere slimmer on average. Upper arms, thighs and the right calf are deliberately heavier than in the game. Single stations inside an open wound measure less.
+So no part is more than 6 % slimmer than in the game. The long upper arm, the depth of the short one, the thighs and the right calf are deliberately heavier. Single stations inside an open wound measure less.
 
 ## Pictures
 
@@ -74,4 +75,4 @@ So he is nowhere slimmer on average. Upper arms, thighs and the right calf are d
 
 ## Rebuilding
 
-`build1.sh` (forms and surface), `build2.sh` (parts, colour, Blender file in the git-ignored `work/`), `final.sh` (pictures), `src/a_sheets.py`, `src/a_check.py`, `src/a_rods.py`, `src/a_limbs.py`. `build2.sh` and `a_rods.py` need the `embreex` package (`EMBREE=folder bash build2.sh` if it is not in `bvenv`). The Blender file is about 360 MB, above GitHub's limit, so it is rebuilt by these scripts and not stored here.
+`build1.sh` (forms and surface), `build2.sh` (parts, colour, Blender file in the git-ignored `work/`), `build3.sh` (surface, parts and colour again on the same forms), `final.sh` (pictures), `src/a_sheets.py`, `src/a_check.py`, `src/a_rods.py`, `src/a_limbs.py`. `build2.sh` and `a_rods.py` need the `embreex` package (`EMBREE=folder bash build2.sh` if it is not in `bvenv`). The Blender file is about 360 MB, above GitHub's limit, so it is rebuilt by these scripts and not stored here.
