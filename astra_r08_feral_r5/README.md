@@ -28,6 +28,7 @@ Three changes to the version from round 4, and nothing else. That version stays 
 - **Held by the skull:** strands of dried muscle run from the edges of the tear into the bone all round, some of them grown across the eye itself, in the colours of old leather, rust and bone instead of red. Every strand ends inside the bone. The edge of the socket is uneven, cracks run from it into the bone, old blood has run down over the cheekbone, and the gap behind the cheekbone is black.
 - **No light effect:** only as much light of its own as it needs to be made out in the dark.
 - **A second eye to compare** (`renders/3_eye.jpg`, right column): the same socket with a narrower tear, the eye black and wet with one dull, glowing crack. Everything else about the head is the same. The pale one is used in all other pictures, because it can be made out better by torchlight and is further away from the usual glowing monster eye.
+- **The price:** from a distance the pale eye catches the attention less than the red one did. Seen as a whole figure by torchlight it is a small pale spot, and the teeth take over the face.
 - The other eye socket, with the rod through it, is as it was.
 
 ## The severed arm
