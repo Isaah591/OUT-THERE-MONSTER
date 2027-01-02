@@ -1,0 +1,295 @@
+[
+ {
+  "check": "binary FBX 7.4",
+  "ok": true,
+  "version": 7400,
+  "megabytes": 43.7
+ },
+ {
+  "check": "ten MeshParts with the planned names, nothing else",
+  "ok": true,
+  "names": [
+   "AstraR08_Eyes",
+   "AstraR08_Head",
+   "AstraR08_Jaw",
+   "AstraR08_LeftArm",
+   "AstraR08_LeftLeg",
+   "AstraR08_Muscles",
+   "AstraR08_Neck",
+   "AstraR08_RightArm",
+   "AstraR08_RightLeg",
+   "AstraR08_Torso"
+  ]
+ },
+ {
+  "check": "no skeleton in this file yet",
+  "ok": true
+ },
+ {
+  "check": "40 maps embedded, 1024 x 1024 (the eye 512), colour and normal 24-bit, roughness and metalness 8-bit grey",
+  "ok": true,
+  "found": 40,
+  "wrong": []
+ },
+ {
+  "check": "Head: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 16864,
+  "points": 8440,
+  "pieces": 25,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.030978069138655e-06
+ },
+ {
+  "check": "Jaw: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 11264,
+  "points": 5666,
+  "pieces": 20,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.4084158692639903e-06
+ },
+ {
+  "check": "Muscles: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 6500,
+  "points": 3252,
+  "pieces": 2,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 5.12421729581547e-06
+ },
+ {
+  "check": "Eyes: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 500,
+  "points": 252,
+  "pieces": 1,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 0.00017759633192326874
+ },
+ {
+  "check": "Neck: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 12730,
+  "points": 6369,
+  "pieces": 21,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.1183740298292832e-06
+ },
+ {
+  "check": "Torso: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 19068,
+  "points": 9570,
+  "pieces": 46,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.045256340148626e-06
+ },
+ {
+  "check": "RightArm: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 16992,
+  "points": 8552,
+  "pieces": 54,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 2.0658314952015644e-06
+ },
+ {
+  "check": "LeftArm: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 17282,
+  "points": 8667,
+  "pieces": 33,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.8227574400953017e-06
+ },
+ {
+  "check": "RightLeg: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 15654,
+  "points": 7845,
+  "pieces": 21,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 5.805537512060255e-05
+ },
+ {
+  "check": "LeftLeg: under 20,000 triangles, closed, every piece facing outwards, one material, one texture layout inside 0 to 1, no collapsed triangle",
+  "ok": true,
+  "triangles": 15822,
+  "points": 7959,
+  "pieces": 30,
+  "open_edges": 0,
+  "edges_with_more_than_two": 0,
+  "facing_inwards": 0,
+  "smallest_area_studs2": 1.2286480341572315e-05
+ },
+ {
+  "check": "all triangles together",
+  "ok": true,
+  "triangles": 132676,
+  "purple_monster_v5": 112000
+ },
+ {
+  "check": "size: everything but the rods ends where it does in the sculpt (divided by 0.28 m per stud), on all six sides",
+  "ok": true,
+  "largest_difference_mm": 0.9,
+  "metres": [
+   2.181999921798706,
+   2.378000020980835,
+   2.7130000591278076
+  ]
+ },
+ {
+  "check": "the rods stand out as far as in the sculpt; only the sharp corners of their cut ends are rounder",
+  "ok": true,
+  "largest_difference_mm": 6.9,
+  "studs": [
+   8.428999900817871,
+   8.491999626159668,
+   10.003999710083008
+  ]
+ },
+ {
+  "check": "stands on the floor",
+  "ok": true,
+  "lowest_studs": 0.0006
+ },
+ {
+  "check": "file axes: Y up; the same as in the earlier monsters",
+  "ok": true,
+  "UpAxis": 1,
+  "UpAxisSign": 1,
+  "FrontAxis": 2,
+  "FrontAxisSign": -1,
+  "CoordAxis": 0,
+  "CoordAxisSign": -1,
+  "UnitScaleFactor": 100.0
+ },
+ {
+  "check": "faces the front",
+  "ok": true,
+  "head_ahead_of_torso_m": 0.898
+ },
+ {
+  "check": "not mirrored: his long arm is his right, the stump his left",
+  "ok": true,
+  "lowest_point_right_m": 0.002,
+  "lowest_point_left_m": 1.013
+ },
+ {
+  "check": "the parts of the body meet point for point, no gaps",
+  "ok": true,
+  "border_points_without_a_partner": 0,
+  "shared": {
+   "Neck-Torso": 595,
+   "Torso-RightArm": 163,
+   "Torso-LeftArm": 147,
+   "Torso-RightLeg": 90,
+   "Torso-LeftLeg": 123
+  }
+ },
+ {
+  "check": "every tooth is whole and belongs to one jaw (three forked teeth are two pieces each)",
+  "ok": true,
+  "pieces_and_teeth": {
+   "Head": [
+    21,
+    19
+   ],
+   "Jaw": [
+    19,
+    18
+   ]
+  }
+ },
+ {
+  "check": "the head follows the sculpt closely; the body bridges cracks up to about 2 cm deep",
+  "ok": true,
+  "Head": {
+   "median_mm": 1.5,
+   "p95_mm": 3.0
+  },
+  "Jaw": {
+   "median_mm": 1.4,
+   "p95_mm": 2.9
+  },
+  "Muscles": {
+   "median_mm": 1.3,
+   "p95_mm": 2.2
+  },
+  "Eyes": {
+   "median_mm": 1.5,
+   "p95_mm": 2.7
+  },
+  "Neck": {
+   "median_mm": 2.7,
+   "p95_mm": 12.0
+  },
+  "Torso": {
+   "median_mm": 2.6,
+   "p95_mm": 10.8
+  },
+  "RightArm": {
+   "median_mm": 2.6,
+   "p95_mm": 7.6
+  },
+  "LeftArm": {
+   "median_mm": 2.2,
+   "p95_mm": 6.2
+  },
+  "RightLeg": {
+   "median_mm": 2.3,
+   "p95_mm": 5.6
+  },
+  "LeftLeg": {
+   "median_mm": 2.4,
+   "p95_mm": 6.5
+  }
+ },
+ {
+  "check": "same axes and units in the files of all monsters",
+  "ok": true,
+  "ASTRA R08, in the game now": {
+   "height_studs": 10.3,
+   "width_studs": 8.44,
+   "depth_studs": 8.84,
+   "triangles": 24484
+  },
+  "Green Stalker V17": {
+   "height_studs": 8.41,
+   "width_studs": 5.33,
+   "depth_studs": 3.28,
+   "triangles": 110136
+  },
+  "Purple Monster V5": {
+   "height_studs": 8.61,
+   "width_studs": 5.59,
+   "depth_studs": 4.43,
+   "triangles": 119332
+  },
+  "ASTRA R08, round 6": {
+   "height_studs": 10.0,
+   "width_studs": 8.43,
+   "depth_studs": 8.49,
+   "triangles": 132676
+  }
+ }
+]

@@ -1,0 +1,425 @@
+{
+ "34 degrees": {
+  "places": {
+   "mouth": {
+    "average_mm2": 0.3,
+    "worst_mm2": 19.7,
+    "closing_piece_in_front_average_mm2": 0.1,
+    "closing_piece_in_front_worst_mm2": 3.1
+   },
+   "face": {
+    "average_mm2": 0.0,
+    "worst_mm2": 0.0,
+    "closing_piece_in_front_average_mm2": 0.0,
+    "closing_piece_in_front_worst_mm2": 1.2
+   },
+   "joint_right": {
+    "average_mm2": 0.2,
+    "worst_mm2": 12.8,
+    "closing_piece_in_front_average_mm2": 0.1,
+    "closing_piece_in_front_worst_mm2": 2.2
+   },
+   "joint_left": {
+    "average_mm2": 0.0,
+    "worst_mm2": 0.0,
+    "closing_piece_in_front_average_mm2": 0.2,
+    "closing_piece_in_front_worst_mm2": 2.5
+   },
+   "throat": {
+    "average_mm2": 0.3,
+    "worst_mm2": 19.2,
+    "closing_piece_in_front_average_mm2": 1.5,
+    "closing_piece_in_front_worst_mm2": 29.8
+   },
+   "nape": {
+    "average_mm2": 0.0,
+    "worst_mm2": 1.2,
+    "closing_piece_in_front_average_mm2": 0.2,
+    "closing_piece_in_front_worst_mm2": 3.0
+   },
+   "shoulder_right": {
+    "average_mm2": 0.1,
+    "worst_mm2": 5.5,
+    "closing_piece_in_front_average_mm2": 0.2,
+    "closing_piece_in_front_worst_mm2": 7.5
+   },
+   "shoulder_left": {
+    "average_mm2": 0.5,
+    "worst_mm2": 29.2,
+    "closing_piece_in_front_average_mm2": 0.3,
+    "closing_piece_in_front_worst_mm2": 5.5
+   },
+   "belly": {
+    "average_mm2": 2.4,
+    "worst_mm2": 25.0,
+    "closing_piece_in_front_average_mm2": 0.7,
+    "closing_piece_in_front_worst_mm2": 20.1
+   },
+   "hips": {
+    "average_mm2": 0.0,
+    "worst_mm2": 0.0,
+    "closing_piece_in_front_average_mm2": 0.6,
+    "closing_piece_in_front_worst_mm2": 4.2
+   },
+   "elbow_right": {
+    "average_mm2": 0.0,
+    "worst_mm2": 0.0,
+    "closing_piece_in_front_average_mm2": 0.1,
+    "closing_piece_in_front_worst_mm2": 5.8
+   },
+   "stump": {
+    "average_mm2": 0.4,
+    "worst_mm2": 24.8,
+    "closing_piece_in_front_average_mm2": 0.0,
+    "closing_piece_in_front_worst_mm2": 0.0
+   },
+   "knees": {
+    "average_mm2": 0.0,
+    "worst_mm2": 0.0,
+    "closing_piece_in_front_average_mm2": 0.2,
+    "closing_piece_in_front_worst_mm2": 3.1
+   }
+  },
+  "spots": [
+   {
+    "mm2": 29.2,
+    "seen_from": 1,
+    "place": "shoulder_left",
+    "part": "Torso",
+    "deeper_mm": 7.7,
+    "at": [
+     0.041,
+     0.08,
+     1.913
+    ],
+    "view": [
+     219,
+     -25
+    ]
+   },
+   {
+    "mm2": 24.5,
+    "seen_from": 1,
+    "place": "stump",
+    "part": "Torso",
+    "deeper_mm": 8.1,
+    "at": [
+     0.041,
+     0.079,
+     1.915
+    ],
+    "view": [
+     216,
+     35
+    ]
+   },
+   {
+    "mm2": 24.3,
+    "seen_from": 9,
+    "place": "belly",
+    "part": "Torso",
+    "deeper_mm": 8.6,
+    "at": [
+     0.041,
+     0.08,
+     1.914
+    ],
+    "view": [
+     207,
+     15
+    ]
+   },
+   {
+    "mm2": 16.0,
+    "seen_from": 1,
+    "place": "mouth",
+    "part": "Torso",
+    "deeper_mm": 9.4,
+    "at": [
+     0.043,
+     0.083,
+     1.915
+    ],
+    "view": [
+     168,
+     -5
+    ]
+   },
+   {
+    "mm2": 15.2,
+    "seen_from": 1,
+    "place": "throat",
+    "part": "Torso",
+    "deeper_mm": 9.5,
+    "at": [
+     0.043,
+     0.082,
+     1.915
+    ],
+    "view": [
+     168,
+     -5
+    ]
+   },
+   {
+    "mm2": 12.5,
+    "seen_from": 1,
+    "place": "joint_right",
+    "part": "Torso",
+    "deeper_mm": 9.4,
+    "at": [
+     0.043,
+     0.082,
+     1.915
+    ],
+    "view": [
+     168,
+     -5
+    ]
+   },
+   {
+    "mm2": 4.5,
+    "seen_from": 1,
+    "place": "shoulder_right",
+    "part": "Torso",
+    "deeper_mm": 10.9,
+    "at": [
+     0.045,
+     0.086,
+     1.913
+    ],
+    "view": [
+     138,
+     -5
+    ]
+   }
+  ],
+  "closing_pieces_in_front": [
+   {
+    "part": "Neck",
+    "triangle": 47716,
+    "mm2": 25,
+    "in_front_mm": 1.0,
+    "at": [
+     -0.061,
+     -0.631,
+     1.98
+    ],
+    "view": [
+     9,
+     -25
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66483,
+    "mm2": 20,
+    "in_front_mm": 7.1,
+    "at": [
+     0.331,
+     -0.786,
+     2.359
+    ],
+    "view": [
+     36,
+     35
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66662,
+    "mm2": 7,
+    "in_front_mm": 1.2,
+    "at": [
+     -0.062,
+     -0.631,
+     1.98
+    ],
+    "view": [
+     348,
+     -5
+    ]
+   },
+   {
+    "part": "Neck",
+    "triangle": 47807,
+    "mm2": 5,
+    "in_front_mm": 0.7,
+    "at": [
+     -0.03,
+     -0.26,
+     2.292
+    ],
+    "view": [
+     237,
+     15
+    ]
+   },
+   {
+    "part": "LeftLeg",
+    "triangle": 132644,
+    "mm2": 4,
+    "in_front_mm": 1.5,
+    "at": [
+     0.166,
+     0.24,
+     1.289
+    ],
+    "view": [
+     267,
+     15
+    ]
+   },
+   {
+    "part": "Neck",
+    "triangle": 47838,
+    "mm2": 4,
+    "in_front_mm": 1.6,
+    "at": [
+     0.11,
+     -0.589,
+     1.863
+    ],
+    "view": [
+     330,
+     -50
+    ]
+   },
+   {
+    "part": "Neck",
+    "triangle": 47735,
+    "mm2": 4,
+    "in_front_mm": 0.9,
+    "at": [
+     0.33,
+     -0.735,
+     2.457
+    ],
+    "view": [
+     96,
+     35
+    ]
+   },
+   {
+    "part": "LeftLeg",
+    "triangle": 132548,
+    "mm2": 3,
+    "in_front_mm": 0.5,
+    "at": [
+     0.167,
+     0.243,
+     1.292
+    ],
+    "view": [
+     147,
+     15
+    ]
+   },
+   {
+    "part": "Neck",
+    "triangle": 47818,
+    "mm2": 3,
+    "in_front_mm": 3.1,
+    "at": [
+     -0.024,
+     -0.56,
+     2.449
+    ],
+    "view": [
+     207,
+     15
+    ]
+   },
+   {
+    "part": "Neck",
+    "triangle": 47383,
+    "mm2": 3,
+    "in_front_mm": 2.2,
+    "at": [
+     0.324,
+     -0.675,
+     2.465
+    ],
+    "view": [
+     126,
+     35
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66904,
+    "mm2": 1,
+    "in_front_mm": 0.8,
+    "at": [
+     -0.497,
+     -0.572,
+     2.014
+    ],
+    "view": [
+     30,
+     -50
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66817,
+    "mm2": 1,
+    "in_front_mm": 4.5,
+    "at": [
+     0.336,
+     -0.026,
+     1.403
+    ],
+    "view": [
+     87,
+     15
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66648,
+    "mm2": 1,
+    "in_front_mm": 0.5,
+    "at": [
+     -0.0,
+     -0.432,
+     2.394
+    ],
+    "view": [
+     177,
+     15
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 65719,
+    "mm2": 1,
+    "in_front_mm": 0.5,
+    "at": [
+     0.563,
+     -0.795,
+     2.158
+    ],
+    "view": [
+     66,
+     35
+    ]
+   },
+   {
+    "part": "Torso",
+    "triangle": 66855,
+    "mm2": 1,
+    "in_front_mm": 3.2,
+    "at": [
+     -0.025,
+     -0.561,
+     2.45
+    ],
+    "view": [
+     246,
+     35
+    ]
+   }
+  ]
+ }
+}

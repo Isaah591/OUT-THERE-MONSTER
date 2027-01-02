@@ -1,0 +1,26 @@
+{
+ "Neck": {
+  "skin_deeper_than_6mm": 0.1749,
+  "skin_deeper_than_22mm": 0.0893
+ },
+ "Torso": {
+  "skin_deeper_than_6mm": 0.1457,
+  "skin_deeper_than_22mm": 0.07
+ },
+ "RightArm": {
+  "skin_deeper_than_6mm": 0.1073,
+  "skin_deeper_than_22mm": 0.0495
+ },
+ "LeftArm": {
+  "skin_deeper_than_6mm": 0.0877,
+  "skin_deeper_than_22mm": 0.0406
+ },
+ "RightLeg": {
+  "skin_deeper_than_6mm": 0.0705,
+  "skin_deeper_than_22mm": 0.0348
+ },
+ "LeftLeg": {
+  "skin_deeper_than_6mm": 0.0864,
+  "skin_deeper_than_22mm": 0.045
+ }
+}

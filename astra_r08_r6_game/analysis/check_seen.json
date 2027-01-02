@@ -1,0 +1,42 @@
+{
+ "neck": {
+  "in_the_colour_of_the_skin_beside_it_mm2": {
+   "average": 1.8,
+   "worst": 11.6
+  },
+  "dark_mm2": {
+   "average": 6.3,
+   "worst": 79.3
+  }
+ },
+ "shoulder_right": {
+  "in_the_colour_of_the_skin_beside_it_mm2": {
+   "average": 0.5,
+   "worst": 10.0
+  },
+  "dark_mm2": {
+   "average": 1.7,
+   "worst": 14.0
+  }
+ },
+ "shoulder_left": {
+  "in_the_colour_of_the_skin_beside_it_mm2": {
+   "average": 2.0,
+   "worst": 12.0
+  },
+  "dark_mm2": {
+   "average": 1.2,
+   "worst": 11.0
+  }
+ },
+ "hips": {
+  "in_the_colour_of_the_skin_beside_it_mm2": {
+   "average": 0.2,
+   "worst": 6.5
+  },
+  "dark_mm2": {
+   "average": 1.5,
+   "worst": 6.5
+  }
+ }
+}

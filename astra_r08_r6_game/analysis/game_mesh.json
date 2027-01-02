@@ -1,0 +1,312 @@
+{
+ "parts": {
+  "Head": {
+   "vertices": 8440,
+   "triangles": 16864,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 12500,
+    "teeth": 3974,
+    "rods": 390
+   },
+   "size_studs": [
+    2.668,
+    2.459,
+    2.62
+   ],
+   "pieces": 25,
+   "charts": 206,
+   "uv_area_used": 0.545,
+   "folded_area": 0.0016,
+   "rays_missed": 0.006808155662906917,
+   "map_used": 0.5364990234375
+  },
+  "Jaw": {
+   "vertices": 5666,
+   "triangles": 11264,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 7500,
+    "teeth": 3764
+   },
+   "size_studs": [
+    2.108,
+    1.438,
+    1.883
+   ],
+   "pieces": 20,
+   "charts": 136,
+   "uv_area_used": 0.545,
+   "folded_area": 0.0005,
+   "rays_missed": 0.002749047983062729,
+   "map_used": 0.5399525165557861
+  },
+  "Muscles": {
+   "vertices": 3252,
+   "triangles": 6500,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 6500
+   },
+   "size_studs": [
+    1.437,
+    0.596,
+    1.918
+   ],
+   "pieces": 2,
+   "charts": 61,
+   "uv_area_used": 0.617,
+   "folded_area": 0.0004,
+   "rays_missed": 0.0016089676548179902,
+   "map_used": 0.6129264831542969
+  },
+  "Eyes": {
+   "vertices": 252,
+   "triangles": 500,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "eye": 500
+   },
+   "size_studs": [
+    0.315,
+    0.315,
+    0.315
+   ],
+   "pieces": 1,
+   "charts": 4,
+   "uv_area_used": 0.635,
+   "folded_area": 0.0,
+   "rays_missed": 0.0007339041142243551,
+   "map_used": 0.6336679458618164
+  },
+  "Neck": {
+   "vertices": 6369,
+   "triangles": 12730,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 10999,
+    "rods": 482,
+    "claws": 312,
+    "straps": 256
+   },
+   "size_studs": [
+    3.24,
+    4.322,
+    3.779
+   ],
+   "pieces": 21,
+   "charts": 221,
+   "uv_area_used": 0.588,
+   "folded_area": 0.0048,
+   "cap": {
+    "borders": [
+     573,
+     9,
+     5
+    ],
+    "triangles": 681,
+    "outside_mm2": 4.5,
+    "outside_mm": 0.34
+   },
+   "cap_square": [
+    798,
+    683,
+    31
+   ],
+   "rays_missed": 0.011178152495366458,
+   "map_used": 0.5765948295593262
+  },
+  "Torso": {
+   "vertices": 9570,
+   "triangles": 19068,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 14299,
+    "rods": 672,
+    "claws": 2524,
+    "straps": 288
+   },
+   "size_studs": [
+    5.074,
+    4.398,
+    5.077
+   ],
+   "pieces": 46,
+   "charts": 366,
+   "uv_area_used": 0.574,
+   "folded_area": 0.0038,
+   "cap": {
+    "borders": [
+     89,
+     132,
+     573,
+     144,
+     123,
+     19,
+     15,
+     9,
+     5
+    ],
+    "triangles": 1285,
+    "outside_mm2": 4.3,
+    "outside_mm": 0.79
+   },
+   "cap_square": [
+    419,
+    215,
+    29
+   ],
+   "rays_missed": 0.012440112361764302,
+   "map_used": 0.5616743564605713
+  },
+  "RightArm": {
+   "vertices": 8552,
+   "triangles": 16992,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 13499,
+    "rods": 688,
+    "claws": 1956,
+    "straps": 672
+   },
+   "size_studs": [
+    3.582,
+    4.41,
+    7.708
+   ],
+   "pieces": 54,
+   "charts": 412,
+   "uv_area_used": 0.588,
+   "folded_area": 0.0033,
+   "cap": {
+    "borders": [
+     144,
+     19
+    ],
+    "triangles": 177,
+    "outside_mm2": 0.0,
+    "outside_mm": 0.07
+   },
+   "cap_square": [
+    827,
+    369,
+    21
+   ],
+   "rays_missed": 0.012691702271194063,
+   "map_used": 0.5757350921630859
+  },
+  "LeftArm": {
+   "vertices": 8667,
+   "triangles": 17282,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 10999,
+    "rods": 150,
+    "straps": 480,
+    "stump": 5500
+   },
+   "size_studs": [
+    1.859,
+    2.979,
+    4.263
+   ],
+   "pieces": 33,
+   "charts": 270,
+   "uv_area_used": 0.604,
+   "folded_area": 0.0058,
+   "cap": {
+    "borders": [
+     132,
+     15
+    ],
+    "triangles": 153,
+    "outside_mm2": 0.0,
+    "outside_mm": 0.0
+   },
+   "cap_square": [
+    99,
+    10,
+    39
+   ],
+   "rays_missed": 0.007919781178055035,
+   "map_used": 0.5953741073608398
+  },
+  "RightLeg": {
+   "vertices": 7845,
+   "triangles": 15654,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 14499,
+    "rods": 110,
+    "claws": 720,
+    "straps": 224
+   },
+   "size_studs": [
+    1.655,
+    3.275,
+    5.155
+   ],
+   "pieces": 21,
+   "charts": 185,
+   "uv_area_used": 0.591,
+   "folded_area": 0.0025,
+   "cap": {
+    "borders": [
+     89
+    ],
+    "triangles": 101,
+    "outside_mm2": 0.0,
+    "outside_mm": 0.0
+   },
+   "cap_square": [
+    967,
+    118,
+    45
+   ],
+   "rays_missed": 0.005667161364065479,
+   "map_used": 0.5838460922241211
+  },
+  "LeftLeg": {
+   "vertices": 7959,
+   "triangles": 15822,
+   "edges_not_shared_by_two": 0,
+   "surfaces": {
+    "skin": 14499,
+    "rods": 116,
+    "claws": 700,
+    "straps": 368
+   },
+   "size_studs": [
+    1.899,
+    3.395,
+    5.322
+   ],
+   "pieces": 30,
+   "charts": 206,
+   "uv_area_used": 0.6,
+   "folded_area": 0.0032,
+   "cap": {
+    "borders": [
+     123
+    ],
+    "triangles": 139,
+    "outside_mm2": 0.0,
+    "outside_mm": 0.11
+   },
+   "cap_square": [
+    972,
+    416,
+    41
+   ],
+   "rays_missed": 0.008866823196505768,
+   "map_used": 0.5905733108520508
+  }
+ },
+ "triangles": 132676,
+ "size_studs": [
+  8.429,
+  8.492,
+  10.004
+ ],
+ "lowest_point_studs": 0.0006
+}
