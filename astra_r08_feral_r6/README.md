@@ -56,13 +56,13 @@ Until round 5 the head was one closed lump, modelled with its mouth open. It cou
 | 34° | 0 | 13.6 mm | 23.2 mm | 8.8 mm | 3.7 / 4.7 mm | 1.00 to 1.00 | 0 | 1.00 to 1.00 |
 | 43° | 0 | 13.2 mm | 23.5 mm | 18.5 mm | 3.0 / 4.3 mm | 0.95 to 1.06 | 0 | 0.91 to 1.02 |
 
-All 44 angles are in `analysis/jaw.json`. Muscles run into the bone and into the neck at their ends on purpose; that is not counted as cutting.
+All 44 angles are in `analysis/jaw.json`. Two things are grown together on purpose and are not counted as cutting: every tooth has its root in its own jaw, and the muscles run into the bone and into the neck at their ends.
 
-**Found and repaired on the way:** two thin upper needles had no free path at any place, teeth of the two jaws crossed when the mouth shut, the chewing muscles crossed back teeth, two plates at the right joint rubbed, the front of the neck stood inside the mouth and showed as rust behind the teeth, a gap opened under the chin when the mouth shut, the neck would have slid along the bar that runs through it, and the tip of one needle came out below the shut jaw (it touched nothing, but looked as if it went through).
+**Found and repaired on the way:** two thin upper needles had no free path at any place, teeth of the two jaws crossed when the mouth shut, the chewing muscles crossed back teeth, two plates at the right joint rubbed, the front of the neck stood inside the mouth and showed as rust behind the teeth, a gap opened under the chin when the mouth shut, the neck would have slid along the bar that runs through it, and the tip of one needle came out below the shut jaw (it touched nothing, but looked as if it went through). The underside of the chin was painted in the black of the throat and looked like a hole when shut; now it is raw muscle.
 
 ## What that changed about the teeth
 
-- **37 instead of 39 teeth:** the two thin needles without a free path are gone (30 and 21 cm, in the second row, one on each side of the middle).
+- **37 instead of 39 teeth:** the two thin needles without a free path are gone (30 and 21 cm, in the second row, one on each side of the middle). `analysis/teeth.json` counts 40 pieces, because three forked teeth are made of two each.
 - **Three are shorter,** all at the back or in the second row: 32 to 28 cm, 32 to 27 cm and a needle from 26 to 20 cm. All others have exactly the length they had, the longest 41 cm.
 - **Places and angles:** the roots moved by 2 cm in the middle value (at most 7), the teeth turned by 14° (at most 25). Shapes, thicknesses and the mix of giants, grown-wrong teeth and needles are the same.
 - The tusk outside his right cheek is there as before and goes with the jaw.
@@ -97,6 +97,7 @@ All 44 angles are in `analysis/jaw.json`. Muscles run into the bone and into the
 - The jaw only opens and shuts. It has no sideways movement, and the lips and cheeks have no muscles of their own.
 - Only the jaw has a bone. The rest of the skeleton and the animations come after approval.
 - When shut, 106 of the 95,704 triangles of the muscles fold over, deep at the back where strands are squeezed together. The sculpt is approved in the open pose, so the shut pose is the one with the most squeeze.
+- When shut, the front of the neck is pulled taut under the chin: 99 of 100 edges there grow to at most 1.45 times their length, but one in a thousand passes 1.98 times and the single worst reaches 5.63 times. In the pictures no tear or smear can be seen there; on the game mesh this is the place to watch.
 - The torch light only approximates the game.
 
 ## Rebuilding

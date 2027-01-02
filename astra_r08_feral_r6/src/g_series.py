@@ -5,7 +5,7 @@ import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import g_view as A, bpy  # noqa: E401,E402
 import heads as HD  # noqa: E402
-import r_look as L  # noqa: E402
+L = A.L
 PARTS = dict(HeadSkull=(.30, .33, .38), TeethUpper=(.10, .36, .78), HeadJaw=(.36, .20, .08), TeethLower=(.95, .42, .05), HeadMuscles=(.40, .07, .09), Eyes=(.8, .02, .02), HeadRods=(.12, .12, .13))
 if __name__ == '__main__':
     f, name, light, h, n, angles = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), [float(a) for a in sys.argv[6].split()]; sc = A.load(f); jaw = bpy.data.objects['AstraFeral_Rig'].pose.bones['Jaw']
