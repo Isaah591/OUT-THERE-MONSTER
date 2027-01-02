@@ -1,0 +1,227 @@
+[
+ {
+  "check": "Head: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Jaw: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Muscles: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Eyes: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Neck: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Torso: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "RightArm: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "LeftArm: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "RightLeg: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "LeftLeg: points, faces, UV, normals and material bit for bit as in the game model",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "30 bones, one root",
+  "passed": true,
+  "measured": "30"
+ },
+ {
+  "check": "Root on the floor at the origin, skeleton not turned or scaled",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "parents as planned",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "the game ASTRA's bone names, without LeftWrist and LeftHand, plus five claws",
+  "passed": true,
+  "measured": "['LeftHand', 'LeftWrist', 'RightClaw1', 'RightClaw2', 'RightClaw3', 'RightClaw4', 'RightClaw5']"
+ },
+ {
+  "check": "Head: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Jaw: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Muscles: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Eyes: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Neck: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "Torso: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "RightArm: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "LeftArm: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "RightLeg: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "LeftLeg: skinned to the one skeleton, plain linear skinning as Roblox uses",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "at most 4 bones on every point",
+  "passed": true,
+  "measured": "4"
+ },
+ {
+  "check": "weights add up to 1",
+  "passed": true,
+  "measured": "4.8e-08"
+ },
+ {
+  "check": "nothing hangs on Root",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "every other bone moves some of the skin",
+  "passed": true,
+  "measured": "least: (74, 'RightClaw5')"
+ },
+ {
+  "check": "points shared by two MeshParts carry identical weights",
+  "passed": true,
+  "measured": "0.0e+00"
+ },
+ {
+  "check": "19 upper teeth, each whole on the skull",
+  "passed": true,
+  "measured": "19"
+ },
+ {
+  "check": "18 lower teeth, each whole on the jaw",
+  "passed": true,
+  "measured": "18"
+ },
+ {
+  "check": "skull, jaw and eye stiff",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "5 long claws, each whole on its own bone",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "15 rods, each moves as one stiff piece",
+  "passed": true,
+  "measured": "15"
+ },
+ {
+  "check": "the torn stump stiff on the lower arm",
+  "passed": true,
+  "measured": "2730"
+ },
+ {
+  "check": "test poses inside every limit",
+  "passed": true,
+  "measured": "53 of 53"
+ },
+ {
+  "check": "no gap between MeshParts in any pose",
+  "passed": true,
+  "measured": "0.0 mm"
+ },
+ {
+  "check": "no opening into the body in any pose",
+  "passed": true,
+  "measured": "at most 0.069 per thousand of the picture more than at rest"
+ },
+ {
+  "check": "jaw, 44 angles with the full skeleton: nothing touches",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "jaw with head, neck and body moving, 88 tests: nothing touches",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "skull, jaw, teeth and eye land exactly where the approved jaw test put them",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "chewing muscles within 1 mm of the approved jaw test",
+  "passed": true,
+  "measured": "0.697 mm"
+ },
+ {
+  "check": "26 turning directions as written in the bone list",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "head tilts to his right with +Y",
+  "passed": true,
+  "measured": ""
+ },
+ {
+  "check": "claws close towards the middle of the hand with +X",
+  "passed": true,
+  "measured": ""
+ }
+]

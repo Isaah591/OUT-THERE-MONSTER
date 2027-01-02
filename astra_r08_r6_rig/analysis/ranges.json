@@ -1,0 +1,382 @@
+{
+ "neck_turn": {
+  "+": [
+   25,
+   "turned 20.92 cm2, longest 1.637"
+  ],
+  "-": [
+   -15,
+   "turned 16.94 cm2"
+  ]
+ },
+ "neck_nod": {
+  "+": [
+   25,
+   "turned 16.43 cm2"
+  ],
+  "-": [
+   -30,
+   "longest 1.671"
+  ]
+ },
+ "neck_tilt": {
+  "+": [
+   25,
+   "turned 16.76 cm2, longest 1.651"
+  ],
+  "-": [
+   -20,
+   "turned 18.1 cm2"
+  ]
+ },
+ "head_turn": {
+  "+": [
+   25,
+   "turned 11.62 cm2"
+  ],
+  "-": [
+   -30,
+   "turned 10.51 cm2"
+  ]
+ },
+ "head_nod": {
+  "+": [
+   25,
+   "turned 16.81 cm2"
+  ],
+  "-": [
+   -30,
+   "turned 37.28 cm2, longest 1.694"
+  ]
+ },
+ "head_tilt": {
+  "+": [
+   25,
+   "turned 16.9 cm2"
+  ],
+  "-": [
+   -35,
+   "turned 16.34 cm2, longest 1.615"
+  ]
+ },
+ "jaw": {
+  "+": [
+   20,
+   "turned 23.29 cm2"
+  ],
+  "-": [
+   -35,
+   "turned 13.64 cm2, longest 1.934"
+  ]
+ },
+ "spine_bend": {
+  "+": [
+   45,
+   "turned 27.23 cm2"
+  ],
+  "-": [
+   -40,
+   "turned 35.39 cm2"
+  ]
+ },
+ "spine_turn": {
+  "+": [
+   50,
+   "longest 1.66"
+  ],
+  "-": [
+   -45,
+   "longest 1.632"
+  ]
+ },
+ "spine_lean": {
+  "+": [
+   35,
+   "longest 1.625"
+  ],
+  "-": [
+   -30,
+   "turned 18.04 cm2"
+  ]
+ },
+ "chest_bend": {
+  "+": [
+   25,
+   "longest 1.642"
+  ],
+  "-": [
+   -25,
+   "turned 44.0 cm2"
+  ]
+ },
+ "chest_turn": {
+  "+": [
+   35,
+   "longest 1.637"
+  ],
+  "-": [
+   -35,
+   "longest 1.663"
+  ]
+ },
+ "chest_lean": {
+  "+": [
+   25,
+   "turned 14.34 cm2"
+  ],
+  "-": [
+   -30,
+   "turned 48.03 cm2"
+  ]
+ },
+ "right_wrist": {
+  "+": [
+   40,
+   "turned 17.38 cm2"
+  ],
+  "-": [
+   -65,
+   "longest 1.612"
+  ]
+ },
+ "right_hand": {
+  "+": [
+   50,
+   "turned 11.86 cm2"
+  ],
+  "-": [
+   -50,
+   "turned 31.41 cm2"
+  ]
+ },
+ "right_claws": {
+  "+": [
+   90,
+   "the range tested"
+  ],
+  "-": [
+   -90,
+   "the range tested"
+  ]
+ },
+ "left_shoulder_up": {
+  "+": [
+   30,
+   "turned 59.98 cm2"
+  ],
+  "-": [
+   -25,
+   "turned 33.82 cm2"
+  ]
+ },
+ "left_shoulder_forward": {
+  "+": [
+   15,
+   "turned 14.54 cm2"
+  ],
+  "-": [
+   -35,
+   "turned 21.63 cm2"
+  ]
+ },
+ "left_arm_swing": {
+  "+": [
+   70,
+   "sinks LeftArm in Head 7.44 cm"
+  ],
+  "-": [
+   -60,
+   "turned 18.56 cm2"
+  ]
+ },
+ "left_arm_out": {
+  "+": [
+   75,
+   "longest 1.608"
+  ],
+  "-": [
+   -35,
+   "sinks LeftArm in Torso 3.32 cm, turned 16.21 cm2"
+  ]
+ },
+ "left_arm_twist": {
+  "+": [
+   70,
+   "turned 11.7 cm2"
+  ],
+  "-": [
+   -55,
+   "turned 12.56 cm2"
+  ]
+ },
+ "left_elbow": {
+  "+": [
+   50,
+   "turned 16.55 cm2"
+  ],
+  "-": [
+   -60,
+   "longest 1.601"
+  ]
+ },
+ "left_leg_swing": {
+  "+": [
+   60,
+   "turned 12.39 cm2"
+  ],
+  "-": [
+   -75,
+   "turned 33.53 cm2"
+  ]
+ },
+ "left_leg_out": {
+  "+": [
+   90,
+   "the range tested"
+  ],
+  "-": [
+   -15,
+   "sinks LeftLeg in RightLeg 3.03 cm"
+  ]
+ },
+ "left_knee": {
+  "+": [
+   55,
+   "shortest 0.448"
+  ],
+  "-": [
+   -60,
+   "longest 1.607"
+  ]
+ },
+ "left_ankle": {
+  "+": [
+   45,
+   "turned 16.34 cm2"
+  ],
+  "-": [
+   -55,
+   "turned 15.24 cm2"
+  ]
+ },
+ "left_toes": {
+  "+": [
+   80,
+   "turned 22.23 cm2"
+  ],
+  "-": [
+   -65,
+   "turned 20.11 cm2"
+  ]
+ },
+ "right_shoulder_up": {
+  "+": [
+   40,
+   "turned 14.34 cm2, longest 1.657"
+  ],
+  "-": [
+   -25,
+   "sinks RightArm in RightLeg 4.67 cm"
+  ]
+ },
+ "right_shoulder_forward": {
+  "+": [
+   25,
+   "turned 41.39 cm2"
+  ],
+  "-": [
+   -30,
+   "turned 17.48 cm2"
+  ]
+ },
+ "right_arm_swing": {
+  "+": [
+   90,
+   "the range tested"
+  ],
+  "-": [
+   -55,
+   "turned 12.38 cm2"
+  ]
+ },
+ "right_arm_out": {
+  "+": [
+   85,
+   "turned 10.36 cm2"
+  ],
+  "-": [
+   -65,
+   "sinks RightArm in LeftArm 8.39 cm, turned 12.55 cm2"
+  ]
+ },
+ "right_arm_twist": {
+  "+": [
+   70,
+   "turned 11.92 cm2"
+  ],
+  "-": [
+   -80,
+   "turned 15.8 cm2"
+  ]
+ },
+ "right_elbow": {
+  "+": [
+   70,
+   "turned 16.24 cm2"
+  ],
+  "-": [
+   -90,
+   "the range tested"
+  ]
+ },
+ "right_leg_swing": {
+  "+": [
+   40,
+   "turned 21.04 cm2"
+  ],
+  "-": [
+   -60,
+   "longest 1.608"
+  ]
+ },
+ "right_leg_out": {
+  "+": [
+   80,
+   "longest 1.618"
+  ],
+  "-": [
+   -35,
+   "sinks LeftLeg in RightLeg 3.7 cm"
+  ]
+ },
+ "right_knee": {
+  "+": [
+   55,
+   "turned 16.24 cm2"
+  ],
+  "-": [
+   -90,
+   "the range tested"
+  ]
+ },
+ "right_ankle": {
+  "+": [
+   45,
+   "turned 15.69 cm2"
+  ],
+  "-": [
+   -65,
+   "longest 1.632"
+  ]
+ },
+ "right_toes": {
+  "+": [
+   75,
+   "turned 15.21 cm2"
+  ],
+  "-": [
+   -60,
+   "turned 13.88 cm2"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "angles": 44,
+ "jaw_root_in_the_throat_at_rest": [
+  399,
+  22.9
+ ],
+ "off_the_approved_mm": {
+  "Head": 0.0,
+  "Jaw": 0.0,
+  "Muscles": 0.697,
+  "Eyes": 0.0,
+  "Neck": 37.649,
+  "Torso": 1.895
+ },
+ "touching_head_still": {},
+ "moved_tests": 88,
+ "touching_moved": []
+}
