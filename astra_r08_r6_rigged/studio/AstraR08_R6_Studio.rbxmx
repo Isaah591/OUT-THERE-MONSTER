@@ -1,0 +1,562 @@
+<roblox version="4">
+	<Item class="Folder" referent="RBX0">
+		<Properties>
+			<string name="Name">AstraR08_R6_Studio</string>
+		</Properties>
+		<Item class="ModuleScript" referent="RBX1">
+			<Properties>
+				<string name="Name">AstraCheck</string>
+				<ProtectedString name="Source"><![CDATA[-- AstraCheck - checks the import of ASTRA R08 (approved round 6, with his skeleton) inside Roblox Studio.
+--
+-- Command Bar (one line):
+--     require(game.ServerStorage.AstraR08_R6_Studio.AstraCheck).report()
+--
+-- It looks at the ten MeshParts, their textures and the 30 bones.
+-- It only reads and prints; it changes nothing in the model. Everything printed is also kept in the ModuleScript
+-- ServerStorage.ASTRA_Results, to copy and send back.
+
+local ASTRA = {}
+
+-- The model's own numbers, in studs, as Roblox should see them: X = its right, Y = up, -Z = the way it faces.
+-- (written by src/b_studio.py from the exported file)
+local PARTS = {
+	Head = { size = Vector3.new(2.6681, 2.6199, 2.4587), at = Vector3.new(-0.2307, 8.5807, -4.5160) },
+	Jaw = { size = Vector3.new(2.1083, 1.8830, 1.4382), at = Vector3.new(0.0888, 7.6225, -4.4593) },
+	Muscles = { size = Vector3.new(1.4368, 1.9183, 0.5955), at = Vector3.new(0.1611, 8.1654, -4.0498) },
+	Eyes = { size = Vector3.new(0.3146, 0.3155, 0.3153), at = Vector3.new(-0.0433, 8.9492, -4.7406) },
+	Neck = { size = Vector3.new(3.2403, 3.7788, 4.3219), at = Vector3.new(-0.1416, 8.1156, -2.3215) },
+	Torso = { size = Vector3.new(5.0739, 5.0769, 4.3984), at = Vector3.new(0.1741, 6.8012, -1.1530) },
+	RightArm = { size = Vector3.new(3.5822, 7.7077, 4.4105), at = Vector3.new(3.3776, 3.8594, -3.8233) },
+	LeftArm = { size = Vector3.new(1.8585, 4.2625, 2.9792), at = Vector3.new(-2.3312, 5.7484, -2.4994) },
+	RightLeg = { size = Vector3.new(1.6545, 5.1552, 3.2751), at = Vector3.new(0.8700, 2.5789, -0.9904) },
+	LeftLeg = { size = Vector3.new(1.8991, 5.3216, 3.3948), at = Vector3.new(-1.4105, 2.6614, 0.7664) },
+}
+local HEIGHT, TRIANGLES = 10.004, 132676
+-- every bone, parents first: its parent and where its joint is
+local ORDER = { "Root", "Pelvis", "Spine", "Chest", "Neck", "Head", "Jaw", "RightShoulder", "RightUpperArm", "RightLowerArm", "RightWrist", "RightHand", "RightClaw1", "RightClaw2", "RightClaw3", "RightClaw4", "RightClaw5", "LeftShoulder", "LeftUpperArm", "LeftLowerArm", "RightHip", "RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes", "LeftHip", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes" }
+local BONES = {
+	Root = { at = Vector3.new(0.0000, 0.0000, 0.0000) },
+	Pelvis = { parent = "Root", at = Vector3.new(-0.1071, 5.0714, -0.0714) },
+	Spine = { parent = "Pelvis", at = Vector3.new(-0.0357, 5.7857, -0.5000) },
+	Chest = { parent = "Spine", at = Vector3.new(0.0000, 6.7143, -1.2143) },
+	Neck = { parent = "Chest", at = Vector3.new(0.0357, 8.1429, -2.2143) },
+	Head = { parent = "Neck", at = Vector3.new(0.1071, 8.5000, -3.7857) },
+	Jaw = { parent = "Head", at = Vector3.new(0.2022, 7.8870, -3.9688) },
+	RightShoulder = { parent = "Chest", at = Vector3.new(0.6786, 7.7500, -1.9643) },
+	RightUpperArm = { parent = "RightShoulder", at = Vector3.new(1.8929, 7.3929, -2.4643) },
+	RightLowerArm = { parent = "RightUpperArm", at = Vector3.new(3.3750, 5.3571, -2.7679) },
+	RightWrist = { parent = "RightLowerArm", at = Vector3.new(3.6964, 3.0000, -3.9286) },
+	RightHand = { parent = "RightWrist", at = Vector3.new(3.7429, 2.1071, -4.5714) },
+	RightClaw1 = { parent = "RightHand", at = Vector3.new(3.5096, 1.3417, -4.6290) },
+	RightClaw2 = { parent = "RightHand", at = Vector3.new(3.4774, 1.6470, -4.7251) },
+	RightClaw3 = { parent = "RightHand", at = Vector3.new(3.8060, 1.6871, -4.8992) },
+	RightClaw4 = { parent = "RightHand", at = Vector3.new(4.0901, 1.5825, -4.7484) },
+	RightClaw5 = { parent = "RightHand", at = Vector3.new(3.9579, 1.1451, -4.6138) },
+	LeftShoulder = { parent = "Chest", at = Vector3.new(-0.7143, 7.9286, -1.9643) },
+	LeftUpperArm = { parent = "LeftShoulder", at = Vector3.new(-1.9286, 7.5357, -2.4643) },
+	LeftLowerArm = { parent = "LeftUpperArm", at = Vector3.new(-2.4643, 6.1071, -1.9643) },
+	RightHip = { parent = "Pelvis", at = Vector3.new(-0.1071, 5.0714, -0.0714) },
+	RightUpperLeg = { parent = "RightHip", at = Vector3.new(0.6429, 4.7500, -0.1071) },
+	RightLowerLeg = { parent = "RightUpperLeg", at = Vector3.new(0.8393, 3.1786, -1.6071) },
+	RightFoot = { parent = "RightLowerLeg", at = Vector3.new(0.8929, 1.0000, -0.3571) },
+	RightToes = { parent = "RightFoot", at = Vector3.new(0.8929, 0.2857, -1.2143) },
+	LeftHip = { parent = "Pelvis", at = Vector3.new(-0.1071, 5.0714, -0.0714) },
+	LeftUpperLeg = { parent = "LeftHip", at = Vector3.new(-0.9286, 4.7500, 0.2143) },
+	LeftLowerLeg = { parent = "LeftUpperLeg", at = Vector3.new(-1.3036, 3.1786, 0.2143) },
+	LeftFoot = { parent = "LeftLowerLeg", at = Vector3.new(-1.6607, 1.0000, 1.5357) },
+	LeftToes = { parent = "LeftFoot", at = Vector3.new(-1.6607, 0.2857, 0.6429) },
+}
+-- the approved test poses AstraPoseTest shows: how far every bone has turned from the way he stands (axis times degrees) and the shift of the pelvis
+local POSES = {
+	{ name = "Rest", say = "as he stands, the mouth 34 degrees open", move_for = 0.5, hold = 1.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = {  } },
+	{ name = "Rest", say = "the mouth shuts", move_for = 1.5, hold = 1.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Jaw = Vector3.new(33.296, -2.392, -6.452) } },
+	{ name = "Rest", say = "and opens slowly, as wide as it goes: no tooth may touch another or the opposite jaw", move_for = 3, hold = 1.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Jaw = Vector3.new(-8.814, 0.633, 1.708) } },
+	{ name = "Rest", say = "snaps shut", move_for = 0.25, hold = 1, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Jaw = Vector3.new(33.296, -2.392, -6.452) } },
+	{ name = "Rest", say = "", move_for = 0.5, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Jaw = Vector3.new(-8.814, 0.633, 1.708) } },
+	{ name = "Rest", say = "", move_for = 0.25, hold = 1, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Jaw = Vector3.new(33.296, -2.392, -6.452) } },
+	{ name = "HeadTurnLeft", say = "the head turns to his left", move_for = 1.2, hold = 0.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(0.000, 11.702, 2.659), Head = Vector3.new(-0.161, 31.486, 5.587), Jaw = Vector3.new(-0.161, 31.486, 5.587) } },
+	{ name = "HeadTurnLeft", say = "", move_for = 0.8, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(0.000, 11.702, 2.659), Head = Vector3.new(-0.161, 31.486, 5.587), Jaw = Vector3.new(-8.312, 31.635, 9.667) } },
+	{ name = "HeadTurnRight", say = "and to his right", move_for = 1.8, hold = 0.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(0.000, -11.702, -2.659), Head = Vector3.new(-0.161, -31.486, -5.587), Jaw = Vector3.new(-0.161, -31.486, -5.587) } },
+	{ name = "HeadTurnRight", say = "", move_for = 0.8, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(0.000, -11.702, -2.659), Head = Vector3.new(-0.161, -31.486, -5.587), Jaw = Vector3.new(-9.176, -30.350, -6.330) } },
+	{ name = "HeadDown", say = "down", move_for = 1.2, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(-9.990, 0.098, -0.432), Head = Vector3.new(-24.987, 0.138, -0.142), Jaw = Vector3.new(-24.987, 0.138, -0.142) } },
+	{ name = "HeadUp", say = "and up", move_for = 1.5, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { Neck = Vector3.new(9.990, -0.098, 0.432), Head = Vector3.new(24.988, 0.023, 0.175), Jaw = Vector3.new(24.988, 0.023, 0.175) } },
+	{ name = "ClawsOpen", say = "the long claws spread", move_for = 1.2, hold = 1, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { RightClaw1 = Vector3.new(-14.305, 5.808, -9.254), RightClaw2 = Vector3.new(-5.305, 8.605, -14.894), RightClaw3 = Vector3.new(6.718, -2.728, 3.609), RightClaw4 = Vector3.new(-4.698, -8.581, 15.109), RightClaw5 = Vector3.new(-15.982, -1.806, 8.082) } },
+	{ name = "ClawsClosed", say = "and close", move_for = 0.8, hold = 1, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { RightClaw1 = Vector3.new(11.126, -4.517, 7.198), RightClaw2 = Vector3.new(4.126, -6.693, 11.584), RightClaw3 = Vector3.new(-5.225, 2.122, -2.807), RightClaw4 = Vector3.new(3.654, 6.674, -11.752), RightClaw5 = Vector3.new(12.430, 1.404, -6.286) } },
+	{ name = "RightArmForward", say = "the long arm reaches forward", move_for = 1.2, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { RightUpperArm = Vector3.new(44.632, 31.788, 4.740), RightLowerArm = Vector3.new(44.632, 31.788, 4.740), RightWrist = Vector3.new(44.632, 31.788, 4.740), RightHand = Vector3.new(44.632, 31.788, 4.740), RightClaw1 = Vector3.new(44.632, 31.788, 4.740), RightClaw2 = Vector3.new(44.632, 31.788, 4.740), RightClaw3 = Vector3.new(44.632, 31.788, 4.740), RightClaw4 = Vector3.new(44.632, 31.788, 4.740), RightClaw5 = Vector3.new(44.632, 31.788, 4.740) } },
+	{ name = "RightArmOut", say = "outwards", move_for = 1.2, hold = 0.8, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { RightUpperArm = Vector3.new(0.000, -5.900, 39.563), RightLowerArm = Vector3.new(0.000, -5.900, 39.563), RightWrist = Vector3.new(0.000, -5.900, 39.563), RightHand = Vector3.new(0.000, -5.900, 39.563), RightClaw1 = Vector3.new(0.000, -5.900, 39.563), RightClaw2 = Vector3.new(0.000, -5.900, 39.563), RightClaw3 = Vector3.new(0.000, -5.900, 39.563), RightClaw4 = Vector3.new(0.000, -5.900, 39.563), RightClaw5 = Vector3.new(0.000, -5.900, 39.563) } },
+	{ name = "LeftArmRaised", say = "the short arm lifts: the thin sinew below it belongs to him", move_for = 1.5, hold = 1, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = { LeftShoulder = Vector3.new(5.711, 0.000, -13.870), LeftUpperArm = Vector3.new(43.957, -25.643, -17.030), LeftLowerArm = Vector3.new(73.175, -30.484, -10.161) } },
+	{ name = "StalkingStride", say = "a stalking step", move_for = 1.5, hold = 1.5, move = Vector3.new(0.0000, -0.1786, -0.1071), turn = { Pelvis = Vector3.new(-3.414, -4.119, 2.318), Spine = Vector3.new(-5.227, -0.184, -0.882), Chest = Vector3.new(-8.052, 4.738, -4.462), Neck = Vector3.new(-5.054, 4.597, -4.451), Head = Vector3.new(-1.272, -0.541, -5.014), Jaw = Vector3.new(18.267, -2.840, -8.646), RightShoulder = Vector3.new(-8.052, 4.738, -4.462), RightUpperArm = Vector3.new(7.037, 14.586, -4.205), RightLowerArm = Vector3.new(21.013, 15.518, -5.129), RightWrist = Vector3.new(21.013, 15.518, -5.129), RightHand = Vector3.new(21.013, 15.518, -5.129), RightClaw1 = Vector3.new(21.013, 15.518, -5.129), RightClaw2 = Vector3.new(21.013, 15.518, -5.129), RightClaw3 = Vector3.new(21.013, 15.518, -5.129), RightClaw4 = Vector3.new(21.013, 15.518, -5.129), RightClaw5 = Vector3.new(21.013, 15.518, -5.129), LeftShoulder = Vector3.new(-8.052, 4.738, -4.462), LeftUpperArm = Vector3.new(-24.878, 10.921, -6.127), LeftLowerArm = Vector3.new(-16.907, 10.450, -6.830), RightHip = Vector3.new(-3.414, -4.119, 2.318), RightUpperLeg = Vector3.new(-22.890, -6.654, 1.086), RightLowerLeg = Vector3.new(-28.322, -6.810, 0.849), RightFoot = Vector3.new(-20.000, 0.000, 0.000), LeftHip = Vector3.new(-3.414, -4.119, 2.318), LeftUpperLeg = Vector3.new(38.817, -13.199, 3.664), LeftLowerLeg = Vector3.new(8.432, -9.291, -0.814) } },
+	{ name = "ClawStrike", say = "a strike with the long arm", move_for = 1, hold = 1.5, move = Vector3.new(0.0000, -0.3571, -0.4286), turn = { Pelvis = Vector3.new(-5.978, 0.440, -0.264), Spine = Vector3.new(-11.715, 6.942, -5.243), Chest = Vector3.new(-17.424, 15.231, -11.137), Neck = Vector3.new(-9.465, 14.352, -11.786), Head = Vector3.new(-0.441, 5.302, -12.917), Jaw = Vector3.new(-9.056, 6.918, -10.782), RightShoulder = Vector3.new(-13.579, 26.187, -14.474), RightUpperArm = Vector3.new(41.629, 58.846, -9.972), RightLowerArm = Vector3.new(30.314, 57.908, -4.777), RightWrist = Vector3.new(21.043, 57.453, -0.025), RightHand = Vector3.new(11.876, 56.941, 4.921), RightClaw1 = Vector3.new(-4.116, 61.734, 4.251), RightClaw2 = Vector3.new(0.596, 65.231, -4.080), RightClaw3 = Vector3.new(18.979, 54.503, 4.616), RightClaw4 = Vector3.new(14.828, 47.519, 18.221), RightClaw5 = Vector3.new(2.467, 53.429, 18.224), LeftShoulder = Vector3.new(-17.424, 15.231, -11.137), LeftUpperArm = Vector3.new(-41.343, 21.418, -23.722), LeftLowerArm = Vector3.new(-26.715, 17.956, -25.953), RightHip = Vector3.new(-5.978, 0.440, -0.264), RightUpperLeg = Vector3.new(-12.755, -0.873, 0.252), RightLowerLeg = Vector3.new(-29.267, -1.194, 0.335), RightFoot = Vector3.new(-18.000, -0.000, 0.000), LeftHip = Vector3.new(-5.978, 0.440, -0.264), LeftUpperLeg = Vector3.new(33.515, -7.979, 2.481), LeftLowerLeg = Vector3.new(-2.125, -3.460, -1.317) } },
+	{ name = "CrouchMenace", say = "crouched, threatening", move_for = 1.5, hold = 1.5, move = Vector3.new(0.0000, -0.7857, 0.1786), turn = { Pelvis = Vector3.new(-9.963, 0.733, -0.440), Spine = Vector3.new(-17.960, 0.944, -0.554), Chest = Vector3.new(-25.958, 1.103, -0.604), Neck = Vector3.new(-13.966, 1.030, -0.179), Head = Vector3.new(-0.186, 0.228, -8.518), Jaw = Vector3.new(-8.930, 1.517, -6.777), RightShoulder = Vector3.new(-25.958, 1.103, -0.604), RightUpperArm = Vector3.new(-4.332, 24.424, 18.829), RightLowerArm = Vector3.new(39.115, 35.323, 10.486), RightWrist = Vector3.new(48.815, 36.763, 7.806), RightHand = Vector3.new(48.815, 36.763, 7.806), RightClaw1 = Vector3.new(35.517, 42.477, 6.694), RightClaw2 = Vector3.new(40.623, 47.202, 1.494), RightClaw3 = Vector3.new(54.804, 34.147, 7.789), RightClaw4 = Vector3.new(49.070, 25.085, 16.548), RightClaw5 = Vector3.new(38.856, 31.290, 16.561), LeftShoulder = Vector3.new(-25.958, 1.103, -0.604), LeftUpperArm = Vector3.new(-8.368, -17.896, -12.167), LeftLowerArm = Vector3.new(26.208, -20.783, -6.192), RightHip = Vector3.new(-9.963, 0.733, -0.440), RightUpperLeg = Vector3.new(20.652, 3.171, 0.093), RightLowerLeg = Vector3.new(-6.675, 2.500, 1.029), LeftHip = Vector3.new(-9.963, 0.733, -0.440), LeftUpperLeg = Vector3.new(29.760, -7.568, 2.727), LeftLowerLeg = Vector3.new(-17.691, -1.720, -2.383) } },
+	{ name = "RearUp", say = "rearing up", move_for = 1.5, hold = 1.5, move = Vector3.new(0.0000, 0.0714, 0.2143), turn = { Pelvis = Vector3.new(7.971, -0.586, 0.352), Spine = Vector3.new(17.966, -0.810, 0.572), Chest = Vector3.new(27.964, -0.947, 0.734), Neck = Vector3.new(33.956, -1.033, 1.027), Head = Vector3.new(41.955, -0.902, 0.970), Jaw = Vector3.new(33.120, -0.986, 2.735), RightShoulder = Vector3.new(32.359, -3.634, 11.684), RightUpperArm = Vector3.new(50.963, 19.247, 66.426), RightLowerArm = Vector3.new(81.852, 45.294, 64.639), RightWrist = Vector3.new(81.852, 45.294, 64.639), RightHand = Vector3.new(81.852, 45.294, 64.639), RightClaw1 = Vector3.new(62.357, 45.323, 65.177), RightClaw2 = Vector3.new(65.139, 56.528, 60.958), RightClaw3 = Vector3.new(90.646, 45.470, 63.393), RightClaw4 = Vector3.new(89.329, 26.029, 69.925), RightClaw5 = Vector3.new(73.219, 28.262, 72.572), LeftShoulder = Vector3.new(29.888, 0.195, -3.786), LeftUpperArm = Vector3.new(55.001, -17.508, -22.750), LeftLowerArm = Vector3.new(64.784, -19.714, -21.430), RightHip = Vector3.new(7.971, -0.586, 0.352), RightUpperLeg = Vector3.new(0.315, -1.126, -0.158), RightLowerLeg = Vector3.new(4.486, -1.054, -0.161), LeftHip = Vector3.new(7.971, -0.586, 0.352), LeftUpperLeg = Vector3.new(3.779, 0.460, -0.153), LeftLowerLeg = Vector3.new(1.623, 0.726, -0.293) } },
+	{ name = "Rest", say = "back to the way he stands", move_for = 1.5, hold = 0.5, move = Vector3.new(0.0000, 0.0000, 0.0000), turn = {  } },
+}
+local MAPS = { "ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap" }
+
+local lines, bad, soft
+
+local function say(verdict, text)
+	local s = "[ASTRA] " .. verdict .. "  " .. text
+	table.insert(lines, s)
+	if verdict == "FAIL" then
+		bad += 1
+	elseif verdict == "WARN" then
+		soft += 1
+	end
+	if ASTRA.quiet then
+		return
+	elseif verdict == "FAIL" or verdict == "WARN" then
+		warn(s)
+	else
+		print(s)
+	end
+end
+
+local function v3(v)
+	return string.format("%.2f x %.2f x %.2f", v.X, v.Y, v.Z)
+end
+
+local function get(inst, prop)
+	local ok, v = pcall(function()
+		return inst[prop]
+	end)
+	return if ok then v else nil
+end
+
+local function hasMap(sa, name)
+	local v = get(sa, name)
+	if typeof(v) == "string" and v ~= "" then
+		return true
+	end
+	local c = get(sa, name .. "Content")
+	local uri = c and get(c, "Uri")
+	return typeof(uri) == "string" and uri ~= ""
+end
+
+local function short(name) -- "AstraR08_LeftArm" -> "LeftArm"; Studio may add a number at the end
+	for part in PARTS do
+		if name == "AstraR08_" .. part or name:match("^AstraR08_" .. part .. "%d*$") then
+			return part
+		end
+	end
+	return nil
+end
+
+local function find()
+	local best, most = nil, 0
+	for _, m in workspace:GetDescendants() do
+		if m:IsA("Model") then
+			local n = 0
+			for _, c in m:GetDescendants() do
+				if c:IsA("MeshPart") and short(c.Name) then
+					n += 1
+				end
+			end
+			local b = m:FindFirstChild("Pelvis", true)
+			if n > 0 and b and b:IsA("Bone") then -- the model without a skeleton may stand in the same place
+				n += 0.5
+			end
+			if n > most or (n == most and n > 0 and best and m:IsDescendantOf(best)) then
+				best, most = m, n
+			end
+		end
+	end
+	return best
+end
+
+ASTRA.find = find
+
+local function finish()
+	local s = string.format("===== report: %d passed, %d warnings, %d failed =====", #lines - bad - soft - ASTRA.infos, soft, bad)
+	print("[ASTRA] " .. s)
+	table.insert(lines, s)
+	pcall(function()
+		local store = game:GetService("ServerStorage")
+		local old = store:FindFirstChild("ASTRA_Results")
+		local out = old or Instance.new("ModuleScript")
+		out.Name = "ASTRA_Results"
+		out.Source = "--[[\n" .. table.concat(lines, "\n") .. "\n]]\nreturn nil\n"
+		out.Parent = store
+	end)
+	return bad == 0, lines
+end
+
+local function info(text)
+	ASTRA.infos += 1
+	say("INFO", text)
+end
+
+local function turned(cf) -- degrees, 0 to 180
+	local _, a = cf:ToAxisAngle()
+	a = math.abs(a) % (2 * math.pi)
+	return math.deg(if a > math.pi then 2 * math.pi - a else a)
+end
+ASTRA.turned = turned
+
+local function checkBones(model, k)
+	local bones, n, missing, wrong = {}, 0, {}, {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("Bone") and BONES[d.Name] and not bones[d.Name] then
+			bones[d.Name] = d
+		end
+	end
+	for _, name in ORDER do
+		local b = bones[name]
+		if not b then
+			table.insert(missing, name)
+			continue
+		end
+		n += 1
+		local up = BONES[name].parent
+		if up and bones[up] and b.Parent ~= bones[up] then
+			table.insert(wrong, name)
+		end
+	end
+	if n == 0 then
+		say("FAIL", "no bones: import again with Rig Type set to Custom, and choose AstraR08_R6_Rigged.fbx (not the older ..._Static.fbx)")
+		return nil
+	elseif #missing == 1 and missing[1] == "Root" then
+		say("FAIL", "the bone Root is missing - import again with Keep Zero Influence Bones on")
+	elseif #missing > 0 then
+		say("FAIL", "missing bones: " .. table.concat(missing, ", "))
+	else
+		say("PASS", "all 30 bones are there")
+	end
+	if #wrong > 0 then
+		say("FAIL", "bones under the wrong parent: " .. table.concat(wrong, ", "))
+	elseif #missing == 0 then
+		say("PASS", "every bone hangs under the right parent")
+	end
+
+	-- where every joint is, from the bones' own numbers (a pose being edited does not count)
+	local rest = {}
+	for _, name in ORDER do
+		local b = bones[name]
+		if b then
+			local p = b.Parent
+			rest[name] = (if p:IsA("Bone") and rest[p.Name] then rest[p.Name] elseif p:IsA("BasePart") then p.CFrame else CFrame.identity) * b.CFrame
+		end
+	end
+	if not (rest.LeftUpperArm and rest.RightUpperArm and rest.Pelvis) then
+		return nil
+	end
+	local got = rest.RightUpperArm.Position - rest.LeftUpperArm.Position
+	local plan = BONES.RightUpperArm.at - BONES.LeftUpperArm.at
+	local turn = CFrame.Angles(0, math.atan2(-got.Z, got.X) - math.atan2(-plan.Z, plan.X), 0)
+	local far, farName = 0, ""
+	for name, r in rest do
+		local want = turn:VectorToWorldSpace(BONES[name].at - BONES.Pelvis.at) * k
+		local d = (r.Position - rest.Pelvis.Position - want).Magnitude / k
+		if d > far then
+			far, farName = d, name
+		end
+	end
+	if far < 0.03 then
+		say("PASS", "every joint is where it was built")
+	else
+		say("FAIL", string.format("the joint of %s is %.2f studs from its place", farName, far))
+	end
+	return { bones = bones, rest = rest, turn = turn, k = k }
+end
+
+-- what every bone's Transform has to be for one of the poses, whichever way Studio has turned the bones' own axes
+function ASTRA.transforms(rig, pose)
+	local out, posed = {}, {}
+	for _, name in ORDER do
+		local b = rig.bones[name]
+		if b then
+			local p = b.Parent
+			local base = (if p:IsA("Bone") and posed[p.Name] then posed[p.Name] elseif p:IsA("BasePart") then p.CFrame else CFrame.identity) * b.CFrame
+			local v = pose.turn[name] or Vector3.zero
+			local q = if v.Magnitude > 0.001 then CFrame.fromAxisAngle(rig.turn:VectorToWorldSpace(v.Unit), math.rad(v.Magnitude)) else CFrame.identity
+			local at = base.Position
+			if name == "Pelvis" then
+				at += rig.turn:VectorToWorldSpace(pose.move) * rig.k
+			end
+			posed[name] = CFrame.new(at) * q * rig.rest[name].Rotation
+			out[name] = base:Inverse() * posed[name]
+		end
+	end
+	return out, posed
+end
+
+ASTRA.poses = POSES
+
+-- the bones of an imported model, ready for the poses; nil if they are not all there
+function ASTRA.rig(model)
+	lines, bad, soft = {}, 0, 0
+	ASTRA.infos, ASTRA.quiet = 0, true
+	local k, n = 0, 0
+	for _, c in model:GetDescendants() do
+		local s = c:IsA("MeshPart") and short(c.Name)
+		if s then
+			k += c.Size.Magnitude / PARTS[s].size.Magnitude
+			n += 1
+		end
+	end
+	local rig = if n > 0 then checkBones(model, k / n) else nil
+	ASTRA.quiet = false
+	return if bad == 0 then rig else nil
+end
+
+function ASTRA.report(model)
+	lines, bad, soft = {}, 0, 0
+	ASTRA.infos = 0
+	model = model or find()
+	if not model then
+		say("FAIL", "no imported ASTRA R08 in the Workspace (a Model holding MeshParts called AstraR08_...)")
+		return finish()
+	end
+	info("checking " .. model:GetFullName())
+
+	-- 1. the ten MeshParts
+	local found, extra = {}, {}
+	for _, c in model:GetDescendants() do
+		if c:IsA("BasePart") then
+			local s = short(c.Name)
+			if s and c:IsA("MeshPart") and not found[s] then
+				found[s] = c
+			else
+				table.insert(extra, c.Name)
+			end
+		end
+	end
+	local missing, n = {}, 0
+	for s in PARTS do
+		if found[s] then
+			n += 1
+		else
+			table.insert(missing, s)
+		end
+	end
+	table.sort(missing)
+	if n == 10 then
+		say("PASS", "all 10 MeshParts are there")
+	else
+		say("FAIL", "missing: " .. table.concat(missing, ", ") .. " - import again with Merge Meshes off")
+	end
+	if #extra > 0 then
+		info("other parts in the model: " .. table.concat(extra, ", "))
+	end
+
+	-- 2. size: every part against its own planned size, whichever way the model is turned
+	local k, kn, worst, worstName = 0, 0, 0, ""
+	for s, p in found do
+		k += p.Size.Magnitude / PARTS[s].size.Magnitude
+		kn += 1
+	end
+	if kn == 0 then
+		return finish()
+	end
+	k /= kn
+	for s, p in found do
+		local d = (p.Size / k - PARTS[s].size).Magnitude
+		if d > worst then
+			worst, worstName = d, s
+		end
+	end
+	if math.abs(k - 1) < 0.005 then
+		say("PASS", string.format("scale is right: about %.2f studs tall (planned %.2f)", HEIGHT * k, HEIGHT))
+	else
+		local why = "set Scale Unit to Stud and import again"
+		if math.abs(k - 0.28) < 0.02 or math.abs(k - 3.571) < 0.1 then
+			why = "it was read as metres; " .. why
+		elseif k < 0.05 or k > 20 then
+			why = "it was read as centimetres; " .. why
+		end
+		say("FAIL", string.format("scale is %.3f times the planned size (%.2f studs tall instead of %.2f): %s", k, HEIGHT * k, HEIGHT, why))
+	end
+	if worst < 0.03 then
+		say("PASS", "every part has its planned proportions")
+	else
+		say("FAIL", string.format("%s is %s studs instead of %s", worstName, v3(found[worstName].Size / k), v3(PARTS[worstName].size)))
+	end
+
+	-- 3. places: upright, facing, not mirrored, parts where they belong
+	if n == 10 then
+		local mid, want = Vector3.zero, Vector3.zero
+		for s, p in found do
+			mid += p.CFrame.Position / 10
+			want += PARTS[s].at / 10
+		end
+		local function at(s)
+			return (found[s].CFrame.Position - mid) / k
+		end
+		-- he is lopsided: one arm is long, one leg stands further back. So the same lines are drawn through the plan and through the model, and compared
+		local function lines3(at)
+			local up = (at("Head") - (at("LeftLeg") + at("RightLeg")) / 2)
+			local right = at("RightLeg") + at("RightArm") - at("LeftLeg") - at("LeftArm")
+			local head = at("Jaw") - at("Torso")
+			return up, right, head, right:Cross(up):Dot(head)
+		end
+		local up, right, flatHead, hand = lines3(at)
+		local up0, right0, head0, hand0 = lines3(function(s)
+			return PARTS[s].at - want
+		end)
+		up, up0 = up.Unit, up0.Unit
+		if math.abs(up.Y - up0.Y) < 0.03 then -- turning round must not matter, tipping over must
+			say("PASS", "it stands upright")
+		else
+			say("FAIL", "it does not stand upright - import again with World Up set to Top, World Forward set to Front")
+		end
+		local mirrored = hand * hand0 < 0
+		if not mirrored then
+			say("PASS", "left and right are correct")
+		else
+			say("FAIL", "left and right are swapped (mirrored)")
+		end
+		local function yaw(v)
+			return math.atan2(-v.X, -v.Z)
+		end
+		local turned = (yaw(flatHead) - yaw(head0) + math.pi) % (2 * math.pi) - math.pi
+		if math.abs(turned) < 0.2 then
+			say("PASS", "it faces the front (-Z)")
+		else
+			say("WARN", string.format("it is turned %d degrees from the front: fine if you turned it, otherwise set World Forward to Front", math.round(math.deg(turned))))
+		end
+		-- turn the plan the same way, then compare every part's place
+		local turn = CFrame.Angles(0, turned, 0)
+		local far, farName = 0, ""
+		for s in found do
+			local d = (at(s) - turn:VectorToWorldSpace(PARTS[s].at - want)).Magnitude
+			if d > far then
+				far, farName = d, s
+			end
+		end
+		-- the way it faces is only estimated from the parts, so a few hundredths of a stud are normal
+		if far < 0.35 then
+			say("PASS", "every part is in its place")
+		else
+			say("FAIL", string.format("%s is %.2f studs from its place - was a part moved on its own? Undo, or import again", farName, far))
+		end
+	end
+
+	-- 4. the textures
+	local ok = 0
+	for s, p in found do
+		local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+		if sa then
+			local miss = {}
+			for _, m in MAPS do
+				if not hasMap(sa, m) then
+					table.insert(miss, m)
+				end
+			end
+			if #miss == 0 then
+				ok += 1
+			else
+				say("FAIL", s .. ": its SurfaceAppearance has no " .. table.concat(miss, ", ") .. " - set it from textures/AstraR08_" .. s .. "_...png")
+			end
+		else
+			say("FAIL", s .. ": no SurfaceAppearance - add one with the four AstraR08_" .. s .. "_...png maps")
+		end
+	end
+	if ok == 10 then
+		say("PASS", "all 10 parts have their colour, normal, roughness and metalness maps")
+	end
+	-- the glow of the eye is the one thing an FBX cannot carry
+	local eye = found.Eyes and found.Eyes:FindFirstChildOfClass("SurfaceAppearance")
+	if eye then
+		if hasMap(eye, "EmissiveMask") then
+			say("PASS", string.format("the eye glows (EmissiveStrength %.2f)", get(eye, "EmissiveStrength") or 0))
+		else
+			info("the eye has its red colour but no glow of its own yet: step 4 of the guide")
+		end
+	end
+
+	-- 5. the skeleton
+	local unskinned = {}
+	for s, p in found do
+		if get(p, "HasSkinnedMesh") == false then
+			table.insert(unskinned, s)
+		end
+	end
+	table.sort(unskinned)
+	local rig = checkBones(model, k)
+	if rig and #unskinned == 0 then
+		say("PASS", "all 10 parts are joined to the skeleton")
+	elseif rig then
+		-- Studio sets this mark only once a mesh has loaded, so it is a hint and not proof
+		say("WARN", "not marked as joined to the skeleton: " .. table.concat(unskinned, ", ") .. " - wait until he is fully visible and check again; if it stays, import again with Rig Type set to Custom")
+	end
+	info(string.format("the file holds %d triangles in 10 parts", TRIANGLES))
+	info("Lighting: Technology " .. tostring(get(game:GetService("Lighting"), "Technology")) .. ", Brightness " .. tostring(get(game:GetService("Lighting"), "Brightness")) .. ", Ambient " .. tostring(get(game:GetService("Lighting"), "Ambient")) .. ", OutdoorAmbient " .. tostring(get(game:GetService("Lighting"), "OutdoorAmbient")))
+	return finish()
+end
+
+return ASTRA
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX2">
+			<Properties>
+				<string name="Name">AstraPoseTest</string>
+				<ProtectedString name="Source"><![CDATA[-- AstraPoseTest - moves ASTRA's jaw, head, claws, arms and legs through the approved test poses, to see in Studio how he bends.
+-- These are test poses, not his animations; those come later.
+--
+--   1. Drag this Script from ServerStorage.AstraR08_R6_Studio into ServerScriptService.
+--   2. Press Run (F8), not Play, and look at him. The Output says what he is doing (about a minute in all).
+--   3. Press Stop. Everything is back as it was. Then drag the Script back, so that it never runs in the game.
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	return -- a Studio test only
+end
+local KIT = game:GetService("ServerStorage"):FindFirstChild("AstraR08_R6_Studio") or script.Parent
+local ASTRA = require(KIT:WaitForChild("AstraCheck", 5))
+
+local model
+for _ = 1, 50 do
+	model = ASTRA.find()
+	if model then
+		break
+	end
+	task.wait(0.2)
+end
+local rig = model and ASTRA.rig(model)
+if not rig then
+	warn("[ASTRA poses] no ASTRA with a complete skeleton in the Workspace: run AstraCheck first, it says what is missing")
+	return
+end
+for _, p in model:GetDescendants() do
+	if p:IsA("BasePart") then
+		p.Anchored = true -- only while the test runs, so that he does not fall over; Stop undoes it
+	end
+end
+print("[ASTRA poses] moving " .. model:GetFullName())
+
+-- where every bone is now, where it is going, and how far along
+local now, from, to, t0, secs = {}, {}, {}, 0, 1
+for name in rig.bones do
+	now[name], from[name], to[name] = CFrame.identity, CFrame.identity, CFrame.identity
+end
+local link = RunService.PreSimulation:Connect(function()
+	local a = math.clamp((os.clock() - t0) / secs, 0, 1)
+	a = a * a * (3 - 2 * a)
+	for name, b in rig.bones do
+		now[name] = from[name]:Lerp(to[name], a)
+		b.Transform = now[name]
+	end
+end)
+
+for _, pose in ASTRA.poses do
+	if pose.say ~= "" then
+		print("[ASTRA poses] " .. pose.say)
+	end
+	local T = ASTRA.transforms(rig, pose)
+	for name in rig.bones do
+		from[name], to[name] = now[name], T[name]
+	end
+	t0, secs = os.clock(), pose.move_for
+	task.wait(pose.move_for + pose.hold)
+end
+link:Disconnect()
+for _, b in rig.bones do
+	b.Transform = CFrame.identity
+end
+print("[ASTRA poses] done. Press Stop, then drag AstraPoseTest back into ServerStorage.AstraR08_R6_Studio")
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>

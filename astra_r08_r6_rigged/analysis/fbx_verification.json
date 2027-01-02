@@ -1,0 +1,3412 @@
+{
+ "checks": [
+  {
+   "check": "AstraR08_Eyes: triangles <= 20000",
+   "passed": true,
+   "detail": 500
+  },
+  {
+   "check": "AstraR08_Eyes: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Eyes: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Eyes: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0016,
+     0.0016
+    ],
+    "max": [
+     0.9714,
+     0.9984
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Eyes: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "check": "AstraR08_Eyes: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Eyes: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head"
+   ]
+  },
+  {
+   "check": "AstraR08_Head: triangles <= 20000",
+   "passed": true,
+   "detail": 16864
+  },
+  {
+   "check": "AstraR08_Head: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Head: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Head: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0015,
+     0.0015
+    ],
+    "max": [
+     0.9985,
+     0.9941
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Head: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "check": "AstraR08_Head: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Head: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head"
+   ]
+  },
+  {
+   "check": "AstraR08_Jaw: triangles <= 20000",
+   "passed": true,
+   "detail": 11264
+  },
+  {
+   "check": "AstraR08_Jaw: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Jaw: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Jaw: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0014,
+     0.0014
+    ],
+    "max": [
+     0.9945,
+     0.9986
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Jaw: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 1
+  },
+  {
+   "check": "AstraR08_Jaw: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Jaw: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Jaw"
+   ]
+  },
+  {
+   "check": "AstraR08_LeftArm: triangles <= 20000",
+   "passed": true,
+   "detail": 17282
+  },
+  {
+   "check": "AstraR08_LeftArm: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_LeftArm: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_LeftArm: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0018,
+     0.0018
+    ],
+    "max": [
+     0.9983,
+     0.989
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_LeftArm: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_LeftArm: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_LeftArm: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Chest",
+    "LeftLowerArm",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "Neck",
+    "Spine"
+   ]
+  },
+  {
+   "check": "AstraR08_LeftLeg: triangles <= 20000",
+   "passed": true,
+   "detail": 15822
+  },
+  {
+   "check": "AstraR08_LeftLeg: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_LeftLeg: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_LeftLeg: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0017
+    ],
+    "max": [
+     0.9983,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_LeftLeg: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_LeftLeg: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_LeftLeg: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "LeftFoot",
+    "LeftHip",
+    "LeftLowerLeg",
+    "LeftToes",
+    "LeftUpperLeg",
+    "Pelvis",
+    "RightUpperLeg",
+    "Spine"
+   ]
+  },
+  {
+   "check": "AstraR08_Muscles: triangles <= 20000",
+   "passed": true,
+   "detail": 6500
+  },
+  {
+   "check": "AstraR08_Muscles: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Muscles: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Muscles: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0016,
+     0.0016
+    ],
+    "max": [
+     0.9984,
+     0.9917
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Muscles: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 2
+  },
+  {
+   "check": "AstraR08_Muscles: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Muscles: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Head",
+    "Jaw"
+   ]
+  },
+  {
+   "check": "AstraR08_Neck: triangles <= 20000",
+   "passed": true,
+   "detail": 12730
+  },
+  {
+   "check": "AstraR08_Neck: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Neck: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Neck: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0017
+    ],
+    "max": [
+     0.9983,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Neck: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_Neck: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Neck: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Chest",
+    "Head",
+    "Jaw",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "Neck",
+    "RightShoulder",
+    "RightUpperArm",
+    "Spine"
+   ]
+  },
+  {
+   "check": "AstraR08_RightArm: triangles <= 20000",
+   "passed": true,
+   "detail": 16992
+  },
+  {
+   "check": "AstraR08_RightArm: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_RightArm: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_RightArm: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0018
+    ],
+    "max": [
+     0.9957,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_RightArm: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_RightArm: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_RightArm: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Chest",
+    "Neck",
+    "RightClaw1",
+    "RightClaw2",
+    "RightClaw3",
+    "RightClaw4",
+    "RightClaw5",
+    "RightHand",
+    "RightLowerArm",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightWrist"
+   ]
+  },
+  {
+   "check": "AstraR08_RightLeg: triangles <= 20000",
+   "passed": true,
+   "detail": 15654
+  },
+  {
+   "check": "AstraR08_RightLeg: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_RightLeg: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_RightLeg: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0018,
+     0.0019
+    ],
+    "max": [
+     0.9898,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_RightLeg: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_RightLeg: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_RightLeg: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Pelvis",
+    "RightFoot",
+    "RightHip",
+    "RightLowerLeg",
+    "RightToes",
+    "RightUpperLeg",
+    "Spine"
+   ]
+  },
+  {
+   "check": "AstraR08_Torso: triangles <= 20000",
+   "passed": true,
+   "detail": 19068
+  },
+  {
+   "check": "AstraR08_Torso: closed (no open edges, no doubled edges)",
+   "passed": true,
+   "detail": {
+    "open_edges": 0,
+    "doubled": 0
+   }
+  },
+  {
+   "check": "AstraR08_Torso: triangles only",
+   "passed": true,
+   "detail": 3
+  },
+  {
+   "check": "AstraR08_Torso: one UV set inside 0..1",
+   "passed": true,
+   "detail": {
+    "sets": 1,
+    "min": [
+     0.0017,
+     0.0017
+    ],
+    "max": [
+     0.9919,
+     0.9983
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Torso: at most 4 bones per vertex",
+   "passed": true,
+   "detail": 4
+  },
+  {
+   "check": "AstraR08_Torso: every vertex weighted, weights sum to 1",
+   "passed": true,
+   "detail": {
+    "unweighted": 0,
+    "sums": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "check": "AstraR08_Torso: Root bone carries no weight",
+   "passed": true,
+   "detail": [
+    "Chest",
+    "Head",
+    "LeftHip",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "Neck",
+    "Pelvis",
+    "RightHip",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "Spine"
+   ]
+  },
+  {
+   "check": "skeleton: 30 bones, no leaf bones",
+   "passed": true,
+   "detail": 30
+  },
+  {
+   "check": "skeleton: Root bone at the origin",
+   "passed": true,
+   "detail": true
+  },
+  {
+   "check": "texture AstraR08_Head_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1391455,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Head_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 40101,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Head_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1670013,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Head_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 580525,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Jaw_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1319977,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Jaw_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 10573,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Jaw_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1573965,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Jaw_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 558897,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftArm_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1411883,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftArm_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 180128,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftArm_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1796027,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftArm_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 564170,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftLeg_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1444619,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftLeg_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 110785,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftLeg_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1787273,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_LeftLeg_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 519699,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Muscles_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1150920,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Muscles_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 1097,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Muscles_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1597227,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Muscles_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 568142,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Neck_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1538132,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Neck_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 80499,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Neck_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1814974,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Neck_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 580109,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightArm_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1566620,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightArm_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 116690,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightArm_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1846464,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightArm_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 581882,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightLeg_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1398531,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightLeg_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 132537,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightLeg_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1767678,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_RightLeg_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 509105,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Torso_Color.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1590069,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Torso_Metalness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 109760,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Torso_Normal.png: embedded, 1024 px, RGB",
+   "passed": true,
+   "detail": {
+    "bytes": 1823885,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGB",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "texture AstraR08_Torso_Roughness.png: embedded, 1024 px, L",
+   "passed": true,
+   "detail": {
+    "bytes": 570339,
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "L",
+    "format": "PNG"
+   }
+  },
+  {
+   "check": "AstraR08_Head: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Head"
+   ]
+  },
+  {
+   "check": "AstraR08_Jaw: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Jaw"
+   ]
+  },
+  {
+   "check": "AstraR08_Muscles: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Muscles"
+   ]
+  },
+  {
+   "check": "AstraR08_Eyes: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Eyes"
+   ]
+  },
+  {
+   "check": "AstraR08_Neck: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Neck"
+   ]
+  },
+  {
+   "check": "AstraR08_Torso: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_Torso"
+   ]
+  },
+  {
+   "check": "AstraR08_RightArm: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_RightArm"
+   ]
+  },
+  {
+   "check": "AstraR08_LeftArm: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_LeftArm"
+   ]
+  },
+  {
+   "check": "AstraR08_RightLeg: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_RightLeg"
+   ]
+  },
+  {
+   "check": "AstraR08_LeftLeg: one material",
+   "passed": true,
+   "detail": [
+    "AstraR08_LeftLeg"
+   ]
+  },
+  {
+   "check": "axis system: Y up (Roblox's Blender guide: Z Forward, Y Up)",
+   "passed": true,
+   "detail": {
+    "UpAxis": 1,
+    "UpAxisSign": 1,
+    "FrontAxis": 2,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": -1,
+    "UnitScaleFactor": 100.0,
+    "OriginalUnitScaleFactor": 100.0,
+    "TimeMode": 11,
+    "CustomFrameRate": 24.0
+   }
+  },
+  {
+   "check": "facing: in the file's own frame the creature faces -Z (Roblox's front) with Y up",
+   "passed": true,
+   "detail": {
+    "head_from_body": [
+     0.105,
+     0.0,
+     -0.994
+    ],
+    "head_above_body": 1.616
+   }
+  },
+  {
+   "check": "bind pose: the character file's bind pose is its rest skeleton (all 30 bones)",
+   "passed": true,
+   "detail": {
+    "nodes": 41,
+    "bones_in_bind_pose": 30,
+    "max_diff_from_rest": 1.7618037180255897e-06
+   }
+  },
+  {
+   "check": "animation TestPoses: same 30 bones, same hierarchy, same rest / bind pose as the character",
+   "passed": true,
+   "detail": {
+    "bones": 30,
+    "max_dT_studs": 0.0,
+    "max_dR_deg": 0.0,
+    "max_dS": 0.0
+   }
+  },
+  {
+   "check": "animation TestPoses: keys every bone",
+   "passed": true,
+   "detail": 30
+  },
+  {
+   "check": "material AstraR08_Head: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Head",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Head_Color.png",
+     "NormalMap": "AstraR08_Head_Normal.png",
+     "ReflectionFactor": "AstraR08_Head_Metalness.png",
+     "ShininessExponent": "AstraR08_Head_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Head"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_Jaw: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Jaw",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Jaw_Color.png",
+     "NormalMap": "AstraR08_Jaw_Normal.png",
+     "ReflectionFactor": "AstraR08_Jaw_Metalness.png",
+     "ShininessExponent": "AstraR08_Jaw_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Jaw"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_Muscles: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Muscles",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Muscles_Color.png",
+     "NormalMap": "AstraR08_Muscles_Normal.png",
+     "ReflectionFactor": "AstraR08_Muscles_Metalness.png",
+     "ShininessExponent": "AstraR08_Muscles_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Muscles"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_Eyes: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Eyes",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Eyes_Color.png",
+     "NormalMap": "AstraR08_Eyes_Normal.png",
+     "ReflectionFactor": "AstraR08_Eyes_Metalness.png",
+     "ShininessExponent": "AstraR08_Eyes_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Eyes"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_Neck: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Neck",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Neck_Color.png",
+     "NormalMap": "AstraR08_Neck_Normal.png",
+     "ReflectionFactor": "AstraR08_Neck_Metalness.png",
+     "ShininessExponent": "AstraR08_Neck_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Neck"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_Torso: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_Torso",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_Torso_Color.png",
+     "NormalMap": "AstraR08_Torso_Normal.png",
+     "ReflectionFactor": "AstraR08_Torso_Metalness.png",
+     "ShininessExponent": "AstraR08_Torso_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_Torso"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_RightArm: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_RightArm",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_RightArm_Color.png",
+     "NormalMap": "AstraR08_RightArm_Normal.png",
+     "ReflectionFactor": "AstraR08_RightArm_Metalness.png",
+     "ShininessExponent": "AstraR08_RightArm_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_RightArm"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_LeftArm: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_LeftArm",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_LeftArm_Color.png",
+     "NormalMap": "AstraR08_LeftArm_Normal.png",
+     "ReflectionFactor": "AstraR08_LeftArm_Metalness.png",
+     "ShininessExponent": "AstraR08_LeftArm_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_LeftArm"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_RightLeg: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_RightLeg",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_RightLeg_Color.png",
+     "NormalMap": "AstraR08_RightLeg_Normal.png",
+     "ReflectionFactor": "AstraR08_RightLeg_Metalness.png",
+     "ShininessExponent": "AstraR08_RightLeg_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_RightLeg"
+    ]
+   }
+  },
+  {
+   "check": "material AstraR08_LeftLeg: colour, normal, roughness and metalness maps linked on their channels, on mesh AstraR08_LeftLeg",
+   "passed": true,
+   "detail": {
+    "textures": {
+     "DiffuseColor": "AstraR08_LeftLeg_Color.png",
+     "NormalMap": "AstraR08_LeftLeg_Normal.png",
+     "ReflectionFactor": "AstraR08_LeftLeg_Metalness.png",
+     "ShininessExponent": "AstraR08_LeftLeg_Roughness.png"
+    },
+    "meshes": [
+     "AstraR08_LeftLeg"
+    ]
+   }
+  },
+  {
+   "check": "root: Root bone at the origin, pointing straight up (+Y)",
+   "passed": true,
+   "detail": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "direction": [
+     -0.0,
+     1.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "check": "root: soles on the ground plane (lowest point at Y = 0)",
+   "passed": true,
+   "detail": 0.0006
+  },
+  {
+   "check": "root: origin under the creature, between its feet",
+   "passed": true,
+   "detail": {
+    "feet_centre_offset_studs": 0.462,
+    "footprint": [
+     [
+      -2.36,
+      -6.029
+     ],
+     [
+      4.547,
+      2.411
+     ]
+    ]
+   }
+  },
+  {
+   "check": "animation TestPoses: exactly one animation in the file, named TestPoses",
+   "passed": true,
+   "detail": [
+    "TestPoses"
+   ]
+  },
+  {
+   "check": "animation TestPoses: 30 frames per second",
+   "passed": true,
+   "detail": {
+    "TimeMode": 6,
+    "fps": 30.0
+   }
+  },
+  {
+   "check": "python importer: skeleton matches (names, parents, joint positions)",
+   "passed": true,
+   "detail": {
+    "bones": 30,
+    "head_error_studs": 2.384185791015625e-06
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Head geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8440,
+    "triangles": 16864,
+    "pos_err": 3.2888674503794846e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Jaw geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 5666,
+    "triangles": 11264,
+    "pos_err": 3.0719154819891514e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Muscles geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 3252,
+    "triangles": 6500,
+    "pos_err": 3.1943434759540423e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Eyes geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 252,
+    "triangles": 500,
+    "pos_err": 3.203129910644975e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Neck geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 6369,
+    "triangles": 12730,
+    "pos_err": 3.255751945374641e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_Torso geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9570,
+    "triangles": 19068,
+    "pos_err": 3.2347528016174465e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_RightArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8552,
+    "triangles": 16992,
+    "pos_err": 4.432543753374318e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_LeftArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8667,
+    "triangles": 17282,
+    "pos_err": 2.288317150878072e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_RightLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 7845,
+    "triangles": 15654,
+    "pos_err": 2.9447581919583854e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: AstraR08_LeftLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 7959,
+    "triangles": 15822,
+    "pos_err": 1.4910025201153587e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "python importer: TestPoses plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "ufbx importer: skeleton matches (names, parents, joint positions)",
+   "passed": true,
+   "detail": {
+    "bones": 30,
+    "head_error_studs": 1.430511474609375e-06
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Head geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8440,
+    "triangles": 16864,
+    "pos_err": 2.0980371124856845e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Jaw geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 5666,
+    "triangles": 11264,
+    "pos_err": 2.1073666056636853e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Muscles geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 3252,
+    "triangles": 6500,
+    "pos_err": 2.0641013720457124e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Eyes geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 252,
+    "triangles": 500,
+    "pos_err": 1.639030171141087e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Neck geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 6369,
+    "triangles": 12730,
+    "pos_err": 2.0795231501224976e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_Torso geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 9570,
+    "triangles": 19068,
+    "pos_err": 2.0449125681665237e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_RightArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8552,
+    "triangles": 16992,
+    "pos_err": 3.489980325177555e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_LeftArm geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 8667,
+    "triangles": 17282,
+    "pos_err": 3.002808844243532e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_RightLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 7845,
+    "triangles": 15654,
+    "pos_err": 1.214361195822633e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: AstraR08_LeftLeg geometry, UVs and weights match the source",
+   "passed": true,
+   "detail": {
+    "vertices": 7959,
+    "triangles": 15822,
+    "pos_err": 1.370973767400585e-06,
+    "weight_err": 0.0
+   }
+  },
+  {
+   "check": "ufbx importer: TestPoses plays back on the re-imported rig like the source",
+   "passed": true,
+   "detail": 0.0
+  },
+  {
+   "check": "the four maps of the eye: embedded, 512 px",
+   "passed": true,
+   "detail": [
+    [
+     "AstraR08_Eyes_Color.png",
+     [
+      512,
+      512
+     ],
+     "RGB"
+    ],
+    [
+     "AstraR08_Eyes_Metalness.png",
+     [
+      512,
+      512
+     ],
+     "L"
+    ],
+    [
+     "AstraR08_Eyes_Normal.png",
+     [
+      512,
+      512
+     ],
+     "RGB"
+    ],
+    [
+     "AstraR08_Eyes_Roughness.png",
+     [
+      512,
+      512
+     ],
+     "L"
+    ]
+   ]
+  },
+  {
+   "check": "no animation in the delivered file",
+   "passed": true,
+   "detail": []
+  }
+ ],
+ "passed": 164,
+ "failed": 0,
+ "importers": {
+  "python": {
+   "importer": "python",
+   "bones": 30,
+   "bone_names_match": true,
+   "hierarchy_match": true,
+   "scale_to_source": 1.0,
+   "bone_head_error_studs": 2.384185791015625e-06,
+   "root_bone_at_origin": true,
+   "meshes": {
+    "AstraR08_Head": {
+     "vertices": 8440,
+     "source_vertices": 8440,
+     "triangles": 16864,
+     "source_triangles": 16864,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Head"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.2888674503794846e-06,
+     "uv_range": [
+      [
+       0.0015,
+       0.0015
+      ],
+      [
+       0.9985,
+       0.9941
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Head",
+       "images": [
+        {
+         "image": "AstraR08_Head_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Jaw": {
+     "vertices": 5666,
+     "source_vertices": 5666,
+     "triangles": 11264,
+     "source_triangles": 11264,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Jaw"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.0719154819891514e-06,
+     "uv_range": [
+      [
+       0.0014,
+       0.0014
+      ],
+      [
+       0.9945,
+       0.9986
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Jaw",
+       "images": [
+        {
+         "image": "AstraR08_Jaw_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Muscles": {
+     "vertices": 3252,
+     "source_vertices": 3252,
+     "triangles": 6500,
+     "source_triangles": 6500,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Muscles"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.1943434759540423e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9984,
+       0.9917
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 2,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Muscles",
+       "images": [
+        {
+         "image": "AstraR08_Muscles_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Eyes": {
+     "vertices": 252,
+     "source_vertices": 252,
+     "triangles": 500,
+     "source_triangles": 500,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Eyes"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.203129910644975e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9714,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Eyes",
+       "images": [
+        {
+         "image": "AstraR08_Eyes_Color.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Normal.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Roughness.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Metalness.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Neck": {
+     "vertices": 6369,
+     "source_vertices": 6369,
+     "triangles": 12730,
+     "source_triangles": 12730,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Neck"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.255751945374641e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Neck",
+       "images": [
+        {
+         "image": "AstraR08_Neck_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Torso": {
+     "vertices": 9570,
+     "source_vertices": 9570,
+     "triangles": 19068,
+     "source_triangles": 19068,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Torso"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.2347528016174465e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9919,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Torso",
+       "images": [
+        {
+         "image": "AstraR08_Torso_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_RightArm": {
+     "vertices": 8552,
+     "source_vertices": 8552,
+     "triangles": 16992,
+     "source_triangles": 16992,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_RightArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 4.432543753374318e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0018
+      ],
+      [
+       0.9957,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_RightArm",
+       "images": [
+        {
+         "image": "AstraR08_RightArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_LeftArm": {
+     "vertices": 8667,
+     "source_vertices": 8667,
+     "triangles": 17282,
+     "source_triangles": 17282,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_LeftArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.288317150878072e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.989
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_LeftArm",
+       "images": [
+        {
+         "image": "AstraR08_LeftArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_RightLeg": {
+     "vertices": 7845,
+     "source_vertices": 7845,
+     "triangles": 15654,
+     "source_triangles": 15654,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_RightLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.9447581919583854e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0019
+      ],
+      [
+       0.9898,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_RightLeg",
+       "images": [
+        {
+         "image": "AstraR08_RightLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_LeftLeg": {
+     "vertices": 7959,
+     "source_vertices": 7959,
+     "triangles": 15822,
+     "source_triangles": 15822,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_LeftLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.4910025201153587e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_LeftLeg",
+       "images": [
+        {
+         "image": "AstraR08_LeftLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "import_seconds": 1.07,
+   "clips": {
+    "TestPoses": {
+     "file": "work/AstraR08_TestPoses.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      52.0
+     ],
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0,
+     "deformation_error_mm": {
+      "Rest": 0.0,
+      "JawShut": 0.0,
+      "JawHalf": 0.0,
+      "JawWide": 0.0,
+      "HeadTurnLeft": 0.0,
+      "HeadTurnRight": 0.0,
+      "HeadDown": 0.0,
+      "HeadUp": 0.0,
+      "HeadTilt": 0.0,
+      "WaistForward": 0.0,
+      "WaistBack": 0.0,
+      "WaistTurn": 0.0,
+      "WaistLean": 0.0,
+      "LeftArmForward": 0.003,
+      "LeftArmBack": 0.0,
+      "LeftArmOut": 0.0,
+      "LeftArmHigh": 0.003,
+      "LeftArmTwist": 0.0,
+      "LeftElbow": 0.0,
+      "LeftElbowStraight": 0.0,
+      "LeftShoulderUp": 0.0,
+      "LeftShoulderForward": 0.003,
+      "RightArmForward": 0.0,
+      "RightArmBack": 0.003,
+      "RightArmOut": 0.0,
+      "RightArmHigh": 0.0,
+      "RightArmTwist": 0.0,
+      "RightElbow": 0.0,
+      "RightElbowStraight": 0.0,
+      "RightShoulderUp": 0.0,
+      "RightShoulderForward": 0.0,
+      "WristIn": 0.003,
+      "WristOut": 0.0,
+      "ClawsClosed": 0.0,
+      "ClawsOpen": 0.0,
+      "LeftLegForward": 0.0,
+      "LeftLegBack": 0.0,
+      "LeftLegOut": 0.0,
+      "LeftKnee": 0.0,
+      "LeftAnkleDown": 0.0,
+      "LeftAnkleUp": 0.0,
+      "LeftToesUp": 0.0,
+      "RightLegForward": 0.0,
+      "RightLegBack": 0.0,
+      "RightLegOut": 0.0,
+      "RightKnee": 0.0,
+      "RightAnkleDown": 0.0,
+      "RightAnkleUp": 0.0,
+      "RightToesUp": 0.0,
+      "ClawStrike": 0.0,
+      "CrouchMenace": 0.0,
+      "RearUp": 0.003,
+      "StalkingStride": 0.0
+     }
+    }
+   }
+  },
+  "ufbx": {
+   "importer": "ufbx",
+   "bones": 30,
+   "bone_names_match": true,
+   "hierarchy_match": true,
+   "scale_to_source": 1.0,
+   "bone_head_error_studs": 1.430511474609375e-06,
+   "root_bone_at_origin": true,
+   "meshes": {
+    "AstraR08_Head": {
+     "vertices": 8440,
+     "source_vertices": 8440,
+     "triangles": 16864,
+     "source_triangles": 16864,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Head"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.0980371124856845e-06,
+     "uv_range": [
+      [
+       0.0015,
+       0.0015
+      ],
+      [
+       0.9985,
+       0.9941
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Head",
+       "images": [
+        {
+         "image": "AstraR08_Head_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Head_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Jaw": {
+     "vertices": 5666,
+     "source_vertices": 5666,
+     "triangles": 11264,
+     "source_triangles": 11264,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Jaw"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.1073666056636853e-06,
+     "uv_range": [
+      [
+       0.0014,
+       0.0014
+      ],
+      [
+       0.9945,
+       0.9986
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Jaw",
+       "images": [
+        {
+         "image": "AstraR08_Jaw_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Jaw_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Muscles": {
+     "vertices": 3252,
+     "source_vertices": 3252,
+     "triangles": 6500,
+     "source_triangles": 6500,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Muscles"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.0641013720457124e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9984,
+       0.9917
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 2,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Muscles",
+       "images": [
+        {
+         "image": "AstraR08_Muscles_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Muscles_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Eyes": {
+     "vertices": 252,
+     "source_vertices": 252,
+     "triangles": 500,
+     "source_triangles": 500,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Eyes"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.639030171141087e-06,
+     "uv_range": [
+      [
+       0.0016,
+       0.0016
+      ],
+      [
+       0.9714,
+       0.9984
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 1,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Eyes",
+       "images": [
+        {
+         "image": "AstraR08_Eyes_Color.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Roughness.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Metalness.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Eyes_Normal.png",
+         "size": [
+          512,
+          512
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Neck": {
+     "vertices": 6369,
+     "source_vertices": 6369,
+     "triangles": 12730,
+     "source_triangles": 12730,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Neck"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.0795231501224976e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Neck",
+       "images": [
+        {
+         "image": "AstraR08_Neck_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Neck_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_Torso": {
+     "vertices": 9570,
+     "source_vertices": 9570,
+     "triangles": 19068,
+     "source_triangles": 19068,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_Torso"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 2.0449125681665237e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9919,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_Torso",
+       "images": [
+        {
+         "image": "AstraR08_Torso_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_Torso_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_RightArm": {
+     "vertices": 8552,
+     "source_vertices": 8552,
+     "triangles": 16992,
+     "source_triangles": 16992,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_RightArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.489980325177555e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0018
+      ],
+      [
+       0.9957,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_RightArm",
+       "images": [
+        {
+         "image": "AstraR08_RightArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_LeftArm": {
+     "vertices": 8667,
+     "source_vertices": 8667,
+     "triangles": 17282,
+     "source_triangles": 17282,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_LeftArm"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 3.002808844243532e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0018
+      ],
+      [
+       0.9983,
+       0.989
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_LeftArm",
+       "images": [
+        {
+         "image": "AstraR08_LeftArm_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftArm_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_RightLeg": {
+     "vertices": 7845,
+     "source_vertices": 7845,
+     "triangles": 15654,
+     "source_triangles": 15654,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_RightLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.214361195822633e-06,
+     "uv_range": [
+      [
+       0.0018,
+       0.0019
+      ],
+      [
+       0.9898,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_RightLeg",
+       "images": [
+        {
+         "image": "AstraR08_RightLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_RightLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "AstraR08_LeftLeg": {
+     "vertices": 7959,
+     "source_vertices": 7959,
+     "triangles": 15822,
+     "source_triangles": 15822,
+     "uv_layers": 1,
+     "materials": [
+      "AstraR08_LeftLeg"
+     ],
+     "vertex_order_preserved": true,
+     "rest_position_error_studs": 1.370973767400585e-06,
+     "uv_range": [
+      [
+       0.0017,
+       0.0017
+      ],
+      [
+       0.9983,
+       0.9983
+      ]
+     ],
+     "uv_error": 0.0,
+     "weight_error": 0.0,
+     "max_influences": 4,
+     "weight_on_root": 0.0,
+     "material_images": [
+      {
+       "name": "AstraR08_LeftLeg",
+       "images": [
+        {
+         "image": "AstraR08_LeftLeg_Color.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Base Color@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Roughness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Roughness@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Metalness.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Metallic@Principled BSDF"
+         ]
+        },
+        {
+         "image": "AstraR08_LeftLeg_Normal.png",
+         "size": [
+          1024,
+          1024
+         ],
+         "packed": true,
+         "feeds": [
+          "Color@Normal Map"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "import_seconds": 1.11,
+   "clips": {
+    "TestPoses": {
+     "file": "work/AstraR08_TestPoses.fbx",
+     "actions_created": 1,
+     "frame_range": [
+      0.0,
+      52.0
+     ],
+     "max_error_studs": 1e-05,
+     "max_error_mm": 0.0,
+     "deformation_error_mm": {
+      "Rest": 0.0,
+      "JawShut": 0.0,
+      "JawHalf": 0.0,
+      "JawWide": 0.0,
+      "HeadTurnLeft": 0.0,
+      "HeadTurnRight": 0.0,
+      "HeadDown": 0.0,
+      "HeadUp": 0.0,
+      "HeadTilt": 0.0,
+      "WaistForward": 0.003,
+      "WaistBack": 0.0,
+      "WaistTurn": 0.0,
+      "WaistLean": 0.0,
+      "LeftArmForward": 0.0,
+      "LeftArmBack": 0.0,
+      "LeftArmOut": 0.0,
+      "LeftArmHigh": 0.0,
+      "LeftArmTwist": 0.0,
+      "LeftElbow": 0.0,
+      "LeftElbowStraight": 0.0,
+      "LeftShoulderUp": 0.0,
+      "LeftShoulderForward": 0.0,
+      "RightArmForward": 0.003,
+      "RightArmBack": 0.003,
+      "RightArmOut": 0.0,
+      "RightArmHigh": 0.003,
+      "RightArmTwist": 0.0,
+      "RightElbow": 0.0,
+      "RightElbowStraight": 0.003,
+      "RightShoulderUp": 0.003,
+      "RightShoulderForward": 0.003,
+      "WristIn": 0.0,
+      "WristOut": 0.0,
+      "ClawsClosed": 0.0,
+      "ClawsOpen": 0.0,
+      "LeftLegForward": 0.0,
+      "LeftLegBack": 0.0,
+      "LeftLegOut": 0.0,
+      "LeftKnee": 0.0,
+      "LeftAnkleDown": 0.0,
+      "LeftAnkleUp": 0.0,
+      "LeftToesUp": 0.0,
+      "RightLegForward": 0.0,
+      "RightLegBack": 0.0,
+      "RightLegOut": 0.0,
+      "RightKnee": 0.0,
+      "RightAnkleDown": 0.0,
+      "RightAnkleUp": 0.0,
+      "RightToesUp": 0.0,
+      "ClawStrike": 0.003,
+      "CrouchMenace": 0.0,
+      "RearUp": 0.003,
+      "StalkingStride": 0.003
+     }
+    }
+   }
+  }
+ },
+ "placement": {
+  "lowest_point": 0.0006,
+  "highest_point": 10.005,
+  "root_bone_position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "root_bone_direction": [
+   -0.0,
+   1.0,
+   -0.0
+  ],
+  "feet_centre_offset_from_origin": 0.462,
+  "footprint_min": [
+   -2.36,
+   -6.029
+  ],
+  "footprint_max": [
+   4.547,
+   2.411
+  ]
+ },
+ "megabytes": 44.5
+}

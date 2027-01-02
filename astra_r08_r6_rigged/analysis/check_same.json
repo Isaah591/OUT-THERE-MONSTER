@@ -1,0 +1,34 @@
+[
+ {
+  "check": "ten meshes: points, faces, normals and texture coordinates identical to the approved Roblox model, to the last bit",
+  "ok": true
+ },
+ {
+  "check": "tangents equal up to rounding",
+  "ok": true,
+  "largest_difference": 2.384185791015625e-07
+ },
+ {
+  "check": "material settings identical",
+  "ok": true
+ },
+ {
+  "check": "all 40 maps identical",
+  "ok": true
+ },
+ {
+  "check": "size, place and orientation of all ten parts identical",
+  "ok": true,
+  "differing": []
+ },
+ {
+  "check": "added: 30 bones and the skeleton that holds them, nothing else",
+  "ok": true,
+  "new": 31
+ },
+ {
+  "check": "maps and materials linked in the same way; the only new links belong to the skeleton",
+  "ok": true,
+  "gone": []
+ }
+]
